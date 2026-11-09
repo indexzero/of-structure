@@ -38,6 +38,9 @@
   },
   "exceptions": {},
   "vale": "vale/.vale.ini",
-  "astGrep": "ast-grep/sgconfig.yml",
+  "astGrep": {
+    "comments": "ast-grep/comments.sgconfig.yml",
+    "tests": "ast-grep/tests.sgconfig.yml"
+  },
   "cloc": "cloc/options.txt"
 }

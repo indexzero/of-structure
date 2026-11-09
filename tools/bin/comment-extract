@@ -7,7 +7,7 @@ const USAGE = `usage: comment-extract [--base <rev>] [--config <file>] [path...]
 
 Reads the working tree. With --base, prints only the comment lines added
 since the merge base of <rev> and HEAD, uncommitted changes included.
-The ast-grep config is the "astGrep" key of comments.json.
+The ast-grep config is the "astGrep.comments" key of comments.json.
 
 Exits 0, or 2 when it cannot run.`;
 

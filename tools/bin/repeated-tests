@@ -1,0 +1,171 @@
+#!/usr/bin/env node
+// Find tests that cover one thing twice. It reads `test-inventory --json`
+// on stdin:
+//
+//   test-inventory --json okf/test | repeated-tests
+//   test-inventory --json | repeated-tests --min-shared 0.6 --top 30
+//
+// No off-the-shelf tool does this job. A clone detector such as PMD CPD or
+// jscpd finds pasted token runs, and two tests that assert the same
+// behavior in different code share no token run.
+//
+// Two passes, because duplicated coverage arrives in two shapes.
+//
+// The NAME pass reads the test names as a reviewer would: two names that
+// share rare words, in different files, name one behavior twice. It is
+// the same term pass as repeated-facts.
+//
+// The BODY pass compares what each test asserts: the rejection reasons,
+// error codes, view keys and commands in its literals. Two tests that
+// assert the same subjects score high, whatever their names say.
+//
+// Every pair is a CANDIDATE. Two tests can touch the same functions and
+// assert different things. Read both before calling one redundant.
+import fs from 'node:fs';
+import tty from 'node:tty';
+import { parseArgs } from 'node:util';
+
+const USAGE = 'usage: test-inventory --json [...] | repeated-tests [--min-shared <0..1>] [--min-subjects <n>] [--top <n>] [--same-file]';
+let values;
+try {
+  ({ values } = parseArgs({
+    options: {
+      'min-shared': { type: 'string', default: '0.5' },
+      'min-subjects': { type: 'string', default: '4' },
+      top: { type: 'string', default: '20' },
+      'same-file': { type: 'boolean' },
+      help: { type: 'boolean', short: 'h' },
+    },
+  }));
+} catch (e) {
+  console.error(`${e.message}\n${USAGE}`);
+  process.exit(2);
+}
+if (values.help || tty.isatty(0)) {
+  console.log(USAGE);
+  process.exit(values.help ? 0 : 2);
+}
+const number = (name, test) => {
+  const n = Number(values[name]);
+  if (!test(n)) {
+    console.error(`--${name} is out of range\n${USAGE}`);
+    process.exit(2);
+  }
+  return n;
+};
+const MIN_SHARED = number('min-shared', n => n > 0 && n <= 1);
+const MIN_SUBJECTS = number('min-subjects', n => Number.isInteger(n) && n >= 1);
+const TOP = number('top', n => Number.isInteger(n) && n >= 1);
+
+let tests;
+try {
+  tests = JSON.parse(fs.readFileSync(0, 'utf8'));
+  if (!Array.isArray(tests)) throw new Error('not an array');
+} catch (e) {
+  console.error(`stdin is not the JSON of test-inventory: ${e.message}`);
+  process.exit(2);
+}
+if (!tests.length) {
+  console.log('no tests on stdin');
+  process.exit(0);
+}
+const where = t => `${t.file}:${t.line}`;
+const files = new Set(tests.map(t => t.file));
+
+// ── name pass ────────────────────────────────────────────────────────────
+const STOP = new Set(
+  ('the a an and or of to in is it that this for on as at by be are was so not no but with from has ' +
+   'have its if than then which what when where how why can will one two only just also here there ' +
+   'they them their we you your our all any each every some more most other same such after before ' +
+   'into over under never always still again once').split(' ')
+);
+const words = s => s.toLowerCase().replace(/`[^`]*`/g, ' ').replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
+
+const termHomes = new Map();
+for (const t of tests) {
+  for (const w of new Set(words(t.name))) {
+    if (!termHomes.has(w)) termHomes.set(w, new Map());
+    const homes = termHomes.get(w);
+    if (!homes.has(t.file)) homes.set(t.file, []);
+    homes.get(t.file).push(t.line);
+  }
+}
+const ubiquitous = Math.max(3, Math.ceil(files.size * 0.6));
+const byFileSet = new Map();
+for (const [term, homes] of termHomes) {
+  if (homes.size < 2 || homes.size > ubiquitous) continue;
+  const key = [...homes.keys()].sort().join(' ');
+  if (!byFileSet.has(key)) byFileSet.set(key, { terms: [], homes });
+  byFileSet.get(key).terms.push(term);
+}
+const nameClusters = [...byFileSet.values()]
+  .filter(c => c.terms.length >= 2)
+  .sort((a, b) => b.homes.size * b.terms.length - a.homes.size * a.terms.length)
+  .slice(0, TOP);
+
+console.log(`${tests.length} tests across ${files.size} files\n`);
+console.log(`NAME PASS: ${nameClusters.length} term set(s) shared by names in more than one file\n`);
+for (const { terms, homes } of nameClusters) {
+  console.log(`  terms: ${terms.slice(0, 8).join(', ')}${terms.length > 8 ? ` (+${terms.length - 8})` : ''}`);
+  for (const [f, lines] of homes) console.log(`    ${f}:${lines.slice(0, 6).join(',')}`);
+  console.log('');
+}
+
+// ── body pass ────────────────────────────────────────────────────────────
+// What a test asserts shows in the literals of its body: a rejection
+// reason such as not-a-writer, an error code such as IMPORT_FIDELITY, a
+// view key such as flag/clobber, a command or an option. Those are its
+// subjects. Identifiers are not: small tests share their scaffolding
+// (the fixture, the helpers) and nothing else. Each subject weighs
+// log(tests / tests that assert it), so a subject that every test touches
+// weighs little. The score of a pair is the weight they share over the
+// weight of their union.
+const subjects = body => {
+  const out = new Set();
+  const stripped = body.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/\/\/[^\n]*/g, ' ');
+  for (const m of stripped.matchAll(/`((?:\\.|[^`\\])*)`|'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)"/g)) {
+    const literal = m[1] ?? m[2] ?? m[3];
+    for (const token of literal.match(/[A-Za-z_][\w/.-]*[\w/]/g) ?? []) {
+      if (token.length > 2 && !/^\$\{/.test(token)) out.add(token);
+    }
+  }
+  // Error codes and view-key prefixes live outside strings too.
+  for (const m of stripped.matchAll(/\b[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)+\b/g)) out.add(m[0]);
+  return out;
+};
+const sets = tests.map(t => subjects(t.body ?? ''));
+const df = new Map();
+for (const s of sets) for (const id of s) df.set(id, (df.get(id) ?? 0) + 1);
+const weight = id => Math.log(tests.length / df.get(id));
+// A subject that one test alone asserts tells nothing about a pair.
+const rare = sets.map(s => new Set([...s].filter(id => df.get(id) > 1)));
+const mass = rare.map(s => [...s].reduce((sum, id) => sum + weight(id), 0));
+
+const pairs = [];
+for (let i = 0; i < tests.length; i++) {
+  if (rare[i].size < MIN_SUBJECTS) continue;
+  for (let j = i + 1; j < tests.length; j++) {
+    if (rare[j].size < MIN_SUBJECTS) continue;
+    if (!values['same-file'] && tests[i].file === tests[j].file) continue;
+    let shared = 0;
+    let count = 0;
+    for (const id of rare[i]) {
+      if (rare[j].has(id)) {
+        shared += weight(id);
+        count++;
+      }
+    }
+    const score = shared / (mass[i] + mass[j] - shared);
+    if (score >= MIN_SHARED) pairs.push({ i, j, score, shared: count });
+  }
+}
+pairs.sort((a, b) => b.score - a.score);
+
+console.log(`BODY PASS: ${pairs.length} pair(s) of tests share at least ${Math.round(MIN_SHARED * 100)}% of the weight of their subjects${values['same-file'] ? '' : ', across files'}\n`);
+for (const { i, j, score, shared } of pairs.slice(0, TOP)) {
+  const both = [...rare[i]].filter(id => rare[j].has(id)).sort((a, b) => weight(b) - weight(a));
+  console.log(`  ${Math.round(score * 100)}%  ${where(tests[i])}  ${tests[i].name.slice(0, 70)}`);
+  console.log(`       ${where(tests[j])}  ${tests[j].name.slice(0, 70)}`);
+  console.log(`       ${shared} shared: ${both.slice(0, 10).join(', ')}${both.length > 10 ? ', ...' : ''}\n`);
+}
+console.log('Each pair is a candidate. Read both tests before calling one redundant.');

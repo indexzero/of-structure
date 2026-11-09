@@ -92,7 +92,14 @@ export function loadConfig(flag) {
   }
   const dir = path.dirname(file);
   const resolve = p => (p ? path.resolve(dir, p) : undefined);
-  return { ...config, file, vale: resolve(config.vale), astGrep: resolve(config.astGrep), cloc: resolve(config.cloc) };
+  const astGrep = typeof config.astGrep === 'object' && config.astGrep ? config.astGrep : {};
+  return {
+    ...config,
+    file,
+    vale: resolve(config.vale),
+    astGrep: { comments: resolve(astGrep.comments), tests: resolve(astGrep.tests) },
+    cloc: resolve(config.cloc),
+  };
 }
 
 // git matches the globs, as pathspecs: `**` crosses dot-directories, and
@@ -137,21 +144,26 @@ export function chunks(files, bytes = 200_000) {
   return out;
 }
 
-// Every comment of the files, by ast-grep's parser, sorted by place. Lines
-// and columns count from 1.
-export function comments(config, files, passthrough = []) {
-  if (!config.astGrep) fail(`${config.file}: no "astGrep" config`);
+// Every match of an ast-grep config over the files, sorted by place. Lines
+// and columns count from 1. `vars` holds the single meta variables of the
+// rule, by name.
+export function matches(config, concern, files, passthrough = []) {
+  const sgconfig = config.astGrep[concern];
+  if (!sgconfig) fail(`${config.file}: no "astGrep.${concern}" config`);
   const found = [];
   for (const part of chunks(files)) {
-    const sg = run('ast-grep', ['scan', '--config', config.astGrep, '--json=stream', ...passthrough, ...part]);
+    const sg = run('ast-grep', ['scan', '--config', sgconfig, '--json=stream', ...passthrough, ...part]);
     for (const json of sg.stdout.split('\n')) {
       if (!json) continue;
       const m = JSON.parse(json);
-      found.push({ file: m.file, line: m.range.start.line + 1, column: m.range.start.column + 1, endLine: m.range.end.line + 1, text: m.text });
+      const vars = Object.fromEntries(Object.entries(m.metaVariables?.single ?? {}).map(([k, v]) => [k, v.text]));
+      found.push({ file: m.file, line: m.range.start.line + 1, column: m.range.start.column + 1, endLine: m.range.end.line + 1, text: m.text, vars });
     }
   }
   return found.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line || a.column - b.column));
 }
+
+export const comments = (config, files, passthrough) => matches(config, 'comments', files, passthrough);
 
 // reviewdog decides which findings to keep: those on lines the diff adds,
 // with a base, or all of them. A finding with an endLine is kept when any

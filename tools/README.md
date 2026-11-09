@@ -12,6 +12,8 @@ compares two commits itself.
 | `bin/comment-lint` | the sins that have a textual signature | [Vale] 3.25.1 or later |
 | `bin/comment-extract` | every comment line, as `file:line:column:text` | [ast-grep] |
 | `bin/repeated-facts` | one fact stated in several files (Rule 15) | none; see below |
+| `bin/test-inventory` | every test, as `file:line-endLine:name`, with a summary per file and per marker | [ast-grep] |
+| `bin/repeated-tests` | tests that cover one behavior twice | none; see below |
 
 Install the tools:
 
@@ -61,8 +63,8 @@ history for the merge base, for example `fetch-depth: 0` in
 |---|---|---|---|
 | `comment-count` | clean, or no `--check` | `--check` finds a file over a limit | it cannot run |
 | `comment-lint` | no findings | any finding | it cannot run |
-| `comment-extract` | always, on success | never | it cannot run |
-| `repeated-facts` | always, on success | never | bad options, or stdin is a terminal |
+| `comment-extract`, `test-inventory` | always, on success | never | it cannot run |
+| `repeated-facts`, `repeated-tests` | always, on success | never | bad options, or stdin is a terminal |
 
 ## Configuration
 
@@ -81,13 +83,15 @@ Configs do not merge.
 | `limits.minLines` | with `--base`, a file that wrote fewer lines is not held to the ratio |
 | `exceptions` | per file, `{ "ratio" or "physical", "reason" }`. A full run reports an exception whose file is gone. |
 | `vale` | the Vale config, relative to `comments.json` |
-| `astGrep` | the ast-grep config, relative to `comments.json` |
+| `astGrep.comments` | the ast-grep config whose rules match comments, relative to `comments.json` |
+| `astGrep.tests` | the ast-grep config whose rules match test calls |
 | `cloc` | a cloc options file, one option per line, relative to `comments.json` |
 
 git matches the globs as `:(glob)` pathspecs. `**` crosses every directory,
 dot-directories too, and braces are not supported.
 
-The default covers JavaScript and TypeScript. The deleted
+Each ast-grep rule file under `ast-grep/rules/<concern>/` is one
+language. The default covers JavaScript and TypeScript. The deleted
 `elements-of-structure` scripts also read the `#` comments of `.yml` files,
 and these scripts do not: a YAML file needs an ast-grep rule
 (`language: Yaml`) and a Vale View before both tools read its comments.
@@ -132,12 +136,34 @@ see an `@todo`.
 To change a level or turn a rule off, edit `.vale.ini`, for example
 `Comments.Aspiration = suggestion`.
 
-## Why repeated-facts is bespoke
+## Tests
+
+`test-inventory` lists each test call that the ast-grep rules in
+`ast-grep/rules/tests` match, with its name and its line range. `--summary`
+counts the tests per file and per marker in the names, such as `I10`,
+`T24`, `#30` or `§8`. `--base <rev>` keeps the tests that a change adds or
+edits. `--json` adds each test's body, which `repeated-tests` reads:
+
+```sh
+$TOOLS/test-inventory --summary test
+$TOOLS/test-inventory --json test | $TOOLS/repeated-tests --min-shared 0.4
+```
+
+`repeated-tests` has two passes. The name pass lists the rare words that
+test names in more than one file share. The body pass scores each pair of
+tests by the subjects they assert: the rejection reasons, error codes,
+view keys and commands in their literals, weighted by rarity. Identifiers
+are not subjects, because small tests share their scaffolding and nothing
+else. Each result is a candidate to read, not a verdict.
+
+## Why repeated-facts and repeated-tests are bespoke
 
 Rule 15 asks whether one fact has several homes. Clone detectors such as
-[jscpd] and Dolos match tokens, so they find only pasted prose. A fact
-restated in different words shares only its rare words, and the term pass in
-`repeated-facts` looks for those.
+[jscpd], PMD CPD and Dolos match tokens, so they find only pasted prose or
+pasted code. A fact restated in different words shares only its rare
+words, and two tests that assert one behavior in different code share only
+their subjects. The term pass in `repeated-facts` and the two passes in
+`repeated-tests` look for those.
 
 ## Considered, not adopted
 

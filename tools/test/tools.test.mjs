@@ -20,7 +20,7 @@ const config = {
   limits: { ratio: 1, physical: 1000, minLines: 3 },
   exceptions: {},
   vale: 'vale.ini',
-  astGrep: path.join(TOOLS, 'ast-grep', 'sgconfig.yml'),
+  astGrep: { comments: path.join(TOOLS, 'ast-grep', 'comments.sgconfig.yml'), tests: path.join(TOOLS, 'ast-grep', 'tests.sgconfig.yml') },
 };
 const VALE = `StylesPath = ${path.join(TOOLS, 'vale', 'styles')}\nMinAlertLevel = suggestion\n[*]\nBasedOnStyles = Comments\n`;
 
@@ -238,4 +238,41 @@ test('a file in a merge conflict is read once, not once per stage', { skip }, ()
   const r = m.tool('comment-extract');
   assert.equal(r.status, 0, r.stderr);
   assert.deepEqual(r.stdout.trim().split('\n'), ['a.js:2:1:// main', 'a.js:5:1:// other']);
+});
+
+test('test-inventory lists each test with its lines, and --base keeps the added ones', { skip }, () => {
+  const t = repo();
+  t.write('a.test.js', ["import { test } from 'node:test';", "test('the ledger rotates keys at the epoch boundary', async () => {", "  assert.equal(reason, 'not-a-writer');", '});']);
+  t.commit('base');
+  t.sh('git', ['switch', '-qc', 'topic']);
+  t.write('b.test.js', ["import { test } from 'node:test';", "test('keys rotate at the epoch boundary of the ledger', async (t) => {", "  await t.test(`sub ${n}`, () => {});", "  assert.equal(code, 'IMPORT_FIDELITY');", '});']);
+  t.commit('topic');
+  const all = t.tool('test-inventory');
+  assert.equal(all.status, 0, all.stderr);
+  assert.deepEqual(all.stdout.trim().split('\n'), [
+    'a.test.js:2-4:the ledger rotates keys at the epoch boundary',
+    'b.test.js:2-5:keys rotate at the epoch boundary of the ledger',
+    'b.test.js:3-3:sub ${n}',
+  ]);
+  const added = t.tool('test-inventory', '--base', 'main');
+  assert.ok(!added.stdout.includes('a.test.js'), added.stdout);
+  assert.equal(added.stdout.trim().split('\n').length, 2);
+  const summary = t.tool('test-inventory', '--summary');
+  assert.match(summary.stdout, /3 tests in 2 files/);
+});
+
+test('repeated-tests finds names that share rare words and bodies that assert the same subjects', { skip }, () => {
+  const t = repo();
+  const body = ["  const r = await run('import', 'face', 'gen2');", "  assert.equal(r.code, 'IMPORT_FIDELITY');", "  assert.match(r.stderr, /okf-import-claim/);", "  assert.equal(flags, 'flag/rejected');"];
+  t.write('cli.test.js', ["import { test } from 'node:test';", "test('import refuses a truncated note by name', async () => {", ...body, '});']);
+  t.write('lib.test.js', ["import { test } from 'node:test';", "test('a truncated note fails the import by name', async () => {", ...body, '});', "test('unrelated: the clock has one entry per writer', async () => {", "  assert.equal(clock.size, 2);", "  assert.equal(seen, 'seen/abc');", "  assert.equal(x, 'gov/writer');", "  assert.equal(y, 'rate/abc');", '});']);
+  t.commit('tests');
+  const inventory = t.tool('test-inventory', '--json');
+  const r = t.sh(bin('repeated-tests'), [], { input: inventory.stdout });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /NAME PASS: 1 term set/);
+  assert.match(r.stdout, /terms: .*(truncated|note|import|name)/);
+  assert.match(r.stdout, /BODY PASS: 1 pair/);
+  assert.match(r.stdout, /cli\.test\.js:2.*\n.*lib\.test\.js:2/);
+  assert.doesNotMatch(r.stdout, /lib\.test\.js:8/);
 });
