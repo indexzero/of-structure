@@ -312,6 +312,9 @@ function docsRepo() {
   d.write('SPEC.md', SPEC);
   d.write('GUIDE.md', ['# Guide', '', '## Setting up', '', 'Run `init`. Apply MUST reject an op from a writer with no `gov/writer` record, with the reason `not-a-writer`.']);
   d.write('lib/apply.js', ['// See SPEC §2 and SPEC §9.', 'export const a = 1;']);
+  // Two documents share a base name. A pointer with a directory names one of them.
+  d.write('README.md', ['# Top', '', 'See `pkg/README.md`, "Replication".']);
+  d.write('pkg/README.md', ['# Pkg', '', '## Replication', '', 'Text.']);
   d.write('a.test.js', ["import { test } from 'node:test';", "test('the ledger rotates keys', () => {});"]);
   d.commit('docs');
   return d;

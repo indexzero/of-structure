@@ -49,7 +49,10 @@ const doc = file => {
 // nearest one to the citing file wins.
 function named(name, from) {
   const base = name.endsWith('.md') ? name : `${name}.md`;
-  const hits = docs.filter(d => d === base || d.endsWith(`/${base}`) || path.basename(d).toLowerCase() === path.basename(base).toLowerCase());
+  // A name with a directory, such as store/README.md, must match the path.
+  const hits = base.includes('/')
+    ? docs.filter(d => d === base || d.endsWith(`/${base}`))
+    : docs.filter(d => path.basename(d).toLowerCase() === base.toLowerCase());
   const shared = d => {
     const a = d.split('/');
     const b = from.split('/');
