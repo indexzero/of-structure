@@ -58,7 +58,7 @@ export function cli(options, usage, { rawPositionals = 0 } = {}) {
   // Paths are relative to where the caller stands, and git output to the
   // repository root. Resolve them here, before moving to the root.
   const root = fs.realpathSync(git('rev-parse', '--show-toplevel').trim());
-  for (const key of ['config', 'ledger']) if (parsed.values[key]) parsed.values[key] = path.resolve(parsed.values[key]);
+  for (const key of ['config', 'ledger', 'accept']) if (parsed.values[key]) parsed.values[key] = path.resolve(parsed.values[key]);
   // The first `rawPositionals` positionals are words or files of the
   // script's own, such as a subcommand. The rest are paths in the repository.
   const raw = parsed.positionals.slice(0, rawPositionals).map((p, i) => (i > 0 && fs.existsSync(p) ? path.resolve(p) : p));

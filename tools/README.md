@@ -208,6 +208,12 @@ code span counts twice, because a rewrite keeps identifiers. `check` exits
 1 on a missing fact, and with `--strict-homes` on a fact with several
 homes. Each result is a candidate, printed with its best match.
 
+A term match can fail for a fact that is still there, and a rewrite can
+drop a fact on purpose. `--accept accept.json` settles those by hand:
+`{ "12": { "at": "SPEC.md:140", "note": "split over two sentences" } }`
+places a fact, and `{ "13": { "retired": "history, git holds it" } }`
+retires one. `check` prints every entry, so a reviewer reads each one.
+
 ## Why repeated-facts, repeated-tests and fact-ledger are bespoke
 
 Rule 15 asks whether one fact has several homes. Clone detectors such as

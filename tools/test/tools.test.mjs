@@ -393,6 +393,19 @@ test('fact-ledger keeps a reworded fact, reports a cut fact, and counts the home
   assert.match(after.stdout, /MISSING: 1 fact/);
   assert.match(after.stdout, /The rate ceiling defaults to 1024 ops/);
   assert.match(after.stdout, /SEVERAL HOMES: 0 fact/);
+
+  // --accept settles a fact by hand: retired with a reason, or placed at a paragraph.
+  const lost = facts.find(f => f.text.startsWith('The rate ceiling')).id;
+  const accept = path.join(d.dir, 'accept.json');
+  fs.writeFileSync(accept, JSON.stringify({ [lost]: { retired: 'the default moved to the metadata' } }));
+  const settled = d.tool('fact-ledger', 'check', '--ledger', ledger, '--accept', accept);
+  assert.equal(settled.status, 0, settled.stdout);
+  assert.match(settled.stdout, /SETTLED BY HAND: 1 fact/);
+  fs.writeFileSync(accept, JSON.stringify({ [lost]: { at: 'SPEC.md:999' }, 9999: { retired: 'x' } }));
+  const bad = d.tool('fact-ledger', 'check', '--ledger', ledger, '--accept', accept);
+  assert.equal(bad.status, 1);
+  assert.match(bad.stdout, /BAD ENTRY #9999/);
+  assert.match(bad.stdout, /BAD ENTRY #\d+: SPEC\.md:999 is no paragraph/);
 });
 
 test('--untracked reads a new file, and every line of it counts as added', { skip }, () => {

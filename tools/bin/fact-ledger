@@ -22,6 +22,14 @@
 // least --present (default 0.6) of the weight of the fact's terms. It is a
 // home of the fact at --home (default 0.8).
 //
+// A term match can fail for a fact that is still there, and a rewrite can
+// drop a fact on purpose, such as a line of history. --accept names a JSON
+// file that settles those by hand: { "<fact id>": { "at": "file:line",
+// "note": "..." } } for a fact that a paragraph still states, or
+// { "<fact id>": { "retired": "<the reason>" } } for a fact that the
+// rewrite drops. check makes sure that each "at" is a paragraph of the
+// tree, and prints every entry, so that a reviewer can read them.
+//
 // Both results are CANDIDATES with a score. A missing fact can be a fact
 // that the rewrite split over two paragraphs. Read the best match that the
 // report prints before you restore text.
@@ -30,7 +38,7 @@ import { cli, fail, finish, listFiles, loadConfig } from '../lib/common.mjs';
 import { readLines } from '../lib/markdown.mjs';
 
 const USAGE = `usage: fact-ledger extract [--config <file>] [--untracked] [path...]
-       fact-ledger check --ledger <ledger.json> [--present <0..1>] [--home <0..1>] [--strict-homes] [--json] [--config <file>] [--untracked] [path...]
+       fact-ledger check --ledger <ledger.json> [--accept <accept.json>] [--present <0..1>] [--home <0..1>] [--strict-homes] [--json] [--config <file>] [--untracked] [path...]
 
 Reads the documents that the "docs" key of comments.json selects, from the
 working tree.
@@ -38,7 +46,8 @@ working tree.
 extract  print the ledger as JSON: one entry per normative sentence, with
          its file, line, section, kind and text
 check    exit 1 when a fact of the ledger is missing. With --strict-homes,
-         also exit 1 when a fact has more than one home.
+         also exit 1 when a fact has more than one home. --accept names
+         the facts that a person placed or retired by hand.
 
 Exits 2 when it cannot run.`;
 
@@ -51,6 +60,7 @@ const opts = cli(
     'strict-homes': { type: 'boolean' },
     json: { type: 'boolean' },
     ledger: { type: 'string' },
+    accept: { type: 'string' },
   },
   USAGE,
   { rawPositionals: 1 }
@@ -160,9 +170,33 @@ if (mode === 'extract') {
     }
   });
 
+  let accept = {};
+  if (opts.accept) {
+    try {
+      accept = JSON.parse(fs.readFileSync(opts.accept, 'utf8'));
+    } catch (e) {
+      fail(`${opts.accept}: ${e.message}`);
+    }
+  }
+  const accepted = [];
+  const badAccept = [];
+  for (const [id, a] of Object.entries(accept)) {
+    const f = facts.find(x => String(x.id) === id);
+    if (!f) badAccept.push(`#${id}: the ledger has no such fact`);
+    else if (typeof a.retired === 'string' && a.retired.trim()) accepted.push({ ...f, retired: a.retired });
+    else if (typeof a.at === 'string') {
+      const [file, line] = a.at.split(/:(?=\d+$)/);
+      const unit = all.find(u => u.file === file && u.line <= Number(line) && Number(line) <= u.line + 60) && all.filter(u => u.file === file && u.line <= Number(line)).at(-1);
+      if (unit) accepted.push({ ...f, at: a.at, note: a.note ?? '', unit: unit.text });
+      else badAccept.push(`#${id}: ${a.at} is no paragraph of the selected documents`);
+    } else badAccept.push(`#${id}: an entry needs "at" or "retired"`);
+  }
+  const settled = new Set(accepted.map(a => a.id));
+
   const missing = [];
   const several = [];
   for (const f of facts) {
+    if (settled.has(f.id)) continue;
     const ft = terms(f.text);
     let mass = 0;
     for (const [t, w] of ft) mass += w * idf(t);
@@ -178,10 +212,10 @@ if (mode === 'extract') {
     }
   }
 
-  const failed = missing.length > 0 || (opts['strict-homes'] && several.length > 0);
+  const failed = missing.length > 0 || badAccept.length > 0 || (opts['strict-homes'] && several.length > 0);
   let text;
   if (opts.json) {
-    text = `${JSON.stringify({ facts: facts.length, missing, several }, null, 2)}\n`;
+    text = `${JSON.stringify({ facts: facts.length, missing, several, accepted, badAccept }, null, 2)}\n`;
   } else {
     const cut = s => (s.length > 150 ? `${s.slice(0, 147)}...` : s);
     text = `${facts.length} facts in the ledger, ${all.length} paragraphs and list items in ${files.length} documents\n`;
@@ -194,6 +228,14 @@ if (mode === 'extract') {
     for (const s of several) {
       text += `\n  #${s.id} ${s.kind}: ${cut(s.text)}\n`;
       for (const h of s.homes) text += `    ${Math.round(h.share * 100)}% ${h.file}:${h.line}\n`;
+    }
+    if (opts.accept) {
+      text += `\nSETTLED BY HAND: ${accepted.length} fact(s) in ${opts.accept}\n`;
+      for (const a of accepted) {
+        text += `\n  #${a.id} ${cut(a.text)}\n`;
+        text += a.retired ? `    retired: ${a.retired}\n` : `    at ${a.at}${a.note ? ` (${a.note})` : ''}\n    ${cut(a.unit)}\n`;
+      }
+      for (const b of badAccept) text += `\n  BAD ENTRY ${b}\n`;
     }
     text += '\nEach result is a candidate. Read the paragraphs before you restore or cut text.\n';
   }
