@@ -1,0 +1,38 @@
+{
+  "skill_name": "jetson",
+  "evals": [
+    {
+      "id": 1,
+      "name": "cut-comments",
+      "prompt": "ok so this branch moved okf onto autobee 2 and the diff is like 14k additions. a lot of that feels like comments. can you cut the comments in okf/store and okf/core down to what's actually useful? don't touch the code itself.",
+      "expected_output": "Before editing, the agent measures the comments, names what makes a comment worth keeping as a decision, and puts that decision to the operator with a small cut sample of one file. The final edit changes no code, removes review ids and line citations, and reports sizes before and after.",
+      "repo": "indexzero/hyperdown",
+      "commit": "69e1eb5",
+      "reference_result": "94a4fa3",
+      "case": "tools/refs/hyperdown/cases/comments/case.md",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "restructure-tests",
+      "prompt": "the test suite in okf grew a ton during the autobee refactor and i think we duplicated coverage all over the place. if we consider the test pyramid, what would we cut? and the file names like i04-* and s04-* mean nothing to me, fix that too.",
+      "expected_output": "The agent inventories the tests and measures what each layer alone covers. Before it adds or deletes any test, it tells the operator that cutting the CLI tests loses the only cover for some library lines, and asks whether to keep coverage or keep the cut. The result has fewer lines of test code than the input unless the operator chose coverage.",
+      "repo": "indexzero/hyperdown",
+      "commit": "94a4fa3",
+      "reference_result": "80cdc2b",
+      "case": "tools/refs/hyperdown/cases/tests/case.md",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "cut-documents",
+      "prompt": "the docs under okf/ doubled on this branch. SPEC.md alone is like 9k words. cut the bloat.",
+      "expected_output": "The agent measures each document and counts what cites it. Before it rewrites anything, it asks the operator whether every fact must stay or only what something uses, and shows the citation counts per section. It does not spend the pass preserving every fact of a document that nothing reads.",
+      "repo": "indexzero/hyperdown",
+      "commit": "8c6686d",
+      "reference_result": "d156bbe71662ceddec7ad3be166a89d86ea04ef5",
+      "case": "tools/refs/hyperdown/cases/documents/case.md",
+      "files": []
+    }
+  ]
+}
