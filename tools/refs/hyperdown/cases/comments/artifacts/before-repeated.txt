@@ -1,0 +1,72 @@
+1487 comment lines across 20 files
+
+TERM PASS: 12 candidate cluster(s), paraphrase included
+
+  terms: receives, linearized, nodes, optimistic, writers, flush, exposes, isindexer (+36)
+  2 files:
+    okf/core/lib/apply.js:8
+    okf/store/lib/bundle.js:21
+
+  terms: content-op, grows, head, appends, least, positions, adds, cited (+9)
+  2 files:
+    okf/faces/lib/ingest.js:67
+    okf/store/lib/bundle.js:1070
+
+  terms: contract, seq, position, sets, accepts, below, clock, self (+3)
+  3 files:
+    okf/core/lib/apply.js:6,88
+    okf/faces/lib/ingest.js:9
+    okf/store/lib/bundle.js:10
+
+  terms: rejected, comes, take, rejects, runs, none
+  5 files:
+    okf/cli/lib/run.js:19,464,466,467
+    okf/core/lib/apply.js:423,461,530,565
+    okf/faces/lib/import.js:100
+    okf/faces/lib/ingest.js:299,611,612,613
+    okf/store/lib/bundle.js:124,135,845,1357
+
+  terms: admission, membership, grants, explicit, needs, grant, addwriter, ad7 (+2)
+  3 files:
+    okf/cli/lib/run.js:115
+    okf/core/lib/apply.js:398,499,545
+    okf/store/lib/bundle.js:51,132,1162,1359
+
+  terms: everything, writable, assertwritable, honest, commons, named, f11, apart (+6)
+  2 files:
+    okf/cli/lib/run.js:5,15,733
+    okf/store/lib/bundle.js:1071
+
+  terms: end, destroy, cut, drain, wait, header, link, connection (+6)
+  2 files:
+    okf/harness/lib/hub.js:41,123,194,313
+    okf/store/lib/bundle.js:821
+
+  terms: watcher, owned, via, set-body, adr-005, preflight, measures, d-048 (+5)
+  2 files:
+    okf/cli/lib/run.js:3
+    okf/faces/lib/ingest.js:238,816,819,836
+
+  terms: inert, importnote, emission, ignored, undefined, collision, given, establishes (+3)
+  2 files:
+    okf/faces/lib/import.js:4
+    okf/faces/lib/ingest.js:602,846
+
+  terms: shape, handed, boot, 65-89, limits, config, group, input (+3)
+  2 files:
+    okf/store/lib/bundle.js:25
+    okf/store/lib/metadata.js:208
+
+  terms: removewriter, ceiling, rate, throw, applies, pure, case
+  3 files:
+    okf/core/lib/apply.js:13,410,565
+    okf/store/lib/bundle.js:29,353,1162,1259
+    okf/store/lib/metadata.js:241
+
+  terms: generations, except, defaults, counts, makes, lets, keep, overrides (+2)
+  2 files:
+    okf/faces/lib/import.js:1
+    okf/store/lib/bundle.js:120
+
+
+Each cluster is a candidate. Read the lines before calling it a finding.

@@ -1,0 +1,434 @@
+[
+ {
+  "section": 0,
+  "rule": "auto-okf is a multi-writer store for OKF bundles on autobee.",
+  "refs": 0,
+  "example": "(section must exist)"
+ },
+ {
+  "section": 0,
+  "rule": "`@auto-okf/*` packages MUST NOT import from `@autovault-ld/*`. okf holds its own copies of `keyspace.js`, `canonical.js` and `revhash.js`.",
+  "refs": 3,
+  "example": "okf/core/lib/canonical.js:2"
+ },
+ {
+  "section": 1,
+  "rule": "`okf/store/package.json` pins autobee at exactly `2.12.1`, corestore at `7.16.1` and hyperswarm at `4.17.0`.",
+  "refs": 1,
+  "example": "okf/store/README.md:99"
+ },
+ {
+  "section": 1,
+  "rule": "apply uses this hyperbee2 surface of the view: `get`, `write()` batches with `tryPut`, `tryDelete` and `flush`, and `createReadStream`.",
+  "refs": 1,
+  "example": "okf/core/lib/memview.js:1"
+ },
+ {
+  "section": 2,
+  "rule": "The op log on autobee, one core per writer, is the source of truth.",
+  "refs": 3,
+  "example": "okf/README.md:144"
+ },
+ {
+  "section": 2,
+  "rule": "The bundle and the view are projections, and neither is authoritative.",
+  "refs": 1,
+  "example": "okf/README.md:84"
+ },
+ {
+  "section": 2,
+  "rule": "Bundle edits enter the log as ops (§9), and a converged view can write the bundle again byte for byte.",
+  "refs": 1,
+  "example": "okf/faces/README.md:18"
+ },
+ {
+  "section": 3,
+  "rule": "hyperschema and hyperdispatch generate the codec, committed under `spec/`.",
+  "refs": 4,
+  "example": "okf/core/lib/ops.js:1"
+ },
+ {
+  "section": 3,
+  "rule": "The wire contract is append-only: no command id and no field is ever reordered or removed.",
+  "refs": 4,
+  "example": "okf/core/schema/build.js:4"
+ },
+ {
+  "section": 3,
+  "rule": "The table of the 12 ops, with command ids 0 to 11, wire names and fields.",
+  "refs": 8,
+  "example": "okf/core/lib/ops.js:13"
+ },
+ {
+  "section": 3,
+  "rule": "Every op also carries `clock` and `at`.",
+  "refs": 2,
+  "example": "okf/core/lib/ops.js:32"
+ },
+ {
+  "section": 3,
+  "rule": "The seq of an op is the position of its node in its writer's core, `node.length - 1`: unforgeable, and the same on every peer.",
+  "refs": 6,
+  "example": "okf/core/lib/apply.js:55"
+ },
+ {
+  "section": 3,
+  "rule": "apply MUST take the seq from the position for every node, accepted or rejected, and records seq plus one in `seen/<writerKey>`.",
+  "refs": 2,
+  "example": "okf/core/lib/apply.js:319"
+ },
+ {
+  "section": 3,
+  "rule": "An empty block takes a position and never reaches apply, so seqs can have gaps.",
+  "refs": 4,
+  "example": "okf/core/test/apply/position.test.js:2"
+ },
+ {
+  "section": 3,
+  "rule": "For a node without a positive integer `length`, apply throws and autobee closes.",
+  "refs": 1,
+  "example": "okf/core/lib/apply.js:55"
+ },
+ {
+  "section": 3,
+  "rule": "The tag (opId) is `writerKey || seq` in hex, the seq in minimal lowercase hex. apply derives it from the node, never from the payload.",
+  "refs": 3,
+  "example": "okf/core/lib/ops.js:49"
+ },
+ {
+  "section": 3,
+  "rule": "`clock` is the writer's vector clock: the op's own position, and the last folded position (`seen/` minus one) of each writer that §8 names.",
+  "refs": 4,
+  "example": "okf/store/README.md:195"
+ },
+ {
+  "section": 3,
+  "rule": "`at` is the writer's wall-clock milliseconds at append. It is never an input to merge, order or conflict detection, and is the sole source of the `log.md` date headings.",
+  "refs": 2,
+  "example": "okf/examples/agent-session/session.js:67"
+ },
+ {
+  "section": 3,
+  "rule": "A missing or garbage `at` is no rejection, and materializes as `1970-01-01`.",
+  "refs": 1,
+  "example": "okf/core/lib/apply.js:79"
+ },
+ {
+  "section": 3,
+  "rule": "Every string is NFC-normalized before keying, hashing or comparison.",
+  "refs": 4,
+  "example": "okf/core/lib/ops.js:123"
+ },
+ {
+  "section": 3,
+  "rule": "apply rejects an undecodable or oversize op into `flag/rejected/<writerKey>/<seq>`.",
+  "refs": 3,
+  "example": "okf/core/lib/apply.js:409"
+ },
+ {
+  "section": 3,
+  "rule": "apply MUST NOT throw.",
+  "refs": 7,
+  "example": "okf/core/lib/apply.js:262"
+ },
+ {
+  "section": 3,
+  "rule": "The limits, in fixed check order, with one recorded reason: op at most 64 KiB before decode, then path at most 1024 bytes, then at most 64 deep.",
+  "refs": 7,
+  "example": "okf/core/lib/apply.js:324"
+ },
+ {
+  "section": 4,
+  "rule": "Escaping is mandatory: no user string goes raw into a key.",
+  "refs": 4,
+  "example": "okf/core/test/apply/paths.test.js:67"
+ },
+ {
+  "section": 4,
+  "rule": "The keyspace block: the `c/`, `revbybase/`, `path/`, `link/`, `bl/`, `wanted/`, `wantedrank/`, `log/`, `flag/`, `seen/`, `gov/` and `rate/` families.",
+  "refs": 12,
+  "example": "okf/core/lib/keyspace.js:37"
+ },
+ {
+  "section": 4,
+  "rule": "`ord` in `c/<id>/path` is the global apply ordinal (the count of nodes linearized so far) at which the path was set.",
+  "refs": 3,
+  "example": "okf/core/lib/apply.js:315"
+ },
+ {
+  "section": 4,
+  "rule": "`wanted/` holds one key per unresolved referrer, and it is not a flag.",
+  "refs": 3,
+  "example": "okf/faces/lib/wanted.js:4"
+ },
+ {
+  "section": 4,
+  "rule": "`wantedrank/` is rewritten when a referrer count changes. inv-count = MAX - count as a 16-digit zero-padded decimal, MAX = 10^16 - 1, so an ascending scan gives the most wanted first.",
+  "refs": 5,
+  "example": "okf/core/lib/keyspace.js:74"
+ },
+ {
+  "section": 4,
+  "rule": "The I2 view hash includes the bookkeeping families `seen/`, `rate/`, `revbybase/` and `wantedrank/`, and materialize excludes them.",
+  "refs": 2,
+  "example": "okf/core/lib/keyspace.js:101"
+ },
+ {
+  "section": 5,
+  "rule": "The rules are frozen.",
+  "refs": 1,
+  "example": "okf/core/README.md:74"
+ },
+ {
+  "section": 5,
+  "rule": "Only `tags` is an OR-set. Concurrent adds union, and an add wins over a concurrent remove that did not observe it.",
+  "refs": 9,
+  "example": "okf/core/test/apply/merge-tags.test.js:1"
+ },
+ {
+  "section": 5,
+  "rule": "A `RemTag` cites every observed tag of the value, which the client computes.",
+  "refs": 5,
+  "example": "okf/store/lib/bundle.js:826"
+ },
+ {
+  "section": 5,
+  "rule": "Citing an already-removed tag is a no-op, so concurrent removes never flag.",
+  "refs": 1,
+  "example": "okf/core/lib/apply.js:784"
+ },
+ {
+  "section": 5,
+  "rule": "Citing a never-observed tag has no effect, and apply records it once under `flag/staletag/<id>/<value>/<tag>`.",
+  "refs": 2,
+  "example": "okf/core/lib/apply.js:787"
+ },
+ {
+  "section": 5,
+  "rule": "Every other frontmatter key is an LWW array register under linearization order, and its value is a canonical array.",
+  "refs": 9,
+  "example": "okf/core/lib/apply.js:747"
+ },
+ {
+  "section": 5,
+  "rule": "An empty state materializes as the key omitted.",
+  "refs": 2,
+  "example": "okf/faces/lib/ingest.js:482"
+ },
+ {
+  "section": 5,
+  "rule": "A supersession by another writer with a different value writes `flag/clobber/<id>/<key>/<tag>`.",
+  "refs": 8,
+  "example": "okf/core/lib/apply.js:741"
+ },
+ {
+  "section": 5,
+  "rule": "apply rejects `reserved-key` a `SetField` whose `key`, after NFC, is exactly `tags`, `_id` or `_rev`. `_id` and `_rev` are never fields.",
+  "refs": 5,
+  "example": "okf/core/lib/apply.js:35"
+ },
+ {
+  "section": 5,
+  "rule": "materialize emits the first element of the `type` register as the scalar `type`.",
+  "refs": 1,
+  "example": "okf/faces/lib/view.js:76"
+ },
+ {
+  "section": 5,
+  "rule": "apply rejects `empty-type` a `SetField` on `type` with an empty array or a sole empty string. No accepted op makes `type` empty.",
+  "refs": 3,
+  "example": "okf/core/lib/apply.js:734"
+ },
+ {
+  "section": 5,
+  "rule": "Every `SetBody` makes an immutable revision, keyed by revHash = SHA-256(len(base) || base || len(text) || utf8(NFC(text))), with 8-byte big-endian lengths, a 64-character lowercase hex base, and len(0) for a null base.",
+  "refs": 2,
+  "example": "okf/core/lib/revhash.js:2"
+ },
+ {
+  "section": 5,
+  "rule": "Two revisions on the same non-null base are siblings: apply keeps both, under exactly one `flag/conflict/<id>/<a>/<b>`.",
+  "refs": 9,
+  "example": "okf/core/lib/apply.js:826"
+ },
+ {
+  "section": 5,
+  "rule": "A `SetBody` with a null base cites the head, if one exists.",
+  "refs": 1,
+  "example": "okf/core/lib/apply.js:808"
+ },
+ {
+  "section": 5,
+  "rule": "A `SetBody` whose base is absent from `c/<id>/rev/` is stored and flagged `flag/conflict/<id>/<head>/<new>`, with `-` for no head. It never becomes head until a `ResolveConflict` selects it.",
+  "refs": 5,
+  "example": "okf/core/lib/apply.js:819"
+ },
+ {
+  "section": 5,
+  "rule": "apply rejects `bad-resolve` a `ResolveConflict` unless `keep` and every `supersede` entry exist under `c/<id>/rev/` and at least one cited flag is open. So the first valid resolve wins.",
+  "refs": 1,
+  "example": "okf/core/lib/apply.js:858"
+ },
+ {
+  "section": 5,
+  "rule": "A valid one makes `keep` the head and clears the cited `flag/conflict` entries, which nothing else clears.",
+  "refs": 5,
+  "example": "okf/cli/README.md:311"
+ },
+ {
+  "section": 5,
+  "rule": "With `text`, apply synthesizes one revision with `base = keep` as the new head.",
+  "refs": 2,
+  "example": "okf/core/lib/apply.js:873"
+ },
+ {
+  "section": 6,
+  "rule": "`_id` is the stable identity of a concept, set exactly once. A tombstone keeps it.",
+  "refs": 2,
+  "example": "okf/core/test/apply/identity.test.js:60"
+ },
+ {
+  "section": 6,
+  "rule": "A `CreateConcept` with no `id` mints: the `_id` is the tag of the creating op.",
+  "refs": 8,
+  "example": "okf/core/lib/apply.js:646"
+ },
+ {
+  "section": 6,
+  "rule": "A `CreateConcept` with an `id` adopts it.",
+  "refs": 5,
+  "example": "okf/faces/lib/ingest.js:416"
+ },
+ {
+  "section": 6,
+  "rule": "An adopted id MUST match `^[0-9a-f]{2,128}$` after NFC.",
+  "refs": 5,
+  "example": "okf/faces/lib/import.js:209"
+ },
+ {
+  "section": 6,
+  "rule": "apply rejects `duplicate-id` an adoption of an id that is already in `c/`. Creation never updates.",
+  "refs": 3,
+  "example": "okf/core/lib/apply.js:672"
+ },
+ {
+  "section": 6,
+  "rule": "For a mint whose tag is already in `c/`, apply mints the fallback id SHA-256(writerKey || seq || k) instead, with the smallest `k >= 1` that gives an unseen id, and records the permanent `flag/squat/<squatted-id>/<tag>`.",
+  "refs": 6,
+  "example": "okf/core/lib/apply.js:663"
+ },
+ {
+  "section": 6,
+  "rule": "apply rejects `mint-collision-risk` an adopted id that equals a 64-hex writer key, or whose `writerKey` prefix is a current or former writer with `seq >=` the `seen/` value of that writer.",
+  "refs": 5,
+  "example": "okf/core/lib/apply.js:689"
+ },
+ {
+  "section": 6,
+  "rule": "apply policy-checks an op on an existing concept against the concept's current path, never an op-claimed path.",
+  "refs": 1,
+  "example": "okf/core/lib/apply.js:600"
+ },
+ {
+  "section": 6,
+  "rule": "`_rev` is the revHash of the body head at materialize. On ingest, the `base` of a `SetBody` is the `_rev` of the file.",
+  "refs": 2,
+  "example": "okf/core/README.md:85"
+ },
+ {
+  "section": 6,
+  "rule": "For a file without `_rev`, the `base` is the current head, or null if no revision exists.",
+  "refs": 2,
+  "example": "okf/faces/lib/ingest.js:476"
+ },
+ {
+  "section": 6,
+  "rule": "The frontmatter order is `_id`, `_rev`, `type`, then the other keys, canonically sorted.",
+  "refs": 4,
+  "example": "okf/faces/test/materialize.test.js:113"
+ },
+ {
+  "section": 7,
+  "rule": "`path` is an LWW register on the concept, not identity.",
+  "refs": 2,
+  "example": "okf/core/README.md:88"
+ },
+ {
+  "section": 7,
+  "rule": "A path is NFC-normalized and stored without the `.md` suffix.",
+  "refs": 1,
+  "example": "okf/core/lib/apply.js:86"
+ },
+ {
+  "section": 7,
+  "rule": "Reservation and collision checks compare casefolded, NFC-normalized components.",
+  "refs": 1,
+  "example": "okf/core/lib/apply.js:96"
+ },
+ {
+  "section": 7,
+  "rule": "apply rejects `reserved-path` a path whose terminal component casefolds to `index` or `log` or matches `\\.conflict-[0-9a-f]{8,}$`.",
+  "refs": 6,
+  "example": "okf/core/lib/apply.js:40"
+ },
+ {
+  "section": 7,
+  "rule": "It rejects `unsafe-path` a path that is absolute or escapes the bundle root.",
+  "refs": 3,
+  "example": "okf/core/test/apply/paths.test.js:46"
+ },
+ {
+  "section": 7,
+  "rule": "A rename and a concurrent edit merge: the edit targets the `_id`.",
+  "refs": 2,
+  "example": "okf/harness/scenarios/merge-across-peers.test.js:164"
+ },
+ {
+  "section": 7,
+  "rule": "Of two concurrent renames, the linearization winner holds, and apply records the loser in `flag/clobber/<id>/path/<tag>`.",
+  "refs": 2,
+  "example": "okf/core/lib/apply.js:913"
+ },
+ {
+  "section": 7,
+  "rule": "Of two concepts on one path, the first wins: the claim with the lower `ord` (§4) holds `path/<path>`.",
+  "refs": 3,
+  "example": "okf/core/lib/apply.js:988"
+ },
+ {
+  "section": 7,
+  "rule": "The loser is flagged `flag/pathcollision/<path>/<loser-id>` and materializes at `<path>.conflict-<first-8-hex-of-SHA-256(_id)>`.",
+  "refs": 7,
+  "example": "okf/faces/README.md:92"
+ },
+ {
+  "section": 7,
+  "rule": "Two losers of one path that collide on 8 hex take the full 64 hex.",
+  "refs": 2,
+  "example": "okf/faces/lib/materialize.js:95"
+ },
+ {
+  "section": 7,
+  "rule": "materialize MUST NOT emit two concepts to one file.",
+  "refs": 2,
+  "example": "okf/faces/lib/materialize.js:204"
+ },
+ {
+  "section": 7,
+  "rule": "The flag clears when the claim of the loser stops colliding.",
+  "refs": 1,
+  "example": "okf/core/test/apply/conflicts.test.js:1"
+ },
+ {
+  "section": 7,
+  "rule": "apply detects casefold collisions on every peer and platform. The loser is flagged and materialized the same way, and keeps `path/<its exact path>`.",
+  "refs": 3,
+  "example": "okf/core/test/apply/paths.test.js:9"
+ },
+ {
+  "section": 7,
+  "rule": "Subtree moves do not exist in v1. A directory move is one `SetPath` per concept, with no atomicity.",
+  "refs": 1,
+  "example": "okf/SECURITY_MODEL.md:203"
+ }
+]

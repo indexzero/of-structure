@@ -1,0 +1,4442 @@
+[
+  {
+    "id": 1,
+    "file": "okf/DELIVERY.md",
+    "line": 10,
+    "section": "The round of 2026-10-28",
+    "kind": "requirement",
+    "text": "Its firewall admits only the swarm keys of the invite, of live `gov/writer` records and of the peer's local list."
+  },
+  {
+    "id": 2,
+    "file": "okf/DELIVERY.md",
+    "line": 10,
+    "section": "The round of 2026-10-28",
+    "kind": "rejection",
+    "text": "The ingest preflight measures the encoded op, and a file with an op that core rejects stays pending."
+  },
+  {
+    "id": 3,
+    "file": "okf/DELIVERY.md",
+    "line": 10,
+    "section": "The round of 2026-10-28",
+    "kind": "rejection",
+    "text": "Core rejects an `AddWriter` whose writer key or swarm key is not 32 bytes, and one that demotes the last live indexer."
+  },
+  {
+    "id": 4,
+    "file": "okf/DELIVERY.md",
+    "line": 85,
+    "section": "PR stack (owner reviews; supervisor merged nothing)",
+    "kind": "limit",
+    "text": "Each retargets to `main` cleanly as its base merges, exactly as the vault-ld stack did."
+  },
+  {
+    "id": 5,
+    "file": "okf/DELIVERY.md",
+    "line": 137,
+    "section": "Known caveats (documented)",
+    "kind": "requirement",
+    "text": "The substrate attacks that okf cannot close without changing autobee are residuals in `SECURITY_MODEL.md`."
+  },
+  {
+    "id": 6,
+    "file": "okf/DEVIATIONS.md",
+    "line": 3,
+    "section": "okf (auto-okf) deviations — okf/SPEC.md v1.11",
+    "kind": "limit",
+    "text": "That formula is byte-identical between the two stacks, which is exactly what the copy rule exists to preserve."
+  },
+  {
+    "id": 7,
+    "file": "okf/DEVIATIONS.md",
+    "line": 30,
+    "section": "@auto-okf/faces (T5)",
+    "kind": "requirement",
+    "text": "Distinct `_id`s never collide on the full hash, so no further probing is possible or needed; the result is a pure function of the loser set (I9)."
+  },
+  {
+    "id": 8,
+    "file": "okf/DEVIATIONS.md",
+    "line": 42,
+    "section": "@auto-okf/faces (T5)",
+    "kind": "requirement",
+    "text": "The view is written only by core's apply folding ops, and the 12-op wire contract has no op that writes a `copydetect` flag (apply never references the family)."
+  },
+  {
+    "id": 9,
+    "file": "okf/DEVIATIONS.md",
+    "line": 42,
+    "section": "@auto-okf/faces (T5)",
+    "kind": "limit",
+    "text": "The identity outcome (copy gets a fresh `_id`, original keeps its path) is exactly as specified."
+  },
+  {
+    "id": 10,
+    "file": "okf/DEVIATIONS.md",
+    "line": 69,
+    "section": "@auto-okf/faces (T5)",
+    "kind": "rejection",
+    "text": "An ingest that creates a concept and does not complete leaves the file pending without an `_id`: core rejected one of its ops (D-048 F02), or the ingest threw."
+  },
+  {
+    "id": 11,
+    "file": "okf/DEVIATIONS.md",
+    "line": 69,
+    "section": "@auto-okf/faces (T5)",
+    "kind": "requirement",
+    "text": "It never takes a concept that is not live at the view path that the record saw."
+  },
+  {
+    "id": 12,
+    "file": "okf/DEVIATIONS.md",
+    "line": 69,
+    "section": "@auto-okf/faces (T5)",
+    "kind": "requirement",
+    "text": "A record whose file a delete pass found gone takes back only the same bytes."
+  },
+  {
+    "id": 13,
+    "file": "okf/DEVIATIONS.md",
+    "line": 69,
+    "section": "@auto-okf/faces (T5)",
+    "kind": "requirement",
+    "text": "Tests: \"a later ingest of a pending new file reuses the concept that its first ingest created, also in a new watcher: core rejected a later op\", \"a later ingest of a new file whose ingest failed after its create reuses that concept\", \"a renamed pending file keeps its concept: scan() moves the concept with it and attaches no second one\", \"a stale pending record attaches no file: its concept moved with a note that carries its _id, or another writer moved it\" and \"a pending record whose file a scan found gone attaches only the same bytes back, never a new note\" in `okf/faces/test/ingest.test.js`."
+  },
+  {
+    "id": 14,
+    "file": "okf/DEVIATIONS.md",
+    "line": 94,
+    "section": "@auto-okf/faces (T5)",
+    "kind": "requirement",
+    "text": "\" Faces re-checks lexical + realpath containment before every write (atomic temp+fsync+rename in the target's real parent) and collects any violation in `report.unsafe`; it never writes a `flag/` row (materialize never writes the view, §7)."
+  },
+  {
+    "id": 15,
+    "file": "okf/DEVIATIONS.md",
+    "line": 133,
+    "section": "okf §10 — generations: materialize, then import (T24)",
+    "kind": "rejection",
+    "text": "import refuses a face that holds a conflicted copy: the operator resolves the collision in the face first."
+  },
+  {
+    "id": 16,
+    "file": "okf/DEVIATIONS.md",
+    "line": 143,
+    "section": "okf §10 — generations: materialize, then import (T24)",
+    "kind": "requirement",
+    "text": "It made a field value that the face cannot hold (a scalar `null`, a second `type` value, a reference or an object) fail loudly (D-029 F01)."
+  },
+  {
+    "id": 17,
+    "file": "okf/DEVIATIONS.md",
+    "line": 143,
+    "section": "okf §10 — generations: materialize, then import (T24)",
+    "kind": "requirement",
+    "text": "import cannot see such a change, so the check moved to `materialize`: it parses each rendered note back, reports each such value in `report.lossy`, and `auto-okf materialize` exits 1 (SPEC §10)."
+  },
+  {
+    "id": 18,
+    "file": "okf/DEVIATIONS.md",
+    "line": 161,
+    "section": "okf §10 — generations: materialize, then import (T24)",
+    "kind": "requirement",
+    "text": "It also leaves out `index.md`, which SPEC §14 does not name: import never reads `index.md` (a regenerated face, §9), and a collision resolved in the face leaves the face's `index.md` stale."
+  },
+  {
+    "id": 19,
+    "file": "okf/DEVIATIONS.md",
+    "line": 185,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "limit",
+    "text": "** `okf/store/package.json` pins `autobee` at exactly `2.12.1` and `corestore` at exactly `7.16.1`, with no range."
+  },
+  {
+    "id": 20,
+    "file": "okf/DEVIATIONS.md",
+    "line": 185,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "limit",
+    "text": "A range lets such a release in with no change to okf, so okf pins each version exactly."
+  },
+  {
+    "id": 21,
+    "file": "okf/DEVIATIONS.md",
+    "line": 185,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "rejection",
+    "text": "autobee's view encryption refuses a view core below version 3 (`lib/encryption.js:83-86`)."
+  },
+  {
+    "id": 22,
+    "file": "okf/DEVIATIONS.md",
+    "line": 185,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "limit",
+    "text": "6 is the floor, and the exact pin `7.16.1` is above it."
+  },
+  {
+    "id": 23,
+    "file": "okf/DEVIATIONS.md",
+    "line": 185,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "limit",
+    "text": "Tests: `okf/store/test/pins.test.js` (the exact pins and the resolved versions) and `okf/store/test/encryption.test.js` (the floor)."
+  },
+  {
+    "id": 24,
+    "file": "okf/DEVIATIONS.md",
+    "line": 207,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "rejection",
+    "text": "A throw from apply closes autobee (`README.md:140-141`, `index.js:669-690`)."
+  },
+  {
+    "id": 25,
+    "file": "okf/DEVIATIONS.md",
+    "line": 207,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "rejection",
+    "text": "Only a node that breaks the transport contract throws (SPEC §3)."
+  },
+  {
+    "id": 26,
+    "file": "okf/DEVIATIONS.md",
+    "line": 219,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "With `false`, autobee processes a batch only when its writer is added (`index.js:1357-1364`)."
+  },
+  {
+    "id": 27,
+    "file": "okf/DEVIATIONS.md",
+    "line": 219,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "okf never calls `host.removeWriter` (below)."
+  },
+  {
+    "id": 28,
+    "file": "okf/DEVIATIONS.md",
+    "line": 245,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "limit",
+    "text": "The carrier node is at 0, so the effective weight is 0, and it is not above the current ceiling (`lib/system.js:75-88`)."
+  },
+  {
+    "id": 29,
+    "file": "okf/DEVIATIONS.md",
+    "line": 253,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "An append collects approvals only when the standing of its writer is above 0 (`index.js:1250-1255`)."
+  },
+  {
+    "id": 30,
+    "file": "okf/DEVIATIONS.md",
+    "line": 257,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "An append cites one only when the grant hint of its writer is above its current weight (`index.js:1546-1553`)."
+  },
+  {
+    "id": 31,
+    "file": "okf/DEVIATIONS.md",
+    "line": 260,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "A witness raises a weight only when the approver stands at the claimed weight or above (`lib/witness.js:19-51`)."
+  },
+  {
+    "id": 32,
+    "file": "okf/DEVIATIONS.md",
+    "line": 263,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "limit",
+    "text": "It means a ceiling of 2 or more (`index.js:188-190`, `lib/writers.js:352-354`, `:531-532`)."
+  },
+  {
+    "id": 33,
+    "file": "okf/DEVIATIONS.md",
+    "line": 267,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "residual",
+    "text": "`SECURITY_MODEL.md` lists this residual."
+  },
+  {
+    "id": 34,
+    "file": "okf/DEVIATIONS.md",
+    "line": 282,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "rejection",
+    "text": "Core rejects each op of a key with no `gov/writer` record."
+  },
+  {
+    "id": 35,
+    "file": "okf/DEVIATIONS.md",
+    "line": 282,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "rejection",
+    "text": "A content op that passes the earlier checks is rejected `not-a-writer` (`okf/core/lib/apply.js:426`)."
+  },
+  {
+    "id": 36,
+    "file": "okf/DEVIATIONS.md",
+    "line": 282,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "rejection",
+    "text": "A governance op is rejected `policy-governance`, because the indexer-issuer check comes first (`okf/core/lib/apply.js:407-412`)."
+  },
+  {
+    "id": 37,
+    "file": "okf/DEVIATIONS.md",
+    "line": 293,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "So core grants only a 32-byte key."
+  },
+  {
+    "id": 38,
+    "file": "okf/DEVIATIONS.md",
+    "line": 306,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "The README shows only an object value (`README.md:86`)."
+  },
+  {
+    "id": 39,
+    "file": "okf/DEVIATIONS.md",
+    "line": 306,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "okf never calls `moveTo` (`index.js:1607-1618`)."
+  },
+  {
+    "id": 40,
+    "file": "okf/DEVIATIONS.md",
+    "line": 306,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "Test: \"a joiner folds every op through its own apply, never a stamped view (I2/I3)\" in `okf/store/test/convergence.test.js`."
+  },
+  {
+    "id": 41,
+    "file": "okf/DEVIATIONS.md",
+    "line": 318,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "Apply gets only the nodes with a non-empty value (`index.js:1444`)."
+  },
+  {
+    "id": 42,
+    "file": "okf/DEVIATIONS.md",
+    "line": 344,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "limit",
+    "text": "This release makes both cores at version 3 (see the corestore floor)."
+  },
+  {
+    "id": 43,
+    "file": "okf/DEVIATIONS.md",
+    "line": 357,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "rejection",
+    "text": "Every peer then rejects it `forged-clock`, and the views stay equal."
+  },
+  {
+    "id": 44,
+    "file": "okf/DEVIATIONS.md",
+    "line": 357,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "Tests: \"after a crash that loses the boot record, each next op takes its own position, never a used seq\" and \"with autobee's default ackThreshold, a writer that falls 40 flushes behind appends no empty block\" in `okf/store/test/ordinal.test.js`."
+  },
+  {
+    "id": 45,
+    "file": "okf/DEVIATIONS.md",
+    "line": 365,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "** `Bundle.append` resolves only once `db.local` holds the position of its node."
+  },
+  {
+    "id": 46,
+    "file": "okf/DEVIATIONS.md",
+    "line": 379,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "A node that waits behind a missing link never reaches apply, so no system or view state holds it (`lib/writers.js:547-667`)."
+  },
+  {
+    "id": 47,
+    "file": "okf/DEVIATIONS.md",
+    "line": 395,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "Its own `append` refuses only a removed writer (`index.js:1531-1533`)."
+  },
+  {
+    "id": 48,
+    "file": "okf/DEVIATIONS.md",
+    "line": 395,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "rejection",
+    "text": "A writer that autobee has not added fails the local flush with `Not writable` (`lib/writers.js:633-638`), and then autobee closes (`index.js:669-690`)."
+  },
+  {
+    "id": 49,
+    "file": "okf/DEVIATIONS.md",
+    "line": 395,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "rejection",
+    "text": "So the store checks `db.writable` before every append, and refuses with `VAULT_NOT_WRITABLE`."
+  },
+  {
+    "id": 50,
+    "file": "okf/DEVIATIONS.md",
+    "line": 395,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "rejection",
+    "text": "Core grants the key of every `AddWriter` op that it folds, a rejected one too (AD7 above, `okf/core/lib/apply.js:375`)."
+  },
+  {
+    "id": 51,
+    "file": "okf/DEVIATIONS.md",
+    "line": 395,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "rejection",
+    "text": "So a key can be writable with no `gov/writer` record, and apply then rejects each of its ops."
+  },
+  {
+    "id": 52,
+    "file": "okf/DEVIATIONS.md",
+    "line": 447,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "** At boot, autobee restarts only the writers that are system heads, and the boot hints since the last drain that applied hints (`index.js:605-618`, `:853-875`, `:877-892`)."
+  },
+  {
+    "id": 53,
+    "file": "okf/DEVIATIONS.md",
+    "line": 447,
+    "section": "Substrate behaviour that okf relies on (autobee@2.12.1)",
+    "kind": "requirement",
+    "text": "Tests: \"a peer that closes during a heal, and reopens in a quiet vault, converges: open wakes each writer with a gov/writer record\" and \"open wakes each key with a gov/writer record, and never a key that only seen/ holds\" in `okf/store/test/restart.test.js`."
+  },
+  {
+    "id": 54,
+    "file": "okf/GLOSSARY.md",
+    "line": 35,
+    "section": "`_id`",
+    "kind": "requirement",
+    "text": "Minted once, from the creating [op](#op)'s [tag](#tag); opaque; never derived from path or content."
+  },
+  {
+    "id": 55,
+    "file": "okf/GLOSSARY.md",
+    "line": 43,
+    "section": "`_rev`",
+    "kind": "requirement",
+    "text": "Two concepts never share an `_id`; one concept has many `_rev`s over its life."
+  },
+  {
+    "id": 56,
+    "file": "okf/GLOSSARY.md",
+    "line": 56,
+    "section": "tag (opId)",
+    "kind": "requirement",
+    "text": "Derived by [apply](#apply) from the node, never trusted from the op payload."
+  },
+  {
+    "id": 57,
+    "file": "okf/GLOSSARY.md",
+    "line": 65,
+    "section": "seq",
+    "kind": "requirement",
+    "text": "A writer's seqs increase, and can have gaps: a node that never reaches [apply](#apply), such as an empty block, still takes a position."
+  },
+  {
+    "id": 58,
+    "file": "okf/GLOSSARY.md",
+    "line": 82,
+    "section": "writer",
+    "kind": "rejection",
+    "text": "Not merely an autobee writer: autobee also adds a key that a rejected `AddWriter` names, or that a member's forged approval names, and [apply](#apply) rejects every op of a key with no `gov/writer` record."
+  },
+  {
+    "id": 59,
+    "file": "okf/GLOSSARY.md",
+    "line": 93,
+    "section": "indexer",
+    "kind": "requirement",
+    "text": "A non-indexer agent writes concepts but cannot admit or revoke writers."
+  },
+  {
+    "id": 60,
+    "file": "okf/GLOSSARY.md",
+    "line": 93,
+    "section": "indexer",
+    "kind": "requirement",
+    "text": "Not autobee's `isIndexer`, which is always false in this store (every writer stands at weight 0); `Bundle.isIndexer` reads `gov/`."
+  },
+  {
+    "id": 61,
+    "file": "okf/GLOSSARY.md",
+    "line": 102,
+    "section": "path",
+    "kind": "requirement",
+    "text": "Not a tree node — auto-okf has no parent pointers, so a \"directory\" is only a shared path prefix."
+  },
+  {
+    "id": 62,
+    "file": "okf/GLOSSARY.md",
+    "line": 144,
+    "section": "materialize",
+    "kind": "requirement",
+    "text": "Materialize must never delete a human-authored file it did not itself produce."
+  },
+  {
+    "id": 63,
+    "file": "okf/GLOSSARY.md",
+    "line": 151,
+    "section": "ingest",
+    "kind": "requirement",
+    "text": "A changed field becomes one `SetField`; a moved file becomes one `SetPath`; never a whole-file op."
+  },
+  {
+    "id": 64,
+    "file": "okf/GLOSSARY.md",
+    "line": 158,
+    "section": "flag / flag-family",
+    "kind": "rejection",
+    "text": "Families include `conflict`, `clobber`, `rejected`, `pathcollision`, `writeafterdelete`."
+  },
+  {
+    "id": 65,
+    "file": "okf/GLOSSARY.md",
+    "line": 165,
+    "section": "`wanted/`",
+    "kind": "requirement",
+    "text": "An unwritten concept is legitimate, healthy state, never an error."
+  },
+  {
+    "id": 66,
+    "file": "okf/GLOSSARY.md",
+    "line": 171,
+    "section": "generation / import",
+    "kind": "requirement",
+    "text": "Operator-only byte reclamation in two commands: `materialize` the live vault into a face, resolve in the face what must not cross, then `auto-okf import` the face into a fresh vault in a new directory, with `_id` adoption."
+  },
+  {
+    "id": 67,
+    "file": "okf/GLOSSARY.md",
+    "line": 171,
+    "section": "generation / import",
+    "kind": "requirement",
+    "text": "It never carries the swarm allowlist, so an indexer admits each writer again."
+  },
+  {
+    "id": 68,
+    "file": "okf/GLOSSARY.md",
+    "line": 171,
+    "section": "generation / import",
+    "kind": "requirement",
+    "text": "`materialize` reports every value that the face cannot hold, and the operator fixes those values before `import` (SPEC §10)."
+  },
+  {
+    "id": 69,
+    "file": "okf/GLOSSARY.md",
+    "line": 200,
+    "section": "append-only (guarantee)",
+    "kind": "requirement",
+    "text": "**Not this:** not a per-writer permission an agent could flip — it lives outside the log so it cannot be reached from inside it."
+  },
+  {
+    "id": 70,
+    "file": "okf/README.md",
+    "line": 3,
+    "section": "auto-okf",
+    "kind": "requirement",
+    "text": "If your writers are not all yours, or you must revoke one without starting over, auto-okf is the wrong tool."
+  },
+  {
+    "id": 71,
+    "file": "okf/README.md",
+    "line": 20,
+    "section": "The lifecycle",
+    "kind": "requirement",
+    "text": "The new vault has new keys and only the writers you add again."
+  },
+  {
+    "id": 72,
+    "file": "okf/README.md",
+    "line": 26,
+    "section": "What it does",
+    "kind": "rejection",
+    "text": "Every op that `apply` rejects leaves a `flag/rejected` entry."
+  },
+  {
+    "id": 73,
+    "file": "okf/README.md",
+    "line": 45,
+    "section": "What will bite you",
+    "kind": "residual",
+    "text": "| A non-indexer writer has a budget of 1024 ops, refilled by accepted indexer ops."
+  },
+  {
+    "id": 74,
+    "file": "okf/README.md",
+    "line": 45,
+    "section": "What will bite you",
+    "kind": "limit",
+    "text": "| Raise the ceiling, or admit the agents as indexers."
+  },
+  {
+    "id": 75,
+    "file": "okf/README.md",
+    "line": 46,
+    "section": "What will bite you",
+    "kind": "residual",
+    "text": "| `append` reports durable, not accepted."
+  },
+  {
+    "id": 76,
+    "file": "okf/README.md",
+    "line": 46,
+    "section": "What will bite you",
+    "kind": "rejection",
+    "text": "| Read `flags rejected` in your write loop."
+  },
+  {
+    "id": 77,
+    "file": "okf/README.md",
+    "line": 49,
+    "section": "What will bite you",
+    "kind": "limit",
+    "text": "A path is at most 1,024 bytes and 64 segments."
+  },
+  {
+    "id": 78,
+    "file": "okf/README.md",
+    "line": 50,
+    "section": "What will bite you",
+    "kind": "requirement",
+    "text": "`import` refuses an open path collision, and carries only the head of a body conflict."
+  },
+  {
+    "id": 79,
+    "file": "okf/README.md",
+    "line": 61,
+    "section": "Known issues",
+    "kind": "rejection",
+    "text": "`import` then refuses to run without `--encryption-key` (`okf/faces/lib/import.js:126-128`)."
+  },
+  {
+    "id": 80,
+    "file": "okf/README.md",
+    "line": 63,
+    "section": "Known issues",
+    "kind": "requirement",
+    "text": "When an indexer removes the creator, that peer never cuts the creator's swarm key (`okf/store/lib/bundle.js:1322-1325`)."
+  },
+  {
+    "id": 81,
+    "file": "okf/README.md",
+    "line": 105,
+    "section": "Install",
+    "kind": "rejection",
+    "text": "A joining peer's ops take effect only after an indexer has admitted it with `add-writer`, and until autobee has added it, its store refuses every append (`VAULT_NOT_WRITABLE`)."
+  },
+  {
+    "id": 82,
+    "file": "okf/README.md",
+    "line": 153,
+    "section": "Architecture",
+    "kind": "requirement",
+    "text": "No component ever treats a generated face as authoritative: human edits to the bundle re-enter as ops (§9), and a face can always be regenerated, byte-identically, from a converged view (I9)."
+  },
+  {
+    "id": 83,
+    "file": "okf/README.md",
+    "line": 173,
+    "section": "Security model",
+    "kind": "limit",
+    "text": "Every log-side defense lives in `apply`; the disk side is bounded by the emission manifest and the ingest rules."
+  },
+  {
+    "id": 84,
+    "file": "okf/README.md",
+    "line": 188,
+    "section": "Running the tests",
+    "kind": "limit",
+    "text": "The invariant suite maps each of I1–I11 (determinism, convergence, rebuild equivalence, no-silent-loss, OR-set law, LWW law, conflict lifecycle, index coherence, face determinism, governance, generation roundtrip) to at least one test; the harness drives real per-writer OS processes through a fault proxy; the example suites assert the committed `out/` trees regenerate byte-identically."
+  },
+  {
+    "id": 85,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 10,
+    "section": "The trust model",
+    "kind": "requirement",
+    "text": "Any member can do these things, and okf cannot stop them without changing autobee:"
+  },
+  {
+    "id": 86,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 20,
+    "section": "The trust model",
+    "kind": "residual",
+    "text": "The owner accepted that (decision 1, and the decision of G1 on G44)."
+  },
+  {
+    "id": 87,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 25,
+    "section": "The trust model",
+    "kind": "residual",
+    "text": "A revoked key with a modified client can keep writing until the next generation."
+  },
+  {
+    "id": 88,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 29,
+    "section": "The trust model",
+    "kind": "rejection",
+    "text": "apply rejects each op of the key that sorts after that record and lies past `seqAtRemoval` (`core/lib/apply.js:399-403`)."
+  },
+  {
+    "id": 89,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 29,
+    "section": "The trust model",
+    "kind": "rejection",
+    "text": "The store of the revoked key refuses its own appends (`VAULT_REVOKED`), so a cooperating client stops."
+  },
+  {
+    "id": 90,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 38,
+    "section": "The trust model",
+    "kind": "rejection",
+    "text": "So its op takes effect, and no `flag/rejected` entry records it."
+  },
+  {
+    "id": 91,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 38,
+    "section": "The trust model",
+    "kind": "requirement",
+    "text": "autobee bounds a timestamp two hours ahead (`lib/writers.js:15`, `:595`), and never in the past."
+  },
+  {
+    "id": 92,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 45,
+    "section": "The trust model",
+    "kind": "requirement",
+    "text": "The key also keeps its substrate standing, because okf never calls `host.removeWriter` (G34 below)."
+  },
+  {
+    "id": 93,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 49,
+    "section": "The trust model",
+    "kind": "requirement",
+    "text": "okf cannot reject such an op without changing autobee."
+  },
+  {
+    "id": 94,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 71,
+    "section": "The eviction ladder",
+    "kind": "requirement",
+    "text": "`--metadata` carries `limits`, `rate` and `schemaVersion`, and never the `swarm` allowlist (`faces/lib/import.js:44`, `:380-390`)."
+  },
+  {
+    "id": 95,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 71,
+    "section": "The eviction ladder",
+    "kind": "requirement",
+    "text": "The invite of the new vault lists only the swarm key of the peer that ran the import (`store/lib/bundle.js:348-365`)."
+  },
+  {
+    "id": 96,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 83,
+    "section": "The eviction ladder",
+    "kind": "requirement",
+    "text": "okf never removes the key at the substrate."
+  },
+  {
+    "id": 97,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 98,
+    "section": "When every indexer directory is lost",
+    "kind": "rejection",
+    "text": "apply rejects a governance op whose issuer is not an indexer at the op's linearized position (`core/lib/apply.js:407-412`)."
+  },
+  {
+    "id": 98,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 98,
+    "section": "When every indexer directory is lost",
+    "kind": "requirement",
+    "text": "Test: `core/test/apply/governance.test.js` \"I10: governance requires an indexer issuer; an unauthorized AddWriter still grants at weight 0 and never admits\"."
+  },
+  {
+    "id": 99,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 121,
+    "section": "The adversaries",
+    "kind": "requirement",
+    "text": "The substrate still decides two things that apply cannot: which nodes reach apply, and in which order."
+  },
+  {
+    "id": 100,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 132,
+    "section": "Defenses, all in apply",
+    "kind": "rejection",
+    "text": "An unauthorized op is rejected `policy-governance` and changes no `gov/` key, so it confers no okf membership."
+  },
+  {
+    "id": 101,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 132,
+    "section": "Defenses, all in apply",
+    "kind": "requirement",
+    "text": "A `RemoveWriter` that would leave zero indexers is rejected, and so is an `AddWriter` that would demote the last live indexer (`core/lib/apply.js:563-567`, `:592-596`): a vault cannot become permanently ungovernable."
+  },
+  {
+    "id": 102,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 142,
+    "section": "Defenses, all in apply",
+    "kind": "requirement",
+    "text": "**Causal revocation (§8):** after `RemoveWriter`, an op from the removed writer applies only if its clock strictly precedes the revocation."
+  },
+  {
+    "id": 103,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 142,
+    "section": "Defenses, all in apply",
+    "kind": "rejection",
+    "text": "Any node past the recorded `seqAtRemoval` is rejected regardless of its claim, and an op whose self-clock entry disagrees with that position is rejected as `forged-clock`."
+  },
+  {
+    "id": 104,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 142,
+    "section": "Defenses, all in apply",
+    "kind": "requirement",
+    "text": "These checks bind only the ops that sort after the removal (`core/lib/apply.js:399-403`)."
+  },
+  {
+    "id": 105,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 151,
+    "section": "Defenses, all in apply",
+    "kind": "requirement",
+    "text": "**Admission before effect (§8):** a writer's ops take effect only once an indexer-authored `AddWriter` has admitted it, at that op's linearized position."
+  },
+  {
+    "id": 106,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 151,
+    "section": "Defenses, all in apply",
+    "kind": "rejection",
+    "text": "A content op from a writer with no `gov/writer` record is rejected `not-a-writer` (`core/lib/apply.js:426`)."
+  },
+  {
+    "id": 107,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 151,
+    "section": "Defenses, all in apply",
+    "kind": "rejection",
+    "text": "Each earlier check can reject it first (`core/lib/apply.js:361-403`)."
+  },
+  {
+    "id": 108,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 151,
+    "section": "Defenses, all in apply",
+    "kind": "rejection",
+    "text": "A governance op from that writer is rejected `policy-governance`, because the indexer-issuer check comes first (`core/lib/apply.js:407-412`)."
+  },
+  {
+    "id": 109,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 151,
+    "section": "Defenses, all in apply",
+    "kind": "requirement",
+    "text": "There is no hold buffer: apply rejects such an op, and it never holds one."
+  },
+  {
+    "id": 110,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 151,
+    "section": "Defenses, all in apply",
+    "kind": "rejection",
+    "text": "Its store refuses every append until autobee reports the local writer writable (`VAULT_NOT_WRITABLE`, test `store/test/writers.test.js` \"an append from a writer that is not writable fails fast: VAULT_NOT_WRITABLE, autobee stays open, no seq used\")."
+  },
+  {
+    "id": 111,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 151,
+    "section": "Defenses, all in apply",
+    "kind": "requirement",
+    "text": "A peer that connects to it downloads those nodes and drops them before apply (point (a), tests \"a stranger cannot admit itself with a forged approval\" and \"strangers put no node into apply, so they drive no livelock\" to \"an outsider backdated node flips no winner\")."
+  },
+  {
+    "id": 112,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 151,
+    "section": "Defenses, all in apply",
+    "kind": "requirement",
+    "text": "okf membership is a separate thing, and it is not retroactive."
+  },
+  {
+    "id": 113,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 151,
+    "section": "Defenses, all in apply",
+    "kind": "rejection",
+    "text": "apply rejects every op of such a key and flags it (\"What the substrate decides\" points (a) and (d), G32)."
+  },
+  {
+    "id": 114,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 176,
+    "section": "Defenses, all in apply",
+    "kind": "requirement",
+    "text": "A writer earns tokens only from accepted indexer-authored ops, so a flooder cannot mint its own budget."
+  },
+  {
+    "id": 115,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 176,
+    "section": "Defenses, all in apply",
+    "kind": "rejection",
+    "text": "An op that apply rejects earlier, such as `not-a-writer`, takes no token, so rejections themselves are unmetered (point (d) below, G32)."
+  },
+  {
+    "id": 116,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 187,
+    "section": "Defenses, all in apply",
+    "kind": "requirement",
+    "text": "A path that escapes the bundle root or is absolute is rejected in apply; the generated-face names (`index`, `log`, casefolded) and the `.conflict-<hex>` pattern are reserved and cannot be squatted; casefold + NFC collision detection runs in apply on every peer, so no input makes two concepts share a file."
+  },
+  {
+    "id": 117,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 202,
+    "section": "The ingest boundary",
+    "kind": "requirement",
+    "text": "Materialize never destroys human work."
+  },
+  {
+    "id": 118,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 202,
+    "section": "The ingest boundary",
+    "kind": "requirement",
+    "text": "Reconciliation goes through an emission manifest: a `.md` file whose current bytes materialize does not recognize is never deleted or overwritten."
+  },
+  {
+    "id": 119,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 218,
+    "section": "The ingest boundary",
+    "kind": "requirement",
+    "text": "A vanished path is never deleted from inside the event that noticed it: the delete waits for a quiet window, so the moved file's `SetPath` lands first (`:194-231`)."
+  },
+  {
+    "id": 120,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 231,
+    "section": "The ingest boundary",
+    "kind": "rejection",
+    "text": "conflict- suffixes ingests at the base path with every suffix stripped, not at a reserved path that apply rejects\"."
+  },
+  {
+    "id": 121,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 254,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "residual",
+    "text": "The configuration keeps it out, okf's own code closes it, or this document states it as a residual."
+  },
+  {
+    "id": 122,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 260,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "Holding the vault key makes a peer an outsider, never a writer."
+  },
+  {
+    "id": 123,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 260,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "A key that okf never admitted can still be in autobee's writer set, because a member can put it there (points (d) and (f))."
+  },
+  {
+    "id": 124,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 268,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "A dropped node's `approvals` add nothing, because autobee reads approvals inside `_applyBatch` (`index.js:1432-1441`), which the dropped node never reaches."
+  },
+  {
+    "id": 125,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 268,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "Measured in `store/test/substrate-attacks.test.js`: \"a stranger cannot admit itself with a forged approval\" (a forged approval that names the sender), \"strangers put no node into apply, so they drive no livelock\" (the stranger-driven livelock), \"an outsider approval at weight 1e9 reaches no apply (child process)\" (an approval at weight 1e9, in a child process), \"an outsider forged witness reaches no apply\" (a forged witness that cites a present writer length) and \"an outsider backdated node flips no winner\" (a backdated node that links one side of a concurrent pair)."
+  },
+  {
+    "id": 126,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 298,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "`swarm()` connects only the swarm keys of its allowlist, on a private DHT and on the public DHT (`store/lib/bundle.js:1201-1205`)."
+  },
+  {
+    "id": 127,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 298,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "Test: `store/test/swarm.test.js` \"a peer with the vault key and the invite, and a swarm key outside the allowlist, never connects\"."
+  },
+  {
+    "id": 128,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 312,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "residual",
+    "text": "The measured cost, test \"an outsider wakeup flood opens one writer core per announced key (residual)\"."
+  },
+  {
+    "id": 129,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 312,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "limit",
+    "text": "200 announced keys open exactly 200 writer cores, which is past the default cap of 128 (`lib/writers.js:13`)."
+  },
+  {
+    "id": 130,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 321,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "residual",
+    "text": "In \"an outsider wakeup flood opens one writer core per announced key (residual)\", at N = 200, the vault still appends, reopens and folds."
+  },
+  {
+    "id": 131,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 326,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "The node itself reaches no apply while a link stays missing, so okf's rate check and its rejection flag never run for it."
+  },
+  {
+    "id": 132,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 336,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "rejection",
+    "text": "** autobee's own local flush gate refuses to flush a node whose links are missing (`lib/writers.js:641-664`)."
+  },
+  {
+    "id": 133,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 336,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "A test attacker that appends through autobee therefore cannot publish that dependency graph."
+  },
+  {
+    "id": 134,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 336,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "residual",
+    "text": "It does not bind the log adversary of this document, which appends to the core it owns, as \"a member client that folds nothing delivers the weight 1e9 approval, and the victim dies (residual, child process)\" does for G2 (`store/test/attack-helpers.js` `forgeRawNode`)."
+  },
+  {
+    "id": 135,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 345,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "That filter is `isPending` alone, never membership in the responder's own system."
+  },
+  {
+    "id": 136,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 355,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "residual",
+    "text": "So it would not bound the member trigger, which is the residual."
+  },
+  {
+    "id": 137,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 371,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "limit",
+    "text": "A witness claim verifies only with an approver whose standing is at least the claimed weight (`lib/witness.js:33-51`), and genesis qualifies only up to `bootstrapWeight`, which the store sets to 0 (`lib/witness.js:47`)."
+  },
+  {
+    "id": 138,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 378,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "autobee's own `isIndexer` is therefore always false (`lib/writers.js:352-354`)."
+  },
+  {
+    "id": 139,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 389,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "Three paths add one, and okf never removes a key again (G34 below):"
+  },
+  {
+    "id": 140,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 396,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "residual",
+    "text": "Tests \"a key that a member names in a forged approval stays at weight 0\" and \"a key that a member approves costs one flag per op, no rate token and no c/ change (residual)\" measure that path."
+  },
+  {
+    "id": 141,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 408,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "limit",
+    "text": "Above V8's `Set` limit that peer dies with `Set maximum size exceeded`, and it appends no more."
+  },
+  {
+    "id": 142,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 408,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "limit",
+    "text": "Below the limit the cost stays on every peer for good."
+  },
+  {
+    "id": 143,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 408,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "At weight 0 nobody approves (point (c)), so the pending promotion at weight W never clears (`lib/promotions.js:111-126`)."
+  },
+  {
+    "id": 144,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 408,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "residual",
+    "text": "The named key lands in the system of the peer that folds it, with no okf op | \"a member client that folds nothing delivers the weight 1e9 approval, and the victim dies (residual, child process)\" (delivery proved first, then the victim), \"a member approval at weight 1e9 kills the sender that folds it first (residual, child process)\" (the sender arm, both weights)."
+  },
+  {
+    "id": 145,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 409,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "The reorder is uniform, so the peers still converge: a consistent rewrite, never a split."
+  },
+  {
+    "id": 146,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 409,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "rejection",
+    "text": "A revoked member writes past its revocation the same way: a node stamped below the `RemoveWriter`, which does not link it, sorts before the removal, and its op takes effect with no `flag/rejected` entry (`core/lib/apply.js:399-403`, `lib/topo.js:168-179`, \"The trust model\" above) | \"a member backdated node flips the winner on every peer (residual)\" for the reorder."
+  },
+  {
+    "id": 147,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 410,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "rejection",
+    "text": "| G32, unmetered growth through free identities | a member, or any key a member approves | one `flag/rejected` entry per op on every peer, no rate token (the op is rejected before the bucket), and no change in `c/`: the test compares the whole ordered `c/` range, keys and values, against the range before the attack, on every peer."
+  },
+  {
+    "id": 148,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 410,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "residual",
+    "text": "Its `AddWriter` ops grant more autobee writers at weight 0, so the identity supply is free | \"a key that a member approves costs one flag per op, no rate token and no c/ change (residual)\" |"
+  },
+  {
+    "id": 149,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 411,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "| G34, a revoked member keeps its substrate standing | a revoked member | okf never calls `host.removeWriter`, so the key stays an autobee writer."
+  },
+  {
+    "id": 150,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 411,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "rejection",
+    "text": "Its ops that sort after the `RemoveWriter` reach apply and are rejected `revoked`, each with a flag (I4)."
+  },
+  {
+    "id": 151,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 411,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "residual",
+    "text": "remove round trip: the removal records the position that the store observed, every peer flags the later op revoked, and the next append of the removed writer fails VAULT_REVOKED\", `store/test/substrate-attacks.test.js` \"a key that a member approves costs one flag per op, no rate token and no c/ change (residual)\", and `store/test/swarm.test.js` \"a removed writer's connection is destroyed when the removal folds, though the invite lists its key\" and \"a folded RemoveWriter of the creator cuts the creator's swarm key, which the invite binds to genesisKey, also after a reopen and on a fresh joiner\" |"
+  },
+  {
+    "id": 152,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 412,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "An outsider's node with the optimistic bit reaches the same read before the drop (point (a)), on a connection that passes no firewall | measured inert on the claimant's weight, because the claim never verifies at weight 0 (point (c))."
+  },
+  {
+    "id": 153,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 413,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "The firewall admits only the keys of `metadata.swarm.allow`, the swarm keys of live `gov/writer` records and the keys of the peer's own local list (`swarm({ allow })`), minus the bound swarm key of every removed writer, the creator's key that the invite binds included (`:1213`, `:1305-1342`)."
+  },
+  {
+    "id": 154,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 413,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "rejection",
+    "text": "Second, one handshake per attempt: hyperdht reads the first Noise message of each attempt before the firewall rejects it (hyperdht `lib/server.js:242-262`)."
+  },
+  {
+    "id": 155,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 413,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "rejection",
+    "text": "Third, hyperdht's record of each rejected attempt: the server keeps a handshake record and a map entry for the attempt for 10 s, and then clears them (hyperdht `lib/server.js:15`, `:212-237`, `:260-261`, `:449-466`, `:468-477`)."
+  },
+  {
+    "id": 156,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 413,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "rejection",
+    "text": "Fourth, a bounded ban table: hyperswarm bans each rejected key and keeps its record in `swarm.peers` (hyperswarm `index.js:315-319`, `:418-424`, `lib/peer-info.js:113-115`)."
+  },
+  {
+    "id": 157,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 413,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "limit",
+    "text": "The store keeps at most 64 such records and lifts the oldest ban past that bound (`MAX_BANNED_PEERS`, `bundle.js:137`, `_recordBan` at `:1389`)."
+  },
+  {
+    "id": 158,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 413,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "rejection",
+    "text": "The firewall still rejects a key whose ban was lifted, at its next attempt."
+  },
+  {
+    "id": 159,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 413,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "rejection",
+    "text": "Test: `store/test/swarm.test.js` \"a flood of fresh swarm keys leaves at most 64 ban records, and the firewall still rejects every key\" | the receiver opens one writer core per missing link and keeps one retained wait, before the membership drop (`lib/writers.js:603-606`, `:673-678`, `:706`, `:719` against `:613-615`)."
+  },
+  {
+    "id": 160,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 413,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "The outsider: `store/test/swarm.test.js` \"a peer with the vault key and the invite, and a swarm key outside the allowlist, never connects\"."
+  },
+  {
+    "id": 161,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 415,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "residual",
+    "text": "That is \"a member approval at weight 1e9 kills the sender that folds it first (residual, child process)\"."
+  },
+  {
+    "id": 162,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 415,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "residual",
+    "text": "\"a member client that folds nothing delivers the weight 1e9 approval, and the victim dies (residual, child process)\" measures that arm."
+  },
+  {
+    "id": 163,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 444,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "apply folds in that order, so it cannot reject an op of a revoked member that sorts before the `RemoveWriter` (`core/lib/apply.js:399-403`)."
+  },
+  {
+    "id": 164,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 462,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "residual",
+    "text": "The owner accepted these residuals: a vault trusts its members for the life of a generation (decision 1, decision 9), and G44 with the cost in point (b)."
+  },
+  {
+    "id": 165,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 469,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "rejection",
+    "text": "** apply calls `host.addWriter(key, { weight: 0 })` for every `AddWriter` op it folds, whether it accepts or rejects the op, right after a successful decode and before every check that can reject it (§8)."
+  },
+  {
+    "id": 166,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 488,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "rejection",
+    "text": "The cost: a granted key with no `gov/writer` record reaches apply on every peer, and every op of it is rejected with a flag."
+  },
+  {
+    "id": 167,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 491,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "The limit: only a 32-byte key is granted, and always at weight 0, never at autobee's `isIndexer ? 2 : 1` default (`lib/apply-calls.js:33`)."
+  },
+  {
+    "id": 168,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 493,
+    "section": "What the substrate decides, and what okf decides",
+    "kind": "requirement",
+    "text": "The tests \"a stranger cannot admit itself with a forged approval\", \"a key that a member names in a forged approval stays at weight 0\" and \"a key that a member approves costs one flag per op, no rate token and no c/ change (residual)\" read `gov/writer/<key>` next to the substrate state, so the two cannot be confused."
+  },
+  {
+    "id": 169,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 503,
+    "section": "The generation chain is provenance, not proof",
+    "kind": "requirement",
+    "text": "A generation is an operator act via the face, never an op (§10): `materialize`, then `auto-okf import` into a new directory."
+  },
+  {
+    "id": 170,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 514,
+    "section": "The generation chain is provenance, not proof",
+    "kind": "requirement",
+    "text": "Consumers MUST treat cross-generation identity as trusted-operator scope."
+  },
+  {
+    "id": 171,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 514,
+    "section": "The generation chain is provenance, not proof",
+    "kind": "requirement",
+    "text": "Across generations, you are trusting the operator who ran the import, and you have only the bytes of the face that the import read."
+  },
+  {
+    "id": 172,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 519,
+    "section": "The generation chain is provenance, not proof",
+    "kind": "requirement",
+    "text": "materialize reports every value that the face cannot hold, and the operator fixes those values before import (§10)."
+  },
+  {
+    "id": 173,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 519,
+    "section": "The generation chain is provenance, not proof",
+    "kind": "rejection",
+    "text": "import refuses a face that holds a conflicted copy, so an open path collision is resolved in the face before a generation."
+  },
+  {
+    "id": 174,
+    "file": "okf/SECURITY_MODEL.md",
+    "line": 535,
+    "section": "Guaranteed versus best-effort",
+    "kind": "limit",
+    "text": "md#invariant-i1i11) each map to at least one test."
+  },
+  {
+    "id": 175,
+    "file": "okf/SPEC.md",
+    "line": 3,
+    "section": "auto-okf: Implementation Specification",
+    "kind": "requirement",
+    "text": "RFC 2119 keywords (MUST, SHOULD, MAY) apply."
+  },
+  {
+    "id": 176,
+    "file": "okf/SPEC.md",
+    "line": 3,
+    "section": "auto-okf: Implementation Specification",
+    "kind": "requirement",
+    "text": "The revocation check binds only the ops that sort after the removal, so revocation stops cooperating clients only (§8)."
+  },
+  {
+    "id": 177,
+    "file": "okf/SPEC.md",
+    "line": 3,
+    "section": "auto-okf: Implementation Specification",
+    "kind": "limit",
+    "text": "It states re-admission and the default rate ceiling (§8), and the events of `log.md` (§9)."
+  },
+  {
+    "id": 178,
+    "file": "okf/SPEC.md",
+    "line": 3,
+    "section": "auto-okf: Implementation Specification",
+    "kind": "requirement",
+    "text": "`materialize` reports every value that the face cannot hold, and `auto-okf materialize` exits 1 on one (§9, §10, §11, §13)."
+  },
+  {
+    "id": 179,
+    "file": "okf/SPEC.md",
+    "line": 3,
+    "section": "auto-okf: Implementation Specification",
+    "kind": "requirement",
+    "text": "A key that no indexer admitted is never clocked."
+  },
+  {
+    "id": 180,
+    "file": "okf/SPEC.md",
+    "line": 3,
+    "section": "auto-okf: Implementation Specification",
+    "kind": "requirement",
+    "text": "So its ops cannot push an honest op above `maxOpBytes` (§3, §8)."
+  },
+  {
+    "id": 181,
+    "file": "okf/SPEC.md",
+    "line": 3,
+    "section": "auto-okf: Implementation Specification",
+    "kind": "requirement",
+    "text": "A node that never reaches apply, such as an empty block, still takes a position, so the seqs of a writer's ops can have gaps (§3, §4, §6, §8)."
+  },
+  {
+    "id": 182,
+    "file": "okf/SPEC.md",
+    "line": 3,
+    "section": "auto-okf: Implementation Specification",
+    "kind": "rejection",
+    "text": "6 makes an autobee grant follow every `AddWriter` op: apply calls `host.addWriter(key, { weight: 0 })` for every `AddWriter` op it folds, accepted or rejected, before any check that can reject it."
+  },
+  {
+    "id": 183,
+    "file": "okf/SPEC.md",
+    "line": 3,
+    "section": "auto-okf: Implementation Specification",
+    "kind": "requirement",
+    "text": "5 makes admission come before effect: a writer's ops take effect only once an indexer's `AddWriter` has admitted it."
+  },
+  {
+    "id": 184,
+    "file": "okf/SPEC.md",
+    "line": 3,
+    "section": "auto-okf: Implementation Specification",
+    "kind": "rejection",
+    "text": "A content op from any other writer is rejected `not-a-writer`, and a governance op from it is rejected `policy-governance` (§8, `okf/core/lib/apply.js:407-426`)."
+  },
+  {
+    "id": 185,
+    "file": "okf/SPEC.md",
+    "line": 3,
+    "section": "auto-okf: Implementation Specification",
+    "kind": "limit",
+    "text": "The hold buffer, the `optimistic` flag family, the `hold-overflow` rejection and the unacked rate ceiling are gone (§3, §4, §8, §11)."
+  },
+  {
+    "id": 186,
+    "file": "okf/SPEC.md",
+    "line": 3,
+    "section": "auto-okf: Implementation Specification",
+    "kind": "limit",
+    "text": "7 replaces it); `flag/copydetect` corrected to an ingest watcher event, not a view row (no core op writes it — §4, §9); conflicted-copy face deletion skip and deferred `_id` write-back documented (§9); the generation `log/` entry clarified as a filesystem artifact and the `_rev`-stripped staging step of the generation cycle documented (§10); a \"Known limitations (v1)\" note added (C1 soak scale limit, P7 double-conflict-suffix ingest, P4 empty-`type` ingest, plus the live-watcher directory-move data-preservation gap, issue #30); node:test mandate confirmed."
+  },
+  {
+    "id": 187,
+    "file": "okf/SPEC.md",
+    "line": 102,
+    "section": "0. Role and ground rules",
+    "kind": "requirement",
+    "text": "Conformance (OKF §9) judges only the emitted tree; everything internal is this document's to define."
+  },
+  {
+    "id": 188,
+    "file": "okf/SPEC.md",
+    "line": 114,
+    "section": "0. Role and ground rules",
+    "kind": "requirement",
+    "text": "**Copy, don't depend** (owner directive): `@auto-okf/*` packages MUST NOT import from `@autovault-ld/*`."
+  },
+  {
+    "id": 189,
+    "file": "okf/SPEC.md",
+    "line": 114,
+    "section": "0. Role and ground rules",
+    "kind": "requirement",
+    "text": "Three deterministic modules are copied in with a provenance header (`keyspace.js`, `canonical.js`, `revhash.js`); everything else is written fresh on the same *patterns* — the designs below name their vault-ld ancestors so the builder can steal knowledge, never code paths."
+  },
+  {
+    "id": 190,
+    "file": "okf/SPEC.md",
+    "line": 144,
+    "section": "1. Primary sources (required reading, in order)",
+    "kind": "requirement",
+    "text": "apply receives `(nodes, view, host)` (`README.md:74`, `lib/apply-view.js:17-19`), and only the nodes with a non-empty value (`index.js:1444`)."
+  },
+  {
+    "id": 191,
+    "file": "okf/SPEC.md",
+    "line": 175,
+    "section": "1. Primary sources (required reading, in order)",
+    "kind": "rejection",
+    "text": "autobee asks for its system and view cores at manifest version 3 (`index.js:213-221`), and its view encryption refuses a view core below version 3 (`lib/encryption.js:83-86`)."
+  },
+  {
+    "id": 192,
+    "file": "okf/SPEC.md",
+    "line": 175,
+    "section": "1. Primary sources (required reading, in order)",
+    "kind": "limit",
+    "text": "0\"): the store reads hyperswarm state that its README does not document (`okf/store/README.md`, Replication, \"A bounded ban table\")."
+  },
+  {
+    "id": 193,
+    "file": "okf/SPEC.md",
+    "line": 194,
+    "section": "2. Architecture: the log is the source of truth",
+    "kind": "requirement",
+    "text": "A face can always be regenerated, byte-identically, from a converged view (I9)."
+  },
+  {
+    "id": 194,
+    "file": "okf/SPEC.md",
+    "line": 200,
+    "section": "3. Op schema",
+    "kind": "requirement",
+    "text": "The wire contract is append-only for the life of a vault (message ids and field orders never reordered or removed; generated codec committed under `spec/`)."
+  },
+  {
+    "id": 195,
+    "file": "okf/SPEC.md",
+    "line": 228,
+    "section": "3. Op schema",
+    "kind": "requirement",
+    "text": "`at` is informational: never an input to merge, ordering, or conflict detection (I1); it is the sole source for `log.md` date headings (§9) and the `rev` record's `at` (§4, §5)."
+  },
+  {
+    "id": 196,
+    "file": "okf/SPEC.md",
+    "line": 228,
+    "section": "3. Op schema",
+    "kind": "requirement",
+    "text": "Apply MUST NOT read any clock; a missing/garbage `at` materializes as `1970-01-01` rather than rejecting."
+  },
+  {
+    "id": 197,
+    "file": "okf/SPEC.md",
+    "line": 234,
+    "section": "3. Op schema",
+    "kind": "requirement",
+    "text": "`tag` is **derived by apply** from the node (`node.key`, actual seq), never read from the payload; no op encodes its own tag."
+  },
+  {
+    "id": 198,
+    "file": "okf/SPEC.md",
+    "line": 240,
+    "section": "3. Op schema",
+    "kind": "requirement",
+    "text": "Apply MUST take the seq from the position for every node, whatever its disposition: for the `tag`, for `flag/rejected/<writerKey>/<seq>`, for the §6 mint, and for the §8 position rules (`seqAtRemoval`, `forged-clock`)."
+  },
+  {
+    "id": 199,
+    "file": "okf/SPEC.md",
+    "line": 240,
+    "section": "3. Op schema",
+    "kind": "requirement",
+    "text": "A node that never reaches apply, such as an empty block, still takes a position: every node enters the substrate's system, and only a node with a non-empty value reaches apply (`index.js:1430`, `:1444`)."
+  },
+  {
+    "id": 200,
+    "file": "okf/SPEC.md",
+    "line": 240,
+    "section": "3. Op schema",
+    "kind": "requirement",
+    "text": "A node without a positive integer `length` breaks the transport contract: apply throws, and the node is never an op rejection."
+  },
+  {
+    "id": 201,
+    "file": "okf/SPEC.md",
+    "line": 258,
+    "section": "3. Op schema",
+    "kind": "requirement",
+    "text": "The seq never depends on how far apply has folded the local core."
+  },
+  {
+    "id": 202,
+    "file": "okf/SPEC.md",
+    "line": 267,
+    "section": "3. Op schema",
+    "kind": "requirement",
+    "text": "Undecodable/oversize ops are rejected into `flag/rejected/<writerKey>/<seq>` — apply MUST NOT throw."
+  },
+  {
+    "id": 203,
+    "file": "okf/SPEC.md",
+    "line": 274,
+    "section": "4. View keyspace",
+    "kind": "requirement",
+    "text": "One keyspace-encoded view (copied `keyspace.js`; escaping mandatory; user strings never concatenate raw into keys):"
+  },
+  {
+    "id": 204,
+    "file": "okf/SPEC.md",
+    "line": 312,
+    "section": "4. View keyspace",
+    "kind": "rejection",
+    "text": "Flag lifecycle: `conflict` clears only via `ResolveConflict` (§5); `pathcollision` clears whenever the loser's claim ceases to collide — its own subsequent `SetPath`, or the competing holder vacating by rename, deletion, or its own collision loss (§7; apply recomputes this on the same events as §9's late-binding link resolution); `clobber`, `staletag`, `writeafterdelete`, `undelete`, `rejected`, and `squat` are permanent audit records — no op or rule clears them."
+  },
+  {
+    "id": 205,
+    "file": "okf/SPEC.md",
+    "line": 325,
+    "section": "5. Merge semantics: fixed defaults",
+    "kind": "requirement",
+    "text": "The view keeps a removed-token set per (id, value): a citation of an already-removed token is a silent no-op (benign concurrent removes of the same tag never flag); a citation of a never-observed token is ignored for effect and recorded once under `flag/staletag/<id>/<value>/<tag>`."
+  },
+  {
+    "id": 206,
+    "file": "okf/SPEC.md",
+    "line": 340,
+    "section": "5. Merge semantics: fixed defaults",
+    "kind": "rejection",
+    "text": "**Reserved field keys**: `SetField` with `key` ∈ {`tags`, `_id`, `_rev`} (post-NFC, exact) is rejected (`flag/rejected`, reason `reserved-key`)."
+  },
+  {
+    "id": 207,
+    "file": "okf/SPEC.md",
+    "line": 340,
+    "section": "5. Merge semantics: fixed defaults",
+    "kind": "requirement",
+    "text": "Tag mutations travel only as `AddTag`/`RemTag`; identity and revision are never fields (§6; ingest obligations in §9)."
+  },
+  {
+    "id": 208,
+    "file": "okf/SPEC.md",
+    "line": 344,
+    "section": "5. Merge semantics: fixed defaults",
+    "kind": "limit",
+    "text": "Two revisions citing the same **non-null** base are true siblings: both retained, head deterministic, exactly one `flag/conflict/<id>/<a>/<b>`, cleared only by `ResolveConflict`."
+  },
+  {
+    "id": 209,
+    "file": "okf/SPEC.md",
+    "line": 358,
+    "section": "5. Merge semantics: fixed defaults",
+    "kind": "requirement",
+    "text": "A `SetBody` citing a base hash absent from `c/<id>/rev/` is stored, flagged `flag/conflict/<id>/<head>/<new>` against the current head, and never becomes head until `ResolveConflict` selects it — fabricated ancestry cannot silently displace real ancestry."
+  },
+  {
+    "id": 210,
+    "file": "okf/SPEC.md",
+    "line": 370,
+    "section": "5. Merge semantics: fixed defaults",
+    "kind": "requirement",
+    "text": "**`ResolveConflict`** is valid only if `keep` and every `supersede` entry exist under `c/<id>/rev/` and at least one cited flag is open; otherwise it is rejected (`flag/rejected`, reason `bad-resolve`)."
+  },
+  {
+    "id": 211,
+    "file": "okf/SPEC.md",
+    "line": 370,
+    "section": "5. Merge semantics: fixed defaults",
+    "kind": "limit",
+    "text": "Effect: head := `keep` (LWW-pinned at this position); cited `flag/conflict` entries clear."
+  },
+  {
+    "id": 212,
+    "file": "okf/SPEC.md",
+    "line": 370,
+    "section": "5. Merge semantics: fixed defaults",
+    "kind": "rejection",
+    "text": "A later `ResolveConflict` over the same (now-cleared) flags is rejected `bad-resolve`; resolution races converge by linearization: the first valid resolve wins, the loser flags."
+  },
+  {
+    "id": 213,
+    "file": "okf/SPEC.md",
+    "line": 379,
+    "section": "5. Merge semantics: fixed defaults",
+    "kind": "requirement",
+    "text": "`CreateConcept.type` seeds the `c/<id>/f/type` register at the create's linearized position; `c/<id>/meta.type` is a bookkeeping copy of the creation value, never read by materialize."
+  },
+  {
+    "id": 214,
+    "file": "okf/SPEC.md",
+    "line": 379,
+    "section": "5. Merge semantics: fixed defaults",
+    "kind": "rejection",
+    "text": "Apply rejects any `SetField` on `type` whose value is an empty array or a sole empty string (`flag/rejected`, reason `empty-type`) — an empty `type` state is unreachable through accepted ops."
+  },
+  {
+    "id": 215,
+    "file": "okf/SPEC.md",
+    "line": 379,
+    "section": "5. Merge semantics: fixed defaults",
+    "kind": "requirement",
+    "text": "`type: unknown` remains a materialize-only defensive fallback for corrupt state and writes nothing to the view (§7: materialize never writes the view)."
+  },
+  {
+    "id": 216,
+    "file": "okf/SPEC.md",
+    "line": 389,
+    "section": "5. Merge semantics: fixed defaults",
+    "kind": "requirement",
+    "text": "**`_id` and `_rev` are never merged**: `_id` is identity (§6); `_rev` is derived output, never stored as a field."
+  },
+  {
+    "id": 217,
+    "file": "okf/SPEC.md",
+    "line": 394,
+    "section": "6. Identity: `_id` and `_rev` (the CouchDB homage)",
+    "kind": "requirement",
+    "text": "**`_id`** is the concept's stable identity: minted exactly once, opaque, never path- or content-derived."
+  },
+  {
+    "id": 218,
+    "file": "okf/SPEC.md",
+    "line": 394,
+    "section": "6. Identity: `_id` and `_rev` (the CouchDB homage)",
+    "kind": "requirement",
+    "text": "A `CreateConcept` with no explicit `id` mints; one carrying an id **adopts** it — an id the vault has never seen, supplied by ingest (§9, §10; this is what makes generation cycling identity-preserving)."
+  },
+  {
+    "id": 219,
+    "file": "okf/SPEC.md",
+    "line": 403,
+    "section": "6. Identity: `_id` and `_rev` (the CouchDB homage)",
+    "kind": "requirement",
+    "text": "**Seen-id rule**: an **adopting** `CreateConcept` (explicit `id`) whose `id` is already present in `c/` is **rejected** (`flag/rejected`, reason `duplicate-id`) — creation never updates; `duplicate-id` rejection applies only to adoption."
+  },
+  {
+    "id": 220,
+    "file": "okf/SPEC.md",
+    "line": 403,
+    "section": "6. Identity: `_id` and `_rev` (the CouchDB homage)",
+    "kind": "requirement",
+    "text": "**Squats cannot block mints**: a `CreateConcept` **minting** (no explicit id) whose derived id `writerKey || seq` is already present in `c/` does not reject; it mints instead `SHA-256(writerKey || seq || k)` (64 hex; over the raw 32-byte writer key, u64 LE seq, u64 LE k) for the smallest `k >= 1` yielding an unseen id, and records the permanent audit flag `flag/squat/<squatted-id>/<tag>`."
+  },
+  {
+    "id": 221,
+    "file": "okf/SPEC.md",
+    "line": 403,
+    "section": "6. Identity: `_id` and `_rev` (the CouchDB homage)",
+    "kind": "requirement",
+    "text": "Creation by a genuine writer always succeeds; a squatter must spend one op per candidate and always loses."
+  },
+  {
+    "id": 222,
+    "file": "okf/SPEC.md",
+    "line": 403,
+    "section": "6. Identity: `_id` and `_rev` (the CouchDB homage)",
+    "kind": "requirement",
+    "text": "Only `SetField`/`AddTag`/`RemTag`/`SetPath`/`SetBody`/ `DeleteConcept`/`UndeleteConcept`/`ResolveConflict` mutate an existing concept, and each is policy-checked against the concept's **current** path, never an op-claimed path."
+  },
+  {
+    "id": 223,
+    "file": "okf/SPEC.md",
+    "line": 403,
+    "section": "6. Identity: `_id` and `_rev` (the CouchDB homage)",
+    "kind": "requirement",
+    "text": "Adopted ids MUST match `^[0-9a-f]{2,128}$` after NFC."
+  },
+  {
+    "id": 224,
+    "file": "okf/SPEC.md",
+    "line": 403,
+    "section": "6. Identity: `_id` and `_rev` (the CouchDB homage)",
+    "kind": "rejection",
+    "text": "Because mint ids are `writerKey || seq` (both public, hence predictable), adoption of an id whose writerKey prefix equals any current or former writer's key with `seq >=` that writer's `seen/` value (its last folded position plus one, §3) is rejected (`flag/rejected`, reason `mint-collision-risk`), and an adopted id exactly equal to a 64-hex writer key is likewise rejected `mint-collision-risk` (empty seq suffix)."
+  },
+  {
+    "id": 225,
+    "file": "okf/SPEC.md",
+    "line": 403,
+    "section": "6. Identity: `_id` and `_rev` (the CouchDB homage)",
+    "kind": "requirement",
+    "text": "Generation-cycle adoption never trips this rule because writer keypairs MUST NOT recur across generations (§10)."
+  },
+  {
+    "id": 226,
+    "file": "okf/SPEC.md",
+    "line": 427,
+    "section": "6. Identity: `_id` and `_rev` (the CouchDB homage)",
+    "kind": "requirement",
+    "text": "A stale `_rev` produces siblings + `flag/conflict`, never a rejection (we keep both; CouchDB would 409)."
+  },
+  {
+    "id": 227,
+    "file": "okf/SPEC.md",
+    "line": 435,
+    "section": "6. Identity: `_id` and `_rev` (the CouchDB homage)",
+    "kind": "requirement",
+    "text": "1 arbitrary producer keys; §9 consumers must not reject)."
+  },
+  {
+    "id": 228,
+    "file": "okf/SPEC.md",
+    "line": 441,
+    "section": "7. Paths, renames, collisions (the Kleppmann rules)",
+    "kind": "requirement",
+    "text": "`path` is an **LWW register on the concept**, not identity (Kleppmann, PaPoC 2020: move-as-delete+reinsert duplicates under concurrency; position must be a register on stable identity)."
+  },
+  {
+    "id": 229,
+    "file": "okf/SPEC.md",
+    "line": 444,
+    "section": "7. Paths, renames, collisions (the Kleppmann rules)",
+    "kind": "requirement",
+    "text": "1 and rejected (`flag/rejected`, reason `reserved-path`), and the generated-face filenames (`index.md`, `log.md`) are members of every directory's casefold-collision domain — a concept can never clobber a generated face on any filesystem."
+  },
+  {
+    "id": 230,
+    "file": "okf/SPEC.md",
+    "line": 456,
+    "section": "7. Paths, renames, collisions (the Kleppmann rules)",
+    "kind": "requirement",
+    "text": "**Two concepts on one path**: the concept whose current path-claim has the **lower `ord`** (§4 — the earlier claim under linearization) holds `path/<path>`; a later claimant is the loser (first-wins: a squatter cannot evict)."
+  },
+  {
+    "id": 231,
+    "file": "okf/SPEC.md",
+    "line": 456,
+    "section": "7. Paths, renames, collisions (the Kleppmann rules)",
+    "kind": "rejection",
+    "text": "The literal component pattern `\\.conflict-[0-9a-f]{8,}$` (any terminal hex run of 8 or more) is **reserved**: `CreateConcept`/`SetPath` carrying it are rejected (`flag/rejected`, reason `reserved-path`), so neither the 8-hex landing path nor any longer fallback can be squatted."
+  },
+  {
+    "id": 232,
+    "file": "okf/SPEC.md",
+    "line": 456,
+    "section": "7. Paths, renames, collisions (the Kleppmann rules)",
+    "kind": "requirement",
+    "text": ") If two losers of the same path still hash-collide on 8 hex, extend to the full 64-hex hash, and an occupied fallback extends the same way (occupation is only possible by another conflicted copy, the reservation covering every extension length); materialize MUST NOT emit two concepts to one file under any input."
+  },
+  {
+    "id": 233,
+    "file": "okf/SPEC.md",
+    "line": 477,
+    "section": "7. Paths, renames, collisions (the Kleppmann rules)",
+    "kind": "rejection",
+    "text": "Path safety (vault-ld M5 ancestry): a path that escapes the bundle root or is absolute is rejected in apply (`flag/rejected`, reason `unsafe-path`)."
+  },
+  {
+    "id": 234,
+    "file": "okf/SPEC.md",
+    "line": 477,
+    "section": "7. Paths, renames, collisions (the Kleppmann rules)",
+    "kind": "limit",
+    "text": "Case-fold (plus NFC) collision detection is performed **in apply, on every peer, unconditionally** — when a path's casefolded form equals another live concept's casefolded path (or a generated-face filename, above), the linearization loser gets `flag/pathcollision` exactly as for exact-path collisions and materializes at the conflicted-copy path on every platform."
+  },
+  {
+    "id": 235,
+    "file": "okf/SPEC.md",
+    "line": 477,
+    "section": "7. Paths, renames, collisions (the Kleppmann rules)",
+    "kind": "requirement",
+    "text": "Materialize itself never writes to the view."
+  },
+  {
+    "id": 236,
+    "file": "okf/SPEC.md",
+    "line": 494,
+    "section": "7. Paths, renames, collisions (the Kleppmann rules)",
+    "kind": "requirement",
+    "text": "** OKF has no directory object and no parent pointers: `path` is a flat absolute string on a stable `_id` (an LWW register, §7), and a \"directory\" is only a shared path prefix."
+  },
+  {
+    "id": 237,
+    "file": "okf/SPEC.md",
+    "line": 521,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "Governance ops (`AddWriter`, `RemoveWriter`, `SetWriterPolicy`) require an **indexer issuer**, checked in apply against `gov/writer/<issuer>` at the op's linearized position; violations are rejected (reason `policy-governance`) and change no `gov/` key."
+  },
+  {
+    "id": 238,
+    "file": "okf/SPEC.md",
+    "line": 521,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "The autobee grant of an `AddWriter` op does not depend on the op's disposition (the grant rule below)."
+  },
+  {
+    "id": 239,
+    "file": "okf/SPEC.md",
+    "line": 521,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "A `RemoveWriter` that would leave zero indexers is rejected (reason `policy-governance`) — a vault can never become permanently ungovernable."
+  },
+  {
+    "id": 240,
+    "file": "okf/SPEC.md",
+    "line": 521,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "An `AddWriter` with `indexer: false` that would demote the last live indexer is rejected the same way."
+  },
+  {
+    "id": 241,
+    "file": "okf/SPEC.md",
+    "line": 521,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "An `AddWriter` whose key is not 32 bytes is rejected `bad-writer-key`, and one whose `swarmKey` is not 32 bytes is rejected `bad-swarm-key`."
+  },
+  {
+    "id": 242,
+    "file": "okf/SPEC.md",
+    "line": 521,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "residual",
+    "text": "An accepted `AddWriter` stores its `swarmKey` on `gov/writer/<key>`, and the swarm firewall of every peer admits that key (`okf/store/README.md`, Replication)."
+  },
+  {
+    "id": 243,
+    "file": "okf/SPEC.md",
+    "line": 542,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "**Revocation is causal, in-band, never positional** (vault-ld B1 ancestry, harness-proven): apply records `gov/removed/<key>` = the RemoveWriter's clock; a subsequent op from that writer whose clock does not strictly precede it is rejected (reason `revoked`)."
+  },
+  {
+    "id": 244,
+    "file": "okf/SPEC.md",
+    "line": 542,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "`host.removeWriter` is NEVER called — every node must keep linearizing on every peer so the clock rule can run uniformly."
+  },
+  {
+    "id": 245,
+    "file": "okf/SPEC.md",
+    "line": 542,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "The revoked writer's own store refuses further local appends."
+  },
+  {
+    "id": 246,
+    "file": "okf/SPEC.md",
+    "line": 542,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "A node from that writer that sorts after the removal, and whose actual seq, its position `node.length - 1`, is above `seqAtRemoval`, is rejected (reason `revoked`) **regardless of its claimed clock**."
+  },
+  {
+    "id": 247,
+    "file": "okf/SPEC.md",
+    "line": 542,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "Additionally, apply rejects any op whose claimed self-clock entry does not equal its actual seq, its position (reason `forged-clock`)."
+  },
+  {
+    "id": 248,
+    "file": "okf/SPEC.md",
+    "line": 571,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "** Apply runs it only when `gov/removed/<key>` exists at the op's linearized position (`okf/core/lib/apply.js:399-403`)."
+  },
+  {
+    "id": 249,
+    "file": "okf/SPEC.md",
+    "line": 571,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "Apply runs in the substrate's order (the order bullet below), and it cannot reject an op that sorts before the removal."
+  },
+  {
+    "id": 250,
+    "file": "okf/SPEC.md",
+    "line": 571,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "residual",
+    "text": "A revoked key with a modified client can keep writing until the next generation."
+  },
+  {
+    "id": 251,
+    "file": "okf/SPEC.md",
+    "line": 571,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "okf cannot stop that without changing autobee."
+  },
+  {
+    "id": 252,
+    "file": "okf/SPEC.md",
+    "line": 571,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "residual",
+    "text": "`SECURITY_MODEL.md` (the trust model, G5, G34) states the residual and the eviction ladder."
+  },
+  {
+    "id": 253,
+    "file": "okf/SPEC.md",
+    "line": 590,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "residual",
+    "text": "** An accepted `AddWriter` that names a revoked writer deletes `gov/removed/<key>` (`okf/core/lib/apply.js:579-581`)."
+  },
+  {
+    "id": 254,
+    "file": "okf/SPEC.md",
+    "line": 597,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "limit",
+    "text": "The size of a clock is bounded by the writers that indexers admitted, and no member can push an honest op above `maxOpBytes` (§3)."
+  },
+  {
+    "id": 255,
+    "file": "okf/SPEC.md",
+    "line": 608,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "`forged-clock` reads only the self entry, and every clock carries it, also the clock of a writer with no record."
+  },
+  {
+    "id": 256,
+    "file": "okf/SPEC.md",
+    "line": 610,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "Each op of the target that sorts after the removal comes later in the target's core, so its seq is above that position, and apply rejects it `revoked`."
+  },
+  {
+    "id": 257,
+    "file": "okf/SPEC.md",
+    "line": 622,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "Apply never deletes a `gov/writer` record, so a revoked writer stays in the clock."
+  },
+  {
+    "id": 258,
+    "file": "okf/SPEC.md",
+    "line": 622,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "The test would then reject that op, although its clock precedes the revocation (I10)."
+  },
+  {
+    "id": 259,
+    "file": "okf/SPEC.md",
+    "line": 627,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "So such a difference can reject an op in the window, and it never admits one."
+  },
+  {
+    "id": 260,
+    "file": "okf/SPEC.md",
+    "line": 631,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "** Apply MUST call `host.addWriter(key, { weight: 0 })` for every `AddWriter` op it folds, whether it accepts or rejects the op."
+  },
+  {
+    "id": 261,
+    "file": "okf/SPEC.md",
+    "line": 631,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "The call comes right after a successful decode, before every check that can reject the op: the §3 post-decode limits, `forged-clock`, the revocation check, the indexer-issuer rule and the rate check."
+  },
+  {
+    "id": 262,
+    "file": "okf/SPEC.md",
+    "line": 631,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "The weight is explicit and uniform, 0 for every writer, never autobee's default `isIndexer ? 2 : 1` (`lib/apply-calls.js:33`)."
+  },
+  {
+    "id": 263,
+    "file": "okf/SPEC.md",
+    "line": 631,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "A granted key with no `gov/writer/<key>` record has each of its ops rejected, with a flag (I4)."
+  },
+  {
+    "id": 264,
+    "file": "okf/SPEC.md",
+    "line": 631,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "A content op that passes the earlier checks is rejected `not-a-writer`, and a governance op is rejected `policy-governance` (below, `okf/core/lib/apply.js:407-426`)."
+  },
+  {
+    "id": 265,
+    "file": "okf/SPEC.md",
+    "line": 654,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "** A writer's ops take effect only once an indexer-authored `AddWriter` naming its key has admitted it, at that op's linearized position."
+  },
+  {
+    "id": 266,
+    "file": "okf/SPEC.md",
+    "line": 654,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "A content op from a writer with no `gov/writer/<key>` record at the op's linearized position is rejected (`flag/rejected/<writerKey>/<seq>`, reason `not-a-writer`, `okf/core/lib/apply.js:426`)."
+  },
+  {
+    "id": 267,
+    "file": "okf/SPEC.md",
+    "line": 654,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "Each earlier check below can reject it first."
+  },
+  {
+    "id": 268,
+    "file": "okf/SPEC.md",
+    "line": 654,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "It never reaches the content pipeline, takes no rate token, and mutates no `c/` key (I10)."
+  },
+  {
+    "id": 269,
+    "file": "okf/SPEC.md",
+    "line": 654,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "Admission is not retroactive: the `AddWriter` revives none of the writer's earlier rejected ops, and only its later ops take effect."
+  },
+  {
+    "id": 270,
+    "file": "okf/SPEC.md",
+    "line": 654,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "It runs after the indexer-issuer rule above, so a governance op from such a writer is rejected `policy-governance` (it is not an indexer, `okf/core/lib/apply.js:407-412`)."
+  },
+  {
+    "id": 271,
+    "file": "okf/SPEC.md",
+    "line": 654,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "The store refuses an append until `db.writable` is true, that is until autobee has added the writer (`README.md:114-116`, `index.js:196-198`)."
+  },
+  {
+    "id": 272,
+    "file": "okf/SPEC.md",
+    "line": 654,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "Every folded `AddWriter` grants its key, a rejected one too (the grant rule above, `okf/core/lib/apply.js:375`)."
+  },
+  {
+    "id": 273,
+    "file": "okf/SPEC.md",
+    "line": 654,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "So a writer that is not an indexer can make a key writable with an `AddWriter` that apply rejects `policy-governance`."
+  },
+  {
+    "id": 274,
+    "file": "okf/SPEC.md",
+    "line": 654,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "The appends of such a key then resolve, and apply rejects each of its ops."
+  },
+  {
+    "id": 275,
+    "file": "okf/SPEC.md",
+    "line": 686,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "A writer stamps a node with its own wall clock, and never below the newest node that its system holds (`index.js:1540-1543`, `lib/system.js:233`)."
+  },
+  {
+    "id": 276,
+    "file": "okf/SPEC.md",
+    "line": 686,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "residual",
+    "text": "autobee bounds no timestamp in the past, so a writer can choose where its node sorts (test \"a member backdated node flips the winner on every peer (residual)\"; `SECURITY_MODEL.md`, G5)."
+  },
+  {
+    "id": 277,
+    "file": "okf/SPEC.md",
+    "line": 700,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "requirement",
+    "text": "5 ancestry — never a global window): each writer's bucket gains 1 token per accepted op *authored by any indexer*, capped at that writer's `rateCeiling`."
+  },
+  {
+    "id": 278,
+    "file": "okf/SPEC.md",
+    "line": 700,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "rejection",
+    "text": "Buckets start full (at ceiling) at admission, and the genesis indexer's bucket starts full at its first op — the accept/reject partition is pinned, not implementation-chosen."
+  },
+  {
+    "id": 279,
+    "file": "okf/SPEC.md",
+    "line": 700,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "limit",
+    "text": "A writer's ceiling is the `rateCeiling` of its `gov/writer` record (`SetWriterPolicy`), else the pinned `rate.defaultCeiling`, which is 1024 unless the metadata at `init` sets another value (`okf/store/lib/metadata.js:52-59`, `okf/core/lib/apply.js:491-494`)."
+  },
+  {
+    "id": 280,
+    "file": "okf/SPEC.md",
+    "line": 700,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "residual",
+    "text": "So a writer that is not an indexer has a budget of 1024 ops by default, and only accepted indexer ops refill it."
+  },
+  {
+    "id": 281,
+    "file": "okf/SPEC.md",
+    "line": 700,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "residual",
+    "text": "An indexer's accepted op takes one token and adds one to every bucket, its own too (`okf/core/lib/apply.js:473-482`, `:496-512`)."
+  },
+  {
+    "id": 282,
+    "file": "okf/SPEC.md",
+    "line": 700,
+    "section": "8. Governance and the append-only guarantee",
+    "kind": "residual",
+    "text": "Test: \"I10: token buckets refill from accepted indexer ops\"."
+  },
+  {
+    "id": 283,
+    "file": "okf/SPEC.md",
+    "line": 724,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "**`index.md` per directory** (derived, never authored): OKF §6 structure — frontmatter only at bundle root (`okf_version: \"0.1\"`)."
+  },
+  {
+    "id": 284,
+    "file": "okf/SPEC.md",
+    "line": 733,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "**`log.md` per bundle root** (derived, never authored): OKF §7 structure — shape pinned: one `# Update Log` title, then `## YYYY-MM-DD` UTC date headings (OKF §7 MUST), newest first, entries generated from the `log/` family: creations, renames (old → new), deletions, undeletions, conflict resolutions and path collisions (`okf/core/lib/apply.js` events, `okf/faces/lib/materialize.js:622-652`)."
+  },
+  {
+    "id": 285,
+    "file": "okf/SPEC.md",
+    "line": 733,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "Dates come from each op's `at` field (§3), truncated to UTC `YYYY-MM-DD` (informational, never used for merge); entries are deterministic given a converged view (I9)."
+  },
+  {
+    "id": 286,
+    "file": "okf/SPEC.md",
+    "line": 733,
+    "section": "9. Faces",
+    "kind": "residual",
+    "text": "Forged-future dates are an accepted cosmetic consequence of informational timestamps."
+  },
+  {
+    "id": 287,
+    "file": "okf/SPEC.md",
+    "line": 751,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "Materialize reconciles the directory to the view **through an emission manifest**, never by blind mirroring: it records, in peer-local state outside the view, the (path, content-hash) set it last emitted."
+  },
+  {
+    "id": 288,
+    "file": "okf/SPEC.md",
+    "line": 751,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "A `.md` file whose current bytes differ from its manifest entry — or that has no entry (human-authored, not yet ingested) — is **never deleted or overwritten**: it is left in place, reported as pending-ingest (an ingest candidate, surfaced on the CLI as a `notice:`, never an `error:`), and the run exits 3 — pending-only: everything owned was projected; a clean run exits 0, a real failure (I/O, corrupt vault, bad args, an unsafe path) exits 1 (ADR-004) — unless ingest is run first (`materialize --force-mirror` restores unconditional mirroring for operator use)."
+  },
+  {
+    "id": 289,
+    "file": "okf/SPEC.md",
+    "line": 751,
+    "section": "9. Faces",
+    "kind": "rejection",
+    "text": "Stale files (derived faces a human edited) are likewise a notice accompanying exit 0/3."
+  },
+  {
+    "id": 290,
+    "file": "okf/SPEC.md",
+    "line": 751,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "The ingest watcher treats manifest-gated reconciliation deletions as materialize-authored (in-flight-lock coordination), never as human deletes."
+  },
+  {
+    "id": 291,
+    "file": "okf/SPEC.md",
+    "line": 777,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "Frontmatter diff per key against view state (never whole-file ops): changed key → `SetField`/`AddTag`/`RemTag`; removed key → `SetField` with empty array; body diff → one `SetBody` citing the file's `_rev`."
+  },
+  {
+    "id": 292,
+    "file": "okf/SPEC.md",
+    "line": 777,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "Ingest strips `_id`/`_rev` from the frontmatter diff before op generation (they are identity and derived output, never fields — §5), and translates a *removed* `tags` key into `RemTag` ops citing every currently observed token (never `SetField` on `tags`)."
+  },
+  {
+    "id": 293,
+    "file": "okf/SPEC.md",
+    "line": 784,
+    "section": "9. Faces",
+    "kind": "limit",
+    "text": "The identity outcome is exactly as designed: the copy gets a fresh `_id`, the original keeps its path."
+  },
+  {
+    "id": 294,
+    "file": "okf/SPEC.md",
+    "line": 804,
+    "section": "9. Faces",
+    "kind": "rejection",
+    "text": "The import of a face (§10) takes no conflicted copy: it refuses a face that holds one, so a collision is resolved in the face before a generation."
+  },
+  {
+    "id": 295,
+    "file": "okf/SPEC.md",
+    "line": 822,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "** A vanished path MUST NOT emit `DeleteConcept` from the event that noticed it: it is queued and drained only once the watcher is quiet (no pending debounce timers, no in-flight ingest)."
+  },
+  {
+    "id": 296,
+    "file": "okf/SPEC.md",
+    "line": 830,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "** A file whose known `_id` resolves to a tombstoned concept MUST make ingest emit `UndeleteConcept` before any other op for that file, so the follow-on `SetPath`/`SetBody` land on a live concept; apply records the permanent `flag/undelete` audit row."
+  },
+  {
+    "id": 297,
+    "file": "okf/SPEC.md",
+    "line": 830,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "Conflict copies are exempt — a transient face never resurrects the concept it mirrors (same rationale as the deletion skip above)."
+  },
+  {
+    "id": 298,
+    "file": "okf/SPEC.md",
+    "line": 830,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "The deterministic core is deliberately unchanged: apply never auto-resurrects on `SetPath` (any straggler rename from any writer would make deletion impossible to make stick, and replay semantics of existing logs would shift); a write to a tombstone still lands-and-flags (§8)."
+  },
+  {
+    "id": 299,
+    "file": "okf/SPEC.md",
+    "line": 843,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "** A non-`.md` watch path that stats as a directory — or no longer exists (renamed away) — schedules one coalesced `scan()`: macOS delivers a subtree move as directory-rename events only, never the nested new `.md` paths, so dropping non-`.md` events loses the move entirely (issue #30)."
+  },
+  {
+    "id": 300,
+    "file": "okf/SPEC.md",
+    "line": 862,
+    "section": "9. Faces",
+    "kind": "rejection",
+    "text": "`/`-prefixed targets are bundle-relative; other targets resolve against the source concept's current path directory with `.`/`..` normalization; a resolution escaping the bundle root is ignored."
+  },
+  {
+    "id": 301,
+    "file": "okf/SPEC.md",
+    "line": 871,
+    "section": "9. Faces",
+    "kind": "rejection",
+    "text": "** A file whose `set-body` op, encoded, would exceed the §3 `maxOpBytes` limit is refused at ingest, by name, with the limit and the size of the encoded op, before any op for that file is appended; sibling files in the same run are unaffected."
+  },
+  {
+    "id": 302,
+    "file": "okf/SPEC.md",
+    "line": 871,
+    "section": "9. Faces",
+    "kind": "rejection",
+    "text": "The op holds the body and its `_id`, base, clock and time, so a body below the limit can be refused (D-048 F02)."
+  },
+  {
+    "id": 303,
+    "file": "okf/SPEC.md",
+    "line": 871,
+    "section": "9. Faces",
+    "kind": "rejection",
+    "text": "Apply's `oversize-op` reject stays untouched — validate at the boundary, defend in depth."
+  },
+  {
+    "id": 304,
+    "file": "okf/SPEC.md",
+    "line": 878,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "** A file with no `_id` of its own (a note without `_id`, or a copy) gets its concept from its ingest, and its `_id` only when materialize stamps it, after the ingest completes."
+  },
+  {
+    "id": 305,
+    "file": "okf/SPEC.md",
+    "line": 878,
+    "section": "9. Faces",
+    "kind": "rejection",
+    "text": "An ingest that core rejects in part, or that throws, leaves the file pending."
+  },
+  {
+    "id": 306,
+    "file": "okf/SPEC.md",
+    "line": 878,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "It never takes a concept that is not live at `at`."
+  },
+  {
+    "id": 307,
+    "file": "okf/SPEC.md",
+    "line": 878,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "A record whose file a delete pass found gone, and that deleted nothing, takes back only the same bytes at its path."
+  },
+  {
+    "id": 308,
+    "file": "okf/SPEC.md",
+    "line": 897,
+    "section": "9. Faces",
+    "kind": "requirement",
+    "text": "** The one-shot scan set is the whole bundle, restricted to the argument set when trailing bundle-relative paths are given (concurrent-writer politeness: one agent's ingest never sweeps up another's mid-write pending file)."
+  },
+  {
+    "id": 309,
+    "file": "okf/SPEC.md",
+    "line": 897,
+    "section": "9. Faces",
+    "kind": "rejection",
+    "text": "A named path that does not exist, or that resolves outside the bundle root, is an error — exit 1, path named, zero ops appended."
+  },
+  {
+    "id": 310,
+    "file": "okf/SPEC.md",
+    "line": 922,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "Byte reclamation is an **operator act via the face**, never an op."
+  },
+  {
+    "id": 311,
+    "file": "okf/SPEC.md",
+    "line": 925,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "It also marks that face: before its first plaintext write it writes the file `.okf-encrypted` at the root of `<face-dir>`, and it never removes it."
+  },
+  {
+    "id": 312,
+    "file": "okf/SPEC.md",
+    "line": 932,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "The operator resolves in the face what must not cross."
+  },
+  {
+    "id": 313,
+    "file": "okf/SPEC.md",
+    "line": 932,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "The face shows only the head body of each concept, so an open body conflict is resolved in the vault before step 1 (`auto-okf flags <dir> conflict`, then `auto-okf resolve`)."
+  },
+  {
+    "id": 314,
+    "file": "okf/SPEC.md",
+    "line": 954,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "A missing `--encryption-key` for a face that holds `.okf-encrypted`, or with `--metadata` of an encrypted predecessor (`IMPORT_ENCRYPTION_KEY_REQUIRED`): a generation of an encrypted vault is never unencrypted (decision 8)."
+  },
+  {
+    "id": 315,
+    "file": "okf/SPEC.md",
+    "line": 954,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "rejection",
+    "text": "The mark is in the face, so the refusal needs no `--metadata`, and no flag turns it off."
+  },
+  {
+    "id": 316,
+    "file": "okf/SPEC.md",
+    "line": 967,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "rejection",
+    "text": "A second import into the same `<new-dir>` refuses by name (`IMPORT_DIR_CLAIMED`) and removes nothing."
+  },
+  {
+    "id": 317,
+    "file": "okf/SPEC.md",
+    "line": 967,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "rejection",
+    "text": "From then on the files of the new vault hold `<new-dir>`, and a second import refuses it as not empty."
+  },
+  {
+    "id": 318,
+    "file": "okf/SPEC.md",
+    "line": 967,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "rejection",
+    "text": "A successful import removes the claim at both places, and a failed one removes it with the rest of what it created (`okf/faces/lib/import.js:311-353`, `claimDir`; tests \"a second import into the same <dir> refuses by name before its initBundle and deletes nothing; the vault, pin and files of the first import stay, for an absent and an existing empty <dir>\" and \"a successful import leaves no claim file, at the top of <dir> or in <dir>/db/, where the store moves it at init\")."
+  },
+  {
+    "id": 319,
+    "file": "okf/SPEC.md",
+    "line": 982,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "rejection",
+    "text": "Each op is checked against `maxOpBytes` as encoded, before it is appended, and an op that core rejects fails the import by name."
+  },
+  {
+    "id": 320,
+    "file": "okf/SPEC.md",
+    "line": 995,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "** A writer keypair MUST NOT recur across generations."
+  },
+  {
+    "id": 321,
+    "file": "okf/SPEC.md",
+    "line": 995,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "rejection",
+    "text": "Otherwise adoption of the predecessor's mint-shaped ids is rejected `mint-collision-risk` (§6) and I11 is unachievable."
+  },
+  {
+    "id": 322,
+    "file": "okf/SPEC.md",
+    "line": 1001,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "It never carries the `swarm` allowlist (`okf/faces/lib/import.js:44`, `:380-390`): a generation is the eviction point."
+  },
+  {
+    "id": 323,
+    "file": "okf/SPEC.md",
+    "line": 1001,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "The new vault's invite lists only the swarm key of the peer that ran the import, and an indexer admits each writer again (`add-writer --swarm-key`)."
+  },
+  {
+    "id": 324,
+    "file": "okf/SPEC.md",
+    "line": 1001,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "The chain is the operator's claim: it is unsigned, okf never verifies it, and it is provenance metadata, not proof."
+  },
+  {
+    "id": 325,
+    "file": "okf/SPEC.md",
+    "line": 1001,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "Consumers MUST treat cross-generation identity as trusted-operator scope."
+  },
+  {
+    "id": 326,
+    "file": "okf/SPEC.md",
+    "line": 1016,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "** After the import, the notes that a materialize of the new vault would write (its byte plan, in memory) must equal the notes read from the face, byte for byte, without each `_rev` frontmatter line."
+  },
+  {
+    "id": 327,
+    "file": "okf/SPEC.md",
+    "line": 1016,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "`index.md` and `log.md` are regenerated faces that import never reads, so the check leaves them out."
+  },
+  {
+    "id": 328,
+    "file": "okf/SPEC.md",
+    "line": 1016,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "rejection",
+    "text": "A difference fails the import by name (`IMPORT_FIDELITY`, each difference listed)."
+  },
+  {
+    "id": 329,
+    "file": "okf/SPEC.md",
+    "line": 1016,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "rejection",
+    "text": "A note that warns (one that does not parse, has no `type`, or copies another note's `_id`) does not round-trip, so it fails the check, and the error carries the warnings."
+  },
+  {
+    "id": 330,
+    "file": "okf/SPEC.md",
+    "line": 1026,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "rejection",
+    "text": "An existing empty `<new-dir>` stays, empty (`okf/faces/lib/import.js:165-176`, `release()` at `:341-347`; test \"a truncated note fails the import by name with IMPORT_FIDELITY, and import removes the new directory\")."
+  },
+  {
+    "id": 331,
+    "file": "okf/SPEC.md",
+    "line": 1041,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "**`materialize` reports every value that the face cannot hold."
+  },
+  {
+    "id": 332,
+    "file": "okf/SPEC.md",
+    "line": 1041,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "** The face cannot hold some values that the view can: a scalar `null` is omitted, only the first `type` value is written, a reference or an object is written as a string, and a lone UTF-16 surrogate in a string becomes U+FFFD in the UTF-8 note."
+  },
+  {
+    "id": 333,
+    "file": "okf/SPEC.md",
+    "line": 1041,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "requirement",
+    "text": "import cannot see such a change, because it reads only the face."
+  },
+  {
+    "id": 334,
+    "file": "okf/SPEC.md",
+    "line": 1041,
+    "section": "10. Generations: materialize, then import (the CouchDB homage, part two)",
+    "kind": "rejection",
+    "text": "`auto-okf materialize` prints a warning for each entry and exits 1."
+  },
+  {
+    "id": 335,
+    "file": "okf/SPEC.md",
+    "line": 1073,
+    "section": "11. Invariants (the test suite maps to these)",
+    "kind": "rejection",
+    "text": "**I4 No silent loss:** no op's effect disappears without a flag (clobber/staletag/conflict/pathcollision/writeafterdelete/rejected)."
+  },
+  {
+    "id": 336,
+    "file": "okf/SPEC.md",
+    "line": 1081,
+    "section": "11. Invariants (the test suite maps to these)",
+    "kind": "limit",
+    "text": "**I8 Index coherence:** `path/`, `link/`, `bl/`, `wanted/`, `wantedrank/`, `revbybase/` are exactly derivable from `c/` at every quiescent point — `path/` winner selection uses the `ord` recorded in `c/<id>/path`, so derivability requires no information outside `c/`."
+  },
+  {
+    "id": 337,
+    "file": "okf/SPEC.md",
+    "line": 1087,
+    "section": "11. Invariants (the test suite maps to these)",
+    "kind": "requirement",
+    "text": "**I10 Governance:** ops from a writer with no `gov/writer/<key>` record, revoked-writer ops after the causal revocation point, unauthorized governance ops, and policy-violating ops never mutate `c/`; the applied/rejected partition is replay-stable."
+  },
+  {
+    "id": 338,
+    "file": "okf/SPEC.md",
+    "line": 1091,
+    "section": "11. Invariants (the test suite maps to these)",
+    "kind": "requirement",
+    "text": "`materialize` reports every value that the face cannot hold, a path that a case-insensitive file system cannot hold too, and an operator fixes those values before `import` (§10)."
+  },
+  {
+    "id": 339,
+    "file": "okf/SPEC.md",
+    "line": 1121,
+    "section": "12. Non-goals (v1)",
+    "kind": "rejection",
+    "text": "** Apply already rejects an empty `type` register at the op level (§5, reason `empty-type`); the ingest edge around an empty-string `type` in an authored file is a documented minor."
+  },
+  {
+    "id": 340,
+    "file": "okf/cli/README.md",
+    "line": 3,
+    "section": "@auto-okf/cli",
+    "kind": "requirement",
+    "text": "The CLI never writes the view or the face itself — every effect flows through the packages, so anything it does is exactly what a library caller does."
+  },
+  {
+    "id": 341,
+    "file": "okf/cli/README.md",
+    "line": 53,
+    "section": "A working example",
+    "kind": "requirement",
+    "text": "The two coordinate through an emission manifest so the system never echoes its own writes back as ops."
+  },
+  {
+    "id": 342,
+    "file": "okf/cli/README.md",
+    "line": 68,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "| `init <dir>` | create a new vault at `<dir>`; prints the vault key, this peer's writer key and swarm key, and the generation namespace; refuses a dir already pinned."
+  },
+  {
+    "id": 343,
+    "file": "okf/cli/README.md",
+    "line": 68,
+    "section": "Commands",
+    "kind": "requirement",
+    "text": "`--swarm-allow <hex64>` (repeatable, one key per value, as for `join`) pins each key in the invite (`metadata.swarm.allow`); the creator's own swarm key is always pinned."
+  },
+  {
+    "id": 344,
+    "file": "okf/cli/README.md",
+    "line": 68,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "A bad or repeated key is a usage error (exit 2) before the store exists."
+  },
+  {
+    "id": 345,
+    "file": "okf/cli/README.md",
+    "line": 69,
+    "section": "Commands",
+    "kind": "requirement",
+    "text": "Without it `join` refuses by name (exit 2) and creates nothing: the vault key alone pins metadata that is not the creator's, with no swarm key of the invite, and pinned metadata never changes."
+  },
+  {
+    "id": 346,
+    "file": "okf/cli/README.md",
+    "line": 69,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "A `--metadata` file that is not metadata of this release fails by name, with its path (exit 1)."
+  },
+  {
+    "id": 347,
+    "file": "okf/cli/README.md",
+    "line": 69,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "A directory that the store API joined with the vault key alone refuses the invite later with `VAULT_JOINED_WITHOUT_INVITE` (exit 1): join again in a new directory with the invite."
+  },
+  {
+    "id": 348,
+    "file": "okf/cli/README.md",
+    "line": 69,
+    "section": "Commands",
+    "kind": "requirement",
+    "text": "`--swarm-allow <hex64>` (repeatable) keeps a local list of swarm keys in `<dir>/okf-swarm-allow.json` that this peer alone admits and dials, such as the key of the indexer that admitted it; it is never written to the invite, and each `join --swarm-allow` replaces the list (see [Private swarm](#private-swarm))."
+  },
+  {
+    "id": 349,
+    "file": "okf/cli/README.md",
+    "line": 69,
+    "section": "Commands",
+    "kind": "requirement",
+    "text": "A joined peer appends nothing until autobee adds it as a writer (`VAULT_NOT_WRITABLE`, `okf/store/lib/bundle.js:915-923`), and its ops take effect only once an indexer admits it (`okf/core/lib/apply.js:426`): hand the printed writer key and swarm key to an indexer (`add-writer --swarm-key`), then replicate (`watch --swarm --bootstrap`)."
+  },
+  {
+    "id": 350,
+    "file": "okf/cli/README.md",
+    "line": 70,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "| `add-writer <dir> <writer-key> [--indexer] [--swarm-key <hex64>]` | append an `AddWriter` governance op; reports whether it took effect (apply rejects issuers that are not confirmed indexers, §8)."
+  },
+  {
+    "id": 351,
+    "file": "okf/cli/README.md",
+    "line": 70,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "An `add-writer` that apply rejects still grants the key at the substrate (`okf/core/lib/apply.js:375`): the key becomes writable, and apply rejects each of its ops (see [Joining a vault](#joining-a-vault))."
+  },
+  {
+    "id": 352,
+    "file": "okf/cli/README.md",
+    "line": 70,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "Without it, `add-writer` refuses by name (exit 2) and appends nothing, because a later `remove-writer` could not cut the writer's swarm connection."
+  },
+  {
+    "id": 353,
+    "file": "okf/cli/README.md",
+    "line": 72,
+    "section": "Commands",
+    "kind": "requirement",
+    "text": "| `remove-writer <dir> <writer-key>` | append a `RemoveWriter` op; revocation is causal, never positional (§8)."
+  },
+  {
+    "id": 354,
+    "file": "okf/cli/README.md",
+    "line": 72,
+    "section": "Commands",
+    "kind": "residual",
+    "text": "It stops cooperating clients only: a revoked key with a modified client can keep writing until the next generation."
+  },
+  {
+    "id": 355,
+    "file": "okf/cli/README.md",
+    "line": 73,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "Exits 3 when everything owned was projected but human-authored file(s) are pending ingest (N3); an unsafe path is a real failure, exit 1."
+  },
+  {
+    "id": 356,
+    "file": "okf/cli/README.md",
+    "line": 73,
+    "section": "Commands",
+    "kind": "requirement",
+    "text": "A value that the face cannot hold (a scalar `null`, a second `type` value, a reference or an object, a string with a lone UTF-16 surrogate, or a path whose spelling folds together with another one, such as `notes/b` beside `Notes/a`, which a case-insensitive file system holds in one directory) is a `warning:` line that names the note, the key and the `_id`, then an `error:` line, and exit 1: fix it in the vault before `import` (SPEC §10)."
+  },
+  {
+    "id": 357,
+    "file": "okf/cli/README.md",
+    "line": 74,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "Trailing bundle-relative paths restrict the scan to exactly those concept files (ADR-001 — concurrent-writer politeness; the shell expands globs): a named path that does not exist, escapes the bundle root, or is not a `.md` file exits 1 naming the path, with zero ops appended."
+  },
+  {
+    "id": 358,
+    "file": "okf/cli/README.md",
+    "line": 74,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "Each op that core rejects is an `error:` line on stderr that names the file, the op and core's reason, for example `error: notes/x.md: core rejected its set-body op (policy-namespace), and the file stays pending`, and the run exits 1."
+  },
+  {
+    "id": 359,
+    "file": "okf/cli/README.md",
+    "line": 74,
+    "section": "Commands",
+    "kind": "requirement",
+    "text": "When such a file is deleted, `ingest --confirm-deletes` deletes its concept too, though the emission manifest never listed the file."
+  },
+  {
+    "id": 360,
+    "file": "okf/cli/README.md",
+    "line": 74,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "A `DeleteConcept` that core rejects is such a line too, and it ends `and the delete stays pending`: ingest keeps the emission manifest entry of the deleted file, so the next `ingest --confirm-deletes` tries the delete again."
+  },
+  {
+    "id": 361,
+    "file": "okf/cli/README.md",
+    "line": 75,
+    "section": "Commands",
+    "kind": "requirement",
+    "text": "| `watch <dir> <bundle-dir> [--swarm --bootstrap <host:port,...> \\| --swarm --public-dht]` | foreground ingest watcher: human edits re-enter as ops as files change; `--swarm` also replicates over a swarm whose firewall admits only the keys of the invite, the swarm keys of live writers and the local list of `join --swarm-allow` (see [Private swarm](#private-swarm))."
+  },
+  {
+    "id": 362,
+    "file": "okf/cli/README.md",
+    "line": 75,
+    "section": "Commands",
+    "kind": "limit",
+    "text": "`--swarm` needs exactly one DHT: `--bootstrap`, the nodes of a private DHT (`auto-okf bootstrap`), or `--public-dht`, the public DHT (the commons)."
+  },
+  {
+    "id": 363,
+    "file": "okf/cli/README.md",
+    "line": 75,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "Without either, `watch --swarm` refuses by name (exit 2) before it opens the vault."
+  },
+  {
+    "id": 364,
+    "file": "okf/cli/README.md",
+    "line": 75,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "An op that core rejects prints the `error:` line of `ingest`, and `watch` keeps running."
+  },
+  {
+    "id": 365,
+    "file": "okf/cli/README.md",
+    "line": 79,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "| `flags <dir> [family]` | list/inspect the flag queue (`flag/`), optionally one family (`conflict`, `clobber`, `pathcollision`, `staletag`, `writeafterdelete`, `undelete`, `rejected`, `squat`, `copydetect`, …); `--json`."
+  },
+  {
+    "id": 366,
+    "file": "okf/cli/README.md",
+    "line": 80,
+    "section": "Commands",
+    "kind": "requirement",
+    "text": "`--metadata <okf-vault.json>` carries `limits`, `rate` and `schemaVersion` from the predecessor's metadata, and never the swarm allowlist; `--predecessor <vault-key>` records the predecessor; `--encryption-key <hex64>` encrypts the new vault, and the face of an encrypted vault (marked `.okf-encrypted`) needs it."
+  },
+  {
+    "id": 367,
+    "file": "okf/cli/README.md",
+    "line": 80,
+    "section": "Commands",
+    "kind": "rejection",
+    "text": "import refuses a face that holds a conflicted copy, and checks the new vault against the face (`IMPORT_FIDELITY`, exit 1)."
+  },
+  {
+    "id": 368,
+    "file": "okf/cli/README.md",
+    "line": 89,
+    "section": "Joining a vault",
+    "kind": "rejection",
+    "text": "The store refuses every append of the peer until autobee adds that key as a writer (`okf/store/lib/bundle.js:915-923`)."
+  },
+  {
+    "id": 369,
+    "file": "okf/cli/README.md",
+    "line": 89,
+    "section": "Joining a vault",
+    "kind": "requirement",
+    "text": "The ops of the peer take effect only once an indexer admits the key with `add-writer` (`okf/core/lib/apply.js:426`, `:554-575`):"
+  },
+  {
+    "id": 370,
+    "file": "okf/cli/README.md",
+    "line": 107,
+    "section": "Joining a vault",
+    "kind": "rejection",
+    "text": "Until the peer has replicated an `add-writer` op that names its key, the store refuses every append on it (`VAULT_NOT_WRITABLE`, `okf/store/lib/bundle.js:915-923`), and nothing is appended."
+  },
+  {
+    "id": 371,
+    "file": "okf/cli/README.md",
+    "line": 107,
+    "section": "Joining a vault",
+    "kind": "rejection",
+    "text": "`ingest`, `add-writer`, `remove-writer`, `resolve` and `undelete` then exit 1 when they would append an op."
+  },
+  {
+    "id": 372,
+    "file": "okf/cli/README.md",
+    "line": 107,
+    "section": "Joining a vault",
+    "kind": "rejection",
+    "text": "`watch` exits 1 the same way when its first scan finds an edit."
+  },
+  {
+    "id": 373,
+    "file": "okf/cli/README.md",
+    "line": 107,
+    "section": "Joining a vault",
+    "kind": "rejection",
+    "text": "After that it prints each refusal as a `watch error:` line and keeps watching."
+  },
+  {
+    "id": 374,
+    "file": "okf/cli/README.md",
+    "line": 119,
+    "section": "Joining a vault",
+    "kind": "rejection",
+    "text": "Core grants the key of every `add-writer` op that it folds, a rejected one too (`okf/core/lib/apply.js:375`)."
+  },
+  {
+    "id": 375,
+    "file": "okf/cli/README.md",
+    "line": 119,
+    "section": "Joining a vault",
+    "kind": "rejection",
+    "text": "The appends of the peer then go through, but apply rejects each of its ops until an indexer admits it (`okf/core/lib/apply.js:407-412`, `:426`)."
+  },
+  {
+    "id": 376,
+    "file": "okf/cli/README.md",
+    "line": 128,
+    "section": "Private swarm",
+    "kind": "rejection",
+    "text": "Each peer has a persistent swarm key (`keys`), and the swarm firewall of each peer rejects every remote key except:"
+  },
+  {
+    "id": 377,
+    "file": "okf/cli/README.md",
+    "line": 138,
+    "section": "Private swarm",
+    "kind": "requirement",
+    "text": "A peer that holds the vault key and the invite, but no admitted swarm key, never connects (`okf/store/test/swarm.test.js`)."
+  },
+  {
+    "id": 378,
+    "file": "okf/cli/README.md",
+    "line": 162,
+    "section": "Private swarm",
+    "kind": "requirement",
+    "text": "The joiner holds no `gov/writer` record before it connects, so its firewall admits only the keys of the invite."
+  },
+  {
+    "id": 379,
+    "file": "okf/cli/README.md",
+    "line": 162,
+    "section": "Private swarm",
+    "kind": "requirement",
+    "text": "So the joiner needs a peer of the invite online, or it never learns its admission."
+  },
+  {
+    "id": 380,
+    "file": "okf/cli/README.md",
+    "line": 211,
+    "section": "Private swarm",
+    "kind": "requirement",
+    "text": "The invite binds only the creator's key to a writer key, so `add-writer` needs `--swarm-key` for each writer of the fleet too."
+  },
+  {
+    "id": 381,
+    "file": "okf/cli/README.md",
+    "line": 240,
+    "section": "Verifying content is in the log",
+    "kind": "requirement",
+    "text": "For proof *from* the log, materialize to a scratch directory — a vault has no privileged bundle directory; the emission manifest (`.okf-manifest.json`) lives in each target directory, so materializing to a scratch directory never disturbs another bundle:"
+  },
+  {
+    "id": 382,
+    "file": "okf/cli/README.md",
+    "line": 255,
+    "section": "Encryption and plaintext",
+    "kind": "requirement",
+    "text": "Two rules make sure that its contents never become plaintext without a word:"
+  },
+  {
+    "id": 383,
+    "file": "okf/cli/README.md",
+    "line": 258,
+    "section": "Encryption and plaintext",
+    "kind": "rejection",
+    "text": "`import` of a marked face without a key refuses with `IMPORT_ENCRYPTION_KEY_REQUIRED` and exits 1, before it creates or writes anything, also without `--metadata`."
+  },
+  {
+    "id": 384,
+    "file": "okf/cli/README.md",
+    "line": 258,
+    "section": "Encryption and plaintext",
+    "kind": "rejection",
+    "text": "With `--metadata` of an encrypted predecessor and no key, it refuses the same way."
+  },
+  {
+    "id": 385,
+    "file": "okf/cli/README.md",
+    "line": 258,
+    "section": "Encryption and plaintext",
+    "kind": "requirement",
+    "text": "A key is never carried over, so you name the key of the new generation: the same key or a new one."
+  },
+  {
+    "id": 386,
+    "file": "okf/cli/README.md",
+    "line": 284,
+    "section": "Generations: materialize, then import",
+    "kind": "requirement",
+    "text": "It is two commands, and the old vault is never touched:"
+  },
+  {
+    "id": 387,
+    "file": "okf/cli/README.md",
+    "line": 301,
+    "section": "Generations: materialize, then import",
+    "kind": "rejection",
+    "text": "`import` refuses, by name and before it writes anything (exit 1):"
+  },
+  {
+    "id": 388,
+    "file": "okf/cli/README.md",
+    "line": 317,
+    "section": "Generations: materialize, then import",
+    "kind": "requirement",
+    "text": "So two imports into one `<dir>` never both run: the second refuses, and it removes nothing that the first wrote."
+  },
+  {
+    "id": 389,
+    "file": "okf/cli/README.md",
+    "line": 325,
+    "section": "Generations: materialize, then import",
+    "kind": "rejection",
+    "text": "A bad key or predecessor key is a usage error (exit 2)."
+  },
+  {
+    "id": 390,
+    "file": "okf/cli/README.md",
+    "line": 325,
+    "section": "Generations: materialize, then import",
+    "kind": "requirement",
+    "text": "`--metadata` must be an `okf-vault.json` of this release, else exit 1, by name."
+  },
+  {
+    "id": 391,
+    "file": "okf/cli/README.md",
+    "line": 328,
+    "section": "Generations: materialize, then import",
+    "kind": "rejection",
+    "text": "An op larger than `maxOpBytes` when encoded fails with `IMPORT_OVERSIZE`, and an op that apply rejects fails with `IMPORT_REJECTED`."
+  },
+  {
+    "id": 392,
+    "file": "okf/cli/README.md",
+    "line": 328,
+    "section": "Generations: materialize, then import",
+    "kind": "requirement",
+    "text": "After the import, the notes of the new vault must equal the notes of the face, byte for byte, without `_rev` lines (`index.md` and `log.md` are not compared)."
+  },
+  {
+    "id": 393,
+    "file": "okf/cli/README.md",
+    "line": 328,
+    "section": "Generations: materialize, then import",
+    "kind": "rejection",
+    "text": "A difference exits 1 with `IMPORT_FIDELITY`, which names each difference."
+  },
+  {
+    "id": 394,
+    "file": "okf/cli/README.md",
+    "line": 350,
+    "section": "Generations: materialize, then import",
+    "kind": "requirement",
+    "text": "A generation is the eviction point, so `--metadata` never carries the swarm allowlist (`metadata.swarm.allow`) into the new vault (`okf/faces/lib/import.js:44`)."
+  },
+  {
+    "id": 395,
+    "file": "okf/cli/README.md",
+    "line": 350,
+    "section": "Generations: materialize, then import",
+    "kind": "requirement",
+    "text": "The invite of the new vault lists only the swarm key of the peer that ran `import`."
+  },
+  {
+    "id": 396,
+    "file": "okf/cli/README.md",
+    "line": 358,
+    "section": "Generations: materialize, then import",
+    "kind": "requirement",
+    "text": "A signal before the store creates the vault leaves only the claim in `<dir>`."
+  },
+  {
+    "id": 397,
+    "file": "okf/cli/README.md",
+    "line": 358,
+    "section": "Generations: materialize, then import",
+    "kind": "requirement",
+    "text": "A rerun refuses that `<dir>` by name (`IMPORT_DIR_CLAIMED` when only the claim stays, else `IMPORT_DIR_NOT_EMPTY`): when no `import` runs, remove `<dir>` and run `import` again."
+  },
+  {
+    "id": 398,
+    "file": "okf/cli/README.md",
+    "line": 358,
+    "section": "Generations: materialize, then import",
+    "kind": "requirement",
+    "text": "The face is never written, and with `--encryption-key` the partial vault is encrypted too."
+  },
+  {
+    "id": 399,
+    "file": "okf/cli/README.md",
+    "line": 369,
+    "section": "Exit codes",
+    "kind": "requirement",
+    "text": "`0` success · `1` operational error (including a governance op that apply rejected, an op of `ingest` that core rejected, an unsafe path skipped during `materialize`, or a value that the face cannot hold, reported by `materialize`) · `2` usage error — unknown flags and commands, missing or extra arguments, and malformed values all exit 2 (paparam parses strictly; the wrapper maps every parse failure to 2) · `3` (`materialize` only) everything owned was projected but human-authored file(s) were left in place pending ingest — a normal multi-writer state, listed as `notice:` lines on stderr, not a failure (ADR-004)."
+  },
+  {
+    "id": 400,
+    "file": "okf/cli/README.md",
+    "line": 369,
+    "section": "Exit codes",
+    "kind": "rejection",
+    "text": "`-h`/`--help` prints the paparam-generated help (top-level and per command) and exits 0."
+  },
+  {
+    "id": 401,
+    "file": "okf/cli/README.md",
+    "line": 390,
+    "section": "Notes",
+    "kind": "rejection",
+    "text": "Each attempt of a rejected peer also costs a member one handshake message, hyperdht's record of the attempt for 10 s, and a ban record that the store bounds at 64 (the oldest ban is lifted first, and the firewall still rejects that key)."
+  },
+  {
+    "id": 402,
+    "file": "okf/cli/README.md",
+    "line": 401,
+    "section": "Notes",
+    "kind": "rejection",
+    "text": "Governance commands verify their effect in the view after appending: if the issuing peer is not a confirmed indexer, apply rejects the op (`flag/rejected`, reason `policy-governance`) and the command exits 1 with the reason."
+  },
+  {
+    "id": 403,
+    "file": "okf/cli/README.md",
+    "line": 409,
+    "section": "Notes",
+    "kind": "rejection",
+    "text": "`ingest` encodes the op before it appends anything (`okf/faces/lib/ingest.js:355-359`), and refuses an oversize file by name (exit 1, siblings unaffected), with the size of the encoded op: `error: drafts/big.md: its set-body op is 71,290 bytes encoded; maxOpBytes is 65,536`."
+  },
+  {
+    "id": 404,
+    "file": "okf/cli/README.md",
+    "line": 420,
+    "section": "Notes",
+    "kind": "requirement",
+    "text": "`auto-okf` refuses vault-ld storage by marker file (`vault-ld.json`), naming the right tool (exit 1, storage untouched); `autovault-ld` refuses `okf-vault.json` symmetrically — the twin CLIs never open each other's vaults (ADR-006)."
+  },
+  {
+    "id": 405,
+    "file": "okf/core/README.md",
+    "line": 3,
+    "section": "@auto-okf/core",
+    "kind": "requirement",
+    "text": "It never imports autobee; `@auto-okf/store` supplies the substrate."
+  },
+  {
+    "id": 406,
+    "file": "okf/core/README.md",
+    "line": 63,
+    "section": "The 12 ops (SPEC §3)",
+    "kind": "requirement",
+    "text": "`decodeOp` never throws: garbage decodes to `{ ok: false, reason }` and apply records it under `flag/rejected/<writer>/<seq>`."
+  },
+  {
+    "id": 407,
+    "file": "okf/core/README.md",
+    "line": 74,
+    "section": "Merge semantics (SPEC §5, frozen)",
+    "kind": "requirement",
+    "text": "bodies: immutable revisions keyed by `revHash`; same-base siblings both survive under `flag/conflict` until `resolve-conflict`; fabricated bases can never displace real ancestry."
+  },
+  {
+    "id": 408,
+    "file": "okf/core/README.md",
+    "line": 77,
+    "section": "Merge semantics (SPEC §5, frozen)",
+    "kind": "rejection",
+    "text": "`_id` mints from the creating op's tag (squat-proof fallback per §6); `_rev` is derived output — `set-field` on `tags`/`_id`/`_rev` rejects."
+  },
+  {
+    "id": 409,
+    "file": "okf/core/README.md",
+    "line": 90,
+    "section": "Governance (SPEC §8)",
+    "kind": "requirement",
+    "text": "A writer's ops take effect only once an indexer's `add-writer` has admitted it."
+  },
+  {
+    "id": 410,
+    "file": "okf/core/README.md",
+    "line": 90,
+    "section": "Governance (SPEC §8)",
+    "kind": "rejection",
+    "text": "A content op from a key with no `gov/writer` record that passes the earlier checks is rejected `not-a-writer` (`okf/core/lib/apply.js:426`)."
+  },
+  {
+    "id": 411,
+    "file": "okf/core/README.md",
+    "line": 90,
+    "section": "Governance (SPEC §8)",
+    "kind": "rejection",
+    "text": "A governance op from that key is rejected `policy-governance`, because the indexer-issuer check comes first (`okf/core/lib/apply.js:407-412`)."
+  },
+  {
+    "id": 412,
+    "file": "okf/core/README.md",
+    "line": 90,
+    "section": "Governance (SPEC §8)",
+    "kind": "requirement",
+    "text": "apply calls `host.addWriter(key, { weight: 0 })` for every `add-writer` op it folds, accepted or rejected, so a reorder never undoes a substrate grant; okf membership comes only from `gov/`."
+  },
+  {
+    "id": 413,
+    "file": "okf/core/README.md",
+    "line": 90,
+    "section": "Governance (SPEC §8)",
+    "kind": "requirement",
+    "text": "Revocation is causal (clock-based, never positional) with a seq-at-removal cross-check, and `host.removeWriter` is never called."
+  },
+  {
+    "id": 414,
+    "file": "okf/core/README.md",
+    "line": 90,
+    "section": "Governance (SPEC §8)",
+    "kind": "requirement",
+    "text": "The revocation check binds only the ops that sort after the removal (`okf/core/lib/apply.js:399-403`), so revocation stops cooperating clients only (SPEC §8)."
+  },
+  {
+    "id": 415,
+    "file": "okf/core/README.md",
+    "line": 90,
+    "section": "Governance (SPEC §8)",
+    "kind": "rejection",
+    "text": "An `add-writer` whose key or swarm key is not 32 bytes is rejected `bad-writer-key` or `bad-swarm-key`."
+  },
+  {
+    "id": 416,
+    "file": "okf/core/README.md",
+    "line": 90,
+    "section": "Governance (SPEC §8)",
+    "kind": "rejection",
+    "text": "One that would demote the last live indexer is rejected `policy-governance` (`okf/core/lib/apply.js:554-567`)."
+  },
+  {
+    "id": 417,
+    "file": "okf/core/README.md",
+    "line": 90,
+    "section": "Governance (SPEC §8)",
+    "kind": "rejection",
+    "text": "An op's seq is its node's position in its writer's core (`node.length - 1`); a clock whose self entry differs from it is rejected `forged-clock`."
+  },
+  {
+    "id": 418,
+    "file": "okf/core/README.md",
+    "line": 90,
+    "section": "Governance (SPEC §8)",
+    "kind": "residual",
+    "text": "Per-writer token buckets refill on accepted indexer ops."
+  },
+  {
+    "id": 419,
+    "file": "okf/docs/decisions/ADR-001-path-scoped-ingest.md",
+    "line": 10,
+    "section": "Context",
+    "kind": "rejection",
+    "text": "Under concurrent writers this produced a complete three-perspective incident — one agent refused the command (\"to avoid folding other agents' possibly half-written pending files\") and dropped to the store API; a second ran it and ingested a third agent's pending file as a side effect (\"If the-clerk's file had been mid-write, I would have ingested a partial draft\"); the third then saw its own ingest report `0 op(s) from 0 file(s)` (see ADR-003)."
+  },
+  {
+    "id": 420,
+    "file": "okf/docs/decisions/ADR-001-path-scoped-ingest.md",
+    "line": 33,
+    "section": "Decision",
+    "kind": "rejection",
+    "text": "A named path that does not exist, or that resolves outside the bundle root, is an error (exit 1, path named, no ops appended)."
+  },
+  {
+    "id": 421,
+    "file": "okf/docs/decisions/ADR-001-path-scoped-ingest.md",
+    "line": 60,
+    "section": "Acceptance",
+    "kind": "rejection",
+    "text": "[ ] Path outside the bundle root → exit 1, zero ops appended."
+  },
+  {
+    "id": 422,
+    "file": "okf/docs/decisions/ADR-002-status-command.md",
+    "line": 10,
+    "section": "Context",
+    "kind": "requirement",
+    "text": "never seen\"); another grepped `fsatomic.js` to learn the emission manifest is per-directory; a third read docs mid-flight to confirm materialize would not clobber a foreign pending file."
+  },
+  {
+    "id": 423,
+    "file": "okf/docs/decisions/ADR-003-ingest-report-split.md",
+    "line": 10,
+    "section": "Context",
+    "kind": "requirement",
+    "text": "An agent whose brand-new file had been swept into the log by a concurrent writer's whole-bundle ingest received this message and \"had to read source to distinguish\" already-ingested from never-seen — the scanner computes the hash-match skips either way; it just doesn't say so."
+  },
+  {
+    "id": 424,
+    "file": "okf/docs/decisions/ADR-003-ingest-report-split.md",
+    "line": 42,
+    "section": "Consequences",
+    "kind": "requirement",
+    "text": "The one-line report becomes slightly longer only when skips occurred."
+  },
+  {
+    "id": 425,
+    "file": "okf/docs/decisions/ADR-004-materialize-exit-codes.md",
+    "line": 22,
+    "section": "Context",
+    "kind": "rejection",
+    "text": "The CLI test asserts exit 1 only for \"not a vault\" (real failure) and exit 0 for clean materialize — both preserved."
+  },
+  {
+    "id": 426,
+    "file": "okf/docs/decisions/ADR-004-materialize-exit-codes.md",
+    "line": 24,
+    "section": "Context",
+    "kind": "rejection",
+    "text": "No test or harness code anywhere pins exit 1 for the pending case."
+  },
+  {
+    "id": 427,
+    "file": "okf/docs/decisions/ADR-004-materialize-exit-codes.md",
+    "line": 36,
+    "section": "Decision",
+    "kind": "rejection",
+    "text": "Scripts treating any nonzero as failure degrade gracefully (exit 3 is still nonzero — today's semantics)."
+  },
+  {
+    "id": 428,
+    "file": "okf/docs/decisions/ADR-004-materialize-exit-codes.md",
+    "line": 36,
+    "section": "Decision",
+    "kind": "requirement",
+    "text": "The `unsafe` and `stale` report lists must also be placed in the taxonomy: `stale` (left in place, per spec) accompanies exit 0/3 as a notice; `unsafe` paths (a §9 defense) stay on the failure side unless the SPEC review concludes otherwise — decided in this ADR's spec delta, once."
+  },
+  {
+    "id": 429,
+    "file": "okf/docs/decisions/ADR-004-materialize-exit-codes.md",
+    "line": 46,
+    "section": "Exit 0 + notice for pending",
+    "kind": "rejection",
+    "text": "Rejected as the riskier flip; exit 3 keeps the stop while naming the state."
+  },
+  {
+    "id": 430,
+    "file": "okf/docs/decisions/ADR-004-materialize-exit-codes.md",
+    "line": 61,
+    "section": "Acceptance",
+    "kind": "rejection",
+    "text": "[ ] Foreign-pending scenario exits 3 with `notice:` stderr lines."
+  },
+  {
+    "id": 431,
+    "file": "okf/docs/decisions/ADR-004-materialize-exit-codes.md",
+    "line": 62,
+    "section": "Acceptance",
+    "kind": "rejection",
+    "text": "[ ] \"Not a vault\" and I/O failure still exit 1."
+  },
+  {
+    "id": 432,
+    "file": "okf/docs/decisions/ADR-004-materialize-exit-codes.md",
+    "line": 63,
+    "section": "Acceptance",
+    "kind": "rejection",
+    "text": "[ ] Clean run still exits 0."
+  },
+  {
+    "id": 433,
+    "file": "okf/docs/decisions/ADR-005-oversize-preflight.md",
+    "line": 10,
+    "section": "Context",
+    "kind": "limit",
+    "text": "One agent grepped for it proactively and sized its 41KB document against it; an agent that didn't would have learned about the limit from the apply-side `oversize-op` rejection — after authoring, at the wrong layer, with a flag-queue entry as the error message."
+  },
+  {
+    "id": 434,
+    "file": "okf/docs/decisions/ADR-005-oversize-preflight.md",
+    "line": 25,
+    "section": "Decision",
+    "kind": "rejection",
+    "text": "**Preflight in ingest (face-side):** a file whose body would exceed `maxOpBytes` is reported by name, with the limit and the actual size, before any op is appended — `error: drafts/big.md body is 71,204 bytes; maxOpBytes is 65,536` — exit 1, other files unaffected."
+  },
+  {
+    "id": 435,
+    "file": "okf/docs/decisions/ADR-005-oversize-preflight.md",
+    "line": 30,
+    "section": "Decision",
+    "kind": "limit",
+    "text": "**One sentence in `okf/cli/README.md`:** the limit exists, its value, and the remedy (split the document)."
+  },
+  {
+    "id": 436,
+    "file": "okf/docs/decisions/ADR-005-oversize-preflight.md",
+    "line": 39,
+    "section": "Raise or chunk `maxOpBytes`",
+    "kind": "limit",
+    "text": "Out of scope; the limit is a log-layer design decision with its own rationale."
+  },
+  {
+    "id": 437,
+    "file": "okf/docs/decisions/ADR-005-oversize-preflight.md",
+    "line": 43,
+    "section": "Doc-only (no preflight)",
+    "kind": "limit",
+    "text": "Docs prevent the first-contact case, but a generated document can exceed the limit at runtime; the preflight names the file at the moment of failure instead of deferring to the flag queue."
+  },
+  {
+    "id": 438,
+    "file": "okf/docs/decisions/ADR-005-oversize-preflight.md",
+    "line": 52,
+    "section": "Acceptance",
+    "kind": "rejection",
+    "text": "[ ] Oversize file → named preflight error, exit 1, zero ops appended, sibling files in the same run unaffected."
+  },
+  {
+    "id": 439,
+    "file": "okf/docs/decisions/ADR-005-oversize-preflight.md",
+    "line": 54,
+    "section": "Acceptance",
+    "kind": "limit",
+    "text": "[ ] A file at exactly the limit minus op overhead ingests."
+  },
+  {
+    "id": 440,
+    "file": "okf/docs/decisions/ADR-005-oversize-preflight.md",
+    "line": 55,
+    "section": "Acceptance",
+    "kind": "limit",
+    "text": "[ ] CLI README states the limit and remedy."
+  },
+  {
+    "id": 441,
+    "file": "okf/docs/decisions/ADR-006-wrong-tool-guardrail.md",
+    "line": 20,
+    "section": "Decision",
+    "kind": "rejection",
+    "text": "Each CLI checks for the sibling system's marker on vault open and refuses pointedly, naming the right tool:"
+  },
+  {
+    "id": 442,
+    "file": "okf/docs/decisions/ADR-006-wrong-tool-guardrail.md",
+    "line": 28,
+    "section": "Decision",
+    "kind": "rejection",
+    "text": "Symmetric: `auto-okf` refuses vault-ld storage identically."
+  },
+  {
+    "id": 443,
+    "file": "okf/docs/decisions/ADR-006-wrong-tool-guardrail.md",
+    "line": 28,
+    "section": "Decision",
+    "kind": "rejection",
+    "text": "One stat plus one read on the open path; exit 1; storage untouched."
+  },
+  {
+    "id": 444,
+    "file": "okf/docs/decisions/ADR-006-wrong-tool-guardrail.md",
+    "line": 34,
+    "section": "Auto-detect and delegate to the right CLI",
+    "kind": "rejection",
+    "text": "Rejected: silent delegation hides which contract (and which SPEC) the caller is under."
+  },
+  {
+    "id": 445,
+    "file": "okf/docs/decisions/ADR-006-wrong-tool-guardrail.md",
+    "line": 48,
+    "section": "Acceptance",
+    "kind": "rejection",
+    "text": "[ ] `autovault-ld <cmd>` against an auto-okf vault → the refusal, exit 1, storage untouched."
+  },
+  {
+    "id": 446,
+    "file": "okf/docs/decisions/ADR-006-wrong-tool-guardrail.md",
+    "line": 50,
+    "section": "Acceptance",
+    "kind": "rejection",
+    "text": "[ ] `auto-okf <cmd>` against a vault-ld vault → symmetric refusal."
+  },
+  {
+    "id": 447,
+    "file": "okf/docs/decisions/ADR-007-doc-pack.md",
+    "line": 10,
+    "section": "Context",
+    "kind": "rejection",
+    "text": "Three findings from the confusion experiment are pure documentation gaps, each measured by what first-contact agents did instead of reading a sentence that didn't exist (F5, Stylist #1, Engineer #1, plus an orchestrator observation): three independent source-dives to confirm the emission manifest is per-directory; a store README headline snippet that uses `initVault` where reopen is meant (\"had I copied the headline snippet verbatim I might have hit a refusal or worse\"); a vestigial top-level `packages/` directory that presents a second plausible bin location; and an asymmetric workspace `.bin` (only `autovault-ld` linked)."
+  },
+  {
+    "id": 448,
+    "file": "okf/docs/decisions/ADR-008-vault-lifecycle-api.md",
+    "line": 15,
+    "section": "Context",
+    "kind": "requirement",
+    "text": "Investigation confirmed: both systems already carry identical statics (`init`/`open`/`join` on the store class: okf `store/lib/bundle.js:215-234`, which was `store/lib/vault.js:151-165` when this ADR was written, and vault-ld `store/lib/vault.js:124-143`); okf's free functions were one-line wrappers over them; no competing `open{Foo}`/`init{Foo}` exists (only an internal `openInner`); the SPEC never names the wrappers; the packages are unpublished."
+  },
+  {
+    "id": 449,
+    "file": "okf/docs/decisions/ADR-008-vault-lifecycle-api.md",
+    "line": 33,
+    "section": "Context",
+    "kind": "requirement",
+    "text": "This ADR renames only the API class; the wholesale vocabulary migration (GLOSSARY, `okf-vault.json` marker, CLI strings and `<vault-dir>` argument names, SPEC prose) is ADR-009's scope."
+  },
+  {
+    "id": 450,
+    "file": "okf/docs/decisions/ADR-008-vault-lifecycle-api.md",
+    "line": 77,
+    "section": "Bare free functions `init`/`open`/`join`",
+    "kind": "rejection",
+    "text": "Rejected: unreadable as bare imports at call sites, and diverges from the class idiom both systems already share."
+  },
+  {
+    "id": 451,
+    "file": "okf/docs/decisions/ADR-009-okf-v02-alignment.md",
+    "line": 61,
+    "section": "Consequences",
+    "kind": "residual",
+    "text": "Closes ADR-008's accepted inconsistency window."
+  },
+  {
+    "id": 452,
+    "file": "okf/docs/decisions/ADR-009-okf-v02-alignment.md",
+    "line": 62,
+    "section": "Consequences",
+    "kind": "requirement",
+    "text": "The marker-filename change interacts with ADR-006's guardrail and with every existing vault on disk (the experiment vault included) — migration/back-compat for the marker must be part of this ADR's implementation, not an afterthought."
+  },
+  {
+    "id": 453,
+    "file": "okf/examples/agent-session/README.md",
+    "line": 42,
+    "section": "What each agent does, and what it proves",
+    "kind": "requirement",
+    "text": "On heal the `tags` OR-set **unions** to `[reviewed, urgent]` — concurrent adds never clobber."
+  },
+  {
+    "id": 454,
+    "file": "okf/examples/agent-session/README.md",
+    "line": 49,
+    "section": "What each agent does, and what it proves",
+    "kind": "limit",
+    "text": "The system keeps **both** revisions and raises exactly one `flag/conflict`; `alpha` drains it with a `ResolveConflict` op that appends a merged body."
+  },
+  {
+    "id": 455,
+    "file": "okf/examples/slop-archive/README.md",
+    "line": 3,
+    "section": "slop-archive — deletion is dangerous, so make it impossible",
+    "kind": "requirement",
+    "text": "dev `slop/` + `ctx/` pattern — that must never be `rm -rf`'ed by an agent or lost in `/tmp`."
+  },
+  {
+    "id": 456,
+    "file": "okf/examples/slop-archive/README.md",
+    "line": 24,
+    "section": "Deletion is dangerous",
+    "kind": "rejection",
+    "text": "** It is written at `init`, loaded at open, identical on every peer, and **not representable as an op** — no message in the 12-op wire contract can flip it, and a tampered `okf-vault.json` refuses to open."
+  },
+  {
+    "id": 457,
+    "file": "okf/examples/slop-archive/README.md",
+    "line": 32,
+    "section": "Deletion is dangerous",
+    "kind": "requirement",
+    "text": "It is a deliberate human act, never something an agent can do mid-session."
+  },
+  {
+    "id": 458,
+    "file": "okf/examples/vlurp-library/README.md",
+    "line": 19,
+    "section": "The pipeline",
+    "kind": "requirement",
+    "text": "/fixtures), so the run **never needs the network**."
+  },
+  {
+    "id": 459,
+    "file": "okf/examples/vlurp-library/README.md",
+    "line": 28,
+    "section": "The pipeline",
+    "kind": "requirement",
+    "text": "** Fetched bytes land in a scratch staging dir under `sslop/` (transient, never committed) — vlurp's output is raw upstream text, not yet an OKF concept."
+  },
+  {
+    "id": 460,
+    "file": "okf/examples/vlurp-library/README.md",
+    "line": 44,
+    "section": "Re-import does not duplicate",
+    "kind": "requirement",
+    "text": "This is the whole point of the staging + `_id`-stamp pattern: re-vlurping an unchanged upstream is a no-op, and a *changed* upstream lands as an **ordinary diff** (a `SetField` on `sha256` + a `SetBody`), audited by `flag/clobber` on the register — never a duplicated concept."
+  },
+  {
+    "id": 461,
+    "file": "okf/examples/vlurp-library/README.md",
+    "line": 44,
+    "section": "Re-import does not duplicate",
+    "kind": "limit",
+    "text": "Provenance drift becomes a normal edit you can review, exactly as if a human had changed the file."
+  },
+  {
+    "id": 462,
+    "file": "okf/faces/README.md",
+    "line": 3,
+    "section": "@auto-okf/faces",
+    "kind": "requirement",
+    "text": "The log stays the source of truth — a face can always be regenerated, byte-for-byte, and human edits always re-enter as ops (SPEC §2, §9)."
+  },
+  {
+    "id": 463,
+    "file": "okf/faces/README.md",
+    "line": 65,
+    "section": "Usage",
+    "kind": "requirement",
+    "text": "Left running (`createIngestWatcher(vault, dir)` without `{ watch: false }`) the watcher debounces filesystem events, waits for writes to settle, and emits ops as files change — coordinating with `materialize` through a shared per-path lock and an emission manifest so it never echoes the system's own writes back as ops."
+  },
+  {
+    "id": 464,
+    "file": "okf/faces/README.md",
+    "line": 95,
+    "section": "Deletion is dangerous (N3)",
+    "kind": "requirement",
+    "text": "`materialize` reconciles the directory to the view **through an emission manifest, never by blind mirroring**."
+  },
+  {
+    "id": 465,
+    "file": "okf/faces/README.md",
+    "line": 95,
+    "section": "Deletion is dangerous (N3)",
+    "kind": "requirement",
+    "text": "A `.md` file whose bytes differ from the manifest — or that the manifest never tracked (human-authored, not yet ingested) — is **never deleted or overwritten**."
+  },
+  {
+    "id": 466,
+    "file": "okf/faces/README.md",
+    "line": 107,
+    "section": "Verifying content is in the log",
+    "kind": "requirement",
+    "text": "For proof *from* the log, use a scratch materialize: a vault has no privileged bundle directory; the emission manifest (`.okf-manifest.json`) lives in each target directory, so materializing to a scratch directory never disturbs another bundle."
+  },
+  {
+    "id": 467,
+    "file": "okf/faces/README.md",
+    "line": 127,
+    "section": "Ingest: minimal ops, not whole files",
+    "kind": "requirement",
+    "text": "`_id`/`_rev` are stripped from the diff (identity and derived output are never fields, SPEC §5);"
+  },
+  {
+    "id": 468,
+    "file": "okf/faces/README.md",
+    "line": 131,
+    "section": "Ingest: minimal ops, not whole files",
+    "kind": "rejection",
+    "text": "Core's verdict comes first: a `DeleteConcept` that core rejects emits `rejected`, and ingest keeps the manifest entry and the pending record of the file."
+  },
+  {
+    "id": 469,
+    "file": "okf/faces/README.md",
+    "line": 131,
+    "section": "Ingest: minimal ops, not whole files",
+    "kind": "requirement",
+    "text": "`scan()` tries the delete of each path that the manifest or the pending record lists and the disk no longer holds, so it also finds a pending file that never reached the manifest;"
+  },
+  {
+    "id": 470,
+    "file": "okf/faces/README.md",
+    "line": 138,
+    "section": "Ingest: minimal ops, not whole files",
+    "kind": "requirement",
+    "text": "links go to apply's normative extractor; unresolved targets feed `wanted/`, never a flag (SPEC §9, I4); `index.md`/`log.md` edits are ignored (regenerated faces)."
+  },
+  {
+    "id": 471,
+    "file": "okf/faces/README.md",
+    "line": 150,
+    "section": "Ingest: minimal ops, not whole files",
+    "kind": "rejection",
+    "text": "`rejected` `{ path, op, reason }`: core rejected that op."
+  },
+  {
+    "id": 472,
+    "file": "okf/faces/README.md",
+    "line": 153,
+    "section": "Ingest: minimal ops, not whole files",
+    "kind": "limit",
+    "text": "`oversize` `{ path, bytes, limit, opBytes }`: the encoded `set-body` op is over `maxOpBytes`."
+  },
+  {
+    "id": 473,
+    "file": "okf/faces/README.md",
+    "line": 159,
+    "section": "Ingest: minimal ops, not whole files",
+    "kind": "requirement",
+    "text": "A new file gets its `_id` only when `materialize` stamps it."
+  },
+  {
+    "id": 474,
+    "file": "okf/faces/README.md",
+    "line": 168,
+    "section": "Ingest: minimal ops, not whole files",
+    "kind": "requirement",
+    "text": "The ingest moves the concept to the new path, so a renamed pending file never gets a second concept."
+  },
+  {
+    "id": 475,
+    "file": "okf/faces/README.md",
+    "line": 172,
+    "section": "Ingest: minimal ops, not whole files",
+    "kind": "requirement",
+    "text": "When a delete pass finds the file gone and deletes nothing (no confirmation, or core rejected the delete), the record takes back only the same bytes at its path, and a new note there gets a concept of its own."
+  },
+  {
+    "id": 476,
+    "file": "okf/faces/README.md",
+    "line": 172,
+    "section": "Ingest: minimal ops, not whole files",
+    "kind": "requirement",
+    "text": "Tests: \"a later ingest of a pending new file reuses the concept that its first ingest created, also in a new watcher: core rejected a later op\", \"a later ingest of a new file whose ingest failed after its create reuses that concept\", \"a renamed pending file keeps its concept: scan() moves the concept with it and attaches no second one\", \"a stale pending record attaches no file: its concept moved with a note that carries its _id, or another writer moved it\" and \"a pending record whose file a scan found gone attaches only the same bytes back, never a new note\" in `okf/faces/test/ingest.test.js`."
+  },
+  {
+    "id": 477,
+    "file": "okf/faces/README.md",
+    "line": 190,
+    "section": "Ingest: minimal ops, not whole files",
+    "kind": "requirement",
+    "text": "> The note codec keeps body bytes exactly: `parseNote(renderNote(pairs, > body)).body === body` for every body and every non-empty `pairs` (a note > always has `type`), also for a body that ends in one or more newlines."
+  },
+  {
+    "id": 478,
+    "file": "okf/faces/README.md",
+    "line": 190,
+    "section": "Ingest: minimal ops, not whole files",
+    "kind": "requirement",
+    "text": "> `renderNote` always writes one file newline after a non-empty body, and > `parseNote` removes exactly that one."
+  },
+  {
+    "id": 479,
+    "file": "okf/faces/README.md",
+    "line": 201,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "requirement",
+    "text": "Byte reclamation in auto-okf is an **operator act via the face**, never an op — the SPEC §8 wire contract has no prune or byte-destroying message at all."
+  },
+  {
+    "id": 480,
+    "file": "okf/faces/README.md",
+    "line": 236,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "requirement",
+    "text": "The old vault is never touched: archive or destroy it out-of-band."
+  },
+  {
+    "id": 481,
+    "file": "okf/faces/README.md",
+    "line": 240,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "requirement",
+    "text": "**Before it writes anything**, `importFace` refuses, by name: a `dir` that is pinned, not empty, or not a directory (`IMPORT_DIR_NOT_EMPTY`); a key that is not a 32-byte Buffer or Uint8Array (`IMPORT_ENCRYPTION_KEY_INVALID`, and no value is read as no key); metadata that says encrypted, without a key, or a face that holds the mark of an encrypted vault without a key (`IMPORT_ENCRYPTION_KEY_REQUIRED`: a generation of an encrypted vault is never unencrypted, with or without `metadata`); a `predecessorKey` that is not a vault key (`IMPORT_PREDECESSOR_INVALID`); and a face that holds an entry that is not a regular file or a directory, such as a symlink (`IMPORT_FACE_ENTRY`), a `.conflict-<hex>` note (`IMPORT_CONFLICT_COPY`: resolve the collision in the face first), a note at a reserved `.okf-` name or under a directory with one, in any case (`IMPORT_RESERVED_NAME`) or a note whose frontmatter holds no `_id` (`IMPORT_MISSING_ID`: import keeps each `_id`, and cannot keep one that the note does not hold)."
+  },
+  {
+    "id": 482,
+    "file": "okf/faces/README.md",
+    "line": 240,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "rejection",
+    "text": "A missing `initBundle` throws `IMPORT_NO_INITBUNDLE`."
+  },
+  {
+    "id": 483,
+    "file": "okf/faces/README.md",
+    "line": 257,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "rejection",
+    "text": "Only one open can create that file, so a second import into the same `dir` refuses by name (`IMPORT_DIR_CLAIMED`) before its `initBundle`, and removes nothing."
+  },
+  {
+    "id": 484,
+    "file": "okf/faces/README.md",
+    "line": 257,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "rejection",
+    "text": "From then on the files of the new vault hold `dir`: a second import refuses it as not empty (`IMPORT_DIR_NOT_EMPTY`)."
+  },
+  {
+    "id": 485,
+    "file": "okf/faces/README.md",
+    "line": 257,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "requirement",
+    "text": "A signal before `initBundle` leaves only the claim, and a signal after it leaves a partial vault: either one refuses a rerun."
+  },
+  {
+    "id": 486,
+    "file": "okf/faces/README.md",
+    "line": 271,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "rejection",
+    "text": "Before it appends an op it checks the encoded op against the new vault's `maxOpBytes` (`IMPORT_OVERSIZE`), and an op that core rejects fails the import (`IMPORT_REJECTED`, with core's reason)."
+  },
+  {
+    "id": 487,
+    "file": "okf/faces/README.md",
+    "line": 279,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "requirement",
+    "text": "** After the import, the notes of a materialize of the new vault (its byte plan, in memory) must equal the notes of the face, byte for byte, without `_rev` lines."
+  },
+  {
+    "id": 488,
+    "file": "okf/faces/README.md",
+    "line": 279,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "requirement",
+    "text": "`index.md` and `log.md` are regenerated faces that import never reads, so the check leaves them out."
+  },
+  {
+    "id": 489,
+    "file": "okf/faces/README.md",
+    "line": 279,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "rejection",
+    "text": "A difference throws `IMPORT_FIDELITY`, with every difference in the message and in `err.differences`."
+  },
+  {
+    "id": 490,
+    "file": "okf/faces/README.md",
+    "line": 296,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "requirement",
+    "text": "A generation is the eviction point, so `opts.metadata` never carries the `swarm` allowlist (`okf/faces/lib/import.js:44`, `:380-390`)."
+  },
+  {
+    "id": 491,
+    "file": "okf/faces/README.md",
+    "line": 296,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "requirement",
+    "text": "The invite of the new vault lists only the swarm key of the peer that ran the import, and an indexer admits each writer again with `writers.add(key, { swarmKey })`."
+  },
+  {
+    "id": 492,
+    "file": "okf/faces/README.md",
+    "line": 302,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "requirement",
+    "text": "The fresh vault uses a **fresh writer keypair**: `@auto-okf/store` derives writer cores under a per-generation namespace derived from `predecessorKey` (SPEC §10), which is why adopting the predecessor's mint-shaped ids never trips `mint-collision-risk`."
+  },
+  {
+    "id": 493,
+    "file": "okf/faces/README.md",
+    "line": 302,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "rejection",
+    "text": "`importFace` refuses a marked face without `encryptionKey` (`IMPORT_ENCRYPTION_KEY_REQUIRED`), so the face itself carries decision 8, and no option turns the refusal off."
+  },
+  {
+    "id": 494,
+    "file": "okf/faces/README.md",
+    "line": 314,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "requirement",
+    "text": "** The face cannot hold some values that the view can: a scalar `null` is omitted, only the first `type` value is written, a reference or an object is written as a string, and a lone UTF-16 surrogate in a string becomes U+FFFD in the UTF-8 note."
+  },
+  {
+    "id": 495,
+    "file": "okf/faces/README.md",
+    "line": 314,
+    "section": "Generations: materialize, then import (SPEC §10, the CouchDB homage)",
+    "kind": "requirement",
+    "text": "`importFace` reads only the face, so it cannot see such a change."
+  },
+  {
+    "id": 496,
+    "file": "okf/faces/README.md",
+    "line": 341,
+    "section": "API",
+    "kind": "requirement",
+    "text": "| `materialize(vault, dir, opts)` | emit the OKF bundle; `opts.forceMirror` mirrors unconditionally; `opts.onPlaintext` is awaited with the plaintext warning before the first write of an encrypted vault, and the face of an encrypted vault gets the mark `.okf-encrypted`; returns `{ ok, written, unchanged, pendingIngest, removed, stale, unsafe, root, warnings, lossy }`, `lossy` the values that the face cannot hold (above) |"
+  },
+  {
+    "id": 497,
+    "file": "okf/faces/README.md",
+    "line": 342,
+    "section": "API",
+    "kind": "rejection",
+    "text": "| `createIngestWatcher(vault, dir, opts)` | start the watcher; `opts`: `confirmDelete`, `debounce`, `settle`, `watch:false` (drive `ingestFile`/`scan` manually); events `ops`, `rejected`, `oversize` and the others above |"
+  },
+  {
+    "id": 498,
+    "file": "okf/faces/README.md",
+    "line": 343,
+    "section": "API",
+    "kind": "requirement",
+    "text": "| `importFace(initBundle, faceDir, dir, opts)` | SPEC §10 generation: a new vault in a new or empty `dir`, filled from the notes of the face; `initBundle` is the store factory (`Bundle.init`); `opts`: `encryptionKey`, `metadata` (carries `limits`, `rate`, `schemaVersion`, never `swarm`), `predecessorKey`; returns `{ vault, dir, generation, counts }`; errors carry an `IMPORT_*` code (above), and the errors after the refusals carry `err.warnings` |"
+  },
+  {
+    "id": 499,
+    "file": "okf/harness/README.md",
+    "line": 3,
+    "section": "auto-okf multi-process fault harness",
+    "kind": "requirement",
+    "text": "Every writer is a separate OS process with its own corestore directory; replication between processes is piped through a controller-owned **fault proxy** (never public DHT infra)."
+  },
+  {
+    "id": 500,
+    "file": "okf/harness/README.md",
+    "line": 10,
+    "section": "auto-okf multi-process fault harness",
+    "kind": "requirement",
+    "text": "This is the vault-ld harness (`/harness`) retargeted to auto-okf: the fault proxy, controller, convergence oracle, permutation replay, seeded RNG and fuzz+shrink engine are format-blind and reused wholesale — only the writer op vocabulary and the scenarios change."
+  },
+  {
+    "id": 501,
+    "file": "okf/harness/README.md",
+    "line": 45,
+    "section": "Environment",
+    "kind": "requirement",
+    "text": "Scratch lives under `sslop/036/tmp/<run>/<writer>/` — unique per run, never `/tmp`, never deleted (handles are closed; files stay for post-mortem)."
+  },
+  {
+    "id": 502,
+    "file": "okf/harness/README.md",
+    "line": 108,
+    "section": "Notes",
+    "kind": "requirement",
+    "text": "**Late join to a populated vault**: the fresh joiner must *initiate* the replication link (harness side 0) — autobee backfills an already-populated vault to a new peer only when the joiner pulls."
+  },
+  {
+    "id": 503,
+    "file": "okf/harness/README.md",
+    "line": 113,
+    "section": "Notes",
+    "kind": "rejection",
+    "text": "**Revocation (`scenarios/revocation.test.js`)**: the I10 guarantee is convergence + a replay-stable applied/rejected partition, not \"every partitioned op rejects\"."
+  },
+  {
+    "id": 504,
+    "file": "okf/harness/README.md",
+    "line": 113,
+    "section": "Notes",
+    "kind": "requirement",
+    "text": "What must hold is that every peer agrees and C can author nothing once it has folded its own revocation."
+  },
+  {
+    "id": 505,
+    "file": "okf/store/README.md",
+    "line": 63,
+    "section": "Install",
+    "kind": "requirement",
+    "text": "A package manager that links only declared dependencies, such as pnpm with `hoist=false`, must hoist both publicly."
+  },
+  {
+    "id": 506,
+    "file": "okf/store/README.md",
+    "line": 74,
+    "section": "Vaults this release opens",
+    "kind": "rejection",
+    "text": "`loadMetadata` refuses a document with any other version (`unsupported vault metadata version: <n>`), so `Bundle.init`, `Bundle.open` and `Bundle.join` refuse that directory."
+  },
+  {
+    "id": 507,
+    "file": "okf/store/README.md",
+    "line": 81,
+    "section": "Vaults this release opens",
+    "kind": "requirement",
+    "text": "`swarm()` announces the vault on the `auto-okf/2` topic, `sha256('auto-okf/2' ‖ discoveryKey)`, never on the bare discovery key."
+  },
+  {
+    "id": 508,
+    "file": "okf/store/README.md",
+    "line": 81,
+    "section": "Vaults this release opens",
+    "kind": "requirement",
+    "text": "A peer that announces on another topic never finds the vault."
+  },
+  {
+    "id": 509,
+    "file": "okf/store/README.md",
+    "line": 81,
+    "section": "Vaults this release opens",
+    "kind": "requirement",
+    "text": "The firewall admits only the keys of its allowlist (see [Replication](#replication))."
+  },
+  {
+    "id": 510,
+    "file": "okf/store/README.md",
+    "line": 100,
+    "section": "What the store pins",
+    "kind": "rejection",
+    "text": "**`appendOnly: true`** — the SPEC §8 constant, immutable by construction: it lives outside the log (no op can flip it — the wire contract has no prune or byte-destroying op at all), nothing rewrites the file after init, and a tampered document refuses to open."
+  },
+  {
+    "id": 511,
+    "file": "okf/store/README.md",
+    "line": 105,
+    "section": "What the store pins",
+    "kind": "requirement",
+    "text": "It is the operator's claim: unsigned, never verified, provenance and not proof."
+  },
+  {
+    "id": 512,
+    "file": "okf/store/README.md",
+    "line": 109,
+    "section": "What the store pins",
+    "kind": "requirement",
+    "text": "Writer cores derive under it, so a writer keypair can never recur across generations, even in a reused directory (§10 freshness; adoption of predecessor mint ids stays safe)."
+  },
+  {
+    "id": 513,
+    "file": "okf/store/README.md",
+    "line": 115,
+    "section": "What the store pins",
+    "kind": "rejection",
+    "text": "**`limits`** (`maxOpBytes`, `maxPathBytes`, `maxPathDepth`) and **`rate`** (`defaultCeiling`) — closed groups: `validateMetadata` refuses a key that metadata version 2 does not define."
+  },
+  {
+    "id": 514,
+    "file": "okf/store/README.md",
+    "line": 119,
+    "section": "What the store pins",
+    "kind": "rejection",
+    "text": "It refuses a value that is not an array, a bad key and a key listed twice, each with `VAULT_BAD_SWARM_ALLOW` and the field name."
+  },
+  {
+    "id": 515,
+    "file": "okf/store/README.md",
+    "line": 119,
+    "section": "What the store pins",
+    "kind": "requirement",
+    "text": "The empty list applies only when `allow` is absent."
+  },
+  {
+    "id": 516,
+    "file": "okf/store/README.md",
+    "line": 119,
+    "section": "What the store pins",
+    "kind": "requirement",
+    "text": "The creator of a vault always adds its own swarm key, after that check, and once also when the list names it."
+  },
+  {
+    "id": 517,
+    "file": "okf/store/README.md",
+    "line": 119,
+    "section": "What the store pins",
+    "kind": "rejection",
+    "text": "The creator writes its own key there, and refuses another one (`VAULT_BAD_SWARM_GENESIS`)."
+  },
+  {
+    "id": 518,
+    "file": "okf/store/README.md",
+    "line": 119,
+    "section": "What the store pins",
+    "kind": "requirement",
+    "text": "A generation never carries it: `auto-okf import --metadata` carries `limits`, `rate` and `schemaVersion` only (`okf/faces/lib/import.js:44`)."
+  },
+  {
+    "id": 519,
+    "file": "okf/store/README.md",
+    "line": 119,
+    "section": "What the store pins",
+    "kind": "requirement",
+    "text": "So the invite of the new vault lists only the swarm key of the peer that ran the import."
+  },
+  {
+    "id": 520,
+    "file": "okf/store/README.md",
+    "line": 157,
+    "section": "API",
+    "kind": "requirement",
+    "text": "Pinned metadata never changes, so such a directory refuses the invite later with `VAULT_JOINED_WITHOUT_INVITE`."
+  },
+  {
+    "id": 521,
+    "file": "okf/store/README.md",
+    "line": 177,
+    "section": "Bundle",
+    "kind": "requirement",
+    "text": "Never autobee's `isIndexer`, which is always false, because every writer stands at weight 0 |"
+  },
+  {
+    "id": 522,
+    "file": "okf/store/README.md",
+    "line": 181,
+    "section": "Bundle",
+    "kind": "rejection",
+    "text": "A bad key fails `VAULT_BAD_SWARM_KEY` before the append; core rejects a wire key that is not 32 bytes `bad-swarm-key`."
+  },
+  {
+    "id": 523,
+    "file": "okf/store/README.md",
+    "line": 181,
+    "section": "Bundle",
+    "kind": "rejection",
+    "text": "Without `swarmKey` the writer has no bound swarm key: a later `writers.remove` cuts no key that the invite or a local list grants it (see [Replication](#replication)), and `auto-okf add-writer` refuses such an admission."
+  },
+  {
+    "id": 524,
+    "file": "okf/store/README.md",
+    "line": 181,
+    "section": "Bundle",
+    "kind": "rejection",
+    "text": "Core checks the length of the wire writer key of an `add-writer` only, and rejects a key that is not 32 bytes `bad-writer-key` (`okf/core/lib/apply.js:554-557`)."
+  },
+  {
+    "id": 525,
+    "file": "okf/store/README.md",
+    "line": 181,
+    "section": "Bundle",
+    "kind": "rejection",
+    "text": "It does not check the key of a `remove-writer` or a `set-writer-policy` from a modified client: a short key in a `remove-writer` writes a `gov/removed` record that names no writer, and one in a `set-writer-policy` is rejected `policy-governance`, because no record has that key (`okf/core/lib/apply.js:590-619`)."
+  },
+  {
+    "id": 526,
+    "file": "okf/store/README.md",
+    "line": 181,
+    "section": "Bundle",
+    "kind": "rejection",
+    "text": "Core rejects an `add-writer` with `indexer: false` (the default) that would demote the last live indexer `policy-governance`, as it rejects a `remove-writer` that would remove it |"
+  },
+  {
+    "id": 527,
+    "file": "okf/store/README.md",
+    "line": 182,
+    "section": "Bundle",
+    "kind": "requirement",
+    "text": "| `writers.remove(key)` | causal revocation — in-band, never positional; the emitted clock cites the target's last folded position (`seqAtRemoval`) |"
+  },
+  {
+    "id": 528,
+    "file": "okf/store/README.md",
+    "line": 183,
+    "section": "Bundle",
+    "kind": "limit",
+    "text": "| `writers.setPolicy(key, { namespacePrefixes, rateCeiling })` | per-writer namespace + token-bucket policy; `rateCeiling` defaults to the pinned `metadata.rate.defaultCeiling`, so a call before open waits for open |"
+  },
+  {
+    "id": 529,
+    "file": "okf/store/README.md",
+    "line": 203,
+    "section": "Substrate admission comes before the first write",
+    "kind": "rejection",
+    "text": "Core grants the key of every `add-writer` op that it folds at the substrate, a rejected one too (`okf/core/lib/apply.js:375`)."
+  },
+  {
+    "id": 530,
+    "file": "okf/store/README.md",
+    "line": 203,
+    "section": "Substrate admission comes before the first write",
+    "kind": "rejection",
+    "text": "Apply rejects its `writers.add` op `policy-governance` (`okf/core/lib/apply.js:411-412`), but the grant still adds the key."
+  },
+  {
+    "id": 531,
+    "file": "okf/store/README.md",
+    "line": 203,
+    "section": "Substrate admission comes before the first write",
+    "kind": "rejection",
+    "text": "The appends of such a joiner then resolve, and apply rejects each of its ops."
+  },
+  {
+    "id": 532,
+    "file": "okf/store/README.md",
+    "line": 219,
+    "section": "Substrate admission comes before the first write",
+    "kind": "rejection",
+    "text": "A content op of a key with no `gov/writer` record is rejected `not-a-writer` (`okf/core/lib/apply.js:426`)."
+  },
+  {
+    "id": 533,
+    "file": "okf/store/README.md",
+    "line": 219,
+    "section": "Substrate admission comes before the first write",
+    "kind": "rejection",
+    "text": "The §3 limits, the `forged-clock` check and the revocation check come first, and each of them can reject it (`okf/core/lib/apply.js:361-403`)."
+  },
+  {
+    "id": 534,
+    "file": "okf/store/README.md",
+    "line": 219,
+    "section": "Substrate admission comes before the first write",
+    "kind": "rejection",
+    "text": "A governance op of such a key is rejected `policy-governance`, because the issuer is not an indexer, and that check comes first (`okf/core/lib/apply.js:407-412`)."
+  },
+  {
+    "id": 535,
+    "file": "okf/store/README.md",
+    "line": 233,
+    "section": "Appends and close",
+    "kind": "requirement",
+    "text": "`append` resolves only once the local core holds the op's node."
+  },
+  {
+    "id": 536,
+    "file": "okf/store/README.md",
+    "line": 246,
+    "section": "Appends and close",
+    "kind": "residual",
+    "text": "`append` reports durable, not accepted."
+  },
+  {
+    "id": 537,
+    "file": "okf/store/README.md",
+    "line": 246,
+    "section": "Appends and close",
+    "kind": "rejection",
+    "text": "Read the verdict from the view: a rejected op has `flag/rejected/<writerKey>/<seq>` (`auto-okf flags <dir> rejected`)."
+  },
+  {
+    "id": 538,
+    "file": "okf/store/README.md",
+    "line": 246,
+    "section": "Appends and close",
+    "kind": "rejection",
+    "text": "The ingest watcher reads that verdict once, at its own fold, and reports each rejected op (`okf/faces/lib/ingest.js:677-686`, test \"a body that core rejects on an established concept is not recorded as ingested: it stays pending, materialize keeps it, and ingest names the rejection\")."
+  },
+  {
+    "id": 539,
+    "file": "okf/store/README.md",
+    "line": 269,
+    "section": "Backpressure (opt-in)",
+    "kind": "limit",
+    "text": "With `{ backpressure: true }` (vault-level or per-append; or `{ maxInflight, ackTimeout }`) each append self-throttles behind two gates on one watermark: the writer's own fold, and the fold progress peers demonstrate through the §3 clocks their ops carry — bounded by `ackTimeout`, so silent or partitioned peers degrade throughput instead of deadlocking the writer."
+  },
+  {
+    "id": 540,
+    "file": "okf/store/README.md",
+    "line": 278,
+    "section": "Revocation semantics",
+    "kind": "requirement",
+    "text": "A removed writer's post-revocation ops still linearize on every peer (`host.removeWriter` is never called)."
+  },
+  {
+    "id": 541,
+    "file": "okf/store/README.md",
+    "line": 278,
+    "section": "Revocation semantics",
+    "kind": "rejection",
+    "text": "Core's §8 clock rule rejects each of them that sorts after the removal, uniformly, so the applied/rejected partition is replay-stable (I10)."
+  },
+  {
+    "id": 542,
+    "file": "okf/store/README.md",
+    "line": 278,
+    "section": "Revocation semantics",
+    "kind": "rejection",
+    "text": "The removed writer's own store refuses further local appends (`VAULT_REVOKED`)."
+  },
+  {
+    "id": 543,
+    "file": "okf/store/README.md",
+    "line": 307,
+    "section": "Replication",
+    "kind": "rejection",
+    "text": "** The swarm rejects every remote key outside the allowlist, on an incoming handshake and before a dial (hyperswarm `firewall`)."
+  },
+  {
+    "id": 544,
+    "file": "okf/store/README.md",
+    "line": 325,
+    "section": "Replication",
+    "kind": "rejection",
+    "text": "** hyperswarm bans each key that the firewall rejects, and keeps a record of it until the ban is lifted."
+  },
+  {
+    "id": 545,
+    "file": "okf/store/README.md",
+    "line": 325,
+    "section": "Replication",
+    "kind": "limit",
+    "text": "The store keeps at most 64 such records, hyperswarm's default `maxPeers`."
+  },
+  {
+    "id": 546,
+    "file": "okf/store/README.md",
+    "line": 325,
+    "section": "Replication",
+    "kind": "rejection",
+    "text": "The firewall still rejects that key at its next attempt."
+  },
+  {
+    "id": 547,
+    "file": "okf/store/README.md",
+    "line": 325,
+    "section": "Replication",
+    "kind": "limit",
+    "text": "So `okf/store/package.json` pins hyperswarm at exactly `4.17.0`, and `okf/store/test/pins.test.js` fails when the store declares or resolves another version."
+  },
+  {
+    "id": 548,
+    "file": "okf/store/README.md",
+    "line": 347,
+    "section": "Replication",
+    "kind": "limit",
+    "text": "It is explicit opt-in: a call without exactly one of the two fails `VAULT_SWARM_DHT`."
+  },
+  {
+    "id": 549,
+    "file": "okf/store/README.md",
+    "line": 353,
+    "section": "Replication",
+    "kind": "requirement",
+    "text": "They are never written to the metadata, and no other peer reads them."
+  },
+  {
+    "id": 550,
+    "file": "okf/store/README.md",
+    "line": 353,
+    "section": "Replication",
+    "kind": "rejection",
+    "text": "`loadLocalAllow` refuses a file that is not JSON, or not `{ \"allow\": [...] }` with valid, distinct keys, with `VAULT_BAD_SWARM_ALLOW` and the file's path."
+  },
+  {
+    "id": 551,
+    "file": "okf/store/README.md",
+    "line": 374,
+    "section": "Replication",
+    "kind": "requirement",
+    "text": "The invite binds only the creator's key to a writer key."
+  },
+  {
+    "id": 552,
+    "file": "okf/store/README.md",
+    "line": 382,
+    "section": "Replication",
+    "kind": "requirement",
+    "text": "A joiner folds no `gov/writer` record before it connects, so its firewall admits only the keys of the invite."
+  },
+  {
+    "id": 553,
+    "file": "okf/store/README.md",
+    "line": 382,
+    "section": "Replication",
+    "kind": "requirement",
+    "text": "That is why the creator always lists its own swarm key."
+  },
+  {
+    "id": 554,
+    "file": "okf/store/README.md",
+    "line": 382,
+    "section": "Replication",
+    "kind": "requirement",
+    "text": "So a late joiner needs a peer of the invite online, such as the creator, or it never learns its admission."
+  },
+  {
+    "id": 555,
+    "file": "okf/store/README.md",
+    "line": 403,
+    "section": "Tests",
+    "kind": "rejection",
+    "text": "two-writer convergence (view-hash equality), admission before the first write (`VAULT_NOT_WRITABLE`, no seq used), durable appends and close (`VAULT_CLOSED`, `VAULT_CLOSED_BEFORE_DURABLE`), the position ordinal across empty blocks and restarts, the bounded clock, backpressure, writer add/remove round trip with causal revocation, weight 0 for every writer, the governance race (G9b), the substrate attack suite and its residuals, encryptionKey open/read and encryption at rest, vault-metadata determinism (version 2, appendOnly, closed `limits`, `rate` and `swarm`, `predecessorKey`), generation-namespace freshness, restart-from-disk rebuild equality, hyperswarm replication on the `auto-okf/2` topic over a local testnet, the private swarm (the swarm key, the firewall against a peer with the vault key and no admitted swarm key, the cut of a removed writer and of `revokePeer`, the cut of a removed writer whose swarm key a live record also carries, across a reopen, the cut of a removed creator through `metadata.swarm.genesis`, across a reopen and on a fresh joiner, at most 64 ban records after a flood of fresh keys, a pre-provisioned pair over `joinPeer`, a joiner admitted after a ban, a late joiner whose creator is offline through `allow`, the refusal of a malformed `allow`, and a local list file that is refused by name and written whole), metadata that is a closed document (`swarm.genesis`, an unknown top-level key, a directory that joined without the invite), and the dependency resolution and exact pins of the store."
+  }
+]

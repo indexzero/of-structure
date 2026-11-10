@@ -1,0 +1,535 @@
+[
+  {
+    "old": "N1: adopting an id shaped like a KNOWN writer’s future mint is rejected",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§6: adopting an id shaped like a KNOWN writer’s future mint is rejected",
+    "to": "okf/core/test/apply/identity.test.js"
+  },
+  {
+    "old": "N1: an unadmitted writer’s future mints are protected too (seen/ counts every node)",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§6: an unadmitted writer’s future mints are protected too (seen/ counts every node)",
+    "to": "okf/core/test/apply/identity.test.js"
+  },
+  {
+    "old": "N1: a squat on an UNKNOWN future writer cannot block its mint — fallback + flag/squat",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§6: a squat on an UNKNOWN future writer cannot block its mint — fallback + flag/squat",
+    "to": "okf/core/test/apply/identity.test.js"
+  },
+  {
+    "old": "N1: a non-minimal hex suffix is not mint-shaped and adopts freely",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§6: a non-minimal hex suffix is not mint-shaped and adopts freely",
+    "to": "okf/core/test/apply/identity.test.js"
+  },
+  {
+    "old": "§6: duplicate-id — adoption of a seen id (even a tombstoned one) is rejected",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§6: duplicate-id — adoption of a seen id (even a tombstoned one) is rejected",
+    "to": "okf/core/test/apply/identity.test.js"
+  },
+  {
+    "old": "§6: malformed adopted ids are rejected",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§6: malformed adopted ids are rejected",
+    "to": "okf/core/test/apply/identity.test.js"
+  },
+  {
+    "old": "M4: SetField on tags/_id/_rev is rejected reserved-key",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§5: SetField on tags/_id/_rev is rejected reserved-key",
+    "to": "okf/core/test/apply/merge-fields.test.js"
+  },
+  {
+    "old": "N4: empty type is unreachable — create and set-field both reject",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§5: empty type is unreachable — create and set-field both reject",
+    "to": "okf/core/test/apply/merge-fields.test.js"
+  },
+  {
+    "old": "M5: a fabricated base is stored + flagged against the head and never becomes head",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§5: a fabricated base is stored + flagged against the head and never becomes head",
+    "to": "okf/core/test/apply/conflicts.test.js"
+  },
+  {
+    "old": "M5: fabricated base with NO head flags against `-` and stays bodyless",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§5: fabricated base with NO head flags against `-` and stays bodyless",
+    "to": "okf/core/test/apply/conflicts.test.js"
+  },
+  {
+    "old": "M5: a non-hash-shaped base is rejected outright",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§5: a non-hash-shaped base is rejected outright",
+    "to": "okf/core/test/apply/conflicts.test.js"
+  },
+  {
+    "old": "§7: casefold collision — loser flagged on every platform, keeps its exact path/",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§7: casefold collision — loser flagged on every platform, keeps its exact path/",
+    "to": "okf/core/test/apply/paths.test.js"
+  },
+  {
+    "old": "§7: reserved paths — index/log terminals (casefolded) and conflict-copy suffixes reject",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§7: reserved paths — index/log terminals (casefolded) and conflict-copy suffixes reject",
+    "to": "okf/core/test/apply/paths.test.js"
+  },
+  {
+    "old": "§7: unsafe paths reject in apply",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§7: unsafe paths reject in apply",
+    "to": "okf/core/test/apply/paths.test.js"
+  },
+  {
+    "old": "§3: path limits — oversize path and excessive depth reject in fixed order",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§3: path limits — oversize path and excessive depth reject in fixed order",
+    "to": "okf/core/test/apply/paths.test.js"
+  },
+  {
+    "old": "§4: hostile strings cannot escape their key family",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§4: hostile strings cannot escape their key family",
+    "to": "okf/core/test/apply/paths.test.js"
+  },
+  {
+    "old": "§6: adopting an unknown _id (generation-cycle contract) works and preserves identity",
+    "from": "okf/core/test/apply/adversarial.test.js",
+    "new": "§6: adopting an unknown _id (generation-cycle contract) works and preserves identity",
+    "to": "okf/core/test/apply/identity.test.js"
+  },
+  {
+    "old": "I7: same-base siblings both persist under one conflict flag until resolved",
+    "from": "okf/core/test/apply/conflicts.test.js",
+    "new": "I7: same-base siblings both persist under one conflict flag until resolved",
+    "to": "okf/core/test/apply/conflicts.test.js"
+  },
+  {
+    "old": "I7: resolve with text synthesizes a merged revision based on keep",
+    "from": "okf/core/test/apply/conflicts.test.js",
+    "new": "I7: resolve with text synthesizes a merged revision based on keep",
+    "to": "okf/core/test/apply/conflicts.test.js"
+  },
+  {
+    "old": "I7: wanted/ entries (and rank) clear when a concept lands on the path",
+    "from": "okf/core/test/apply/conflicts.test.js",
+    "new": "I7: wanted/ entries (and rank) clear when a concept lands on the path",
+    "to": "okf/core/test/apply/conflicts.test.js"
+  },
+  {
+    "old": "I7: pathcollision clears on the loser’s own rename",
+    "from": "okf/core/test/apply/conflicts.test.js",
+    "new": "I7: pathcollision clears on the loser’s own rename",
+    "to": "okf/core/test/apply/conflicts.test.js"
+  },
+  {
+    "old": "I7: pathcollision clears when the winner vacates (rename / delete)",
+    "from": "okf/core/test/apply/conflicts.test.js",
+    "new": "I7: pathcollision clears when the winner vacates (rename / delete)",
+    "to": "okf/core/test/apply/conflicts.test.js"
+  },
+  {
+    "old": "I2: independent applies of one linearization converge bit-identically",
+    "from": "okf/core/test/apply/convergence.test.js",
+    "new": "I2: independent applies of one linearization converge bit-identically",
+    "to": "okf/core/test/apply/determinism.test.js"
+  },
+  {
+    "old": "I2/I5: concurrent tag adds converge to identical bytes under either interleaving",
+    "from": "okf/core/test/apply/convergence.test.js",
+    "new": "I2/I5: concurrent tag adds converge to identical bytes under either interleaving",
+    "to": "okf/core/test/apply/determinism.test.js"
+  },
+  {
+    "old": "I1: identical linearizations produce bit-identical views",
+    "from": "okf/core/test/apply/determinism.test.js",
+    "new": "I1: identical linearizations produce bit-identical views",
+    "to": "okf/core/test/apply/determinism.test.js"
+  },
+  {
+    "old": "I1: apply sources are clock-, randomness- and peer-state-free",
+    "from": "okf/core/test/apply/determinism.test.js",
+    "new": "I1: apply sources are clock-, randomness- and peer-state-free",
+    "to": "okf/core/test/apply/determinism.test.js"
+  },
+  {
+    "old": "I1: `at` is informational only — different timestamps, same semantic state",
+    "from": "okf/core/test/apply/determinism.test.js",
+    "new": "I1: `at` is informational only — different timestamps, same semantic state",
+    "to": "okf/core/test/apply/determinism.test.js"
+  },
+  {
+    "old": "I10: governance requires an indexer issuer; an unauthorized AddWriter still grants at weight 0 and never admits",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: governance requires an indexer issuer; an unauthorized AddWriter still grants at weight 0 and never admits",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: the AddWriter grant comes before every check that can reject the op, and only a 32-byte key is granted",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: the AddWriter grant comes before every check that can reject the op, and only a 32-byte key is granted",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: an AddWriter stores its 32-byte swarm key on the gov/writer record, and a later governance op without one keeps it",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: an AddWriter stores its 32-byte swarm key on the gov/writer record, and a later governance op without one keeps it",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: an AddWriter whose swarm key is not 32 bytes is rejected bad-swarm-key, admits nobody, and still grants at weight 0",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: an AddWriter whose swarm key is not 32 bytes is rejected bad-swarm-key, admits nobody, and still grants at weight 0",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: an AddWriter whose key is not 32 bytes is rejected bad-writer-key, writes no gov/ key, gets no grant, and never counts as an indexer (D-047 F18)",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: an AddWriter whose key is not 32 bytes is rejected bad-writer-key, writes no gov/ key, gets no grant, and never counts as an indexer",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: apply does not return before host.addWriter settles",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: apply does not return before host.addWriter settles",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: causal revocation — in-flight ops with strictly-preceding clocks land, later ops reject",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: causal revocation — in-flight ops with strictly-preceding clocks land, later ops reject",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: revocation race — an in-flight op (seq ≤ seqAtRemoval, preceding clock) lands even when it linearizes after the removal",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: revocation race — an in-flight op (seq ≤ seqAtRemoval, preceding clock) lands even when it linearizes after the removal",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: seq cross-check — a backdated clock cannot smuggle an op past seqAtRemoval",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: seq cross-check — a backdated clock cannot smuggle an op past seqAtRemoval",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: forged self-clock entries are rejected on every op",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: forged self-clock entries are rejected on every op",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: a RemoveWriter that would leave zero indexers is rejected",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: a RemoveWriter that would leave zero indexers is rejected",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: an AddWriter that would demote the last live indexer is rejected policy-governance (D-047 F19)",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: an AddWriter that would demote the last live indexer is rejected policy-governance",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: namespace policy rejects out-of-prefix writes against the CURRENT path",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: namespace policy rejects out-of-prefix writes against the CURRENT path",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: the applied/rejected partition is replay-stable",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: the applied/rejected partition is replay-stable",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: an op from a writer with no gov/writer record is rejected not-a-writer and changes no c/ key",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: an op from a writer with no gov/writer record is rejected not-a-writer and changes no c/ key",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: admission is not retroactive: ops before the AddWriter stay rejected, ops after it take effect",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: admission is not retroactive: ops before the AddWriter stay rejected, ops after it take effect",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I10: token buckets refill from accepted indexer ops",
+    "from": "okf/core/test/apply/governance.test.js",
+    "new": "I10: token buckets refill from accepted indexer ops",
+    "to": "okf/core/test/apply/governance.test.js"
+  },
+  {
+    "old": "I8: all six index families match a from-c/ derivation across a full lifecycle",
+    "from": "okf/core/test/apply/index-coherence.test.js",
+    "new": "I8: all six index families match a from-c/ derivation across a full lifecycle",
+    "to": "okf/core/test/apply/index-coherence.test.js"
+  },
+  {
+    "old": "I8: casefold losers retain path/<exact path> and stay link-resolvable",
+    "from": "okf/core/test/apply/index-coherence.test.js",
+    "new": "I8: casefold losers retain path/<exact path> and stay link-resolvable",
+    "to": "okf/core/test/apply/index-coherence.test.js"
+  },
+  {
+    "old": "I6: the later linearized set-field wins, in either order",
+    "from": "okf/core/test/apply/merge-fields.test.js",
+    "new": "I6: the later linearized set-field wins, in either order",
+    "to": "okf/core/test/apply/merge-fields.test.js"
+  },
+  {
+    "old": "I6: body head pointer is LWW under linearization",
+    "from": "okf/core/test/apply/merge-fields.test.js",
+    "new": "I6: body head pointer is LWW under linearization",
+    "to": "okf/core/test/apply/merge-fields.test.js"
+  },
+  {
+    "old": "I6: values are canonical arrays — scalar and singleton array converge",
+    "from": "okf/core/test/apply/merge-fields.test.js",
+    "new": "I6: values are canonical arrays — scalar and singleton array converge",
+    "to": "okf/core/test/apply/merge-fields.test.js"
+  },
+  {
+    "old": "I6: an empty-array set-field empties the register (key omitted downstream)",
+    "from": "okf/core/test/apply/merge-fields.test.js",
+    "new": "I6: an empty-array set-field empties the register (key omitted downstream)",
+    "to": "okf/core/test/apply/merge-fields.test.js"
+  },
+  {
+    "old": "I5: concurrent re-add wins over remove-of-unobserved",
+    "from": "okf/core/test/apply/merge-tags.test.js",
+    "new": "I5: concurrent re-add wins over remove-of-unobserved",
+    "to": "okf/core/test/apply/merge-tags.test.js"
+  },
+  {
+    "old": "I5: benign concurrent removes of the same tag never flag",
+    "from": "okf/core/test/apply/merge-tags.test.js",
+    "new": "I5: benign concurrent removes of the same tag never flag",
+    "to": "okf/core/test/apply/merge-tags.test.js"
+  },
+  {
+    "old": "I5: a never-observed citation is ignored for effect and audited once",
+    "from": "okf/core/test/apply/merge-tags.test.js",
+    "new": "I5: a never-observed citation is ignored for effect and audited once",
+    "to": "okf/core/test/apply/merge-tags.test.js"
+  },
+  {
+    "old": "I5: a token observed for a DIFFERENT value does not remove this value",
+    "from": "okf/core/test/apply/merge-tags.test.js",
+    "new": "I5: a token observed for a DIFFERENT value does not remove this value",
+    "to": "okf/core/test/apply/merge-tags.test.js"
+  },
+  {
+    "old": "I4: cross-writer LWW supersession flags clobber with the loser recorded",
+    "from": "okf/core/test/apply/no-silent-loss.test.js",
+    "new": "I4: cross-writer LWW supersession flags clobber with the loser recorded",
+    "to": "okf/core/test/apply/no-silent-loss.test.js"
+  },
+  {
+    "old": "I4: same-writer supersession does not flag (self-revision is not loss)",
+    "from": "okf/core/test/apply/no-silent-loss.test.js",
+    "new": "I4: same-writer supersession does not flag (self-revision is not loss)",
+    "to": "okf/core/test/apply/no-silent-loss.test.js"
+  },
+  {
+    "old": "I4: concurrent renames flag clobber on the path register",
+    "from": "okf/core/test/apply/no-silent-loss.test.js",
+    "new": "I4: concurrent renames flag clobber on the path register",
+    "to": "okf/core/test/apply/no-silent-loss.test.js"
+  },
+  {
+    "old": "I4: writes landing on a tombstoned concept flag writeafterdelete",
+    "from": "okf/core/test/apply/no-silent-loss.test.js",
+    "new": "I4: writes landing on a tombstoned concept flag writeafterdelete",
+    "to": "okf/core/test/apply/no-silent-loss.test.js"
+  },
+  {
+    "old": "I4: undecodable and oversize ops are rejected with a recorded reason",
+    "from": "okf/core/test/apply/no-silent-loss.test.js",
+    "new": "I4: undecodable and oversize ops are rejected with a recorded reason",
+    "to": "okf/core/test/apply/no-silent-loss.test.js"
+  },
+  {
+    "old": "I4: unresolved link targets land in wanted/, never in flag/",
+    "from": "okf/core/test/apply/no-silent-loss.test.js",
+    "new": "I4: unresolved link targets land in wanted/, never in flag/",
+    "to": "okf/core/test/apply/no-silent-loss.test.js"
+  },
+  {
+    "old": "I3: incremental (per-node applies) equals one-shot rebuild",
+    "from": "okf/core/test/apply/rebuild.test.js",
+    "new": "I3: incremental (per-node applies) equals one-shot rebuild",
+    "to": "okf/core/test/apply/determinism.test.js"
+  },
+  {
+    "old": "poison SetField (${lit.datatype}) is contained, apply does not throw",
+    "from": "okf/core/test/canonical.test.js",
+    "new": "§3: a SetField with a bad ${lit.datatype} lexical is rejected bad-value, apply does not throw, and the next op applies",
+    "to": "okf/core/test/canonical.test.js"
+  },
+  {
+    "old": "poison op containment is convergent across apply order (I1/I2)",
+    "from": "okf/core/test/canonical.test.js",
+    "new": "§3: a rejected bad-value op gives the same view under one-batch and per-node apply (I1/I2)",
+    "to": "okf/core/test/canonical.test.js"
+  },
+  {
+    "old": "§3: every one of the 12 ops round-trips through the committed codec",
+    "from": "okf/core/test/codec.test.js",
+    "new": "§3: every one of the 12 ops round-trips through the committed codec",
+    "to": "okf/core/test/codec.test.js"
+  },
+  {
+    "old": "§3: command ids are pinned append-only, 0..11 in SPEC order",
+    "from": "okf/core/test/codec.test.js",
+    "new": "§3: command ids are pinned append-only, 0..11 in SPEC order",
+    "to": "okf/core/test/codec.test.js"
+  },
+  {
+    "old": "§3: decode never throws — garbage, truncation, unknown ids all map to reasons",
+    "from": "okf/core/test/codec.test.js",
+    "new": "§3: decode never throws — garbage, truncation, unknown ids all map to reasons",
+    "to": "okf/core/test/codec.test.js"
+  },
+  {
+    "old": "§3/§6: tags are writerKey‖minimal-hex-seq and round-trip",
+    "from": "okf/core/test/codec.test.js",
+    "new": "§3/§6: tags are writerKey‖minimal-hex-seq and round-trip",
+    "to": "okf/core/test/codec.test.js"
+  },
+  {
+    "old": "§3: clock normalization accepts pair-arrays, rejects malformed clocks",
+    "from": "okf/core/test/codec.test.js",
+    "new": "§3: clock normalization accepts pair-arrays, rejects malformed clocks",
+    "to": "okf/core/test/codec.test.js"
+  },
+  {
+    "added": "§9: extractLinks returns an empty set for an empty or absent text",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: an inline link gives its target, with or without a title or angle brackets",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: two links to one target give one entry",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: an image is not a link, in inline, full reference and shortcut form",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: full, collapsed and shortcut reference links resolve through their definitions",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a reference label matches without case and with collapsed whitespace",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: the first definition of a label wins",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a reference with no definition gives no link",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a definition that no reference uses gives no link",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a reference definition resolves against the source directory",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: links in fenced and indented code blocks are skipped",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a fence that never closes skips every line after it",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: links in inline code spans are skipped",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a target with a URI scheme is a citation, not a link",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a protocol-relative target is a citation, not a link",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a target with a `/` prefix resolves from the bundle root, whatever the source directory",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a relative target resolves from the source directory",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: `.`, `..` and empty segments normalize away",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a target that escapes the bundle root gives no link",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a target that normalizes to the bundle root gives no link",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: one trailing `.md` is stripped, in any case",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a target that is only `.md` gives no link",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a fragment is stripped, and a target that is only a fragment gives no link",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: a target is NFC, so an NFD and an NFC spelling give one link",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  },
+  {
+    "added": "§9: dirOf gives the directory of a path, and the empty string at the bundle root",
+    "to": "okf/core/test/links.test.js",
+    "why": "okf/core/lib/links.js had no direct unit test; this covers one rule of SPEC §9 extraction or target resolution."
+  }
+]

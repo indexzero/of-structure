@@ -1,0 +1,563 @@
+okf/DELIVERY.md:10:1:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/DELIVERY.md:49:21:Comments.LoadBearingLink:'T24' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:57:48:Comments.LoadBearingLink:'#20' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:74:3:Comments.LoadBearingLink:'#9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:75:3:Comments.LoadBearingLink:'#20' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:76:3:Comments.LoadBearingLink:'#21' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:77:3:Comments.LoadBearingLink:'#22' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:78:3:Comments.LoadBearingLink:'#23' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:79:3:Comments.LoadBearingLink:'#24' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:79:106:Comments.LoadBearingLink:'T24' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:80:3:Comments.LoadBearingLink:'#25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:81:3:Comments.LoadBearingLink:'#26' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:82:3:Comments.LoadBearingLink:'#27' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:83:3:Comments.LoadBearingLink:'#29' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:83:42:Comments.LoadBearingLink:'T10' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:85:48:Comments.LoadBearingLink:'#20' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:85:59:Comments.Tombstone:'before #21' describes the past. History belongs to the log; keep only a trap the next reader could meet.
+okf/DELIVERY.md:85:66:Comments.LoadBearingLink:'#21' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:86:45:Comments.LoadBearingLink:'#21' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:86:49:Comments.LoadBearingLink:'#29' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:86:62:Comments.LoadBearingLink:'#9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:117:16:Comments.LoadBearingLink:'#28' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:129:12:Comments.LoadBearingLink:'T10' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:7:44:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/DEVIATIONS.md:54:3:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/DEVIATIONS.md:69:3:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/DEVIATIONS.md:70:2:Comments.LoadBearingLink:'D-055' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:70:12:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:70:18:Comments.LoadBearingLink:'F04' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:74:6:Comments.LoadBearingLink:'D-048' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:74:12:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:113:53:Comments.LoadBearingLink:'T24' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:115:3:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/DEVIATIONS.md:115:50:Comments.LoadBearingLink:'T24' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:123:43:Comments.LoadBearingLink:'T23' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:124:61:Comments.LoadBearingLink:'D-048' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:124:67:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:126:30:Comments.LoadBearingLink:'D-047' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:126:36:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:127:37:Comments.LoadBearingLink:'D-047' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:127:43:Comments.LoadBearingLink:'F04' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:128:56:Comments.LoadBearingLink:'T18' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:145:40:Comments.LoadBearingLink:'D-029' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:145:46:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:175:35:Comments.LineNumber:'index.js:95' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:185:3:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/DEVIATIONS.md:195:3:Comments.LineNumber:'index.js:213-221' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:195:23:Comments.LineNumber:'lib/constants.js:3' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:198:53:Comments.LineNumber:'index.js:673-682' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:199:2:Comments.LineNumber:':714' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:200:39:Comments.LineNumber:'index.js:670' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:201:21:Comments.LineNumber:'index.js:258' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:202:29:Comments.LineNumber:'lib/encryption.js:83-86' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:208:3:Comments.LineNumber:'README.md:74' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:208:19:Comments.LineNumber:':185-208' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:208:31:Comments.LineNumber:'lib/apply-view.js:17-19' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:209:30:Comments.LineNumber:'README.md:75' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:209:46:Comments.LineNumber:'lib/apply-view.js:8-10' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:211:3:Comments.LineNumber:'index.js:93-94' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:211:21:Comments.LineNumber:':127-128' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:213:3:Comments.LineNumber:'README.md:192-194' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:214:3:Comments.LineNumber:'lib/writers.js:808-829' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:215:24:Comments.LineNumber:'README.md:140-141' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:215:45:Comments.LineNumber:'index.js:669-690' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:219:4:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/DEVIATIONS.md:220:50:Comments.LineNumber:'index.js:95' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:221:13:Comments.LineNumber:'README.md:81' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:222:28:Comments.LineNumber:'index.js:1357-1364' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:224:3:Comments.LineNumber:'lib/writers.js:382-388' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:226:41:Comments.LineNumber:'index.js:1432-1441' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:228:18:Comments.LineNumber:'lib/writers.js:613-615' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:230:45:Comments.LineNumber:'lib/writers.js:547-618' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:231:31:Comments.LoadBearingLink:'G44' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:237:5:Comments.LineNumber:'index.js:49' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:239:3:Comments.LineNumber:'index.js:1411-1413' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:241:17:Comments.LineNumber:'README.md:210-218' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:242:2:Comments.LineNumber:'lib/apply-calls.js:33' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:247:5:Comments.LineNumber:'lib/system.js:75-88' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:249:5:Comments.LineNumber:'lib/promotions.js:111-113' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:251:5:Comments.LineNumber:'lib/topo.js:168-179' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:254:39:Comments.LineNumber:'index.js:1250-1255' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:255:38:Comments.LineNumber:'index.js:1223-1226' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:256:4:Comments.LineNumber:'lib/witness.js:8-12' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:258:52:Comments.LineNumber:'index.js:1546-1553' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:259:29:Comments.LineNumber:'lib/system.js:76-77' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:261:43:Comments.LineNumber:'lib/witness.js:19-51' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:262:44:Comments.LineNumber:'lib/witness.js:46-47' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:264:5:Comments.LineNumber:'index.js:188-190' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:264:25:Comments.LineNumber:'lib/writers.js:352-354' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:264:51:Comments.LineNumber:':531-532' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:269:3:Comments.LineNumber:'index.js:1432-1441' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:269:25:Comments.LineNumber:'lib/system.js:75' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:276:38:Comments.LoadBearingLink:'AD7' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:281:39:Comments.LineNumber:'index.js:1462' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:281:56:Comments.LineNumber:':1474-1477' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:282:50:Comments.LineNumber:'index.js:1359' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:283:51:Comments.LineNumber:'lib/writers.js:526-533' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:284:31:Comments.LineNumber:'lib/system.js:242-251' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:287:20:Comments.LineNumber:'okf/core/lib/apply.js:426' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:289:11:Comments.LineNumber:'okf/core/lib/apply.js:407-412' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:290:54:Comments.LineNumber:'index.js:1386-1392' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:291:4:Comments.LineNumber:':1405-1408' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:292:47:Comments.LineNumber:'lib/system.js:80-88' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:294:5:Comments.LineNumber:'lib/encoding.js:64-69' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:300:20:Comments.LineNumber:'README.md:77' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:301:33:Comments.LineNumber:'index.js:793-794' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:301:53:Comments.LineNumber:':840' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:302:2:Comments.LineNumber:':1051-1058' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:307:30:Comments.LineNumber:'index.js:105-108' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:308:16:Comments.LineNumber:'README.md:86' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:308:55:Comments.LineNumber:'index.js:105' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:311:3:Comments.LineNumber:'README.md:243-245' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:311:24:Comments.LineNumber:'index.js:1722-1736' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:312:16:Comments.LineNumber:'index.js:111' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:312:55:Comments.LineNumber:'index.js:601-604' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:313:49:Comments.LineNumber:'index.js:922-923' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:314:24:Comments.LineNumber:'index.js:1607-1618' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:318:43:Comments.LoadBearingLink:'AD4' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:319:56:Comments.LineNumber:'README.md:194' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:321:39:Comments.LineNumber:'lib/writers.js:571-579' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:323:3:Comments.LineNumber:'lib/writers.js:332' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:323:25:Comments.LineNumber:':748' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:325:14:Comments.LineNumber:'index.js:1430' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:326:9:Comments.LineNumber:'index.js:1444' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:333:54:Comments.LineNumber:'README.md:102-104' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:334:46:Comments.LineNumber:'index.js:257' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:335:2:Comments.LineNumber:'lib/writers.js:19' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:335:23:Comments.LineNumber:':37' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:335:30:Comments.LineNumber:':785' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:338:59:Comments.LineNumber:'index.js:1575' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:339:4:Comments.LineNumber:':634-646' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:339:16:Comments.LineNumber:':824' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:339:24:Comments.LineNumber:'lib/writers.js:137-147' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:339:50:Comments.LineNumber:':768-789' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:342:5:Comments.LineNumber:'lib/writers.js:651' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:345:41:Comments.LineNumber:'index.js:1297-1314' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:347:5:Comments.LineNumber:'index.js:1303-1305' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:347:27:Comments.LineNumber:':1316-1330' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:348:55:Comments.LineNumber:'lib/trusted.js:30-32' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:349:4:Comments.LineNumber:'README.md:251' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:349:22:Comments.LineNumber:'README.md:304' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:351:18:Comments.LineNumber:'index.js:1298' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:351:60:Comments.LineNumber:'index.js:707' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:353:5:Comments.LineNumber:'index.js:692-693' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:353:25:Comments.LineNumber:':710-718' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:353:37:Comments.LineNumber:':738-751' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:355:19:Comments.LineNumber:'index.js:30' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:355:34:Comments.LineNumber:':134' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:358:10:Comments.LineNumber:'index.js:1529-1561' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:370:12:Comments.LineNumber:'lib/writers.js:729-754' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:371:10:Comments.LineNumber:'lib/writers.js:768-789' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:372:5:Comments.LineNumber:'index.js:824' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:372:21:Comments.LineNumber:':1578-1605' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:372:35:Comments.LineNumber:'lib/writers.js:137-147' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:374:5:Comments.LineNumber:'index.js:392' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:375:48:Comments.LineNumber:'index.js:424' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:375:64:Comments.LineNumber:':439' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:376:4:Comments.LineNumber:':442' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:376:12:Comments.LineNumber:':446' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:378:12:Comments.LineNumber:'lib/writers.js:330-332' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:380:35:Comments.LineNumber:'lib/writers.js:547-667' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:382:5:Comments.LineNumber:'index.js:833-841' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:384:26:Comments.LineNumber:'README.md:591-593' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:384:47:Comments.LineNumber:':759-761' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:386:4:Comments.LineNumber:'index.js:1150-1151' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:386:26:Comments.LineNumber:'lib/session-state.js:780-786' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:388:15:Comments.LineNumber:'index.js:651-654' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:396:45:Comments.LineNumber:'README.md:114-116' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:398:3:Comments.LineNumber:'index.js:196-198' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:398:23:Comments.LineNumber:'lib/writers.js:208-216' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:399:25:Comments.LineNumber:'index.js:1531-1533' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:400:51:Comments.LineNumber:'lib/writers.js:633-638' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:401:27:Comments.LineNumber:'index.js:669-690' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:404:51:Comments.LoadBearingLink:'AD7' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:405:2:Comments.LineNumber:'okf/core/lib/apply.js:375' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:410:4:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/DEVIATIONS.md:412:3:Comments.LineNumber:'lib/apply-calls.js:49-52' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:412:31:Comments.LineNumber:'lib/system.js:108-114' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:414:3:Comments.LineNumber:'lib/system.js:246-250' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:414:28:Comments.LineNumber:'index.js:1447' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:416:45:Comments.LineNumber:'lib/system.js:242-245' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:419:2:Comments.LineNumber:'index.js:1357-1359' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:420:21:Comments.LineNumber:'lib/writers.js:526-530' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:421:36:Comments.LineNumber:'index.js:1415' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:421:53:Comments.LineNumber:':1447' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:425:41:Comments.LoadBearingLink:'G34' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:429:13:Comments.LineNumber:'lib/boot.js:65-89' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:429:34:Comments.LineNumber:':86' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:431:10:Comments.LineNumber:'index.js:1411-1413' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:432:26:Comments.LineNumber:'lib/boot.js:108-131' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:434:3:Comments.LineNumber:'README.md:308-320' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:434:24:Comments.LineNumber:'index.js:52' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:434:39:Comments.LineNumber:':219' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:434:47:Comments.LineNumber:':263' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:434:55:Comments.LineNumber:'lib/writers.js:269' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:439:2:Comments.LineNumber:'README.md:88' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:441:3:Comments.LineNumber:'index.js:454-458' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:442:3:Comments.LineNumber:'README.md:155-163' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:443:13:Comments.LineNumber:'README.md:62-81' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:444:10:Comments.LineNumber:'index.js:442' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:447:3:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/DEVIATIONS.md:447:58:Comments.LoadBearingLink:'D-047' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:447:64:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DEVIATIONS.md:449:54:Comments.LineNumber:'index.js:605-618' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:450:2:Comments.LineNumber:':853-875' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:450:14:Comments.LineNumber:':877-892' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:453:2:Comments.LineNumber:'index.js:19-23' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:455:35:Comments.LineNumber:'README.md:165-167' cites a line number. Name the symbol instead.
+okf/DEVIATIONS.md:457:69:Comments.LoadBearingLink:'G32' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/GLOSSARY.md:10:111:Slop.Metaphor:Metaphor instead of mechanism: 'load-bearing'. Say what it does.
+okf/GLOSSARY.md:171:1:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/README.md:43:206:Comments.LoadBearingLink:'G34' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/README.md:53:121:Comments.LoadBearingLink:'G44' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/README.md:59:245:Comments.LineNumber:'okf/faces/lib/materialize.js:465-484' cites a line number. Name the symbol instead.
+okf/README.md:59:345:Comments.LineNumber:'okf/faces/test/generation.test.js:357-364' cites a line number. Name the symbol instead.
+okf/README.md:60:214:Comments.LineNumber:'okf/core/lib/apply.js:132-134' cites a line number. Name the symbol instead.
+okf/README.md:60:247:Comments.LineNumber:'okf/faces/lib/materialize.js:158' cites a line number. Name the symbol instead.
+okf/README.md:61:242:Comments.LineNumber:'okf/faces/lib/import.js:131-133' cites a line number. Name the symbol instead.
+okf/README.md:61:277:Comments.LineNumber:':445-453' cites a line number. Name the symbol instead.
+okf/README.md:61:406:Comments.LineNumber:'okf/faces/lib/import.js:126-128' cites a line number. Name the symbol instead.
+okf/README.md:62:306:Comments.LineNumber:'okf/faces/lib/ingest.js:788-794' cites a line number. Name the symbol instead.
+okf/README.md:62:341:Comments.LineNumber:':856-916' cites a line number. Name the symbol instead.
+okf/README.md:63:182:Comments.LineNumber:'okf/store/lib/bundle.js:1322-1325' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:3:9:Slop.Metaphor:Metaphor instead of mechanism: 'the trust story'. Say what it does.
+okf/SECURITY_MODEL.md:18:38:Comments.LoadBearingLink:'G44' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:20:64:Comments.LoadBearingLink:'G44' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:30:5:Comments.LineNumber:'core/lib/apply.js:590-611' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:32:5:Comments.LineNumber:'core/lib/apply.js:399-403' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:41:13:Comments.LineNumber:'lib/topo.js:168-179' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:44:5:Comments.LineNumber:'lib/writers.js:15' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:44:26:Comments.LineNumber:':595' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:46:24:Comments.LoadBearingLink:'G34' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:47:33:Comments.LineNumber:'core/lib/apply.js:375' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:48:22:Comments.LineNumber:':399-403' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:57:18:Comments.LineNumber:'store/lib/bundle.js:1265-1271' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:57:51:Comments.LineNumber:':1345-1354' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:59:38:Comments.LineNumber:'store/lib/bundle.js:1305-1342' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:77:34:Comments.LineNumber:'faces/lib/import.js:44' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:77:60:Comments.LineNumber:':380-390' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:79:17:Comments.LineNumber:'store/lib/bundle.js:348-365' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:86:26:Comments.LineNumber:'store/lib/bundle.js:1213-1214' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:100:23:Comments.LineNumber:'core/lib/apply.js:407-412' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:105:24:Comments.LineNumber:'store/lib/bundle.js:292' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:105:51:Comments.LineNumber:':304-316' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:140:5:Comments.LineNumber:'core/lib/apply.js:563-567' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:140:34:Comments.LineNumber:':592-596' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:149:13:Comments.LineNumber:'core/lib/apply.js:399-403' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:154:29:Comments.LineNumber:'core/lib/apply.js:426' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:155:21:Comments.LineNumber:'core/lib/apply.js:361-403' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:157:17:Comments.LineNumber:'core/lib/apply.js:407-412' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:171:5:Comments.LineNumber:'store/lib/bundle.js:915-923' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:175:16:Comments.LoadBearingLink:'G32' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:180:57:Comments.LoadBearingLink:'G32' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:218:4:Comments.LoadBearingLink:'#30' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:223:5:Comments.LineNumber:'faces/lib/ingest.js:393-403' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:225:44:Comments.LineNumber:':194-231' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:226:61:Comments.LineNumber:':137-173' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:231:4:Comments.LoadBearingLink:'#28' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:234:5:Comments.LineNumber:'faces/lib/ingest.js:374-382' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:242:16:Comments.LoadBearingLink:'#30' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:268:1:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/SECURITY_MODEL.md:269:31:Comments.LineNumber:'index.js:1357-1364' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:270:49:Comments.LineNumber:'lib/writers.js:613-615' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:274:3:Comments.LineNumber:'lib/writers.js:195' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:274:50:Comments.LoadBearingLink:'G43' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:277:3:Comments.LineNumber:'index.js:1432-1441' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:290:28:Comments.LoadBearingLink:'G44' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:295:19:Comments.LineNumber:'autobee-wakeup/index.js:24-26' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:296:37:Comments.LineNumber:'index.js:807' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:296:53:Comments.LineNumber:':878-893' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:297:4:Comments.LineNumber:'lib/writers.js:67-89' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:297:28:Comments.LineNumber:':239-294' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:300:31:Comments.LineNumber:'store/lib/bundle.js:1201-1205' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:306:5:Comments.LineNumber:'store/lib/bundle.js:1141-1143' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:309:39:Comments.LineNumber:'lib/writers.js:262' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:311:5:Comments.LineNumber:'lib/trusted.js:30-32' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:311:29:Comments.LineNumber:'index.js:231-233' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:316:5:Comments.LineNumber:'lib/writers.js:13' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:319:5:Comments.LineNumber:'lib/writers.js:149-171' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:319:41:Comments.LineNumber:'index.js:826' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:328:5:Comments.LineNumber:'lib/writers.js:603-606' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:329:14:Comments.LineNumber:':673-678' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:330:5:Comments.LineNumber:':706' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:330:47:Comments.LineNumber:':719' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:338:5:Comments.LineNumber:'lib/writers.js:641-664' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:348:5:Comments.LineNumber:'autobee-wakeup/index.js:18-22' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:348:38:Comments.LineNumber:':99-107' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:356:45:Comments.LineNumber:'index.js:543-547' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:365:27:Comments.LineNumber:'lib/topo.js:168-179' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:369:18:Comments.LineNumber:'index.js:1250-1255' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:370:12:Comments.LineNumber:'index.js:1223-1226' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:370:34:Comments.LineNumber:'lib/witness.js:8-12' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:372:45:Comments.LineNumber:'lib/witness.js:33-51' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:374:5:Comments.LineNumber:'lib/witness.js:47' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:385:3:Comments.LineNumber:'lib/writers.js:352-354' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:391:14:Comments.LoadBearingLink:'G34' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:398:43:Comments.LineNumber:'index.js:1432-1441' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:399:4:Comments.LineNumber:'lib/system.js:66-93' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:408:140:Comments.LineNumber:'lib/system.js:424' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:408:161:Comments.LineNumber:'lib/promotions.js:132-144' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:408:249:Comments.LineNumber:'index.js:1447-1455' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:408:570:Comments.LineNumber:'lib/promotions.js:111-126' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:408:669:Comments.LineNumber:'lib/promotions.js:143-144' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:408:698:Comments.LineNumber:'lib/system.js:449-460' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:408:723:Comments.LineNumber:':456' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:408:815:Comments.LineNumber:'lib/promotions.js:76-87' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:408:842:Comments.LineNumber:':132-144' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:408:938:Comments.LineNumber:'lib/system.js:78' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:409:287:Comments.LineNumber:'lib/writers.js:15' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:409:308:Comments.LineNumber:':595' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:409:316:Comments.LineNumber:':649' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:409:557:Comments.LineNumber:'core/lib/apply.js:399-403' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:409:586:Comments.LineNumber:'lib/topo.js:168-179' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:410:3:Comments.LoadBearingLink:'G32' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:411:3:Comments.LoadBearingLink:'G34' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:411:475:Comments.LineNumber:'core/lib/apply.js:375' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:411:535:Comments.LineNumber:':399-403' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:411:827:Comments.LineNumber:'lib/system.js:242-251' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:412:3:Comments.LoadBearingLink:'G43' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:412:364:Comments.LineNumber:'lib/writers.js:195' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:412:411:Comments.LineNumber:'index.js:1374' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:412:486:Comments.LineNumber:'lib/witness.js:33-41' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:412:510:Comments.LineNumber:':53-62' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:3:Comments.LoadBearingLink:'G44' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:413:161:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:413:363:Comments.LineNumber:'okf/store/lib/bundle.js:1201-1205' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:671:Comments.LineNumber:':1213' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:680:Comments.LineNumber:':1305-1342' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:1192:Comments.LineNumber:'lib/server.js:242-262' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:1378:Comments.LineNumber:'lib/server.js:15' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:1398:Comments.LineNumber:':212-237' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:1410:Comments.LineNumber:':260-261' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:1422:Comments.LineNumber:':449-466' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:1434:Comments.LineNumber:':468-477' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:1696:Comments.LineNumber:'index.js:315-319' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:1716:Comments.LineNumber:':418-424' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:1728:Comments.LineNumber:'lib/peer-info.js:113-115' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:1859:Comments.LineNumber:'bundle.js:137' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:2224:Comments.LineNumber:'lib/writers.js:603-606' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:2250:Comments.LineNumber:':673-678' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:2262:Comments.LineNumber:':706' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:413:2270:Comments.LineNumber:':719' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:415:1:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/SECURITY_MODEL.md:416:38:Comments.LineNumber:'index.js:818' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:417:26:Comments.LineNumber:':824' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:428:34:Comments.LineNumber:'index.js:620' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:431:65:Comments.LoadBearingLink:'G32' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:439:5:Comments.LineNumber:'index.js:1374' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:439:22:Comments.LineNumber:'lib/writers.js:195' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:441:25:Comments.LineNumber:'index.js:1430-1455' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:442:48:Comments.LineNumber:'index.js:807' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:442:64:Comments.LineNumber:':878-893' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:445:5:Comments.LineNumber:'lib/topo.js:168-179' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:447:5:Comments.LineNumber:'core/lib/apply.js:399-403' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:456:3:Comments.LineNumber:'index.js:1444' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:457:13:Comments.LineNumber:'store/lib/bundle.js:508-510' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:466:47:Comments.LoadBearingLink:'G44' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:481:12:Comments.LineNumber:'index.js:1405-1408' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:482:24:Comments.LineNumber:'index.js:1430' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:484:5:Comments.LineNumber:'lib/writers.js:526-533' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:484:31:Comments.LineNumber:'lib/system.js:249-250' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:489:71:Comments.LoadBearingLink:'G32' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:492:46:Comments.LineNumber:'lib/apply-calls.js:33' cites a line number. Name the symbol instead.
+okf/SECURITY_MODEL.md:501:29:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/SECURITY_MODEL.md:566:32:Comments.LoadBearingLink:'#30' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:567:22:Comments.LoadBearingLink:'#30' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:3:3:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/SPEC.md:15:24:Comments.LoadBearingLink:'#28' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:48:42:Comments.LineNumber:'okf/core/lib/apply.js:407-426' cites a line number. Name the symbol instead.
+okf/SPEC.md:52:30:Comments.LoadBearingLink:'#30' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:58:1:Slop.EmptyQualifiers:Empty qualifier: 'the corresponding Known'. It narrows nothing — name the actual constraint.
+okf/SPEC.md:71:30:Comments.LoadBearingLink:'#30' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:73:41:Comments.LoadBearingLink:'TPDS-2021' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:108:5:Comments.LineNumber:'README.md:5' cites a line number. Name the symbol instead.
+okf/SPEC.md:117:8:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/SPEC.md:134:4:Comments.LineNumber:'index.js:95' cites a line number. Name the symbol instead.
+okf/SPEC.md:139:7:Comments.LineNumber:'README.md:66-87' cites a line number. Name the symbol instead.
+okf/SPEC.md:142:30:Comments.LineNumber:'index.js:49' cites a line number. Name the symbol instead.
+okf/SPEC.md:143:21:Comments.LineNumber:'index.js:105-108' cites a line number. Name the symbol instead.
+okf/SPEC.md:144:44:Comments.LineNumber:'README.md:74' cites a line number. Name the symbol instead.
+okf/SPEC.md:145:6:Comments.LineNumber:'lib/apply-view.js:17-19' cites a line number. Name the symbol instead.
+okf/SPEC.md:146:7:Comments.LineNumber:'index.js:1444' cites a line number. Name the symbol instead.
+okf/SPEC.md:147:7:Comments.LineNumber:'README.md:192-194' cites a line number. Name the symbol instead.
+okf/SPEC.md:147:28:Comments.LineNumber:'lib/writers.js:808-829' cites a line number. Name the symbol instead.
+okf/SPEC.md:148:50:Comments.LineNumber:'lib/writers.js:332' cites a line number. Name the symbol instead.
+okf/SPEC.md:149:6:Comments.LineNumber:':571-579' cites a line number. Name the symbol instead.
+okf/SPEC.md:149:18:Comments.LineNumber:':748' cites a line number. Name the symbol instead.
+okf/SPEC.md:150:49:Comments.LineNumber:'README.md:75' cites a line number. Name the symbol instead.
+okf/SPEC.md:151:6:Comments.LineNumber:'lib/apply-view.js:8-10' cites a line number. Name the symbol instead.
+okf/SPEC.md:154:12:Comments.LineNumber:'lib/apply-calls.js:3-69' cites a line number. Name the symbol instead.
+okf/SPEC.md:156:26:Comments.LineNumber:'README.md:210-218' cites a line number. Name the symbol instead.
+okf/SPEC.md:157:6:Comments.LineNumber:'lib/apply-calls.js:33' cites a line number. Name the symbol instead.
+okf/SPEC.md:158:46:Comments.LineNumber:'README.md:224-227' cites a line number. Name the symbol instead.
+okf/SPEC.md:159:6:Comments.LineNumber:'lib/apply-calls.js:44-47' cites a line number. Name the symbol instead.
+okf/SPEC.md:161:32:Comments.LineNumber:'README.md:90-116' cites a line number. Name the symbol instead.
+okf/SPEC.md:162:7:Comments.LineNumber:'README.md:122-124' cites a line number. Name the symbol instead.
+okf/SPEC.md:163:7:Comments.LineNumber:'README.md:143-153' cites a line number. Name the symbol instead.
+okf/SPEC.md:164:7:Comments.LineNumber:'README.md:155-163' cites a line number. Name the symbol instead.
+okf/SPEC.md:164:28:Comments.LineNumber:'index.js:454-458' cites a line number. Name the symbol instead.
+okf/SPEC.md:165:36:Comments.LineNumber:'README.md:165-167' cites a line number. Name the symbol instead.
+okf/SPEC.md:167:37:Comments.LineNumber:'index.js:35' cites a line number. Name the symbol instead.
+okf/SPEC.md:167:52:Comments.LineNumber:':391-452' cites a line number. Name the symbol instead.
+okf/SPEC.md:168:21:Comments.LineNumber:'index.js:669-690' cites a line number. Name the symbol instead.
+okf/SPEC.md:172:5:Comments.LineNumber:'index.js:346' cites a line number. Name the symbol instead.
+okf/SPEC.md:172:33:Comments.LineNumber:'index.js:151' cites a line number. Name the symbol instead.
+okf/SPEC.md:173:17:Comments.LineNumber:'lib/write.js:46' cites a line number. Name the symbol instead.
+okf/SPEC.md:173:36:Comments.LineNumber:':51' cites a line number. Name the symbol instead.
+okf/SPEC.md:173:43:Comments.LineNumber:':84' cites a line number. Name the symbol instead.
+okf/SPEC.md:174:5:Comments.LineNumber:'index.js:211' cites a line number. Name the symbol instead.
+okf/SPEC.md:178:59:Comments.LineNumber:'index.js:714' cites a line number. Name the symbol instead.
+okf/SPEC.md:180:5:Comments.LineNumber:'index.js:213-221' cites a line number. Name the symbol instead.
+okf/SPEC.md:181:15:Comments.LineNumber:'lib/encryption.js:83-86' cites a line number. Name the symbol instead.
+okf/SPEC.md:190:19:Comments.LineNumber:'README.md:11' cites a line number. Name the symbol instead.
+okf/SPEC.md:243:25:Comments.LineNumber:'README.md:194' cites a line number. Name the symbol instead.
+okf/SPEC.md:244:25:Comments.LineNumber:'lib/writers.js:332' cites a line number. Name the symbol instead.
+okf/SPEC.md:244:47:Comments.LineNumber:':571-579' cites a line number. Name the symbol instead.
+okf/SPEC.md:244:59:Comments.LineNumber:':748' cites a line number. Name the symbol instead.
+okf/SPEC.md:253:25:Comments.LineNumber:'index.js:1430' cites a line number. Name the symbol instead.
+okf/SPEC.md:253:42:Comments.LineNumber:':1444' cites a line number. Name the symbol instead.
+okf/SPEC.md:257:5:Comments.LineNumber:'README.md:140-141' cites a line number. Name the symbol instead.
+okf/SPEC.md:257:26:Comments.LineNumber:'index.js:669-690' cites a line number. Name the symbol instead.
+okf/SPEC.md:262:5:Comments.LineNumber:'lib/writers.js:729-754' cites a line number. Name the symbol instead.
+okf/SPEC.md:262:31:Comments.LineNumber:':768-789' cites a line number. Name the symbol instead.
+okf/SPEC.md:507:26:Comments.LineNumber:'README.md:203-205' cites a line number. Name the symbol instead.
+okf/SPEC.md:508:4:Comments.LineNumber:'index.js:151' cites a line number. Name the symbol instead.
+okf/SPEC.md:508:20:Slop.EmptyQualifiers:Empty qualifier: 'the relevant prior'. It narrows nothing — name the actual constraint.
+okf/SPEC.md:533:5:Comments.LineNumber:'okf/core/lib/apply.js:554-567' cites a line number. Name the symbol instead.
+okf/SPEC.md:537:30:Comments.LineNumber:'okf/core/lib/apply.js:336-341' cites a line number. Name the symbol instead.
+okf/SPEC.md:541:39:Comments.LineNumber:'okf/store/lib/bundle.js:1305-1336' cites a line number. Name the symbol instead.
+okf/SPEC.md:549:49:Comments.LineNumber:'lib/system.js:108-114' cites a line number. Name the symbol instead.
+okf/SPEC.md:550:4:Comments.LineNumber:':246-250' cites a line number. Name the symbol instead.
+okf/SPEC.md:550:16:Comments.LineNumber:'index.js:1447' cites a line number. Name the symbol instead.
+okf/SPEC.md:552:30:Comments.LineNumber:'lib/system.js:242-245' cites a line number. Name the symbol instead.
+okf/SPEC.md:554:53:Comments.LineNumber:'index.js:1357-1359' cites a line number. Name the symbol instead.
+okf/SPEC.md:556:5:Comments.LineNumber:'lib/writers.js:526-530' cites a line number. Name the symbol instead.
+okf/SPEC.md:557:23:Comments.LineNumber:'index.js:1415' cites a line number. Name the symbol instead.
+okf/SPEC.md:557:40:Comments.LineNumber:':1447' cites a line number. Name the symbol instead.
+okf/SPEC.md:573:30:Comments.LineNumber:'okf/core/lib/apply.js:399-403' cites a line number. Name the symbol instead.
+okf/SPEC.md:581:20:Comments.LineNumber:'lib/topo.js:168-179' cites a line number. Name the symbol instead.
+okf/SPEC.md:588:45:Comments.LoadBearingLink:'G34' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:591:33:Comments.LineNumber:'okf/core/lib/apply.js:579-581' cites a line number. Name the symbol instead.
+okf/SPEC.md:618:6:Comments.LineNumber:'lib/writers.js:603-606' cites a line number. Name the symbol instead.
+okf/SPEC.md:618:32:Comments.LineNumber:'lib/topo.js:109-150' cites a line number. Name the symbol instead.
+okf/SPEC.md:640:45:Comments.LineNumber:'lib/encoding.js:64-69' cites a line number. Name the symbol instead.
+okf/SPEC.md:642:33:Comments.LineNumber:'lib/apply-calls.js:33' cites a line number. Name the symbol instead.
+okf/SPEC.md:643:46:Comments.LineNumber:'lib/system.js:75-88' cites a line number. Name the symbol instead.
+okf/SPEC.md:644:4:Comments.LineNumber:'lib/promotions.js:111-113' cites a line number. Name the symbol instead.
+okf/SPEC.md:645:54:Comments.LineNumber:'index.js:49' cites a line number. Name the symbol instead.
+okf/SPEC.md:646:4:Comments.LineNumber:':1411-1413' cites a line number. Name the symbol instead.
+okf/SPEC.md:647:31:Comments.LineNumber:'index.js:1359' cites a line number. Name the symbol instead.
+okf/SPEC.md:647:48:Comments.LineNumber:':1474-1477' cites a line number. Name the symbol instead.
+okf/SPEC.md:648:4:Comments.LineNumber:'lib/system.js:242-251' cites a line number. Name the symbol instead.
+okf/SPEC.md:653:12:Comments.LineNumber:'okf/core/lib/apply.js:407-426' cites a line number. Name the symbol instead.
+okf/SPEC.md:660:4:Comments.LineNumber:'okf/core/lib/apply.js:426' cites a line number. Name the symbol instead.
+okf/SPEC.md:670:20:Comments.LineNumber:'okf/core/lib/apply.js:407-412' cites a line number. Name the symbol instead.
+okf/SPEC.md:673:20:Comments.LineNumber:'index.js:95' cites a line number. Name the symbol instead.
+okf/SPEC.md:673:35:Comments.LineNumber:':1357-1364' cites a line number. Name the symbol instead.
+okf/SPEC.md:675:5:Comments.LineNumber:'README.md:114-116' cites a line number. Name the symbol instead.
+okf/SPEC.md:675:26:Comments.LineNumber:'index.js:196-198' cites a line number. Name the symbol instead.
+okf/SPEC.md:678:4:Comments.LineNumber:'okf/core/lib/apply.js:375' cites a line number. Name the symbol instead.
+okf/SPEC.md:681:53:Comments.LineNumber:'index.js:1432-1441' cites a line number. Name the symbol instead.
+okf/SPEC.md:682:4:Comments.LineNumber:'lib/system.js:75' cites a line number. Name the symbol instead.
+okf/SPEC.md:684:35:Comments.LineNumber:'okf/core/lib/apply.js:554-575' cites a line number. Name the symbol instead.
+okf/SPEC.md:688:4:Comments.LineNumber:'lib/topo.js:168-179' cites a line number. Name the symbol instead.
+okf/SPEC.md:689:59:Comments.LineNumber:'index.js:1540-1543' cites a line number. Name the symbol instead.
+okf/SPEC.md:690:4:Comments.LineNumber:'lib/system.js:233' cites a line number. Name the symbol instead.
+okf/SPEC.md:694:5:Comments.LineNumber:'lib/writers.js:15' cites a line number. Name the symbol instead.
+okf/SPEC.md:694:26:Comments.LineNumber:':595-597' cites a line number. Name the symbol instead.
+okf/SPEC.md:694:38:Comments.LineNumber:':649' cites a line number. Name the symbol instead.
+okf/SPEC.md:708:31:Comments.LineNumber:'okf/store/lib/metadata.js:52-59' cites a line number. Name the symbol instead.
+okf/SPEC.md:709:4:Comments.LineNumber:'okf/core/lib/apply.js:491-494' cites a line number. Name the symbol instead.
+okf/SPEC.md:712:25:Comments.LineNumber:'okf/core/lib/apply.js:473-482' cites a line number. Name the symbol instead.
+okf/SPEC.md:712:58:Comments.LineNumber:':496-512' cites a line number. Name the symbol instead.
+okf/SPEC.md:716:4:Comments.LineNumber:'README.md:308-320' cites a line number. Name the symbol instead.
+okf/SPEC.md:716:25:Comments.LineNumber:'index.js:52' cites a line number. Name the symbol instead.
+okf/SPEC.md:716:40:Comments.LineNumber:':219' cites a line number. Name the symbol instead.
+okf/SPEC.md:716:48:Comments.LineNumber:':263' cites a line number. Name the symbol instead.
+okf/SPEC.md:738:37:Comments.LineNumber:'okf/faces/lib/materialize.js:622-652' cites a line number. Name the symbol instead.
+okf/SPEC.md:822:43:Comments.LoadBearingLink:'#30' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:830:55:Comments.LoadBearingLink:'#30' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:847:60:Comments.LoadBearingLink:'#30' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:876:25:Comments.LoadBearingLink:'D-048' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:876:31:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:878:20:Comments.LoadBearingLink:'D-055' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:878:30:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:878:36:Comments.LoadBearingLink:'F04' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SPEC.md:976:5:Comments.LineNumber:'okf/faces/lib/import.js:311-353' cites a line number. Name the symbol instead.
+okf/SPEC.md:1004:15:Comments.LineNumber:'okf/faces/lib/import.js:44' cites a line number. Name the symbol instead.
+okf/SPEC.md:1004:45:Comments.LineNumber:':380-390' cites a line number. Name the symbol instead.
+okf/SPEC.md:1012:26:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/SPEC.md:1031:5:Comments.LineNumber:'okf/faces/lib/import.js:165-176' cites a line number. Name the symbol instead.
+okf/SPEC.md:1047:10:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/cli/README.md:69:1190:Comments.LineNumber:'okf/store/lib/bundle.js:915-923' cites a line number. Name the symbol instead.
+okf/cli/README.md:69:1282:Comments.LineNumber:'okf/core/lib/apply.js:426' cites a line number. Name the symbol instead.
+okf/cli/README.md:70:275:Comments.LineNumber:'okf/core/lib/apply.js:375' cites a line number. Name the symbol instead.
+okf/cli/README.md:91:3:Comments.LineNumber:'okf/store/lib/bundle.js:915-923' cites a line number. Name the symbol instead.
+okf/cli/README.md:93:3:Comments.LineNumber:'okf/core/lib/apply.js:426' cites a line number. Name the symbol instead.
+okf/cli/README.md:93:32:Comments.LineNumber:':554-575' cites a line number. Name the symbol instead.
+okf/cli/README.md:109:2:Comments.LineNumber:'okf/store/lib/bundle.js:915-923' cites a line number. Name the symbol instead.
+okf/cli/README.md:121:3:Comments.LineNumber:'okf/core/lib/apply.js:375' cites a line number. Name the symbol instead.
+okf/cli/README.md:124:3:Comments.LineNumber:'okf/core/lib/apply.js:407-412' cites a line number. Name the symbol instead.
+okf/cli/README.md:124:36:Comments.LineNumber:':426' cites a line number. Name the symbol instead.
+okf/cli/README.md:328:1:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/cli/README.md:352:3:Comments.LineNumber:'okf/faces/lib/import.js:44' cites a line number. Name the symbol instead.
+okf/cli/README.md:393:47:Comments.LoadBearingLink:'G44' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/README.md:413:5:Comments.LineNumber:'okf/faces/lib/ingest.js:355-359' cites a line number. Name the symbol instead.
+okf/core/README.md:90:1:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/core/README.md:94:18:Comments.LineNumber:'okf/core/lib/apply.js:426' cites a line number. Name the symbol instead.
+okf/core/README.md:96:15:Comments.LineNumber:'okf/core/lib/apply.js:407-412' cites a line number. Name the symbol instead.
+okf/core/README.md:102:39:Comments.LineNumber:'okf/core/lib/apply.js:399-403' cites a line number. Name the symbol instead.
+okf/core/README.md:106:23:Comments.LineNumber:'okf/core/lib/apply.js:554-567' cites a line number. Name the symbol instead.
+okf/core/README.md:125:27:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/docs/decisions/ADR-004-materialize-exit-codes.md:36:49:Slop.SelfPraise:Self-praise: 'gracefully'. State what breaks without it.
+okf/docs/decisions/ADR-005-oversize-preflight.md:10:33:Comments.LoadBearingLink:'#3' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/docs/decisions/ADR-007-doc-pack.md:12:41:Comments.LoadBearingLink:'#1' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/docs/decisions/ADR-007-doc-pack.md:12:54:Comments.LoadBearingLink:'#1' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/docs/decisions/ADR-008-vault-lifecycle-api.md:10:56:Comments.LoadBearingLink:'#1' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/docs/decisions/ADR-008-vault-lifecycle-api.md:18:51:Comments.LineNumber:'store/lib/bundle.js:215-234' cites a line number. Name the symbol instead.
+okf/docs/decisions/ADR-008-vault-lifecycle-api.md:19:15:Comments.LineNumber:'store/lib/vault.js:151-165' cites a line number. Name the symbol instead.
+okf/docs/decisions/ADR-008-vault-lifecycle-api.md:20:14:Comments.LineNumber:'store/lib/vault.js:124-143' cites a line number. Name the symbol instead.
+okf/docs/decisions/ADR-008-vault-lifecycle-api.md:72:46:Slop.Metaphor:Metaphor instead of mechanism: 'the shape of the'. Say what it does.
+okf/docs/decisions/ADR-009-okf-v02-alignment.md:57:10:Comments.Aspiration:'for now' promises later work. File it where work is tracked.
+okf/examples/vlurp-library/README.md:1:19:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/examples/vlurp-library/README.md:4:3:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/examples/vlurp-library/README.md:31:20:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/examples/vlurp-library/README.md:32:28:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/examples/vlurp-library/README.md:47:44:Slop.Metaphor:Metaphor instead of mechanism: 'Provenance'. Say what it does.
+okf/faces/README.md:143:28:Comments.LineNumber:'okf/faces/lib/ingest.js:677-686' cites a line number. Name the symbol instead.
+okf/faces/README.md:149:39:Comments.LineNumber:'okf/faces/lib/ingest.js:287-316' cites a line number. Name the symbol instead.
+okf/faces/README.md:152:28:Comments.LineNumber:'okf/faces/lib/ingest.js:298-307' cites a line number. Name the symbol instead.
+okf/faces/README.md:156:5:Comments.LineNumber:'okf/faces/lib/ingest.js:268-277' cites a line number. Name the symbol instead.
+okf/faces/README.md:156:40:Comments.LineNumber:':355-359' cites a line number. Name the symbol instead.
+okf/faces/README.md:172:1:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/faces/README.md:180:30:Comments.LineNumber:'okf/faces/lib/ingest.js:809-838' cites a line number. Name the symbol instead.
+okf/faces/README.md:240:3:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/faces/README.md:297:21:Comments.LineNumber:'okf/faces/lib/import.js:44' cites a line number. Name the symbol instead.
+okf/faces/README.md:297:51:Comments.LineNumber:':380-390' cites a line number. Name the symbol instead.
+okf/faces/README.md:314:3:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/faces/README.md:359:1:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/harness/README.md:119:5:Comments.LineNumber:'okf/core/lib/apply.js:399-403' cites a line number. Name the symbol instead.
+okf/store/README.md:108:47:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/store/README.md:136:26:Comments.LineNumber:'okf/faces/lib/import.js:44' cites a line number. Name the symbol instead.
+okf/store/README.md:181:839:Comments.LineNumber:'okf/core/lib/apply.js:554-557' cites a line number. Name the symbol instead.
+okf/store/README.md:181:1152:Comments.LineNumber:'okf/core/lib/apply.js:590-619' cites a line number. Name the symbol instead.
+okf/store/README.md:200:20:Comments.LineNumber:'index.js:196-198' cites a line number. Name the symbol instead.
+okf/store/README.md:202:31:Comments.LineNumber:'okf/store/lib/bundle.js:915-923' cites a line number. Name the symbol instead.
+okf/store/README.md:205:5:Comments.LineNumber:'okf/core/lib/apply.js:375' cites a line number. Name the symbol instead.
+okf/store/README.md:207:25:Comments.LineNumber:'okf/core/lib/apply.js:411-412' cites a line number. Name the symbol instead.
+okf/store/README.md:210:4:Comments.LineNumber:'index.js:1432-1441' cites a line number. Name the symbol instead.
+okf/store/README.md:215:5:Comments.LineNumber:'okf/core/lib/apply.js:554-575' cites a line number. Name the symbol instead.
+okf/store/README.md:217:5:Comments.LineNumber:'okf/core/lib/apply.js:407-418' cites a line number. Name the symbol instead.
+okf/store/README.md:220:20:Comments.LineNumber:'okf/core/lib/apply.js:426' cites a line number. Name the symbol instead.
+okf/store/README.md:222:24:Comments.LineNumber:'okf/core/lib/apply.js:361-403' cites a line number. Name the symbol instead.
+okf/store/README.md:225:5:Comments.LineNumber:'okf/core/lib/apply.js:407-412' cites a line number. Name the symbol instead.
+okf/store/README.md:247:29:Comments.LineNumber:'okf/store/lib/bundle.js:720-734' cites a line number. Name the symbol instead.
+okf/store/README.md:252:32:Comments.LineNumber:'okf/faces/lib/ingest.js:677-686' cites a line number. Name the symbol instead.
+okf/store/README.md:261:2:Comments.LineNumber:'index.js:516-524' cites a line number. Name the symbol instead.
+okf/store/README.md:323:66:Comments.LoadBearingLink:'G44' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/README.md:331:37:Comments.LoadBearingLink:'G44' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/README.md:336:4:Comments.LineNumber:'lib/peer-info.js:24' cites a line number. Name the symbol instead.
+okf/store/README.md:336:27:Comments.LineNumber:':110-115' cites a line number. Name the symbol instead.
+okf/store/README.md:336:39:Comments.LineNumber:'index.js:312-319' cites a line number. Name the symbol instead.
+okf/store/README.md:403:1:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.

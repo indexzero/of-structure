@@ -1,0 +1,300 @@
+309 tests across 48 files
+
+NAME PASS: 47 term set(s) shared by names in more than one file
+
+  terms: reports, face, warning, t24, hold, files, non-empty, dir (+7)
+    okf/test/cli.test.js:184,289,317
+    okf/test/i11-roundtrip.test.js:839,859,912,1022
+
+  terms: vaults, bootstrap, private, dht, replicates, connects, admitting, auto-okf (+1)
+    okf/test/cli.test.js:95
+    okf/test/store-swarm.test.js:88
+
+  terms: creates, named, unaffected, adr-005, code, d-055, retries, below
+    okf/test/cli.test.js:81,537
+    okf/test/faces-ingest.test.js:160
+
+  terms: creator, invite, binds, list, g3-p9
+    okf/test/cli.test.js:483,577,729
+    okf/test/store-metadata.test.js:240
+    okf/test/store-swarm.test.js:340,561,692
+
+  terms: field, preflight, d-048, moves, attaches, second
+    okf/test/faces-ingest.test.js:28
+    okf/test/i11-roundtrip.test.js:1022
+
+  terms: granted, causal, would, leave, indexers
+    okf/test/i10-governance.test.js:28
+    okf/test/store-writers.test.js:327
+
+  terms: another, g3-p8, note
+    okf/test/cli.test.js:289,1572
+    okf/test/faces-ingest.test.js:542
+    okf/test/i11-roundtrip.test.js:912
+
+  terms: regenerates, byte-identically, okf-conformant
+    okf/test/example-agent-session.test.js:14
+    okf/test/example-slop-archive.test.js:14
+    okf/test/example-vlurp-library.test.js:14
+
+  terms: limit, running, line, write
+    okf/harness/scenarios/hub.test.js:157,265
+    okf/test/cli.test.js:1597
+
+  terms: destroyed, destroys, connection, pair
+    okf/harness/scenarios/hub.test.js:157,181,248,265
+    okf/test/store-swarm.test.js:254
+
+  terms: encrypted, plaintext, unencrypted, finds
+    okf/test/cli.test.js:934,958,1517,1541
+    okf/test/store-encryption.test.js:81
+
+  terms: i10, seqatremoval, last, not-a-writer
+    okf/test/i10-governance.test.js:8,28,74,97,119,142
+    okf/test/store-ordinal.test.js:108,191
+
+  terms: release, allow, allowlist, genesiskey
+    okf/test/store-metadata.test.js:89
+    okf/test/store-swarm.test.js:712
+
+  terms: close, while, drain
+    okf/harness/scenarios/hub.test.js:289,372,390,441
+    okf/test/store-append.test.js:13,60,115,159,240,272
+
+  terms: even, against
+    okf/test/adversarial.test.js:62
+    okf/test/i10-governance.test.js:180
+    okf/test/i11-roundtrip.test.js:443
+
+  terms: collision, paths
+    okf/test/adversarial.test.js:157
+    okf/test/cli.test.js:1402
+    okf/test/i11-roundtrip.test.js:533
+
+  terms: reserved, fixed, identity
+    okf/test/adversarial.test.js:173
+    okf/test/i11-roundtrip.test.js:500,1035
+
+  terms: init, difference
+    okf/test/cli.test.js:81,483
+    okf/test/i11-roundtrip.test.js:979
+    okf/test/store-metadata.test.js:240
+
+  terms: remove-writer, round, trip
+    okf/test/cli.test.js:402
+    okf/test/store-writers.test.js:163
+
+  terms: writable, records
+    okf/test/cli.test.js:729
+    okf/test/store-swarm.test.js:561
+    okf/test/store-writers.test.js:117
+
+  terms: manifest, failed, renamed
+    okf/test/faces-ingest.test.js:329,459
+    okf/test/faces-preservation.test.js:75
+
+  terms: deletes, stale
+    okf/test/faces-ingest.test.js:459
+    okf/test/faces-preservation.test.js:142
+    okf/test/i11-roundtrip.test.js:776
+
+  terms: addwriter, grant
+    okf/test/i10-governance.test.js:8,28,74,97,119,142
+    okf/test/store-governance.test.js:63
+    okf/test/store-writers.test.js:83
+
+  terms: removal, removewriter, admission
+    okf/test/i10-governance.test.js:180
+    okf/test/store-swarm.test.js:254
+
+  terms: client, delivers
+    okf/harness/scenarios/hub.test.js:248
+    okf/test/store-substrate-attacks.test.js:852
+
+  terms: adopting, generation-cycle
+    okf/test/adversarial.test.js:11,242
+    okf/test/faces-ingest.test.js:160
+
+  terms: suffix, adopted
+    okf/test/adversarial.test.js:54
+    okf/test/store-ordinal.test.js:90
+
+  terms: casefold, exact
+    okf/test/adversarial.test.js:157
+    okf/test/i08-index-coherence.test.js:106
+
+  terms: conflict-copy, escape
+    okf/test/adversarial.test.js:173
+    okf/test/faces-preservation.test.js:162
+
+  terms: process, opens
+    okf/test/cli.test.js:289
+    okf/test/store-substrate-attacks.test.js:449,788,852
+
+  terms: unresolved, reason
+    okf/test/cli.test.js:379
+    okf/test/i04-no-silent-loss.test.js:70
+
+  terms: f10, missing
+    okf/test/cli.test.js:483
+    okf/test/store-append.test.js:272
+
+  terms: joined, f11
+    okf/test/cli.test.js:537
+    okf/test/store-metadata.test.js:332
+
+  terms: host, admits
+    okf/test/cli.test.js:627
+    okf/test/i10-governance.test.js:142
+
+  terms: crash, next
+    okf/test/cli.test.js:1068
+    okf/test/store-ordinal.test.js:230
+
+  terms: though, d-061
+    okf/test/faces-ingest.test.js:459
+    okf/test/store-swarm.test.js:254,288
+
+  terms: bit-identical, views
+    okf/test/i01-determinism.test.js:30
+    okf/test/store-convergence.test.js:13
+
+  terms: equals, rebuild
+    okf/test/i03-rebuild.test.js:25
+    okf/test/store-restart.test.js:9,115
+
+  terms: lww, register
+    okf/test/i04-no-silent-loss.test.js:7
+    okf/test/i06-lww.test.js:31
+
+  terms: resolved, text
+    okf/test/i07-lifecycle.test.js:8
+    okf/test/i11-roundtrip.test.js:533
+
+  terms: grants, f18
+    okf/test/i10-governance.test.js:8,97
+    okf/test/store-governance.test.js:63
+
+  terms: chain, closed
+    okf/test/store-append.test.js:60
+    okf/test/store-metadata.test.js:353
+
+  terms: hash, refused
+    okf/test/store-convergence.test.js:13
+    okf/test/store-metadata.test.js:122,180
+
+  terms: position, restart
+    okf/test/store-ordinal.test.js:45,58,90,160,230,313
+    okf/test/store-restart.test.js:37
+
+  terms: used, honest
+    okf/test/store-ordinal.test.js:230
+    okf/test/store-writers.test.js:117
+
+  terms: approval, witness
+    okf/test/store-substrate-attacks.test.js:120,175,449,632,693,788
+    okf/test/store-writers.test.js:327,372
+
+  terms: g44, flood
+    okf/test/store-substrate-attacks.test.js:1006
+    okf/test/store-swarm.test.js:205
+
+BODY PASS: 24 pair(s) of tests share at least 25% of the weight of their subjects, across files
+
+  68%  okf/test/example-slop-archive.test.js:14  slop-archive regenerates the committed out/ byte-identically (I9) and 
+       okf/test/example-vlurp-library.test.js:14  vlurp-library regenerates the committed out/ byte-identically (I9), of
+       26 shared: regenerates, out/, byte-identically, OKF-conformant, sslop, tmp, example, stdout, regenerate, commit, ...
+
+  60%  okf/test/example-agent-session.test.js:14  agent-session regenerates the committed out/ byte-identically (I9) and
+       okf/test/example-vlurp-library.test.js:14  vlurp-library regenerates the committed out/ byte-identically (I9), of
+       26 shared: regenerates, out/, byte-identically, OKF-conformant, sslop, tmp, example, stdout, regenerate, commit, ...
+
+  60%  okf/test/example-agent-session.test.js:14  agent-session regenerates the committed out/ byte-identically (I9) and
+       okf/test/example-slop-archive.test.js:14  slop-archive regenerates the committed out/ byte-identically (I9) and 
+       26 shared: regenerates, out/, byte-identically, OKF-conformant, sslop, tmp, example, stdout, regenerate, commit, ...
+
+  55%  okf/test/cli.test.js:209  ingest preflights maxOpBytes: oversize file named, siblings unaffected
+       okf/test/faces-ingest.test.js:181  oversize body preflight: named refusal, zero ops, siblings unaffected 
+       22 shared: unaffected, ADR-005, big.md, small.md, small, big, siblings, limit, preflight, sibling, ...
+
+  50%  okf/test/i10-governance.test.js:231  I10: a RemoveWriter that would leave zero indexers is rejected
+       okf/test/store-writers.test.js:163  remove-writer that would leave zero indexers is rejected (§8)
+       8 shared: indexers, would, leave, zero, policy-governance, remove-writer, rejected, that
+
+  48%  okf/test/store-metadata.test.js:240  Bundle.init refuses a malformed metadata.swarm.allow by name, before i
+       okf/test/store-swarm.test.js:621  swarm({ allow }) refuses a malformed local list by name, before it mak
+       17 shared: not-an-array, malformed, xyz, VAULT_BAD_SWARM_ALLOW, twice, allow, G3-P9, lists, JSON.stringify, refused, ...
+
+  47%  okf/test/store-ordinal.test.js:160  store: the seq of an op is its node\'s position in the local core, als
+       okf/test/store-restart.test.js:37  an empty block at the tail of the local core takes a position, so the 
+       21 shared: restart, saw, self, plus, seen/, last, forged-clock, empty, block, seq, ...
+
+  44%  okf/test/cli.test.js:1572  F03 (D-060): auto-okf materialize exits 1 and names a path whose spell
+       okf/test/i11-roundtrip.test.js:912  F03 (D-060): materialize reports each path whose spelling folds togeth
+       18 shared: spelling, together, Notes/a, Notes/b, notes/b, another, F03, whose, D-060, face, ...
+
+  38%  okf/test/cli.test.js:1587  F06 (D-060): auto-okf import refuses a note whose frontmatter holds no
+       okf/test/i11-roundtrip.test.js:995  F06 (D-060): import refuses a note whose frontmatter holds no _id, by 
+       19 shared: fresh.md, nfresh, IMPORT_MISSING_ID, F06, frontmatter, notes, whose, _id, writes, D-060, ...
+
+  37%  okf/test/cli.test.js:1455  T24: auto-okf import prints every difference and every warning, and ex
+       okf/test/i11-roundtrip.test.js:687  T13 (T24): a truncated note fails the import by name with IMPORT_FIDEL
+       17 shared: IMPORT_FIDELITY, failure, left, notes, type, directory, a.md, notes/a, new, T24, ...
+
+  36%  okf/harness/scenarios/s01-lww.test.js:6  S1: concurrent same-key SetField converges to one linearization winner
+       okf/harness/scenarios/s06-rename-rename.test.js:6  S6: concurrent rename → linearization winner holds path, loser flag/cl
+       11 shared: flag/clobber, clobber/, pure, linearization, clobber, winner, w.name, concurrent, createConcept, one, ...
+
+  35%  okf/test/cli.test.js:729  watch --swarm admits the local list of join: a late joiner whose creat
+       okf/test/store-swarm.test.js:561  a late joiner whose creator is offline connects to the admitting index
+       22 shared: admitting, offline, late, connects, G3-P9, admission, joiner, F03, creator, second, ...
+
+  33%  okf/harness/scenarios/s04-body-conflict.test.js:6  S4: same-base siblings both survive under one conflict flag; resolve d
+       okf/test/i07-lifecycle.test.js:8  I7: same-base siblings both persist under one conflict flag until reso
+       13 shared: same-base, siblings, rev/, conflict, resolve, under, edit, flag, both, set-body, ...
+
+  32%  okf/test/store-metadata.test.js:122  the swarm group is closed: allow is a sorted list of distinct 64-hex k
+       okf/test/store-swarm.test.js:621  swarm({ allow }) refuses a malformed local list by name, before it mak
+       13 shared: not-an-array, xyz, VAULT_BAD_SWARM_ALLOW, twice, allow, list, lists, JSON.stringify, refused, swarm, ...
+
+  31%  okf/harness/scenarios/s03-wanted.test.js:6  S3: link + late create → wanted/ clears deterministically, both heal o
+       okf/test/i07-lifecycle.test.js:59  I7: wanted/ entries (and rank) clear when a concept lands on the path
+       11 shared: Ftarget/, promoted, demand, bl/, wanted/, target, both, set-body, path, note, ...
+
+  29%  okf/test/store-substrate-attacks.test.js:693  G50: no writer climbs, also when a member forges a higher-tier approva
+       okf/test/store-writers.test.js:271  every writer stands at weight 0 on every peer, and no honest node carr
+       12 shared: approvals, resolves, genesis, weight, carries, member, converge, node, writer, every, ...
+
+  29%  okf/test/i10-governance.test.js:180  I10: revocation race — an in-flight op (seq ≤ seqAtRemoval, preceding 
+       okf/test/store-ordinal.test.js:108  core: a revoked writer stays in the clock, because the §8 window compa
+       13 shared: window, lands, revocation, clock, remove-writer, f/tags, add-tag, I10, add-writer, rejected, ...
+
+  27%  okf/test/faces-ingest.test.js:97  rename + concurrent edit merge survives the roundtrip
+       okf/test/faces-preservation.test.js:162  conflict-copy round-trip: a pathcollision loser materializes and re-in
+       12 shared: initial, writer-add, post-partition, re-emitted, vault-a, vault-b, Note, failed, missing, converge, ...
+
+  27%  okf/test/cli.test.js:958  T24: auto-okf materialize exits 1 and names each value that the face c
+       okf/test/i11-roundtrip.test.js:859  T24: materialize reports every value that the face cannot hold, by _id
+       16 shared: reference, target, value, hold, cannot, plain, _id, T24, face, materialize, ...
+
+  27%  okf/test/adversarial.test.js:157  §7: casefold collision — loser flagged on every platform, keeps its ex
+       okf/test/i08-index-coherence.test.js:106  I8: casefold losers retain path/<exact path> and stay link-resolvable
+       5 shared: casefold, exact, path/, loser, create-concept
+
+  26%  okf/test/store-substrate-attacks.test.js:693  G50: no writer climbs, also when a member forges a higher-tier approva
+       okf/test/store-writers.test.js:327  a forged approval from genesis adds an autobee writer apply never gran
+       13 shared: climbs, approvals, approval, genesis, forged, weight, peers, converge, node, only, ...
+
+  26%  okf/test/cli.test.js:1402  T24: auto-okf import refuses by name before it writes: a pinned or non
+       okf/test/i11-roundtrip.test.js:714  T18 (T24): import refuses a pinned, non-empty or non-directory <dir> b
+       15 shared: non-empty, IMPORT_DIR_NOT_EMPTY, used, keep, dir, pinned, out, writes, T24, refuses, ...
+
+  26%  okf/test/adversarial.test.js:62  §6: duplicate-id — adoption of a seen id (even a tombstoned one) is re
+       okf/test/i04-no-silent-loss.test.js:44  I4: writes landing on a tombstoned concept flag writeafterdelete
+       4 shared: tombstoned, delete-concept, create-concept, note
+
+  25%  okf/test/adversarial.test.js:242  §6: adopting an unknown _id (generation-cycle contract) works and pres
+       okf/test/faces-ingest.test.js:160  adopting an unknown _id creates the concept (generation-cycle contract
+       6 shared: generation-cycle, adopting, unknown, contract, _id, create-concept
+
+Each pair is a candidate. Read both tests before calling one redundant.

@@ -1,0 +1,454 @@
+okf/cli/lib/run.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/cli/lib/run.js:377:39:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:377:44:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:377:50:Comments.LoadBearingLink:'F10' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:377:70:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:378:4:Comments.LoadBearingLink:'F03' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:393:34:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:455:25:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:455:31:Comments.LoadBearingLink:'F09' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:456:5:Comments.LoadBearingLink:'D-048' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:456:11:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:464:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/cli/lib/run.js:465:29:Comments.LoadBearingLink:'D-048' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:465:35:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:465:40:Comments.LoadBearingLink:'D-055' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:468:41:Comments.LoadBearingLink:'G3-P8' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:468:47:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:541:6:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:541:12:Comments.LoadBearingLink:'F11' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:558:10:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:558:16:Comments.LoadBearingLink:'F03' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:572:4:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:572:10:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:588:8:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:588:14:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:603:49:Comments.LoadBearingLink:'AD7' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:603:54:Comments.LineNumber:'core/lib/apply.js:375' cites a line number. Name the symbol instead.
+okf/cli/lib/run.js:604:67:Comments.LoadBearingLink:'D-047' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:604:73:Comments.LoadBearingLink:'F14' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:623:4:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:647:4:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:722:32:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:722:38:Comments.LoadBearingLink:'F23' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:730:8:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/cli/lib/run.js:828:8:Comments.LoadBearingLink:'D-055' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:875:77:Comments.LoadBearingLink:'D-055' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:885:10:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:885:16:Comments.LoadBearingLink:'F03' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:964:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/cli/lib/run.js:964:4:Comments.LoadBearingLink:'T24' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:969:33:Comments.LoadBearingLink:'G3-P8' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:969:39:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:989:44:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/cli/lib/run.js:989:50:Comments.LoadBearingLink:'F06' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/lib/apply.js:7:49:Comments.LineNumber:'README.md:74' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:8:4:Comments.LineNumber:'lib/apply-view.js:17-19' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:9:45:Comments.LineNumber:'lib/writers.js:808-829' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:13:27:Comments.LineNumber:'lib/apply-calls.js:33' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:13:50:Comments.LineNumber:':49' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:16:5:Comments.LineNumber:'README.md:224-227' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:16:24:Comments.LineNumber:'lib/apply-calls.js:44-47' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:24:33:Comments.LoadBearingLink:'AD4' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:28:5:Comments.LineNumber:'lib/writers.js:571-579' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:28:51:Comments.LineNumber:':332' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:28:60:Comments.LineNumber:':748' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:32:43:Comments.LineNumber:'index.js:1444' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:86:8:Comments.LoadBearingLink:'AD4' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:90:27:Comments.LineNumber:'index.js:669-690' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:292:12:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/lib/apply.js:354:12:Comments.LoadBearingLink:'AD4' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:368:8:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/lib/apply.js:368:12:Comments.LoadBearingLink:'AD7' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:390:52:Comments.LoadBearingLink:'T12' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:436:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/lib/apply.js:436:10:Comments.LoadBearingLink:'AD7' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:438:7:Comments.LineNumber:'lib/apply-calls.js:33' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:440:39:Comments.LineNumber:'lib/encoding.js:64-69' cites a line number. Name the symbol instead.
+okf/core/lib/apply.js:461:16:Comments.LoadBearingLink:'AD4' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:545:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/lib/apply.js:546:52:Comments.LoadBearingLink:'D-047' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:546:58:Comments.LoadBearingLink:'F18' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:548:45:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:564:14:Comments.LoadBearingLink:'D-047' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:564:20:Comments.LoadBearingLink:'F19' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:582:59:Comments.LoadBearingLink:'AD7' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:598:8:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/lib/apply.js:602:71:Comments.LoadBearingLink:'T12' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/apply.js:625:78:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/lib/canonical.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/lib/keyspace.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/lib/keyspace.js:11:18:Slop.RestatesCode:Restates the code: 'this module does'. Say why, not what.
+okf/core/lib/links.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/lib/memview.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/lib/ops.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/lib/revhash.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/schema/build.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/schema/build.js:31:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/schema/build.js:153:8:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/core/schema/build.js:155:62:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/core/schema/build.js:157:14:Comments.LoadBearingLink:'AD5' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/index.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/fsatomic.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/fsatomic.js:34:16:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/fsatomic.js:34:22:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/fsatomic.js:105:50:Comments.LoadBearingLink:'G3-P5' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/fsatomic.js:105:56:Comments.LoadBearingLink:'F05' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/fsatomic.js:267:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/fsatomic.js:271:5:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/fsatomic.js:271:11:Comments.LoadBearingLink:'F08' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/import.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/import.js:47:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/import.js:111:61:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/import.js:111:67:Comments.LoadBearingLink:'F06' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/import.js:180:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/import.js:250:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/import.js:250:4:Comments.LoadBearingLink:'G16' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/import.js:293:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/import.js:293:51:Comments.LoadBearingLink:'G3-P8' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/import.js:293:57:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/import.js:309:56:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/import.js:309:62:Comments.LoadBearingLink:'F05' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:57:4:Comments.LoadBearingLink:'D-055' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:57:14:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:57:20:Comments.LoadBearingLink:'F04' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:63:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:138:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:141:27:Comments.LoadBearingLink:'#30' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:195:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:195:38:Comments.LoadBearingLink:'#30' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:268:42:Comments.LoadBearingLink:'D-048' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:268:48:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:269:57:Comments.LoadBearingLink:'G26' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:298:10:Comments.LoadBearingLink:'D-048' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:298:16:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:321:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:321:53:Comments.LoadBearingLink:'D-048' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:321:59:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:334:12:Comments.LoadBearingLink:'G3-P8' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:334:18:Comments.LoadBearingLink:'F03' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:378:63:Comments.LoadBearingLink:'#28' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:393:13:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:393:34:Comments.LoadBearingLink:'#30' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:472:58:Comments.LoadBearingLink:'D-055' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:596:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:610:55:Comments.LoadBearingLink:'D-048' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:610:61:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:646:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:756:8:Comments.LoadBearingLink:'G3-P8' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:756:14:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:778:23:Comments.LoadBearingLink:'D-061' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:778:29:Comments.LoadBearingLink:'R02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:809:17:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:809:32:Comments.LoadBearingLink:'D-055' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:809:42:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:809:48:Comments.LoadBearingLink:'F04' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:833:43:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:833:49:Comments.LoadBearingLink:'F21' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:841:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:845:50:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/ingest.js:845:56:Comments.LoadBearingLink:'F21' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/materialize.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/materialize.js:6:8:Slop.Metaphor:Metaphor instead of mechanism: 'load-bearing'. Say what it does.
+okf/faces/lib/materialize.js:112:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/materialize.js:141:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/materialize.js:141:9:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/materialize.js:141:15:Comments.LoadBearingLink:'F03' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/materialize.js:181:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/materialize.js:245:8:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/materialize.js:245:14:Comments.LoadBearingLink:'F07' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/materialize.js:276:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/materialize.js:287:46:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/materialize.js:287:52:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/faces/lib/status.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/verify.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/verify.js:13:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/wanted.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/yaml.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/yaml.js:139:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/yaml.js:146:39:Comments.LoadBearingLink:'G25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/harness/lib/coherence.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/harness/lib/controller.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/harness/lib/fuzz.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/harness/lib/hub.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/harness/lib/hub.js:39:8:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/harness/lib/hub.js:214:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/harness/lib/hub.js:264:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/harness/lib/hub.js:308:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/harness/lib/writer.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/harness/lib/writer.js:90:53:Comments.LoadBearingLink:'G12' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/harness/lib/writer.js:194:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/index.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:12:51:Comments.LineNumber:'package.json:25-40' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:16:63:Comments.LineNumber:'index.js:95' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:17:6:Comments.LineNumber:'README.md:81' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:17:54:Comments.LineNumber:'index.js:49' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:20:49:Comments.LineNumber:'index.js:30' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:20:62:Comments.LineNumber:':134' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:30:24:Comments.LineNumber:'README.md:224-227' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:38:20:Comments.LineNumber:'lib/writers.js:352-354' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:38:44:Comments.LineNumber:':532' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:40:53:Comments.LineNumber:'index.js:442' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:45:25:Comments.LineNumber:'index.js:1411-1413' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:48:7:Comments.LineNumber:'lib/boot.js:65-89' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:48:26:Comments.LineNumber:':86' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:53:42:Comments.LineNumber:'index.js:1357-1364' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:55:19:Comments.LineNumber:'index.js:1432-1441' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:57:20:Comments.LineNumber:'lib/writers.js:613-615' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:59:5:Comments.LineNumber:'lib/writers.js:177-206' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:59:29:Comments.LineNumber:':547-618' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:60:21:Comments.LoadBearingLink:'G44' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:61:19:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:65:30:Comments.LoadBearingLink:'D-047' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:65:36:Comments.LoadBearingLink:'F14' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:66:11:Comments.LineNumber:'index.js:196-198' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:66:29:Comments.LineNumber:'lib/writers.js:208-216' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:69:57:Comments.LoadBearingLink:'AD7' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:70:44:Comments.LineNumber:'index.js:1432-1441' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:116:4:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:118:4:Comments.LineNumber:'README.md:163' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:118:19:Comments.LineNumber:'index.js:662-665' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:118:37:Comments.LineNumber:':806-815' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:123:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:123:4:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:123:10:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:124:58:Comments.LineNumber:'index.js:315-319' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:125:28:Comments.LineNumber:':418-424' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:126:5:Comments.LineNumber:'lib/peer-info.js:113-115' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:128:34:Comments.LineNumber:'index.js:199-202' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:128:52:Comments.LineNumber:':312-313' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:129:52:Comments.LineNumber:':204-208' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:129:62:Comments.LineNumber:':315-319' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:131:4:Comments.LineNumber:'lib/server.js:239-262' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:134:41:Comments.LineNumber:'index.js:13' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:139:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:178:34:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:183:33:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:183:39:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:184:34:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:185:37:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:185:43:Comments.LoadBearingLink:'F03' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:186:39:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:193:30:Comments.LoadBearingLink:'AD4' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:237:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:237:21:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:310:36:Comments.LineNumber:'index.js:1051-1058' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:312:45:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:317:10:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:318:25:Comments.LineNumber:'index.js:95' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:319:48:Comments.LineNumber:'index.js:1357-1364' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:320:58:Comments.LoadBearingLink:'AD2' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:325:26:Comments.LineNumber:'index.js:1411-1413' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:326:11:Comments.LineNumber:'index.js:49' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:333:10:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:334:31:Comments.LineNumber:'index.js:1303-1305' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:335:55:Comments.LineNumber:'lib/trusted.js:30-32' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:337:63:Comments.LoadBearingLink:'AD4' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:348:8:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:348:8:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:352:8:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:352:14:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:377:12:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:377:18:Comments.LoadBearingLink:'F11' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:405:29:Comments.LoadBearingLink:'AD4' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:407:63:Comments.LoadBearingLink:'G10' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:416:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:416:6:Comments.LoadBearingLink:'D-047' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:416:12:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:417:51:Comments.LineNumber:'README.md:165-167' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:419:58:Comments.LineNumber:'index.js:605-618' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:420:6:Comments.LineNumber:':853-875' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:420:16:Comments.LineNumber:':877-892' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:423:22:Comments.LineNumber:'index.js:19-23' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:431:62:Comments.LoadBearingLink:'G32' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:447:15:Comments.LineNumber:'core/lib/apply.js:477-478' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:447:42:Comments.LineNumber:':533-542' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:449:34:Comments.LineNumber:'core/lib/apply.js:399-403' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:449:61:Comments.LineNumber:':411-413' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:470:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:471:7:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:471:34:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:471:40:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:472:13:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:472:19:Comments.LoadBearingLink:'F04' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:515:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:564:41:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:602:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:605:16:Comments.LoadBearingLink:'G11' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:608:45:Comments.LineNumber:'index.js:1575' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:608:60:Comments.LineNumber:':645' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:609:9:Comments.LineNumber:'lib/topo.js:78' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:609:25:Comments.LineNumber:':181-182' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:609:35:Comments.LoadBearingLink:'G3-P3' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:609:41:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:611:46:Comments.LineNumber:'index.js:391-452' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:611:64:Comments.LineNumber:':442' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:611:70:Comments.LineNumber:':446' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:675:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:683:42:Comments.LoadBearingLink:'T10' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:710:13:Comments.LoadBearingLink:'G11' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:737:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:737:57:Comments.LoadBearingLink:'T10' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:741:7:Comments.LineNumber:'lib/writers.js:624-631' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:744:56:Comments.LineNumber:'lib/writers.js:19' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:745:6:Comments.LineNumber:':37' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:745:11:Comments.LineNumber:':785' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:749:39:Comments.LineNumber:'index.js:1151' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:782:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:785:52:Comments.LineNumber:'lib/writers.js:732-755' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:787:9:Comments.LineNumber:'lib/writers.js:768-789' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:787:63:Comments.LineNumber:'index.js:824' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:788:8:Comments.LineNumber:':1578-1597' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:788:20:Comments.LineNumber:'lib/writers.js:137-147' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:790:45:Comments.LineNumber:'index.js:391-452' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:790:63:Comments.LineNumber:':424' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:790:69:Comments.LineNumber:':439' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:791:8:Comments.LineNumber:':446' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:793:9:Comments.LineNumber:'lib/writers.js:329-331' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:795:39:Comments.LineNumber:'lib/writers.js:556-631' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:815:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:879:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:879:27:Comments.LoadBearingLink:'AD4' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:882:27:Comments.LineNumber:'lib/writers.js:332' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:882:47:Comments.LineNumber:':748' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:885:31:Comments.LineNumber:'index.js:1575' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:885:46:Comments.LineNumber:':633-645' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:885:56:Comments.LineNumber:':766-831' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:885:66:Comments.LineNumber:':824' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:886:8:Comments.LineNumber:'lib/writers.js:137-147' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:886:32:Comments.LineNumber:':768-789' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:891:17:Comments.LineNumber:':673-723' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:894:9:Comments.LineNumber:'index.js:1297-1314' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:894:29:Comments.LineNumber:':1312' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:895:58:Comments.LineNumber:'index.js:1305' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:896:8:Comments.LineNumber:':1316-1330' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:897:9:Comments.LineNumber:'lib/trusted.js:30-32' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:898:44:Comments.LineNumber:'index.js:693' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:898:58:Comments.LineNumber:':707' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:898:64:Comments.LineNumber:':738-751' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:899:52:Comments.LineNumber:'index.js:213-221' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:906:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:907:41:Comments.LineNumber:'index.js:196-198' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:909:7:Comments.LineNumber:'index.js:1531-1533' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:910:43:Comments.LineNumber:'lib/writers.js:633-638' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:911:55:Comments.LineNumber:'index.js:669-690' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:912:6:Comments.LoadBearingLink:'G12' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:963:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:965:36:Comments.LoadBearingLink:'AD4' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:971:10:Comments.LoadBearingLink:'T12' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:971:15:Comments.LoadBearingLink:'G33' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:974:60:Comments.LoadBearingLink:'AD7' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1026:19:Comments.LoadBearingLink:'D-047' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1026:25:Comments.LoadBearingLink:'F18' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1027:18:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1056:28:Comments.LoadBearingLink:'D-047' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1146:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:1146:43:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1149:63:Comments.LineNumber:'README.md:52' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1150:6:Comments.LineNumber:'index.js:49' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1150:19:Comments.LineNumber:':204-205' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1150:29:Comments.LineNumber:':309-322' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1154:58:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1154:64:Comments.LoadBearingLink:'F03' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1159:36:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1159:42:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1170:29:Comments.LineNumber:'README.md:84' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1220:50:Comments.LineNumber:'README.md:162-164' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1256:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:1256:18:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1315:8:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:1315:8:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1315:14:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1326:8:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:1328:8:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1328:14:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1357:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:1358:57:Comments.LineNumber:'index.js:312-319' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1360:28:Comments.LineNumber:'README.md:202-204' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1361:34:Comments.LineNumber:'README.md:174' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1379:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:1379:25:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1379:31:Comments.LoadBearingLink:'F02' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1380:45:Comments.LineNumber:'index.js:315-319' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1380:63:Comments.LineNumber:':481-485' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1381:6:Comments.LineNumber:'README.md:162-164' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1383:27:Comments.LineNumber:'README.md:202-204' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1385:57:Comments.LineNumber:'index.js:556-564' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1386:6:Comments.LineNumber:':431-439' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1386:16:Comments.LineNumber:'lib/peer-info.js:113-115' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1407:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:1408:65:Comments.LoadBearingLink:'AD7' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1411:17:Comments.LineNumber:'core/lib/apply.js:361-375' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1411:55:Comments.LineNumber:':444-448' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1425:8:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:1427:35:Comments.LineNumber:'lib/apply-calls.js:33' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1431:11:Comments.LineNumber:'lib/apply-calls.js:33-41' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1431:37:Comments.LineNumber:'lib/system.js:66-92' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1432:38:Comments.LineNumber:'lib/apply-calls.js:33' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1434:11:Comments.LineNumber:'lib/system.js:78' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1434:29:Comments.LineNumber:'lib/promotions.js:111-113' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1434:61:Comments.LoadBearingLink:'D-047' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1434:67:Comments.LoadBearingLink:'F08' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1437:18:Comments.LineNumber:'lib/topo.js:168-179' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1440:30:Comments.LineNumber:'index.js:1250-1255' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1440:50:Comments.LineNumber:':1555' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1441:35:Comments.LineNumber:'index.js:1223-1226' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1441:55:Comments.LineNumber:'lib/witness.js:8-12' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1443:46:Comments.LineNumber:'index.js:1546-1553' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1444:42:Comments.LineNumber:'lib/system.js:76-77' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1446:57:Comments.LineNumber:'lib/witness.js:19-51' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1447:56:Comments.LineNumber:'lib/witness.js:47' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1455:15:Comments.LineNumber:'index.js:1432-1441' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1455:35:Comments.LineNumber:'lib/system.js:75' cites a line number. Name the symbol instead.
+okf/store/lib/bundle.js:1483:5:Comments.LoadBearingLink:'D-047' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/bundle.js:1483:11:Comments.LoadBearingLink:'F18' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/dht.js:1:47:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/dht.js:5:59:Comments.LineNumber:'index.js:3' cites a line number. Name the symbol instead.
+okf/store/lib/dht.js:14:4:Comments.LineNumber:'README.md:101-103' cites a line number. Name the symbol instead.
+okf/store/lib/dht.js:14:56:Comments.LineNumber:'index.js:104-109' cites a line number. Name the symbol instead.
+okf/store/lib/dht.js:15:46:Comments.LineNumber:'README.md:143' cites a line number. Name the symbol instead.
+okf/store/lib/local-allow.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/local-allow.js:1:43:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/local-allow.js:1:49:Comments.LoadBearingLink:'F03' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/local-allow.js:20:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/local-allow.js:25:25:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/local-allow.js:25:31:Comments.LoadBearingLink:'F20' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/local-allow.js:53:17:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/local-allow.js:53:23:Comments.LoadBearingLink:'F20' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/metadata.js:19:67:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/store/lib/metadata.js:45:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/metadata.js:48:11:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:48:16:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:48:22:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:61:4:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:61:10:Comments.LoadBearingLink:'F22' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:95:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/metadata.js:99:20:Comments.LineNumber:'lib/boot.js:65-89' cites a line number. Name the symbol instead.
+okf/store/lib/metadata.js:100:68:Comments.LineNumber:':86' cites a line number. Name the symbol instead.
+okf/store/lib/metadata.js:126:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/metadata.js:127:67:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:128:4:Comments.LoadBearingLink:'F04' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:157:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/metadata.js:157:35:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:162:33:Comments.LoadBearingLink:'G3-P9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:162:39:Comments.LoadBearingLink:'F04' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:236:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/metadata.js:236:4:Comments.LoadBearingLink:'T25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:240:15:Comments.LoadBearingLink:'D-060' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/metadata.js:240:21:Comments.LoadBearingLink:'F01' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/store/lib/view.js:1:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/view.js:9:4:Comments.LineNumber:'package.json:29' cites a line number. Name the symbol instead.
+okf/store/lib/view.js:11:4:Comments.LineNumber:'index.js:93-94' cites a line number. Name the symbol instead.
+okf/store/lib/view.js:11:20:Comments.LineNumber:':127-128' cites a line number. Name the symbol instead.
+okf/store/lib/view.js:11:30:Comments.LineNumber:'lib/apply-view.js:8-10' cites a line number. Name the symbol instead.
+okf/store/lib/view.js:13:38:Comments.LineNumber:'index.js:346' cites a line number. Name the symbol instead.
+okf/store/lib/view.js:14:47:Comments.LineNumber:'index.js:363' cites a line number. Name the symbol instead.
+okf/store/lib/view.js:17:31:Comments.LineNumber:'index.js:151' cites a line number. Name the symbol instead.
+okf/store/lib/view.js:19:23:Comments.LineNumber:'lib/write.js:46' cites a line number. Name the symbol instead.
+okf/store/lib/view.js:19:40:Comments.LineNumber:':51' cites a line number. Name the symbol instead.
+okf/store/lib/view.js:19:45:Comments.LineNumber:':84' cites a line number. Name the symbol instead.
+okf/store/lib/view.js:21:49:Comments.LineNumber:'index.js:211' cites a line number. Name the symbol instead.

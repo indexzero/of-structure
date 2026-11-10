@@ -1,0 +1,744 @@
+555 facts in the ledger, 1406 paragraphs and list items in 24 documents
+
+MISSING: 0 fact(s) that no paragraph states
+
+SEVERAL HOMES: 23 fact(s) that more than one paragraph states
+
+  #1 requirement: Its firewall admits only the swarm keys of the invite, of live `gov/writer` records and of the peer's local list.
+    100% okf/DELIVERY.md:13
+    82% okf/store/README.md:346
+
+  #25 rejection: Only a node that breaks the transport contract throws (SPEC §3).
+    100% okf/DEVIATIONS.md:132
+    90% okf/DEVIATIONS.md:138
+
+  #27 requirement: okf never calls `host.removeWriter` (below).
+    82% okf/DEVIATIONS.md:148
+    82% okf/SPEC.md:561
+
+  #33 residual: `SECURITY_MODEL.md` lists this residual.
+    100% okf/DEVIATIONS.md:210
+    87% okf/DELIVERY.md:140
+    87% okf/SPEC.md:694
+
+  #34 rejection: Core rejects each op of a key with no `gov/writer` record.
+    100% okf/DELIVERY.md:13
+    90% okf/SPEC.md:602
+    85% okf/DEVIATIONS.md:505
+    84% okf/DEVIATIONS.md:423
+    84% okf/SPEC.md:522
+    84% okf/store/README.md:346
+
+  #64 rejection: Families include `conflict`, `clobber`, `rejected`, `pathcollision`, `writeafterdelete`.
+    100% okf/GLOSSARY.md:167
+    83% okf/cli/README.md:304
+
+  #67 requirement: It never carries the swarm allowlist, so an indexer admits each writer again.
+    100% okf/SECURITY_MODEL.md:65
+    100% okf/SPEC.md:1105
+
+  #73 residual: | A non-indexer writer has a budget of 1024 ops, refilled by accepted indexer ops.
+    100% okf/README.md:45
+    82% okf/SPEC.md:714
+
+  #75 residual: | `append` reports durable, not accepted.
+    100% okf/README.md:46
+    100% okf/store/README.md:278
+
+  #87 residual: A revoked key with a modified client can keep writing until the next generation.
+    100% okf/SECURITY_MODEL.md:29
+    100% okf/SPEC.md:566
+
+  #93 requirement: okf cannot reject such an op without changing autobee.
+    82% okf/DELIVERY.md:140
+    82% okf/SECURITY_MODEL.md:15
+    82% okf/SECURITY_MODEL.md:507
+
+  #150 rejection: Its ops that sort after the `RemoveWriter` reach apply and are rejected `revoked`, each with a flag (I4).
+    100% okf/SECURITY_MODEL.md:473
+    82% okf/SPEC.md:602
+
+  #250 residual: A revoked key with a modified client can keep writing until the next generation.
+    100% okf/SECURITY_MODEL.md:29
+    100% okf/SPEC.md:566
+
+  #280 residual: So a writer that is not an indexer has a budget of 1024 ops by default, and only accepted indexer ops refill it.
+    100% okf/SPEC.md:714
+    88% okf/README.md:45
+
+  #309 rejection: A named path that does not exist, or that resolves outside the bundle root, is an error — exit 1, path named, zero ops appended.
+    100% okf/SPEC.md:978
+    89% okf/docs/decisions/ADR-001-path-scoped-ingest.md:33
+    83% okf/cli/README.md:220
+
+  #320 requirement: ** A writer keypair MUST NOT recur across generations.
+    100% okf/SPEC.md:369
+    100% okf/SPEC.md:1093
+
+  #354 residual: It stops cooperating clients only: a revoked key with a modified client can keep writing until the next generation.
+    100% okf/SECURITY_MODEL.md:29
+    100% okf/SPEC.md:566
+
+  #389 rejection: A bad key or predecessor key is a usage error (exit 2).
+    100% okf/cli/README.md:522
+    81% okf/cli/README.md:102
+
+  #420 rejection: A named path that does not exist, or that resolves outside the bundle root, is an error (exit 1, path named, no ops appended).
+    100% okf/SPEC.md:978
+    100% okf/docs/decisions/ADR-001-path-scoped-ingest.md:33
+    92% okf/cli/README.md:220
+
+  #421 rejection: [ ] Path outside the bundle root → exit 1, zero ops appended.
+    100% okf/SPEC.md:978
+    100% okf/docs/decisions/ADR-001-path-scoped-ingest.md:60
+    84% okf/docs/decisions/ADR-001-path-scoped-ingest.md:33
+
+  #536 residual: `append` reports durable, not accepted.
+    100% okf/README.md:46
+    100% okf/store/README.md:278
+
+  #551 requirement: The invite binds only the creator's key to a writer key.
+    100% okf/SPEC.md:534
+    100% okf/cli/README.md:152
+    89% okf/SECURITY_MODEL.md:78
+
+  #553 requirement: That is why the creator always lists its own swarm key.
+    100% okf/store/README.md:141
+    82% okf/store/README.md:361
+    82% okf/store/README.md:396
+
+SETTLED BY HAND: 160 fact(s) in /Users/cjr/Git/indexzero/orckits/indexzero/hyperdown/2026-10-autobee2/sslop/S-000/docs/accept.json
+
+  #6 That formula is byte-identical between the two stacks, which is exactly what the copy rule exists to preserve.
+    retired: The paragraph recorded a discrepancy between a SPEC draft (u32 LE) and the copied revhash.js (u64 BE). SPEC §5 now states u64 BE, so no deviation is left, and the rest was history. That revhash.js is a copy of the vault-ld module stays in SPEC §0 and §5 (okf/SPEC.md:117 and :345 at HEAD).
+
+  #8 The view is written only by core's apply folding ops, and the 12-op wire contract has no op that writes a `copydetect` flag (apply never references...
+    at okf/SPEC.md:827 (SPEC section 9: a copy split is a 'copy' watcher event, and the wire contract has no op that writes a copydetect flag.)
+    `index.md` and `log.md` are reserved. Ingest ignores an edit to them, with a single narrated log entry.
+
+  #9 The identity outcome (copy gets a fresh `_id`, original keeps its path) is exactly as specified.
+    at okf/SPEC.md:815 (SPEC section 9: every other file is a copy, ingest mints a new concept for it, and the original keeps its path.)
+    The **ingest watcher** turns edits by a person into the smallest set of ops. It debounces, waits for writes to settle, and shares the in-flight loc...
+
+  #10 An ingest that creates a concept and does not complete leaves the file pending without an `_id`: core rejected one of its ops (D-048 F02), or the i...
+    at okf/SPEC.md:940 (SPEC §9, "Pending files" (line at HEAD): an ingest that core rejects in part, or that throws, leaves the file pending. DEVIATIONS now points at that rule and keeps only the limit that the SPEC does not state. The id D-048 F02 is gone.)
+    A `SetPath` on a concept resolves its own relative edges again.
+
+  #11 It never takes a concept that is not live at the view path that the record saw.
+    at okf/SPEC.md:952 (SPEC section 9, pending files: ingest never takes a concept that is not live at 'at'.)
+    **Pending files.** A file with no `_id` of its own, a note without `_id` or a copy, gets its concept from its ingest. It gets its `_id` only when m...
+
+  #13 Tests: "a later ingest of a pending new file reuses the concept that its first ingest created, also in a new watcher: core rejected a later op", "a...
+    at okf/DEVIATIONS.md:30 (The five test names are a list under 'Pending files (SPEC section 9)'.)
+    The tests of the rule are in `okf/faces/test/ingest.test.js`:
+
+  #14 " Faces re-checks lexical + realpath containment before every write (atomic temp+fsync+rename in the target's real parent) and collects any violati...
+    at okf/SPEC.md:489 (SPEC §7 (line at HEAD): materialize never writes the view, checks lexical and realpath containment before each write, and reports a violation on the CLI only. SPEC §9 states the atomic write. okf/faces/README.md:341 holds `unsafe` in the report of materialize. No deviation is left.)
+    **Append-only is a vault-metadata constant.** `init` writes it, open loads it, and it is identical on every peer. It is **not representable as an o...
+
+  #16 It made a field value that the face cannot hold (a scalar `null`, a second `type` value, a reference or an object) fail loudly (D-029 F01).
+    retired: History: what the deleted compact pipeline did (its live-state check against the predecessor), with the id D-029 F01. The list of values that a bundle cannot hold, and the report.lossy rule that replaced the check, are in SPEC §10 (okf/SPEC.md:1041 at HEAD).
+
+  #17 import cannot see such a change, so the check moved to `materialize`: it parses each rendered note back, reports each such value in `report.lossy`,...
+    at okf/SPEC.md:1138 (SPEC section 10, 'What the bundle cannot hold': materialize reports each value in report.lossy.)
+    **Cleanup on a failure.** Some failures come once the new vault exists: `IMPORT_FIDELITY`, `IMPORT_OVERSIZE`, `IMPORT_REJECTED` and `IMPORT_NOT_ENC...
+
+  #18 It also leaves out `index.md`, which SPEC §14 does not name: import never reads `index.md` (a regenerated face, §9), and a collision resolved in th...
+    at okf/SPEC.md:1112 (SPEC section 10: index.md and log.md are generated files that import never reads, so the check leaves them out. Section 14 names index.md now.)
+    `--predecessor` records `predecessorKey`, the generation chain. The generation id is `'root'` without a predecessor, else `sha256(predecessorKey by...
+
+  #24 A throw from apply closes autobee (`README.md:140-141`, `index.js:669-690`).
+    at okf/DEVIATIONS.md:145 (Same sentence in the apply contract entry. The line citations became symbols.)
+    SPEC §8 needs this for its rule that admission comes before effect: an outsider puts no op and no approval into apply.
+
+  #32 It means a ceiling of 2 or more (`index.js:188-190`, `lib/writers.js:352-354`, `:531-532`).
+    at okf/DEVIATIONS.md:219 (Same sentence. The three line citations became the getters Autobee.isIndexer and Writer.isIndexer, and Writer.update.)
+    "no peer collects an approval, with more than 32 promotions pending" in `okf/store/test/substrate-attacks.test.js`
+
+  #36 A governance op is rejected `policy-governance`, because the indexer-issuer check comes first (`okf/core/lib/apply.js:407-412`).
+    at okf/SPEC.md:657 (SPEC §8 states the rule: a governance op of a writer with no gov/writer record is rejected policy-governance, because its writer is not an indexer. The homes pass cut the core README copy, which gave the order of the checks as the reason.)
+    A governance op is rejected `policy-governance`, because its writer is not an indexer.
+
+  #38 The README shows only an object value (`README.md:86`).
+    at okf/DEVIATIONS.md:275 (Same sentence. README.md:86 became the README section name of the constructor.)
+    It queues no fast-forward from a wakeup hint (`Autobee._queueFastForward`).
+
+  #39 okf never calls `moveTo` (`index.js:1607-1618`).
+    at okf/DEVIATIONS.md:289 (Same sentence. index.js:1607-1618 became Autobee.moveTo.)
+    The README documents `node.length` as the "position in the writer's core" (README section `Apply`). autobee sets it to the length of the core after...
+
+  #41 Apply gets only the nodes with a non-empty value (`index.js:1444`).
+    at okf/DEVIATIONS.md:292 (Same sentence: apply gets only the nodes with a non-empty value, Autobee._applyBatch.)
+    The README documents `node.length` as the "position in the writer's core" (README section `Apply`). autobee sets it to the length of the core after...
+
+  #47 Its own `append` refuses only a removed writer (`index.js:1531-1533`).
+    at okf/DEVIATIONS.md:430 (Same sentence. index.js:1531-1533 became Autobee.append.)
+    Test: "an append from a writer that is not writable fails fast: VAULT_NOT_WRITABLE, autobee stays open, no seq used" in `okf/store/test/writers.tes...
+
+  #48 A writer that autobee has not added fails the local flush with `Not writable` (`lib/writers.js:633-638`), and then autobee closes (`index.js:669-69...
+    at okf/DEVIATIONS.md:431 (Same sentence. The line citations became Writer._next and Autobee._onError.)
+    Test: "an append from a writer that is not writable fails fast: VAULT_NOT_WRITABLE, autobee stays open, no seq used" in `okf/store/test/writers.tes...
+
+  #50 Core grants the key of every `AddWriter` op that it folds, a rejected one too (AD7 above, `okf/core/lib/apply.js:375`).
+    at okf/SPEC.md:610 (SPEC section 8, the grant: apply grants the key of every AddWriter that it folds, whether it accepts or rejects the op.)
+    `seqAtRemoval` reads the entry of the removed writer. If the remover's view has no `gov/writer` record for the target, the entry is absent and `seq...
+
+  #52 ** At boot, autobee restarts only the writers that are system heads, and the boot hints since the last drain that applied hints (`index.js:605-618`...
+    at okf/DEVIATIONS.md:509 (Same sentence. The line citations became Autobee._bootOnline, Autobee._drainBootHints and Autobee._applyWakeupHints. The id D-047 F02 left the heading.)
+    The Bundle open calls the documented `db.wakeup({ key, length: 0 })` (README, `db.wakeup({ key, length })`) for each key with a `gov/writer` record...
+
+  #66 Operator-only byte reclamation in two commands: `materialize` the live vault into a face, resolve in the face what must not cross, then `auto-okf i...
+    at okf/SPEC.md:988 (The glossary entry keeps the definition and its Not this line, and points at SPEC §10. §10 states the two commands, the resolve step, _id adoption, --predecessor, the fidelity check, what --metadata carries, and that a generation is the eviction point (Rules of import, lines 1088 to 1110).)
+    The rules above imply a state for each file, and the state names are contract. The CLI `status` command reports them read-only: it appends no op, w...
+
+  #83 Every log-side defense lives in `apply`; the disk side is bounded by the emission manifest and the ingest rules.
+    at okf/SECURITY_MODEL.md:124 (The home is SECURITY_MODEL, "The adversaries" (every defense against the log adversary is in apply) and "The ingest boundary" (the emission manifest and the ingest rules). The README keeps the two adversaries and the pointer.)
+    The first is the log adversary. It is a [writer](GLOSSARY.md#writer) that uses no client library and appends arbitrary bytes to its own core. Every...
+
+  #84 The invariant suite maps each of I1–I11 (determinism, convergence, rebuild equivalence, no-silent-loss, OR-set law, LWW law, conflict lifecycle, in...
+    retired: A list of what the tests cover. The brief says a README states where the tests are and how to run them. The README now names the three test directories and points at SPEC §11, which maps I1 to I11 to the suite, and at harness/README.md, which states the per-writer processes and the fault proxy.
+
+  #86 The owner accepted that (decision 1, and the decision of G1 on G44).
+    retired: Decision ids. The fact that the owner decided stays at okf/SECURITY_MODEL.md:24: okf accepts these residuals, because a vault trusts its members for the life of a generation.
+
+  #91 autobee bounds a timestamp two hours ahead (`lib/writers.js:15`, `:595`), and never in the past.
+    at okf/SECURITY_MODEL.md:49 (Same sentence. The line citation became the constant MAX_FORWARD_TIME_DRIFT.)
+    autobee bounds a timestamp two hours ahead (`MAX_FORWARD_TIME_DRIFT`), and never in the past.
+
+  #92 The key also keeps its substrate standing, because okf never calls `host.removeWriter` (G34 below).
+    at okf/SECURITY_MODEL.md:51 (Same fact: 'The key also stays an autobee writer' (the revoked autobee writer, below). The rule that okf never calls host.removeWriter is in SPEC §8, "Revocation".)
+    The key also stays an autobee writer, and its `AddWriter` ops still grant keys (the revoked autobee writer, below).
+
+  #94 `--metadata` carries `limits`, `rate` and `schemaVersion`, and never the `swarm` allowlist (`faces/lib/import.js:44`, `:380-390`).
+    at okf/SPEC.md:1105 (SPEC §10, "Rules of import": the list item before states what --metadata carries, and this one states that it never carries the swarm allowlist. The eviction ladder now points here.)
+    `--metadata` never carries the `swarm` allowlist (`carriedMetadata` in `okf/faces/lib/import.js`): a generation is the eviction point. The new vaul...
+
+  #100 An unauthorized op is rejected `policy-governance` and changes no `gov/` key, so it confers no okf membership.
+    at okf/SECURITY_MODEL.md:145 (The table row states the rejection policy-governance and that no gov/ key changes. Point (f) of the same document states that membership comes only from gov/.)
+    | Governance authority | a writer that is not an [indexer](GLOSSARY.md#indexer) admits, revokes or sets a policy. The op is rejected `policy-govern...
+
+  #101 A `RemoveWriter` that would leave zero indexers is rejected, and so is an `AddWriter` that would demote the last live indexer (`core/lib/apply.js:5...
+    at okf/SPEC.md:507 (SPEC §8 is the home of both rejections (lines 544 and 546). The table row 'The last indexer stays' at okf/SECURITY_MODEL.md:155 states what the rule stops.)
+    A `RemoveWriter` that leaves zero indexers (`policy-governance`). So a vault can never become ungovernable.
+
+  #102 **Causal revocation (§8):** after `RemoveWriter`, an op from the removed writer applies only if its clock strictly precedes the revocation.
+    at okf/SPEC.md:539 (SPEC §8, 'Revocation is causal and in-band, never positional', is the home. The table row 'Causal revocation' at okf/SECURITY_MODEL.md:156 states what it stops.)
+    **Genesis.** The vault creator's key is the first indexer. apply seeds its record deterministically (`ensureGenesis`), with no `swarmKey`. The invi...
+
+  #103 Any node past the recorded `seqAtRemoval` is rejected regardless of its claim, and an op whose self-clock entry disagrees with that position is rej...
+    at okf/SPEC.md:577 (SPEC §8 is the home of the seqAtRemoval rule (578) and of forged-clock (587). The table row 'Causal revocation' at okf/SECURITY_MODEL.md:156 names both reasons.)
+    `SECURITY_MODEL.md`, "The trust model", states how a cooperating client stops, how a modified client evades the check and what that costs. "The evi...
+
+  #104 These checks bind only the ops that sort after the removal (`core/lib/apply.js:399-403`).
+    at okf/SECURITY_MODEL.md:155 (Same sentence without the line citation. The home of the rule is SPEC §8, 'The revocation check binds only the ops that sort after the removal'.)
+    The revocation checks bind only the ops that sort after the removal (the revocation bypass, in "The trust model" above).
+
+  #106 A content op from a writer with no `gov/writer` record is rejected `not-a-writer` (`core/lib/apply.js:426`).
+    at okf/SPEC.md:654 (SPEC §8 states it: a content op of a writer with no gov/writer record that passes the earlier checks is rejected not-a-writer. The lead-in above the list item names the gov/writer record.)
+    A content op that passes the earlier checks is rejected `not-a-writer` (`flag/rejected/<writerKey>/<seq>`). It never reaches the content pipeline, ...
+
+  #107 Each earlier check can reject it first (`core/lib/apply.js:361-403`).
+    at okf/SPEC.md:708 (SPEC §8, 'Admission comes before effect': the check has a fixed place after the §3 limits, forged-clock and the revocation check. The home keeps it. The SPEC line can move while its editor works.)
+    A bucket starts full, at its ceiling, at admission. The genesis indexer's bucket starts full at its first op. So the accept and reject partition is...
+
+  #108 A governance op from that writer is rejected `policy-governance`, because the indexer-issuer check comes first (`core/lib/apply.js:407-412`).
+    at okf/SPEC.md:657 (Same as #36: SPEC §8, "The grant, and admission before effect", states the rejection and its reason.)
+    A governance op is rejected `policy-governance`, because its writer is not an indexer.
+
+  #111 A peer that connects to it downloads those nodes and drops them before apply (point (a), tests "a stranger cannot admit itself with a forged approv...
+    at okf/SECURITY_MODEL.md:242 (Same sentence, in point (a). The five tests are in the table at line 257.)
+    A modified client of an outsider key can still append nodes to its own core. A peer that connects to it downloads those nodes and drops them before...
+
+  #112 okf membership is a separate thing, and it is not retroactive.
+    at okf/SECURITY_MODEL.md:157 ('Membership is not retroactive', with db.writable 'is not membership' in the next list item. SPEC §8 also states that admission is not retroactive.)
+    apply has no hold buffer. Membership is not retroactive.
+
+  #113 apply rejects every op of such a key and flags it ("What the substrate decides" points (a) and (d), G32).
+    at okf/SECURITY_MODEL.md:158 ('apply rejects and flags each of its ops (the free identities)'. G32 is now 'the free identities'.)
+    `db.writable` is substrate state, and it is not membership. An autobee writer with no `gov/writer` record can append, and apply rejects and flags e...
+
+  #114 A writer earns tokens only from accepted indexer-authored ops, so a flooder cannot mint its own budget.
+    at okf/SECURITY_MODEL.md:149 (Table row 'Rate policy': only accepted indexer ops refill the token bucket. SPEC §8 is the home of the rate rule.)
+    | Rate policy | an admitted writer floods. Only accepted indexer ops refill its token bucket | §8 |
+
+  #115 An op that apply rejects earlier, such as `not-a-writer`, takes no token, so rejections themselves are unmetered (point (d) below, G32).
+    at okf/SECURITY_MODEL.md:161 (Same fact: an op that apply rejects earlier takes no token. The free identities paragraph (line 474) repeats the cost.)
+    The rate policy meters members only. An op that apply rejects earlier, such as `not-a-writer`, takes no token.
+
+  #116 A path that escapes the bundle root or is absolute is rejected in apply; the generated-face names (`index`, `log`, casefolded) and the `.conflict-<...
+    at okf/SPEC.md:439 (SPEC §7 is the home of path safety (unsafe path at 439, reserved names at 428, casefold collisions at 478, realpath at 494). The table row 'Path safety' at okf/SECURITY_MODEL.md:160 states what it stops and points at §7.)
+    The flag clears when the loser's claim stops colliding. Its own later `SetPath` does that. So does the competing holder when it vacates by rename, ...
+
+  #118 Reconciliation goes through an emission manifest: a `.md` file whose current bytes materialize does not recognize is never deleted or overwritten.
+    at okf/SPEC.md:774 (SPEC section 9, the emission manifest.)
+    A forged future date is an accepted cosmetic result of informational timestamps.
+
+  #121 The configuration keeps it out, okf's own code closes it, or this document states it as a residual.
+    at okf/SECURITY_MODEL.md:218 (Same three outcomes, now a list of three items under 'ends in one of three ways'.)
+    The substrate decides which nodes reach apply and in which order. apply decides every effect on the view. An attack whose mechanism is inside the s...
+
+  #124 A dropped node's `approvals` add nothing, because autobee reads approvals inside `_applyBatch` (`index.js:1432-1441`), which the dropped node never...
+    at okf/DEVIATIONS.md:170 (DEVIATIONS, the optimistic:false entry, is the home: the dropped batch reaches no apply and its approvals add no writer. okf/SECURITY_MODEL.md:242 keeps one sentence and the pointer.)
+    "an outsider backdated node flips no winner"
+
+  #125 Measured in `store/test/substrate-attacks.test.js`: "a stranger cannot admit itself with a forged approval" (a forged approval that names the sende...
+    at okf/SECURITY_MODEL.md:246 (The five test names and what each one sends are a table now, which the term match does not read.)
+    | Test | What the outsider sends |
+
+  #126 `swarm()` connects only the swarm keys of its allowlist, on a private DHT and on the public DHT (`store/lib/bundle.js:1201-1205`).
+    at okf/SECURITY_MODEL.md:282 (Same fact in two list items: swarm() uses the same keyPair and firewall on a private DHT and on the public DHT, and the firewall admits only the allowlist.)
+    `swarm()` gives hyperswarm the same `keyPair` and `firewall` on a private DHT (`--bootstrap`) and on the public DHT (`--public-dht`).
+
+  #134 It does not bind the log adversary of this document, which appends to the core it owns, as "a member client that folds nothing delivers the weight ...
+    at okf/SECURITY_MODEL.md:347 (The fact stays: the gate does not bind the log adversary, which appends to the core that it owns (forgeRawNode). The cross-reference to the test of the unbounded approval left; that test is cited at line 450.)
+    **The suite does not measure the second trigger.** autobee's own local flush gate refuses to flush a node whose links are missing (`Writer._next`)....
+
+  #136 So it would not bound the member trigger, which is the residual.
+    at okf/SECURITY_MODEL.md:354 (Same conclusion: the option does not bound the residual, which is the flood of an autobee writer.)
+    okf does not adopt a members-only `wakeupCapability`. autobee reads that constructor option in `_bootUnsafe`, and the autobee README does not list ...
+
+  #137 A witness claim verifies only with an approver whose standing is at least the claimed weight (`lib/witness.js:33-51`), and genesis qualifies only u...
+    at okf/DEVIATIONS.md:215 (DEVIATIONS, 'No writer climbs', is the home of the witness mechanism. Point (c) at okf/SECURITY_MODEL.md:375 keeps one clause and the pointer.)
+    Tests:
+
+  #139 Three paths add one, and okf never removes a key again (G34 below):
+    at okf/SECURITY_MODEL.md:380 (Point (d): three paths make a key an autobee writer, and okf never removes the key at the substrate (line 102).)
+    **(d) What an autobee writer can still do.** Three paths make a key an autobee writer, and okf never removes a key again (the revoked autobee writer):
+
+  #146 A revoked member writes past its revocation the same way: a node stamped below the `RemoveWriter`, which does not link it, sorts before the removal...
+    at okf/SECURITY_MODEL.md:44 (The revocation bypass has one home now, 'The trust model' (lines 44-48). 'The chosen timestamp' at line 465 points at it, and the reorder test is at line 463.)
+    A modified client does not stop. It stamps its node below the timestamp of the `RemoveWriter`, and it leaves the removal out of the node's links. T...
+
+  #147 | G32, unmetered growth through free identities | a member, or any key a member approves | one `flag/rejected` entry per op on every peer, no rate ...
+    at okf/SECURITY_MODEL.md:456 (The table row became the list of 'The free identities': one flag/rejected entry per op, no rate token, no c/ change, and how the test compares c/.)
+    Each of its ops costs one `flag/rejected` entry on every peer, and nothing is silent (I4).
+
+  #148 Its `AddWriter` ops grant more autobee writers at weight 0, so the identity supply is free | "a key that a member approves costs one flag per op, n...
+    at okf/SECURITY_MODEL.md:461 (Same fact as a list item, with the test at line 483.)
+    Its `AddWriter` ops grant more autobee writers at weight 0, so the supply of identities is free.
+
+  #149 | G34, a revoked member keeps its substrate standing | a revoked member | okf never calls `host.removeWriter`, so the key stays an autobee writer.
+    at okf/SECURITY_MODEL.md:470 ('A revoked member stays an autobee writer (SPEC §8, "Revocation")'. SPEC §8 states that host.removeWriter is never called.)
+    **The revoked autobee writer.** A revoked member stays an autobee writer (SPEC §8, "Revocation").
+
+  #151 remove round trip: the removal records the position that the store observed, every peer flags the later op revoked, and the next append of the remo...
+    at okf/SECURITY_MODEL.md:486 (The tests of the revoked autobee writer are cited once each: the revocation test in 'The trust model' (line 40), the swarm tests in 'The eviction ladder' (lines 83-89), the grant test under 'The free identities' (line 483). Line 502 points at them.)
+    "The trust model" and "The eviction ladder" above name the tests of the revocation and of the cut connection. The test of the free identities cover...
+
+  #152 An outsider's node with the optimistic bit reaches the same read before the drop (point (a)), on a connection that passes no firewall | measured in...
+    at okf/SECURITY_MODEL.md:500 (Same sentence, and 'inert on the claimant's weight' is at line 509.)
+    An outsider's node with the optimistic bit reaches the same read before the drop (point (a)), on a connection that passes no firewall.
+
+  #153 The firewall admits only the keys of `metadata.swarm.allow`, the swarm keys of live `gov/writer` records and the keys of the peer's own local list ...
+    at okf/store/README.md:346 (The store README, "A firewall on an allowlist", lists the three sources of the allowlist. Its "Revocation" item states that the bound swarm key of a removed writer is not in the allowlist, the creator's included. SECURITY_MODEL now points here.)
+    **A firewall on an allowlist.** The swarm rejects every remote key outside the allowlist, on an incoming handshake and before a dial (hyperswarm `f...
+
+  #155 Third, hyperdht's record of each rejected attempt: the server keeps a handshake record and a map entry for the attempt for 10 s, and then clears th...
+    at okf/SECURITY_MODEL.md:302 (Same fact as item 3 of a numbered list. The line citations became HANDSHAKE_CLEAR_WAIT and _addHandshake.)
+    hyperdht's record of each rejected attempt. The server keeps a handshake record and a map entry for 10 s (`HANDSHAKE_CLEAR_WAIT`), and then clears ...
+
+  #156 Fourth, a bounded ban table: hyperswarm bans each rejected key and keeps its record in `swarm.peers` (hyperswarm `index.js:315-319`, `:418-424`, `l...
+    at okf/store/README.md:354 (The homes pass cut the SECURITY_MODEL copy to a pointer. The store README, "A bounded ban table", states that hyperswarm bans each rejected key and keeps a record, and the paragraph after the list names swarm.peers and _handleFirewall.)
+    **A bounded ban table.** hyperswarm bans each key that the firewall rejects, and keeps a record of it until the ban is lifted. The store keeps at m...
+
+  #159 Test: `store/test/swarm.test.js` "a flood of fresh swarm keys leaves at most 64 ban records, and the firewall still rejects every key" | the receiv...
+    at okf/SECURITY_MODEL.md:307 (The ban-table test is in item 4 of the numbered list. The cost of a node with missing links is in point (b), in the list item that names Writer._next.)
+    A bounded ban table, of at most 64 records. See `store/README.md`, "Replication". Test: `store/test/swarm.test.js` "a flood of fresh swarm keys lea...
+
+  #166 The cost: a granted key with no `gov/writer` record reaches apply on every peer, and every op of it is rejected with a flag.
+    at okf/SECURITY_MODEL.md:453 ('The free identities': an autobee writer with no gov/writer record reaches apply on every peer, and the first list item states the flag/rejected entry per op.)
+    **The free identities.** An autobee writer with no `gov/writer` record reaches apply on every peer.
+
+  #168 The tests "a stranger cannot admit itself with a forged approval", "a key that a member names in a forged approval stays at weight 0" and "a key th...
+    at okf/SECURITY_MODEL.md:553 (Same fact. Two of the three test names are now references to the point that quotes them.)
+    Three tests read `gov/writer/<key>` next to the substrate state, so a reader cannot confuse the two: "a stranger cannot admit itself with a forged ...
+
+  #177 It states re-admission and the default rate ceiling (§8), and the events of `log.md` (§9).
+    retired: History of a version, from the changelog that the plan cuts. Git holds it. The rules themselves stand in §8 (re-admission, rate limit) and §9 (log.md entries).
+
+  #178 `materialize` reports every value that the face cannot hold, and `auto-okf materialize` exits 1 on one (§9, §10, §11, §13).
+    at okf/SPEC.md:1177 (SPEC §10, "What the bundle cannot hold", states the rule. The fact was a changelog line of the header.)
+    `auto-okf materialize` prints a warning for each entry and exits 1. The operator changes the value in the vault to one that the bundle can hold, an...
+
+  #184 A content op from any other writer is rejected `not-a-writer`, and a governance op from it is rejected `policy-governance` (§8, `okf/core/lib/apply...
+    at okf/SPEC.md:654 (SPEC §8, "The grant, and admission before effect": this list item and the next one state both rejections. The fact was a changelog line of the header.)
+    A content op that passes the earlier checks is rejected `not-a-writer` (`flag/rejected/<writerKey>/<seq>`). It never reaches the content pipeline, ...
+
+  #185 The hold buffer, the `optimistic` flag family, the `hold-overflow` rejection and the unacked rate ceiling are gone (§3, §4, §8, §11).
+    retired: History of a version, from the changelog that the plan cuts. Git holds it. It lists what an earlier version removed.
+
+  #186 7 replaces it); `flag/copydetect` corrected to an ingest watcher event, not a view row (no core op writes it — §4, §9); conflicted-copy face deleti...
+    retired: History of a version, from the changelog that the plan cuts. Git holds it. Each rule it lists stands in §4, §5, §9 and §10.
+
+  #189 Three deterministic modules are copied in with a provenance header (`keyspace.js`, `canonical.js`, `revhash.js`); everything else is written fresh ...
+    at okf/SPEC.md:39 (The three copied modules and their source header are stated. The clause on vault-ld ancestor designs is retired as ancestry.)
+    The Vault-LD implementation, `./vault-ld`, shares this repository. **Copy, don't depend**: `@auto-okf/*` packages MUST NOT import from `@autovault-...
+
+  #190 apply receives `(nodes, view, host)` (`README.md:74`, `lib/apply-view.js:17-19`), and only the nodes with a non-empty value (`index.js:1444`).
+    at okf/SPEC.md:65 (Same fact, with ApplyView.apply and _applyBatch in place of the line numbers.)
+    apply: autobee calls `apply(nodes, view, host)`, in `ApplyView.apply` in `lib/apply-view.js`. apply receives only the nodes with a non-empty value ...
+
+  #191 autobee asks for its system and view cores at manifest version 3 (`index.js:213-221`), and its view encryption refuses a view core below version 3 ...
+    at okf/SPEC.md:91 (Same fact, with _getCorePreload, DEFAULT_MANIFEST_VERSION and AutobeeEncryption.encrypt in place of the line numbers.)
+    The corestore README. The corestore pin is exactly `7.16.1` in `okf/store/package.json` (test: "the store pins corestore at exactly 7.16.1"). The f...
+
+  #193 A face can always be regenerated, byte-identically, from a converged view (I9).
+    at okf/SPEC.md:113 (SPEC §2 states the same rule with bundle in place of face.)
+    No component treats a generated projection as authoritative. Human edits to the bundle re-enter as ops (§9). A converged view can always regenerate...
+
+  #199 A node that never reaches apply, such as an empty block, still takes a position: every node enters the substrate's system, and only a node with a n...
+    at okf/SPEC.md:172 (§3 keeps the rule: such a node takes a position, so seqs have gaps. §1 states that apply receives only non-empty nodes. The mechanism is in DEVIATIONS.md, "Substrate behaviour that okf relies on".)
+    Apply records the last position plus one in `seen/<writerKey>` (§4). A node that never reaches apply, such as an empty block, still takes a positio...
+
+  #204 Flag lifecycle: `conflict` clears only via `ResolveConflict` (§5); `pathcollision` clears whenever the loser's claim ceases to collide — its own su...
+    at okf/SPEC.md:240 (The flag lifecycle is a list in §4. The ways a pathcollision clears are stated once, in §7.)
+    `pathcollision` clears when the claim of the loser stops colliding (§7). apply recomputes this on the same events as the link resolution of §9.
+
+  #218 A `CreateConcept` with no explicit `id` mints; one carrying an id **adopts** it — an id the vault has never seen, supplied by ingest (§9, §10; this...
+    at okf/SPEC.md:339 (Mint and adopt are two list items in §6.)
+    **Adopt.** A `CreateConcept` that carries an `id` adopts it: an id that the vault never saw, which ingest supplies (§9, §10). Adoption is what keep...
+
+  #224 Because mint ids are `writerKey || seq` (both public, hence predictable), adoption of an id whose writerKey prefix equals any current or former wri...
+    at okf/SPEC.md:363 (The mint-collision-risk rule is a paragraph and two list items.)
+    An adopted id whose `writerKey` prefix equals the key of a current or former writer, with `seq >=` that writer's `seen/` value. That value is its l...
+
+  #229 1 and rejected (`flag/rejected`, reason `reserved-path`), and the generated-face filenames (`index.md`, `log.md`) are members of every directory's ...
+    at okf/SPEC.md:401 (The reserved index and log components are the list item before this one.)
+    The generated file names `index.md` and `log.md` are members of every directory's casefold-collision domain. So a concept can never clobber a gener...
+
+  #243 **Revocation is causal, in-band, never positional** (vault-ld B1 ancestry, harness-proven): apply records `gov/removed/<key>` = the RemoveWriter's ...
+    at okf/SPEC.md:529 (The claimed-clock rule is the second list item below this paragraph.)
+    A rejected governance op changes no `gov/` key. An accepted `AddWriter` stores its `swarmKey` on `gov/writer/<key>` (`opAddWriter` in `okf/core/lib...
+
+  #246 A node from that writer that sorts after the removal, and whose actual seq, its position `node.length - 1`, is above `seqAtRemoval`, is rejected (r...
+    at okf/SPEC.md:536 (Same rule. §3 defines the seq as the position node.length - 1.)
+    **Genesis.** The vault creator's key is the first indexer. apply seeds its record deterministically (`ensureGenesis`), with no `swarmKey`. The invi...
+
+  #264 A content op that passes the earlier checks is rejected `not-a-writer`, and a governance op is rejected `policy-governance` (below, `okf/core/lib/a...
+    at okf/SPEC.md:654 (Same fact as two list items, this one and the next (policy-governance). The line citation is gone.)
+    A content op that passes the earlier checks is rejected `not-a-writer` (`flag/rejected/<writerKey>/<seq>`). It never reaches the content pipeline, ...
+
+  #266 A content op from a writer with no `gov/writer/<key>` record at the op's linearized position is rejected (`flag/rejected/<writerKey>/<seq>`, reason...
+    at okf/SPEC.md:639 (Same rule, in the list under "Admission comes before effect".)
+    apply grants only a 32-byte key, because autobee copies the key into a fixed 34-byte system key (`encodeSystemWriterKey` in `lib/encoding.js`). The...
+
+  #267 Each earlier check below can reject it first.
+    at okf/SPEC.md:665 (The numbered list under this line states the order: the §3 limits, forged-clock and the revocation check come before the admission check.)
+    The admission check has a fixed place in apply's single-reason order:
+
+  #270 It runs after the indexer-issuer rule above, so a governance op from such a writer is rejected `policy-governance` (it is not an indexer, `okf/core...
+    at okf/SPEC.md:657 (Same fact. The numbered order below it puts the indexer-issuer rule before the admission check.)
+    A governance op is rejected `policy-governance`, because its writer is not an indexer.
+
+  #271 The store refuses an append until `db.writable` is true, that is until autobee has added the writer (`README.md:114-116`, `index.js:196-198`).
+    at okf/SPEC.md:658 (Same rule. The autobee symbols are in DEVIATIONS.md.)
+    A governance op is rejected `policy-governance`, because its writer is not an indexer.
+
+  #272 Every folded `AddWriter` grants its key, a rejected one too (the grant rule above, `okf/core/lib/apply.js:375`).
+    at okf/SPEC.md:610 (Same rule, stated once in section 8 now.)
+    `seqAtRemoval` reads the entry of the removed writer. If the remover's view has no `gov/writer` record for the target, the entry is absent and `seq...
+
+  #275 A writer stamps a node with its own wall clock, and never below the newest node that its system holds (`index.js:1540-1543`, `lib/system.js:233`).
+    at okf/SPEC.md:672 (Same fact, with append in index.js in place of the line numbers.)
+    The rate check.
+
+  #281 An indexer's accepted op takes one token and adds one to every bucket, its own too (`okf/core/lib/apply.js:473-482`, `:496-512`).
+    at okf/SPEC.md:701 (Same fact, with takeToken and accepted in place of the line numbers.)
+    A peer does not process a node whose timestamp is more than two hours past the peer's own clock (`MAX_FORWARD_TIME_DRIFT` in `lib/writers.js`). Tha...
+
+  #284 **`log.md` per bundle root** (derived, never authored): OKF §7 structure — shape pinned: one `# Update Log` title, then `## YYYY-MM-DD` UTC date he...
+    at okf/SPEC.md:726 (The shape is this item. The entry kinds are the paragraph that starts "materialize generates the `log.md` entries".)
+    okf supports `encryptionKey`, with `encrypted: true`, end to end. autobee encrypts the writer cores, the system and the view. The view needs corest...
+
+  #285 Dates come from each op's `at` field (§3), truncated to UTC `YYYY-MM-DD` (informational, never used for merge); entries are deterministic given a c...
+    at okf/SPEC.md:751 (Same fact. Determinism of entries is a list item below it.)
+    An `index.md` bullet has this form:
+
+  #286 Forged-future dates are an accepted cosmetic consequence of informational timestamps.
+    at okf/SPEC.md:757 (Same fact.)
+    `<entry>` is the child's path relative to the directory: `<name>.md` for a concept, `<name>/` for a subdirectory. Without a `description`, the bull...
+
+  #288 A `.md` file whose current bytes differ from its manifest entry — or that has no entry (human-authored, not yet ingested) — is **never deleted or o...
+    at okf/SPEC.md:774 (Same rule. The exit codes 0, 3 and 1 are the list below it.)
+    A forged future date is an accepted cosmetic result of informational timestamps.
+
+  #289 Stale files (derived faces a human edited) are likewise a notice accompanying exit 0/3.
+    at okf/SPEC.md:786 (Same fact: a stale file is a notice with exit 0 or 3.)
+    After emission, a file is a removal candidate only on three conditions. The manifest tracks it, this run did not produce it, and its current bytes ...
+
+  #290 The ingest watcher treats manifest-gated reconciliation deletions as materialize-authored (in-flight-lock coordination), never as human deletes.
+    at okf/SPEC.md:790 (Same rule.)
+    materialize **never deletes or overwrites** a `.md` file whose current bytes differ from its manifest entry, or that has no entry. A file with no e...
+
+  #291 Frontmatter diff per key against view state (never whole-file ops): changed key → `SetField`/`AddTag`/`RemTag`; removed key → `SetField` with empty...
+    at okf/SPEC.md:798 (Same rules, as the list under this paragraph.)
+    1: a real failure: I/O, a corrupt vault, bad arguments or an unsafe path.
+
+  #292 Ingest strips `_id`/`_rev` from the frontmatter diff before op generation (they are identity and derived output, never fields — §5), and translates...
+    at okf/SPEC.md:805 (Same rule. The removed tags key is the next list item.)
+    The ingest watcher treats a reconciliation deletion as authored by materialize, through the in-flight locks, and never as a deletion by a person. I...
+
+  #293 The identity outcome is exactly as designed: the copy gets a fresh `_id`, the original keeps its path.
+    at okf/SPEC.md:815 (Same outcome: ingest mints a new concept for the copy, and the original keeps its path.)
+    The **ingest watcher** turns edits by a person into the smallest set of ops. It debounces, waits for writes to settle, and shares the in-flight loc...
+
+  #297 Conflict copies are exempt — a transient face never resurrects the concept it mirrors (same rationale as the deletion skip above).
+    at okf/SPEC.md:874 (Same rule: a conflicted copy is exempt.)
+    The import of a bundle (§10) takes no conflicted copy. It refuses a bundle that holds one, so the operator resolves each collision in the bundle be...
+
+  #298 The deterministic core is deliberately unchanged: apply never auto-resurrects on `SetPath` (any straggler rename from any writer would make deletio...
+    at okf/SPEC.md:881 (Same rule and same two reasons.)
+    **Deletion ordering in the live watcher.** A vanished path MUST NOT emit `DeleteConcept` from the event that noticed it. The watcher queues it, and...
+
+  #318 A successful import removes the claim at both places, and a failed one removes it with the rest of what it created (`okf/faces/lib/import.js:311-35...
+    at okf/SPEC.md:1057 (Same rule, with claimDir. The plan cuts the two test names from §10.)
+    An entry that is not a regular file or a directory, such as a symlink.
+
+  #322 It never carries the `swarm` allowlist (`okf/faces/lib/import.js:44`, `:380-390`): a generation is the eviction point.
+    at okf/SPEC.md:1090 (Same sentence with carriedMetadata in place of line numbers.)
+    import checks each op against `maxOpBytes` as encoded, before it appends the op. An op that core rejects fails the import by name.
+
+  #330 An existing empty `<new-dir>` stays, empty (`okf/faces/lib/import.js:165-176`, `release()` at `:341-347`; test "a truncated note fails the import b...
+    at okf/SPEC.md:1122 (Same rule, with release from claimDir. The plan cuts the test name from §10.)
+    **The fidelity check.** After the import, import takes the notes that a materialize of the new vault writes: its byte plan, in memory. They must eq...
+
+  #332 ** The face cannot hold some values that the view can: a scalar `null` is omitted, only the first `type` value is written, a reference or an object...
+    at okf/SPEC.md:1138 (The values are a list now.)
+    **Cleanup on a failure.** Some failures come once the new vault exists: `IMPORT_FIDELITY`, `IMPORT_OVERSIZE`, `IMPORT_REJECTED` and `IMPORT_NOT_ENC...
+
+  #337 **I10 Governance:** ops from a writer with no `gov/writer/<key>` record, revoked-writer ops after the causal revocation point, unauthorized governa...
+    at okf/SPEC.md:1190 (Same invariant, as a nested list.)
+    **I4 No silent loss:** no op's effect disappears without a flag (clobber, staletag, conflict, pathcollision, writeafterdelete, rejected). `wanted/`...
+
+  #341 The two coordinate through an emission manifest so the system never echoes its own writes back as ops.
+    at okf/cli/README.md:55 (Same fact in plain words: ingest and materialize share an emission manifest, so ingest never turns a file that materialize wrote into ops. SPEC §9, "The emission manifest", is the home.)
+    No command writes content. Content enters the log through `ingest` and `watch`, or through the `@auto-okf/store` API. `ingest` and `materialize` sh...
+
+  #342 | `init <dir>` | create a new vault at `<dir>`; prints the vault key, this peer's writer key and swarm key, and the generation namespace; refuses a...
+    at okf/cli/README.md:93 (The table row is one line of effect. The section `init` states the printed lines (by the working example) and the refusal of a <dir> that already holds a vault, exit 1.)
+    `watch` and `bootstrap` stay in the foreground until Ctrl-C. Every other command works on the local replica and returns.
+
+  #345 Without it `join` refuses by name (exit 2) and creates nothing: the vault key alone pins metadata that is not the creator's, with no swarm key of t...
+    at okf/cli/README.md:110 (Two list items: the refusal (exit 2, creates nothing), then the reason.)
+    New storage needs `[vault-key]` and `--metadata`, the creator's `okf-vault.json`. Without one of them, `join` refuses by name (exit 2) and creates ...
+
+  #349 A joined peer appends nothing until autobee adds it as a writer (`VAULT_NOT_WRITABLE`, `okf/store/lib/bundle.js:915-923`), and its ops take effect ...
+    at okf/cli/README.md:328 ("Joining a vault" states it: the store refuses every append (VAULT_NOT_WRITABLE) until autobee adds the key, the ops take effect only once an indexer admits the key, and the two printed lines name add-writer --swarm-key and watch --swarm --bootstrap. The line citations are gone: SPEC §8 names the symbols.)
+    Each command exits 1 when apply rejects its op, and prints the reason. `undelete` also exits 1 when no concept has that `<id>`.
+
+  #350 | `add-writer <dir> <writer-key> [--indexer] [--swarm-key <hex64>]` | append an `AddWriter` governance op; reports whether it took effect (apply re...
+    at okf/cli/README.md:128 (The section `add-writer` and `remove-writer` states the append, the read of the view, the rejection of an issuer that is not an indexer, and exit 1.)
+    Each command appends its op, and then reads the view. On success, each prints one of these lines:
+
+  #351 An `add-writer` that apply rejects still grants the key at the substrate (`okf/core/lib/apply.js:375`): the key becomes writable, and apply rejects...
+    at okf/cli/README.md:361 (Stated once, in "Joining a vault": core grants the key of every add-writer op that it folds, a rejected one too, and apply then rejects each op of the peer. SPEC §8, "The grant, and admission before effect", is the home and names `grant`.)
+    Writable is not the same as admitted. The ops of the peer take effect only once an indexer admits its key with `add-writer`. Core grants the key of...
+
+  #355 Exits 3 when everything owned was projected but human-authored file(s) are pending ingest (N3); an unsafe path is a real failure, exit 1.
+    at okf/cli/README.md:185 (The table of stderr lines gives exit 3 for pending ingest and exit 1 for an unsafe path. "Exit codes" states exit 3 whole. N3 was a review id.)
+    | `notice: pending ingest (unsaved external edit, left in place): <path>` | 3 |
+
+  #356 A value that the face cannot hold (a scalar `null`, a second `type` value, a reference or an object, a string with a lone UTF-16 surrogate, or a pa...
+    at okf/cli/README.md:181 (The CLI part stays: the warning line with the note, the key and the _id, then the error line, exit 1, fix it in the vault before import. The list of the values has its home in okf/SPEC.md §10, "What the bundle cannot hold", which states each one, and the README points there.)
+    It prints these lines on stderr, one for each file or value:
+
+  #357 Trailing bundle-relative paths restrict the scan to exactly those concept files (ADR-001 — concurrent-writer politeness; the shell expands globs): ...
+    at okf/cli/README.md:217 (Two list items state the restriction, ADR-001, the globs and the three refusals with exit 1 and no op. The reason (one agent never takes another agent's pending file) is in SPEC §9, "Ingest: preflight, pending files and scope".)
+    `[paths...]` restricts the scan to those concept files, as paths relative to `<bundle-dir>` (ADR-001). The shell expands globs. Without paths, `ing...
+
+  #358 Each op that core rejects is an `error:` line on stderr that names the file, the op and core's reason, for example `error: notes/x.md: core rejecte...
+    at okf/cli/README.md:227 (The example line is in the code block below this paragraph, and the first list item says what it names.)
+    `ingest` exits 1 after each of these `error:` lines on stderr. Sibling files still ingest.
+
+  #359 When such a file is deleted, `ingest --confirm-deletes` deletes its concept too, though the emission manifest never listed the file.
+    at okf/SPEC.md:958 (SPEC §9, "Ingest: preflight, pending files and scope": "The delete of a pending path deletes the recorded concept, behind the confirmation guard." The README points there.)
+    So ingest records the concept of each pending file in the peer-local file `<bundle>/.okf-pending.json`. A record holds the file's path, the sha256 ...
+
+  #360 A `DeleteConcept` that core rejects is such a line too, and it ends `and the delete stays pending`: ingest keeps the emission manifest entry of the...
+    at okf/cli/README.md:239 (Same fact. The line that ends `and the delete stays pending` is in the code block above.)
+    The second line is a `DeleteConcept` that core rejected. `ingest` keeps the emission manifest entry of the deleted file, so the next `ingest --conf...
+
+  #361 | `watch <dir> <bundle-dir> [--swarm --bootstrap <host:port,...> \| --swarm --public-dht]` | foreground ingest watcher: human edits re-enter as ops...
+    at okf/cli/README.md:250 (The section states the watcher and --swarm. "Private swarm" lists the three kinds of key that the firewall admits.)
+    SPEC §9, "Ingest: preflight, pending files and scope", states what a pending file keeps, and how `--confirm-deletes` deletes its concept.
+
+  #366 `--metadata <okf-vault.json>` carries `limits`, `rate` and `schemaVersion` from the predecessor's metadata, and never the swarm allowlist; `--prede...
+    at okf/cli/README.md:517 (The three flags are list items here. "never the swarm allowlist" is in "The writers of the new vault". The need of a key for a bundle that holds .okf-encrypted is in "Encryption and plaintext".)
+    `--metadata <okf-vault.json>` carries `limits`, `rate` and `schemaVersion` from the metadata of the predecessor. The file must be an `okf-vault.jso...
+
+  #367 import refuses a face that holds a conflicted copy, and checks the new vault against the face (`IMPORT_FIDELITY`, exit 1).
+    at okf/cli/README.md:547 (IMPORT_CONFLICT_COPY and IMPORT_FIDELITY are rows of the two tables of codes, and each refusal exits 1.)
+    | `IMPORT_CONFLICT_COPY` | a `.conflict-<hex>` note: a path collision is still open |
+
+  #369 The ops of the peer take effect only once an indexer admits the key with `add-writer` (`okf/core/lib/apply.js:426`, `:554-575`):
+    at okf/cli/README.md:360 (Same sentence in the cli README, without the line citation. SPEC §8, "The grant, and admission before effect", is the home.)
+    Writable is not the same as admitted. The ops of the peer take effect only once an indexer admits its key with `add-writer`. Core grants the key of...
+
+  #375 The appends of the peer then go through, but apply rejects each of its ops until an indexer admits it (`okf/core/lib/apply.js:407-412`, `:426`).
+    at okf/cli/README.md:361 (Same fact, without the line citations: a writer that is not an indexer can make the peer writable, and apply then rejects each op of the peer. SPEC §8 is the home.)
+    Writable is not the same as admitted. The ops of the peer take effect only once an indexer admits its key with `add-writer`. Core grants the key of...
+
+  #383 `import` of a marked face without a key refuses with `IMPORT_ENCRYPTION_KEY_REQUIRED` and exits 1, before it creates or writes anything, also witho...
+    at okf/cli/README.md:481 (Item 2 states the refusal with IMPORT_ENCRYPTION_KEY_REQUIRED, also without --metadata. "What import refuses" states once, for every code of its table, exit 1 and 'before it writes anything'.)
+    `import` of a bundle that holds `.okf-encrypted` needs `--encryption-key <hex64>` for the new vault. Without a key it refuses with `IMPORT_ENCRYPTI...
+
+  #392 After the import, the notes of the new vault must equal the notes of the face, byte for byte, without `_rev` lines (`index.md` and `log.md` are not...
+    at okf/SPEC.md:1122 (SPEC §10, "Rules of import", states the fidelity check: the notes are equal byte for byte, without each _rev line.)
+    **The fidelity check.** After the import, import takes the notes that a materialize of the new vault writes: its byte plan, in memory. They must eq...
+
+  #394 A generation is the eviction point, so `--metadata` never carries the swarm allowlist (`metadata.swarm.allow`) into the new vault (`okf/faces/lib/i...
+    at okf/SPEC.md:1105 (Same fact in SPEC §10, "Rules of import". The cli README now points here.)
+    `--metadata` never carries the `swarm` allowlist (`carriedMetadata` in `okf/faces/lib/import.js`): a generation is the eviction point. The new vaul...
+
+  #397 A rerun refuses that `<dir>` by name (`IMPORT_DIR_CLAIMED` when only the claim stays, else `IMPORT_DIR_NOT_EMPTY`): when no `import` runs, remove `...
+    at okf/cli/README.md:577 (The fact is three list items of "After a signal": one code per case, then remove <dir> and run import again.)
+    A signal before the store creates the vault leaves only the claim file in `<dir>`. A rerun refuses that `<dir>` with `IMPORT_DIR_CLAIMED`.
+
+  #399 `0` success · `1` operational error (including a governance op that apply rejected, an op of `ingest` that core rejected, an unsafe path skipped du...
+    at okf/cli/README.md:598 ("Exit codes" holds every clause: a table of the four codes, then one list item per code. It adds that auto-okf with no command exits 2, which run.js does.)
+    See [SECURITY_MODEL.md](../SECURITY_MODEL.md), "The eviction ladder".
+
+  #402 Governance commands verify their effect in the view after appending: if the issuing peer is not a confirmed indexer, apply rejects the op (`flag/re...
+    at okf/cli/README.md:138 (Same fact, in the section `add-writer` and `remove-writer`, with the stderr line that carries the reason.)
+    The `swarm key:` line follows `writer added:` when the record holds a swarm key. apply rejects a governance op whose issuer is not an indexer (`fla...
+
+  #403 `ingest` encodes the op before it appends anything (`okf/faces/lib/ingest.js:355-359`), and refuses an oversize file by name (exit 1, siblings unaf...
+    at okf/cli/README.md:242 (Same fact. The example line is in the code block above, exit 1 and "Sibling files still ingest" are in the paragraph before it. The line citation is gone: SPEC §9 holds the rule (ADR-005).)
+    The third line is the oversize preflight. A body travels in one `set-body` op, and the encoded op must not exceed `maxOpBytes` (65,536 bytes by def...
+
+  #410 A content op from a key with no `gov/writer` record that passes the earlier checks is rejected `not-a-writer` (`okf/core/lib/apply.js:426`).
+    at okf/SPEC.md:654 (Same as #106. The homes pass cut this core README list item, because SPEC §8 is the home.)
+    A content op that passes the earlier checks is rejected `not-a-writer` (`flag/rejected/<writerKey>/<seq>`). It never reaches the content pipeline, ...
+
+  #411 A governance op from that key is rejected `policy-governance`, because the indexer-issuer check comes first (`okf/core/lib/apply.js:407-412`).
+    at okf/SPEC.md:657 (Same as #36. The homes pass cut this core README list item, because SPEC §8 is the home.)
+    A governance op is rejected `policy-governance`, because its writer is not an indexer.
+
+  #413 Revocation is causal (clock-based, never positional) with a seq-at-removal cross-check, and `host.removeWriter` is never called.
+    at okf/core/README.md:109 (Same rule, as three short sentences in a list item.)
+    Revocation is causal. It compares clocks, never positions, and it cross-checks the seq at removal. apply never calls `host.removeWriter`.
+
+  #416 One that would demote the last live indexer is rejected `policy-governance` (`okf/core/lib/apply.js:554-567`).
+    at okf/core/README.md:113 (Same rule, with opAddWriter and isLastLiveIndexer in place of the line numbers.)
+    apply rejects an `add-writer` that demotes the last live indexer as `policy-governance` (`opAddWriter`, `isLastLiveIndexer`).
+
+  #463 Left running (`createIngestWatcher(vault, dir)` without `{ watch: false }`) the watcher debounces filesystem events, waits for writes to settle, an...
+    at okf/faces/README.md:78 (Same fact in five sentences: the watcher debounces, waits for writes to settle, appends ops, and shares the lock per path and the emission manifest with materialize, so it never turns a write of materialize into an op.)
+    Without `{ watch: false }`, the watcher watches `dir`. It debounces the file system events, waits for writes to settle, and appends ops as files ch...
+
+  #470 links go to apply's normative extractor; unresolved targets feed `wanted/`, never a flag (SPEC §9, I4); `index.md`/`log.md` edits are ignored (rege...
+    at okf/faces/README.md:149 (The paragraph states that apply extracts the links and that a target that does not resolve goes to wanted/, never to a flag. The table row at line 147 states that an edit of index.md or log.md gives no op. The home of both rules is SPEC §9 (okf/SPEC.md:810 and :900).)
+    `_id` and `_rev` are never fields, so the watcher leaves them out of the diff (SPEC §5). The watcher extracts no links: apply does. A target that d...
+
+  #475 When a delete pass finds the file gone and deletes nothing (no confirmation, or core rejected the delete), the record takes back only the same byte...
+    at okf/SPEC.md:953 (SPEC section 9, pending files.)
+    **Pending files.** A file with no `_id` of its own, a note without `_id` or a copy, gets its concept from its ingest. It gets its `_id` only when m...
+
+  #476 Tests: "a later ingest of a pending new file reuses the concept that its first ingest created, also in a new watcher: core rejected a later op", "a...
+    at okf/DEVIATIONS.md:30 (The five test names are listed in DEVIATIONS, "Pending files (SPEC §9)". The README points there at line 189 and no longer lists tests.)
+    The tests of the rule are in `okf/faces/test/ingest.test.js`:
+
+  #479 Byte reclamation in auto-okf is an **operator act via the face**, never an op — the SPEC §8 wire contract has no prune or byte-destroying message a...
+    at okf/SPEC.md:990 (The home states it: byte reclamation is an operator act through the bundle, never an op. SPEC §8 (okf/SPEC.md:491) states that the wire contract has no prune op. The README keeps one sentence at line 209 and points at SPEC §10.)
+    The rules above imply a state for each file, and the state names are contract. The CLI `status` command reports them read-only: it appends no op, w...
+
+  #481 **Before it writes anything**, `importFace` refuses, by name: a `dir` that is pinned, not empty, or not a directory (`IMPORT_DIR_NOT_EMPTY`); a key...
+    at okf/faces/README.md:257 (The refusals are now a table of ten codes, one row per code, with the causes in the same words. The sentences below the table (line 273) keep: no invalid key is read as no key, resolve the collision first, and import cannot keep an _id that the note does not hold.)
+    | `IMPORT_NO_INITBUNDLE` | `initBundle` is not a function |
+
+  #486 Before it appends an op it checks the encoded op against the new vault's `maxOpBytes` (`IMPORT_OVERSIZE`), and an op that core rejects fails the im...
+    at okf/SPEC.md:1075 (SPEC section 10 states the rule. The code name IMPORT_OVERSIZE is in okf/faces/README.md, the table of failures.)
+    The store's first open moves the claim into `<new-dir>/db/`, because hypercore-storage moves each unknown file at the top of a new storage director...
+
+  #490 A generation is the eviction point, so `opts.metadata` never carries the `swarm` allowlist (`okf/faces/lib/import.js:44`, `:380-390`).
+    at okf/SPEC.md:1105 (Same fact in SPEC §10, "Rules of import". The faces README option list states that the new vault carries limits, rate and schemaVersion and no other field.)
+    `--metadata` never carries the `swarm` allowlist (`carriedMetadata` in `okf/faces/lib/import.js`): a generation is the eviction point. The new vaul...
+
+  #494 ** The face cannot hold some values that the view can: a scalar `null` is omitted, only the first `type` value is written, a reference or an object...
+    at okf/SPEC.md:1138 (The faces README points at SPEC section 10 for the list.)
+    **Cleanup on a failure.** Some failures come once the new vault exists: `IMPORT_FIDELITY`, `IMPORT_OVERSIZE`, `IMPORT_REJECTED` and `IMPORT_NOT_ENC...
+
+  #496 | `materialize(vault, dir, opts)` | emit the OKF bundle; `opts.forceMirror` mirrors unconditionally; `opts.onPlaintext` is awaited with the plainte...
+    at okf/faces/README.md:343 (The API row keeps the options and the report shape. forceMirror is stated under "Deletion is dangerous", and onPlaintext, the .okf-encrypted mark and report.lossy under "Generations: materialize, then import".)
+    | `materialize(vault, dir, opts)` | `forceMirror`, `onPlaintext` | `{ ok, written, unchanged, pendingIngest, removed, stale, unsafe, root, warnings...
+
+  #497 | `createIngestWatcher(vault, dir, opts)` | start the watcher; `opts`: `confirmDelete`, `debounce`, `settle`, `watch:false` (drive `ingestFile`/`sc...
+    at okf/faces/README.md:344 (The API row keeps the four options and names the watcher methods. Line 356 states that with watch: false the caller drives ingestFile and scan. The events are the list under "Ingest: minimal ops, not whole files".)
+    | `createIngestWatcher(vault, dir, opts)` | `confirmDelete`, `debounce`, `settle`, `watch` | the watcher: `ingestFile`, `scan`, `close`, and the ev...
+
+  #498 | `importFace(initBundle, faceDir, dir, opts)` | SPEC §10 generation: a new vault in a new or empty `dir`, filled from the notes of the face; `init...
+    at okf/faces/README.md:345 (The API row keeps the options and the return shape. The lines below it state that initBundle is Bundle.init and that dir is new or empty. The options, the IMPORT_* codes and err.warnings are stated under "Generations: materialize, then import".)
+    | `importFace(initBundle, faceDir, dir, opts)` | `encryptionKey`, `metadata`, `predecessorKey` | `{ vault, dir, generation, counts }` |
+
+  #499 Every writer is a separate OS process with its own corestore directory; replication between processes is piped through a controller-owned **fault p...
+    at okf/harness/README.md:6 (Same facts, as two list items: one process and one corestore directory per writer, and the fault proxy of the controller, never the public DHT.)
+    Every writer is a separate OS process with its own corestore directory.
+
+  #500 This is the vault-ld harness (`/harness`) retargeted to auto-okf: the fault proxy, controller, convergence oracle, permutation replay, seeded RNG a...
+    at okf/harness/README.md:13 (Same fact. The dead path /harness is now vault-ld/harness, which exists.)
+    The fault proxy, the controller, the convergence oracle, the permutation replay, the seeded RNG and the fuzz engine come from the vault-ld harness ...
+
+  #504 What must hold is that every peer agrees and C can author nothing once it has folded its own revocation.
+    at okf/harness/README.md:135 (Same requirement, as the last sentence of the revocation note.)
+    Revocation (`scenarios/revocation.test.js`): the I10 guarantee is convergence, and a partition of the ops into applied and rejected that is stable ...
+
+  #510 **`appendOnly: true`** — the SPEC §8 constant, immutable by construction: it lives outside the log (no op can flip it — the wire contract has no pr...
+    at okf/store/README.md:113 (The item keeps what the store does: no op changes appendOnly, nothing rewrites the file after init, a tampered document refuses to open. The wire contract with no prune op, and the tombstone, are in SPEC §8, "Append-only" (okf/SPEC.md:489).)
+    `appendOnly`: always `true`. No op can change it, nothing rewrites the file after `init`, and a tampered document refuses to open (SPEC §8, "Append...
+
+  #512 Writer cores derive under it, so a writer keypair can never recur across generations, even in a reused directory (§10 freshness; adoption of predec...
+    at okf/SPEC.md:1078 (SPEC §10, "Fresh writer keypairs", is the home: a writer keypair must not recur, the store derives writer cores under the generation namespace, and the mint ids stay adoptable. The README item at okf/store/README.md:120 points there.)
+    import reads every regular `.md` file of the bundle at any depth, dot segments included, except the generated files `index.md` and `log.md`.
+
+  #518 A generation never carries it: `auto-okf import --metadata` carries `limits`, `rate` and `schemaVersion` only (`okf/faces/lib/import.js:44`).
+    at okf/SPEC.md:1087 (SPEC §10, "Rules of import", Metadata: --metadata carries limits, rate and schemaVersion, and never the swarm allowlist (carriedMetadata). The README keeps one sentence and the pointer at okf/store/README.md:149.)
+    import treats every `_rev` as absent. The new vault has no base, so each head is the concept's first revision (`base: null`), the only flag-free st...
+
+  #522 A bad key fails `VAULT_BAD_SWARM_KEY` before the append; core rejects a wire key that is not 32 bytes `bad-swarm-key`.
+    at okf/store/README.md:229 (Same fact in two places of one section: VAULT_BAD_SWARM_KEY before the append in the swarmKey item, and core bad-swarm-key in the paragraph at line 248, with a pointer at SPEC §8.)
+    `swarmKey` (32 bytes or 64 hex characters, optional) goes on `gov/writer/<key>`, and the swarm firewall of every peer then admits it. A bad key fai...
+
+  #524 Core checks the length of the wire writer key of an `add-writer` only, and rejects a key that is not 32 bytes `bad-writer-key` (`okf/core/lib/apply...
+    at okf/SPEC.md:516 (Moved to its home, SPEC §8, "Governance ops": apply checks the length of a key only in an AddWriter, and the list above rejects a key that is not 32 bytes bad-writer-key. The store README keeps one sentence and the pointer.)
+    apply checks the length of a key only in an `AddWriter`. The other two ops take a key of any length:
+
+  #525 It does not check the key of a `remove-writer` or a `set-writer-policy` from a modified client: a short key in a `remove-writer` writes a `gov/remo...
+    at okf/store/README.md:245 (Same fact, kept here because SPEC §8 does not state it. The line numbers became opRemoveWriter and opSetWriterPolicy.)
+    A modified client can skip the store's key checks. SPEC §8, "Governance ops", states what apply does with a key that is not 32 bytes.
+
+  #528 | `writers.setPolicy(key, { namespacePrefixes, rateCeiling })` | per-writer namespace + token-bucket policy; `rateCeiling` defaults to the pinned `...
+    at okf/store/README.md:242 (The table row keeps the phrase (namespace and token-bucket policy of a writer). The default of rateCeiling and the wait for open moved to the list under "Writers".)
+    `rateCeiling` defaults to the pinned `metadata.rate.defaultCeiling`, so a `writers.setPolicy` call before open waits for open.
+
+  #529 Core grants the key of every `add-writer` op that it folds at the substrate, a rejected one too (`okf/core/lib/apply.js:375`).
+    at okf/SPEC.md:623 (SPEC §8 is the home: apply calls host.addWriter for every AddWriter op it folds, accepted or rejected (grant).)
+    **An autobee grant follows every `AddWriter` op.** Apply MUST call `host.addWriter(key, { weight: 0 })` for every `AddWriter` op it folds, whether ...
+
+  #530 Apply rejects its `writers.add` op `policy-governance` (`okf/core/lib/apply.js:411-412`), but the grant still adds the key.
+    at okf/SPEC.md:664 (SPEC §8, "The grant, and admission before effect": a rejected AddWriter grants its key too, so a writer that is not an indexer can make a key writable. The README keeps one sentence and the pointer.)
+    `seen/<writerKey>` moves past a rejected op (§3), so the §6 `mint-collision-risk` rule protects that key's future mints. Admission is not retroacti...
+
+  #532 A content op of a key with no `gov/writer` record is rejected `not-a-writer` (`okf/core/lib/apply.js:426`).
+    at okf/SPEC.md:654 (Same as #106.)
+    A content op that passes the earlier checks is rejected `not-a-writer` (`flag/rejected/<writerKey>/<seq>`). It never reaches the content pipeline, ...
+
+  #533 The §3 limits, the `forged-clock` check and the revocation check come first, and each of them can reject it (`okf/core/lib/apply.js:361-403`).
+    at okf/SPEC.md:650 (SPEC §8 states the single-reason order of apply as a numbered list: the §3 limits, forged-clock and the revocation check come before the admission check.)
+    **Admission comes before effect.** A writer's ops take effect only once an indexer's `AddWriter` has admitted its key, at that op's linearized posi...
+
+  #534 A governance op of such a key is rejected `policy-governance`, because the issuer is not an indexer, and that check comes first (`okf/core/lib/appl...
+    at okf/SPEC.md:657 (SPEC §8 is the home, with the single-reason order below it. The store README points there.)
+    A governance op is rejected `policy-governance`, because its writer is not an indexer.
+
+  #538 The ingest watcher reads that verdict once, at its own fold, and reports each rejected op (`okf/faces/lib/ingest.js:677-686`, test "a body that cor...
+    at okf/faces/README.md:162 (The faces README is the home of what the watcher does: it reads the verdict of core at its own fold (_rejections) and emits rejected. The store README keeps one sentence at line 293 and a pointer. The cited test name is retired here: a README does not list tests. The faces README is cut in the same batch, so its line can move.)
+    After it appends the ops of a file, the watcher reads core's verdict on each one at its own fold (`_rejections` in `okf/faces/lib/ingest.js`). A la...
+
+  #539 With `{ backpressure: true }` (vault-level or per-append; or `{ maxInflight, ackTimeout }`) each append self-throttles behind two gates on one wate...
+    at okf/store/README.md:310 (Same fact in two paragraphs: the values of backpressure and where to set it, then the two gates, the ackTimeout bound and the no-deadlock result.)
+    Each append waits behind two gates on one watermark. The first gate is the writer's own fold. The second gate is the fold progress that peers prove...
+
+  #555 two-writer convergence (view-hash equality), admission before the first write (`VAULT_NOT_WRITABLE`, no seq used), durable appends and close (`VAUL...
+    retired: A list of what the tests cover. The brief says a README states where the tests are and how to run them. Each error code and rule in the list is stated in the section that owns it.
+
+Each result is a candidate. Read the paragraphs before you restore or cut text.

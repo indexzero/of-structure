@@ -1,0 +1,40 @@
+okf/DELIVERY.md:13:1:Prose.LongParagraph:A paragraph of more than 150 words. Split it by topic, or make its parallel items a list.
+okf/DELIVERY.md:52:21:Comments.LoadBearingLink:'T24' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:60:48:Comments.LoadBearingLink:'#20' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:77:3:Comments.LoadBearingLink:'#9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:78:3:Comments.LoadBearingLink:'#20' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:79:3:Comments.LoadBearingLink:'#21' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:80:3:Comments.LoadBearingLink:'#22' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:81:3:Comments.LoadBearingLink:'#23' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:82:3:Comments.LoadBearingLink:'#24' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:82:106:Comments.LoadBearingLink:'T24' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:83:3:Comments.LoadBearingLink:'#25' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:84:3:Comments.LoadBearingLink:'#26' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:85:3:Comments.LoadBearingLink:'#27' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:86:3:Comments.LoadBearingLink:'#29' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:86:42:Comments.LoadBearingLink:'T10' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:88:48:Comments.LoadBearingLink:'#20' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:88:59:Comments.Tombstone:'before #21' describes the past. History belongs to the log; keep only a trap the next reader could meet.
+okf/DELIVERY.md:88:66:Comments.LoadBearingLink:'#21' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:89:45:Comments.LoadBearingLink:'#21' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:89:49:Comments.LoadBearingLink:'#29' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:89:62:Comments.LoadBearingLink:'#9' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:120:16:Comments.LoadBearingLink:'#28' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/DELIVERY.md:132:12:Comments.LoadBearingLink:'T10' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/SECURITY_MODEL.md:558:29:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/SPEC.md:1117:17:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/docs/decisions/ADR-004-materialize-exit-codes.md:36:49:Slop.SelfPraise:Self-praise: 'gracefully'. State what breaks without it.
+okf/docs/decisions/ADR-005-oversize-preflight.md:10:33:Comments.LoadBearingLink:'#3' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/docs/decisions/ADR-007-doc-pack.md:12:41:Comments.LoadBearingLink:'#1' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/docs/decisions/ADR-007-doc-pack.md:12:54:Comments.LoadBearingLink:'#1' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/docs/decisions/ADR-008-vault-lifecycle-api.md:10:56:Comments.LoadBearingLink:'#1' points at a record the reader may not have. State the reason here, or drop the reference.
+okf/docs/decisions/ADR-008-vault-lifecycle-api.md:18:51:Comments.LineNumber:'store/lib/bundle.js:215-234' cites a line number. Name the symbol instead.
+okf/docs/decisions/ADR-008-vault-lifecycle-api.md:19:15:Comments.LineNumber:'store/lib/vault.js:151-165' cites a line number. Name the symbol instead.
+okf/docs/decisions/ADR-008-vault-lifecycle-api.md:20:14:Comments.LineNumber:'store/lib/vault.js:124-143' cites a line number. Name the symbol instead.
+okf/docs/decisions/ADR-008-vault-lifecycle-api.md:72:46:Slop.Metaphor:Metaphor instead of mechanism: 'the shape of the'. Say what it does.
+okf/docs/decisions/ADR-009-okf-v02-alignment.md:57:10:Comments.Aspiration:'for now' promises later work. File it where work is tracked.
+okf/examples/vlurp-library/README.md:1:19:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/examples/vlurp-library/README.md:4:3:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/examples/vlurp-library/README.md:31:20:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/examples/vlurp-library/README.md:32:28:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.
+okf/examples/vlurp-library/README.md:47:44:Slop.Metaphor:Metaphor instead of mechanism: 'Provenance'. Say what it does.

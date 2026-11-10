@@ -1,0 +1,590 @@
+diff --git a/okf/DEVIATIONS.md b/okf/DEVIATIONS.md
+index 820e170..0c54834 100644
+--- a/okf/DEVIATIONS.md
++++ b/okf/DEVIATIONS.md
+@@ -55,9 +55,14 @@ values disagree does not load.
+ This section goes with `SPEC.md` §1. Each entry states a behaviour of the
+ substrate that okf relies on, the okf rule that needs it, the symbol that
+ holds it, and the tests that cover it. The lockfile resolves autobee
+-2.12.1, corestore 7.16.1, hypercore 11.39.2 and hyperbee2 2.20.1. If a
+-later release changes one of these behaviours, the rule that the entry
+-names breaks.
++2.12.1, corestore 7.16.1, hypercore 11.39.2 and hyperbee2 2.20.1. It
++also resolves autobee-wakeup 1.1.3, hyperswarm 4.17.0 and hyperdht
++6.32.0. If a later release changes one of these behaviours, the rule
++that the entry names breaks.
++
++Some entries name a residual in place of a rule. A residual is an attack
++that okf accepts. `SECURITY_MODEL.md`, "What the substrate decides, and
++what okf decides", states each residual by name, with its cost.
+ 
+ okf reads no undocumented autobee property. The test is "the store, core,
+ faces and cli read no undocumented autobee property" in
+@@ -65,12 +70,14 @@ faces and cli read no undocumented autobee property" in
+ autobee that the autobee README does not document, it says so.
+ 
+ A symbol with no package name is in the autobee package. "README" with no
+-package name is the autobee README, and the entry names its section.
++package name is the autobee README, and the entry names its section. A
++symbol of autobee-wakeup, hyperdht or hyperswarm carries the name of its
++package.
+ 
+ | Symbol | File in the autobee package |
+ |---|---|
+ | `Autobee`, `DEFAULT_ACK_THRESHOLD` | `index.js` |
+-| `ActiveWriters`, `Writer`, `createNode` | `lib/writers.js` |
++| `ActiveWriters`, `Writer`, `createNode`, `DEFAULT_MAX_UNTRUSTED_WRITERS` | `lib/writers.js` |
+ | `Systembee` | `lib/system.js` |
+ | `ApplyCalls` | `lib/apply-calls.js` |
+ | `ApplyView` | `lib/apply-view.js` |
+@@ -91,7 +98,9 @@ This section relies on behaviour of these versions, and the autobee
+ README does not document all of it. A later release, a patch release
+ too, can change that behaviour and break a rule that an entry names. A
+ range lets such a release in with no change to okf, so okf pins each
+-version exactly.
++version exactly. The store pins `hyperswarm` at exactly `4.17.0` for the
++same reason (see "hyperswarm keeps a record of each key that the firewall
++rejects").
+ 
+ autobee lists corestore only as a dev dependency in its `package.json`.
+ The store hands autobee a corestore session.
+@@ -157,9 +166,10 @@ autobee drops every other batch before `Autobee._applyBatch`. So the
+ batch reaches no apply, its approvals add no writer, and the system
+ records nothing. A plain node of such a writer stops earlier, in
+ `Writer._next`. autobee still reads such a node and checks its links
+-before the drop, also in `Writer._next`. `SECURITY_MODEL.md`, "What the
+-substrate decides, and what okf decides", states what the wakeups of an
+-outsider cost.
++before the drop, also in `Writer._next`. See "A node with a missing link
++opens one writer core per missing link". A wakeup announce carries no
++node, so this option does not stop it. See "A wakeup announce opens one
++writer core per announced key".
+ 
+ The tests are in `okf/store/test/substrate-attacks.test.js`:
+ 
+@@ -209,8 +219,8 @@ Weight 0 gives okf these results:
+ 
+ A member can still forge a node with approvals. autobee then adds each
+ named key at weight 0, because the weight of the carrier caps the grant
+-(`Autobee._applyBatch`, `Systembee.addWriter`). `SECURITY_MODEL.md` lists
+-this residual.
++(`Autobee._applyBatch`, `Systembee.addWriter`). That residual is the
++free identities.
+ 
+ Tests:
+ 
+@@ -241,6 +251,19 @@ on four behaviours:
+ - autobee copies a writer key into a fixed 34-byte system key
+   (`encodeSystemWriterKey`). So core grants only a 32-byte key.
+ 
++Without the rule, the views can split for good. A concurrent revocation
++can undo a grant. Three behaviours then leave the writer's consumed node
++in the system of some peers and not of others:
++
++1. `Autobee._processBatch` puts the undone tip back on the batch stack
++   without the drop filter of `optimistic: false`.
++2. `Autobee._applyBatch` records the node in the system before
++   `Systembee.canApply` decides.
++3. The stale record then lets the next node of that writer through on
++   those peers alone (`Writer.update`).
++
++The cost of the rule is the free identities.
++
+ Test: "the governance race converges, and every op of the race writer
+ leaves a flag (I2, I3, I4)" in `okf/store/test/writers.test.js`.
+ 
+@@ -449,8 +472,8 @@ passes the node's own bit to `Autobee._applyBatch`, and from there to
+ `canApply`.
+ 
+ So `HostAdapter` in `okf/store/lib/bundle.js` exposes only `addWriter`. A
+-revoked member stays an autobee writer. `SECURITY_MODEL.md`, "The trust
+-model", states what that costs.
++revoked member stays an autobee writer. That residual is the revoked
++autobee writer.
+ 
+ ### Genesis, the vault key and the stored encryption key
+ 
+@@ -505,10 +528,176 @@ stays behind until somebody writes.
+ The Bundle open calls the documented `db.wakeup({ key, length: 0 })`
+ (README, `db.wakeup({ key, length })`) for each key with a `gov/writer`
+ record. It wakes no key that only `seen/` holds. Each wakeup opens a
+-core, and a member can make any number of such keys (`SECURITY_MODEL.md`,
+-"What the substrate decides, and what okf decides").
++core, and a member can make any number of keys that only `seen/` holds
++(the free identities).
+ 
+ Tests: "a peer that closes during a heal, and reopens in a quiet vault,
+ converges: open wakes each writer with a gov/writer record" and "open
+ wakes each key with a gov/writer record, and never a key that only seen/
+ holds" in `okf/store/test/restart.test.js`.
++
++### A wakeup announce opens one writer core per announced key
++
++The writer-core flood depends on this behaviour. It is the first trigger
++of that residual.
++
++A wakeup announce is a message of the wakeup protocol that names writer
++cores. A peer with a replication connection can send one that names any
++keys. Five behaviours hold the flood:
++
++- The receiver hints every announced key (autobee-wakeup,
++  `WakeupHandler.onannounce`). It reads no record of its own system
++  first.
++- The drain turns each hint into an opened writer core
++  (`Autobee._applyWakeupHints`, then `ActiveWriters.wakeup`). The
++  announce carries no node and no op, so nothing of it reaches apply.
++- autobee's cap on untrusted writers does not bound the count. The
++  default cap is 128 (`DEFAULT_MAX_UNTRUSTED_WRITERS`).
++  `ActiveWriters._add` skips the cap while the local writer is trusted.
++  okf passes no `isTrusted` and no `mostRecentTrusted` hook, so
++  `TrustedPeers.isTrusted` trusts every key.
++- A receiver passes the flood on. autobee-wakeup answers a lookup with
++  its active pending writers (`WakeupHandler.onlookup`,
++  `AutobeeWakeup._getWakeupWriters`). That filter is `isPending` alone,
++  never a record in the responder's own system. So a peer that took the
++  flood announces the same keys to the next peer that sends it a lookup.
++  It does that also after the sender disconnects.
++- Every drain pass walks every active writer (`ActiveWriters.refresh`).
++  So apply latency grows with the count of opened cores.
++
++The constructor option `wakeupCapability` does not bound the flood.
++`Autobee._bootUnsafe` reads it, and the README does not list it. The
++option puts a peer without the shared secret on another wakeup topic.
++Every member holds the secret, so okf does not pass the option.
++
++Test: "an outsider wakeup flood opens one writer core per announced key
++(residual)" in `okf/store/test/substrate-attacks.test.js`.
++
++### A node with a missing link opens one writer core per missing link
++
++The writer-core flood depends on this behaviour too. It is the second
++trigger of that residual.
++
++- `Writer._next` runs the link check (`Writer._isLinked`) before the
++  drop of `optimistic: false`. So the check also runs for a node of a
++  writer that autobee has not added.
++- A witness link joins the link set.
++- The first missing link leaves a retained wait, and `Writer._isLinked`
++  wakes every missing link. So one node opens one core per missing link
++  and leaves one wait per writer.
++- The node reaches no apply while a link stays missing. So it takes no
++  rate token and leaves no flag.
++
++autobee's local flush gate refuses to flush a local node whose links are
++missing (`Writer._next`). The gate binds a client that runs autobee's
++drain. It does not bind a client that appends blocks to the core that it
++owns.
++
++No test covers this behaviour. A test attacker that appends through
++autobee cannot publish such a node, because of the local flush gate.
++
++### An approval at weight W costs W tiers on every peer that folds it
++
++The unbounded approval depends on this behaviour.
++
++- `Autobee._applyBatch` enters a node into the system and applies its
++  approvals before it calls apply. It calls `Systembee.flush` after apply
++  ran. Nothing that apply returns stops that flush.
++- The flush walks one tier per unit of the approved weight
++  (`Promotions.flushPending`). Above V8's `Set` limit, the process dies
++  with `Set maximum size exceeded`.
++- Each flush writes a digest of W entries into the system info record.
++- No peer approves at weight 0 (see "`bootstrapWeight: 0` and grants at
++  weight 0: every writer stands at weight 0"). So the pending promotion
++  at weight W never clears.
++- Each later flush that carries a grant or a pending update walks the W
++  tiers again. `Systembee.addWriter` gives a host grant a `pending` of 0,
++  so every `AddWriter` grant is such a flush.
++- autobee adds the key that the approval names, at weight 0, with no okf
++  op.
++- `Autobee._drain` folds a local node before `Autobee._flushLocal` writes
++  it to the core. So a sender that appends through autobee folds its own
++  approval before the node leaves its core.
++- A client that writes the oplog block to the core that it owns skips
++  that order. Its block is durable at once, and it replicates.
++
++The tests are in `okf/store/test/substrate-attacks.test.js`:
++
++- "a member client that folds nothing delivers the weight 1e9 approval,
++  and the victim dies (residual, child process)"
++- "a member approval at weight 1e9 kills the sender that folds it first
++  (residual, child process)"
++
++### A witness claim makes autobee read one block of the cited core
++
++The forged witness depends on this behaviour. A witness claim is a node
++that claims a weight and cites a core as its witness.
++
++- autobee resolves the weight of a pending node before the drop of
++  `optimistic: false` (`ActiveWriters.nextPendingNode`), and again before
++  apply (`Autobee.prepareBatch`).
++- To resolve a claim, autobee opens the cited core and reads one block
++  (`verifyClaim`).
++- A node with the optimistic bit enters the pending buffer, also when
++  autobee has not added its writer. So `ActiveWriters.nextPendingNode`
++  makes that read for it before the drop.
++- The claim never verifies at weight 0 (see "`bootstrapWeight: 0` and
++  grants at weight 0: every writer stands at weight 0").
++
++The tests are in `okf/store/test/substrate-attacks.test.js`:
++
++- "a member drives no livelock"
++- "an outsider forged witness reaches no apply"
++
++### hyperdht reads one handshake before the firewall rejects it
++
++The swarm firewall of the store needs this entry for its cost.
++`okf/store/README.md`, "Replication", states the firewall. hyperswarm
++loads hyperdht, and the store does not pin it. The lockfile resolves
++hyperdht 6.32.0.
++
++- hyperdht's server reads the first Noise message of each attempt before
++  it calls the firewall (hyperdht, `Server._addHandshake`).
++- The server keeps a handshake record and a map entry for each rejected
++  attempt for 10 s (hyperdht, `HANDSHAKE_CLEAR_WAIT`). Then it clears
++  them.
++
++So a flood of attempts holds one record for each attempt of the last
++10 s. The store does not bound those records, and no test measures them.
++
++### hyperswarm keeps a record of each key that the firewall rejects
++
++The bounded ban table of the store needs this behaviour.
++`okf/store/README.md`, "Replication", states the bound for a caller.
++
++`okf/store/package.json` pins `hyperswarm` at exactly `4.17.0`, and
++`okf/store/test/pins.test.js` fails when the store declares or resolves
++another version. The store reads hyperswarm state that the hyperswarm
++README does not document:
++
++- `PeerInfo.banned` (`PeerInfo` is in `lib/peer-info.js` of hyperswarm).
++- Banned records with no connection in `swarm.peers`. The hyperswarm
++  README describes `swarm.peers` as the connected peers.
++
++Three behaviours of hyperswarm 4.17.0 hold the ban table:
++
++- hyperswarm bans each key that the firewall rejects, and makes a record
++  of it in `swarm.peers` (`Hyperswarm._handleFirewall` in `index.js` of
++  hyperswarm). It emits `ban` for each one.
++- hyperswarm never collects such a record. So a flood of fresh keys grows
++  `swarm.peers` with no bound.
++- hyperswarm deletes a record that is not banned, queued, explicit or
++  waiting, and that has no connection.
++
++So `_recordBan` in `okf/store/lib/bundle.js` keeps at most 64 banned
++records (`MAX_BANNED_PEERS`). Past that bound it lifts the oldest ban
++with `PeerInfo.ban(false)` and frees the record with `swarm.leavePeer`.
++The firewall still rejects that key at its next attempt.
++
++Tests:
++
++- "a flood of fresh swarm keys leaves at most 64 ban records, and the
++  firewall still rejects every key" in `okf/store/test/swarm.test.js`
++- "the store pins ${name} at exactly ${version}" and "the store resolves
++  ${name} ${version}" in `okf/store/test/pins.test.js`, for hyperswarm
++  4.17.0
+diff --git a/okf/SECURITY_MODEL.md b/okf/SECURITY_MODEL.md
+index a9e1008..b72b384 100644
+--- a/okf/SECURITY_MODEL.md
++++ b/okf/SECURITY_MODEL.md
+@@ -244,8 +244,7 @@ apply. The dropped node's approvals add no writer, and the system records
+ nothing. See DEVIATIONS.md, "Substrate behaviour that okf relies on".
+ 
+ An outsider's node with the optimistic bit costs one more step before the
+-drop. It enters the pending buffer, and autobee resolves its weight there
+-(`ActiveWriters.nextPendingNode`). That step can make the read of the
++drop: autobee resolves its weight. That step can make the read of the
+ forged witness, below. Every outsider node of the tests carries the bit
+ (`outsiderAppend` in `store/test/attack-helpers.js`).
+ 
+@@ -274,17 +273,14 @@ it shows four things on every peer:
+ autobee writer can still flood.** Two triggers make a peer open writer
+ cores:
+ 
+-- A wakeup announce of N keys that belong to nobody. The receiver hints
+-  every announced key (autobee-wakeup's `onannounce`). The drain turns
+-  each hint into an opened writer core (`_applyWakeupHints`, then
+-  `ActiveWriters.wakeup`).
+-- A node whose links name keys that the receiver does not hold.
+-  `Writer._next` runs the link check (`_isLinked`) before the membership
+-  drop, and a witness link joins the link set. The first missing link
+-  leaves a retained wait, and `_isLinked` wakes every missing link. So one
+-  node opens one core per missing link and leaves one wait per writer.
+-  The node reaches no apply while a link stays missing, so it takes no
+-  rate token and leaves no flag.
++- A wakeup announce of N keys that belong to nobody. The receiver opens
++  one writer core per announced key. See DEVIATIONS.md, "A wakeup
++  announce opens one writer core per announced key".
++- A node whose links name keys that the receiver does not hold. The
++  receiver opens one writer core per missing link, before the membership
++  drop. The node reaches no apply while a link stays missing, so it takes
++  no rate token and leaves no flag. See DEVIATIONS.md, "A node with a
++  missing link opens one writer core per missing link".
+ 
+ Only a peer with a replication connection reaches either trigger. okf
+ closes both for an outsider, which here is a peer with the vault key, the
+@@ -310,20 +306,19 @@ The outsider costs a peer four things, on either DHT, and nothing else:
+    swarm keys of the announcing peers and the DHT nodes that relay to
+    them.
+ 2. One handshake per attempt. hyperdht reads the first Noise message of
+-   each attempt before the firewall rejects it (`_addHandshake` of
+-   hyperdht's server).
+-3. hyperdht's record of each rejected attempt. The server keeps a
+-   handshake record and a map entry for 10 s (`HANDSHAKE_CLEAR_WAIT`),
+-   and then clears them. So a flood holds one record for each attempt of
+-   the last 10 s. The store does not bound them, and the suite does not
+-   measure them.
+-4. A bounded ban table. hyperswarm bans each rejected key and keeps its
+-   record in `swarm.peers` (`_handleFirewall`). The store keeps at most 64
+-   such records and lifts the oldest ban past that bound
+-   (`MAX_BANNED_PEERS`, `_recordBan`). The firewall still rejects a key
+-   whose ban was lifted, at its next attempt. Test:
+-   `store/test/swarm.test.js` "a flood of fresh swarm keys leaves at most
+-   64 ban records, and the firewall still rejects every key".
++   each attempt before the firewall rejects it.
++3. hyperdht's record of each rejected attempt, which it keeps for 10 s.
++   So a flood holds one record for each attempt of the last 10 s. The
++   store does not bound them, and the suite does not measure them. See
++   DEVIATIONS.md, "hyperdht reads one handshake before the firewall
++   rejects it".
++4. A bounded ban table. hyperswarm bans each rejected key and keeps a
++   record of it. The store keeps at most 64 such records and lifts the
++   oldest ban past that bound. The firewall still rejects a key whose ban
++   was lifted, at its next attempt. Test: `store/test/swarm.test.js` "a
++   flood of fresh swarm keys leaves at most 64 ban records, and the
++   firewall still rejects every key". See DEVIATIONS.md, "hyperswarm
++   keeps a record of each key that the firewall rejects".
+ 
+ A peer with a connection can still send the announce, and an autobee
+ writer can send the node. That is the residual:
+@@ -331,43 +326,34 @@ writer can send the node. That is the residual:
+ - Only an attacker starts a flood. No okf code sends an announce, and no
+   honest client invents writer keys. The test writes its own modified
+   client (`announce` in `store/test/attack-helpers.js`).
+-- An honest peer can pass a flood on. autobee-wakeup answers a lookup
+-  with its active pending writers (`onlookup`, `_getWakeupWriters`). That
+-  filter is `isPending` alone, never a record in the responder's own
+-  system. So a peer that took the flood announces the same keys to the
+-  next peer that sends it a lookup, also after the attacker disconnects.
+-  The flood reaches one hop past the peers that the attacker spoke to.
+-- autobee's untrusted-writer cap does not bound the flood.
+-  `ActiveWriters._add` skips the cap while the local writer is trusted.
+-  With no `isTrusted` and no `mostRecentTrusted` hook,
+-  `TrustedPeers.isTrusted` trusts every key.
++- An honest peer can pass a flood on. A peer that took the flood
++  announces the same keys to the next peer that sends it a lookup, also
++  after the attacker disconnects. The flood reaches one hop past the
++  peers that the attacker spoke to.
++- autobee's cap on untrusted writers does not bound the flood under the
++  configuration of the store.
+ - The test "an outsider wakeup flood opens one writer core per announced
+   key (residual)" measures the cost. It connects the flooding peer with a
+   direct stream, which passes no firewall. 200 announced keys open exactly
+-  200 writer cores, past the default cap of 128
+-  (`DEFAULT_MAX_UNTRUSTED_WRITERS`).
++  200 writer cores, past autobee's default cap of 128.
+ - The vault grows on disk, and every sampled core is still in the store
+   after a close and a reopen.
+-- Apply latency grows with the count, because every drain pass walks
+-  every active writer (`ActiveWriters.refresh`). The test records the
+-  ratio of 20 appends after the flood against 20 before it.
++- Apply latency grows with the count of opened cores. The test records
++  the ratio of 20 appends after the flood against 20 before it.
+ - The cost has no bound. The sender chooses N, and the cost grows with N.
+   At N = 200, the vault of that test still appends, reopens and folds.
+   The suite measures no larger N, so this document claims nothing past
+   that run.
+ 
+-**The suite does not measure the second trigger.** autobee's own local
+-flush gate refuses to flush a node whose links are missing
+-(`Writer._next`). So a test attacker that appends through autobee cannot
+-publish that dependency graph. The gate binds a client that runs
+-autobee's drain. It does not bind the log adversary, which appends to the
+-core that it owns (`forgeRawNode` in `store/test/attack-helpers.js`).
++**The suite does not measure the second trigger.** A test attacker that
++appends through autobee cannot publish a node with missing links. The log
++adversary can, because it appends to the core that it owns (`forgeRawNode`
++in `store/test/attack-helpers.js`).
+ 
+-okf does not adopt a members-only `wakeupCapability`. autobee reads that
+-constructor option in `_bootUnsafe`, and the autobee README does not list
+-it. The option puts a peer without the shared secret on another wakeup
+-topic. The firewall already gives an outsider no connection, and every
+-member holds the secret. So the option does not bound the residual.
++okf does not adopt a members-only `wakeupCapability`, a constructor option
++of autobee. The firewall already gives an outsider no connection, and
++every member holds the shared secret of that option. So the option does
++not bound the residual.
+ 
+ **(c) Ordering is uniform, and no honest peer approves.** Every writer
+ stands at weight 0, genesis included. So nodes sort by timestamp, then
+@@ -401,9 +387,9 @@ writer):
+ - Every key that an `AddWriter` op granted, whatever apply decided about
+   the op (point (f)).
+ - Every key that an approval on a folded node named, with no `AddWriter`
+-  op at all. autobee reads the approvals of a node in `_applyBatch` and
+-  adds each named key to its system. The tests of point (c) and of the
+-  free identities measure that path.
++  op at all. autobee adds each named key to its system when it folds the
++  node. The tests of point (c) and of the free identities measure that
++  path.
+ 
+ Every residual below is open to any autobee writer. It needs no
+ `gov/writer` record.
+@@ -419,32 +405,31 @@ Every residual below is open to any autobee writer. It needs no
+ 
+ **The unbounded approval.** A node carries an approval at weight W.
+ 
+-- Every peer that folds the node walks one tier per unit of weight in
+-  `Systembee.flush` (`Promotions.flushPending`). `_applyBatch` calls that
+-  flush after okf's apply ran, and nothing that apply returns stops it.
++- Every peer that folds the node walks one tier per unit of weight, after
++  okf's apply ran. Nothing that apply returns stops it (point (e)).
+ - Above V8's `Set` limit, that peer dies with `Set maximum size exceeded`,
+   and it appends no more.
+ - Below the limit, the cost stays on every peer for good. At weight 0
+   nobody approves (point (c)), so the pending promotion at weight W never
+   clears.
+-- Each flush writes a digest of W entries into the system info record.
+-- Each later flush that carries a grant or a pending update walks the W
+-  tiers again. Every `AddWriter` grant is such a flush, because
+-  `Systembee.addWriter` gives a host grant a `pending` of 0.
++- Each flush writes W entries into autobee's system. Each later
++  `AddWriter` grant walks the W tiers again.
+ - The named key becomes an autobee writer on each peer that folds the
+   node, with no okf op.
+-- The sender's own cost does not bound the attack. `_drain` folds a local
+-  node before `_flushLocal` writes it to the core. So at weight 1e9 a
++- The sender's own cost does not bound the attack. At weight 1e9, a
+   sender that appends through autobee dies before its node leaves its
+   core.
+-- A client that writes the oplog block to the core that it owns skips
+-  that order. Its block is durable at once, and it replicates. A victim
+-  on stock autobee dies when it folds the approval, and it appends no
+-  more.
++- A client that writes the oplog block to the core that it owns folds
++  nothing first. Its block is durable at once, and it replicates. A
++  victim on stock autobee dies when it folds the approval, and it appends
++  no more.
+ - A reopen is no repair. In one measured branch, the boot drain folds the
+   stored block again, and the peer dies inside `Bundle.open`. In the
+   other, the peer reopens with the attack core still in its store.
+ 
++See DEVIATIONS.md, "An approval at weight W costs W tiers on every peer
++that folds it".
++
+ Tests, both in a child process:
+ 
+ - "a member client that folds nothing delivers the weight 1e9 approval,
+@@ -494,10 +479,10 @@ revoked member stays an autobee writer.
+   before the revocation check.
+ - A folded `RemoveWriter` takes its bound swarm key out of the allowlist
+   of each peer that folds it (the eviction ladder).
+-- A call of `removeWriter` is worse. `canApply` then turns false for the
+-  removed writer. So its node reaches the system of some peers and the
+-  apply of others, which is the split that point (f) prevents. See
+-  DEVIATIONS.md, "Substrate behaviour that okf relies on".
++- A call of `host.removeWriter` is worse. The node of the removed writer
++  then reaches the system of some peers and the apply of others. That is
++  the split that point (f) prevents. See DEVIATIONS.md,
++  "`host.removeWriter` is never called".
+ 
+ "The trust model" and "The eviction ladder" above name the tests of the
+ revocation and of the cut connection. The test of the free identities
+@@ -508,14 +493,14 @@ witness.
+ 
+ - The claim is inert on the claimant's weight. It never verifies at
+   weight 0 (point (c)).
+-- The resolution is not free. autobee resolves the weight of a pending
+-  node before the drop (`ActiveWriters.nextPendingNode`), and again before
+-  apply (`prepareBatch`).
+-- A claim makes autobee open the cited core and read one block
+-  (`verifyClaim` in `lib/witness.js`). That read takes no rate token.
++- The resolution is not free. A claim makes autobee open the cited core
++  and read one block, before apply. That read takes no rate token.
+ - An outsider's node with the optimistic bit reaches the same read before
+   the drop (point (a)), on a connection that passes no firewall.
+ 
++See DEVIATIONS.md, "A witness claim makes autobee read one block of the
++cited core".
++
+ Tests: "a member drives no livelock" sends a member's forged witness, and
+ the claimant stays at weight 0. "an outsider forged witness reaches no
+ apply" sends an outsider's, and its node reaches no apply.
+@@ -556,13 +541,11 @@ the rule, its place in apply and its limits.
+ 
+ - Without the rule, the views can split for good. A grant that a
+   concurrent revocation undoes leaves the writer's consumed node in the
+-  system of some peers and not of others. `_processBatch` puts the undone
+-  tip back on the batch stack without the drop filter. `_applyBatch`
+-  records the node in the system before `canApply` decides. The stale
+-  record then lets that writer's next node through on those peers alone
+-  (`Writer.update`). Test:
+-  `store/test/writers.test.js` "the governance race converges, and every
+-  op of the race writer leaves a flag (I2, I3, I4)".
++  system of some peers and not of others. The next node of that writer
++  then passes on those peers alone. See DEVIATIONS.md, "The grant at
++  every `AddWriter` op". Test: `store/test/writers.test.js` "the
++  governance race converges, and every op of the race writer leaves a
++  flag (I2, I3, I4)".
+ - The cost is the free identities.
+ - Membership is `gov/` alone. A weight, an approval, an autobee system
+   record and a writable local writer give none of it.
+diff --git a/okf/store/README.md b/okf/store/README.md
+index 1cc57a0..3886ce3 100644
+--- a/okf/store/README.md
++++ b/okf/store/README.md
+@@ -245,13 +245,9 @@ only from an indexer (SPEC §8, "Governance ops").
+ - `rateCeiling` defaults to the pinned `metadata.rate.defaultCeiling`, so
+   a `writers.setPolicy` call before open waits for open.
+ 
+-A modified client can skip the store's key checks. Core checks the wire
+-keys of an `add-writer` only (SPEC §8: `bad-writer-key`, `bad-swarm-key`).
+-It does not check the key of a `remove-writer` or a `set-writer-policy`.
+-A short key in a `remove-writer` writes a `gov/removed` record that names
+-no writer (`opRemoveWriter` in `okf/core/lib/apply.js`). A short key in a
+-`set-writer-policy` is rejected `policy-governance`, because no record has
+-that key (`opSetWriterPolicy`).
++A modified client can skip the store's key checks. Core checks the
++length of the wire keys of an `add-writer` only. SPEC §8, "Governance
++ops", states what apply does with a short key in each governance op.
+ 
+ ### Substrate admission comes before the first write
+ 
+@@ -361,11 +357,15 @@ hyperswarm. The vault key is not a capability to connect:
+   the invite, but no admitted swarm key, gets no connection.
+ - **A bounded ban table.** hyperswarm bans each key that the firewall
+   rejects, and keeps a record of it until the ban is lifted. The store
+-  keeps at most 64 such records, hyperswarm's default `maxPeers`. Past
+-  that bound it lifts the oldest ban and frees its record
+-  (`MAX_BANNED_PEERS`, `_recordBan`). The firewall still rejects that key
+-  at its next attempt. [SECURITY_MODEL.md](../SECURITY_MODEL.md) states
+-  what else a flood of fresh keys costs, under the writer-core flood.
++  keeps at most 64 such records, hyperswarm's default `maxPeers`
++  (`MAX_BANNED_PEERS`). Past that bound it lifts the oldest ban and frees
++  its record. The firewall still rejects that key at its next attempt.
++  The table reads hyperswarm state that the hyperswarm README does not
++  document, so the store pins hyperswarm at exactly `4.17.0`. See
++  [DEVIATIONS.md](../DEVIATIONS.md), "hyperswarm keeps a record of each
++  key that the firewall rejects".
++  [SECURITY_MODEL.md](../SECURITY_MODEL.md) states what else a flood of
++  fresh keys costs, under the writer-core flood.
+ - **Revocation.** The bound swarm key of a removed writer is not in the
+   allowlist. That holds also when `metadata.swarm.allow` or `allow` lists
+   the key, and also when another, live `gov/writer` record carries the
+@@ -376,15 +376,6 @@ hyperswarm. The vault key is not a capability to connect:
+   topic and the listed peers, clear the local list, and destroy the
+   swarm.
+ 
+-The ban table reads hyperswarm state that the hyperswarm README does not
+-document: `PeerInfo.banned`, and banned records with no connection in
+-`swarm.peers`. The README describes `swarm.peers` as the connected peers.
+-In hyperswarm 4.17.0, `PeerInfo` is in `lib/peer-info.js`, and
+-`_handleFirewall` in `index.js` makes those records. So
+-`okf/store/package.json` pins hyperswarm at exactly `4.17.0`, and
+-`okf/store/test/pins.test.js` fails when the store declares or resolves
+-another version.
+-
+ A second `swarm()` call before `leaveSwarm()` adds its keys to the local
+ list, and keeps the swarm and the DHT of the first call. It checks its own
+ `bootstrap` or `publicDht`, and then does not use it. To change the DHT,
