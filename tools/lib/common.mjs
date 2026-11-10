@@ -40,7 +40,7 @@ export function finish(text, code) {
 }
 
 // Options after `--` pass through to the wrapped tool untouched.
-export function cli(options, usage) {
+export function cli(options, usage, { rawPositionals = 0 } = {}) {
   const argv = process.argv.slice(2);
   const cut = argv.indexOf('--');
   const own = cut < 0 ? argv : argv.slice(0, cut);
@@ -58,8 +58,11 @@ export function cli(options, usage) {
   // Paths are relative to where the caller stands, and git output to the
   // repository root. Resolve them here, before moving to the root.
   const root = fs.realpathSync(git('rev-parse', '--show-toplevel').trim());
-  if (parsed.values.config) parsed.values.config = path.resolve(parsed.values.config);
-  const paths = parsed.positionals.map(p => {
+  for (const key of ['config', 'ledger']) if (parsed.values[key]) parsed.values[key] = path.resolve(parsed.values[key]);
+  // The first `rawPositionals` positionals are words or files of the
+  // script's own, such as a subcommand. The rest are paths in the repository.
+  const raw = parsed.positionals.slice(0, rawPositionals).map((p, i) => (i > 0 && fs.existsSync(p) ? path.resolve(p) : p));
+  const paths = parsed.positionals.slice(rawPositionals).map(p => {
     const abs = path.resolve(p);
     if (!fs.existsSync(abs)) fail(`${p}: no such file or directory`);
     const rel = path.relative(root, fs.realpathSync(abs));
@@ -67,7 +70,7 @@ export function cli(options, usage) {
     return rel || '.';
   });
   process.chdir(root);
-  return { ...parsed.values, paths, passthrough, root };
+  return { ...parsed.values, paths, raw, passthrough, root };
 }
 
 // The first of --config, <root>/.comments.json, tools/comments.json wins
@@ -93,9 +96,17 @@ export function loadConfig(flag) {
   const dir = path.dirname(file);
   const resolve = p => (p ? path.resolve(dir, p) : undefined);
   const astGrep = typeof config.astGrep === 'object' && config.astGrep ? config.astGrep : {};
+  const docs = config.docs ?? {};
+  if (config.docs) {
+    if (!Array.isArray(docs.include)) bad('docs.include must be a list of globs');
+    for (const e of docs.exclude ?? []) {
+      if (typeof e.glob !== 'string' || !e.reason?.trim()) bad('every docs.exclude needs a glob and a reason');
+    }
+  }
   return {
     ...config,
     file,
+    docs: { ...docs, include: docs.include ?? [], exclude: docs.exclude ?? [], vale: resolve(docs.vale) },
     vale: resolve(config.vale),
     astGrep: { comments: resolve(astGrep.comments), tests: resolve(astGrep.tests) },
     cloc: resolve(config.cloc),
@@ -104,21 +115,33 @@ export function loadConfig(flag) {
 
 // git matches the globs, as pathspecs: `**` crosses dot-directories, and
 // braces are not supported.
-function pathspecs(config) {
-  return [...config.include.map(g => `:(glob)${g}`), ...config.exclude.map(e => `:(glob,exclude)${e.glob}`)];
+function pathspecs(set) {
+  return [...set.include.map(g => `:(glob)${g}`), ...set.exclude.map(e => `:(glob,exclude)${e.glob}`)];
 }
 
-// Tracked files, or with a base the files that differ from it. `against` is
-// a commit, or undefined for the working tree. Untracked files are never
-// read.
-export function listFiles(config, paths, { base, against } = {}) {
-  const out = base
-    ? git('diff', '--name-only', '--diff-filter=d', '-z', base, ...(against ? [against] : []), '--', ...pathspecs(config))
-    : git('ls-files', '-z', '--', ...pathspecs(config));
+// The files of one set: 'code' is include and exclude at the top of the
+// config, 'docs' is the docs key. Tracked files, or with a base the files
+// that differ from it. `against` is a commit, or undefined for the working
+// tree. `untracked` adds the files that git does not track and does not
+// ignore. The working tree only: a commit holds no untracked file.
+export function listFiles(config, paths, { base, against, set = 'code', untracked = false } = {}) {
+  const specs = pathspecs(set === 'docs' ? config.docs : config);
+  let out = base
+    ? git('diff', '--name-only', '--diff-filter=d', '-z', base, ...(against ? [against] : []), '--', ...specs)
+    : git('ls-files', '-z', '--', ...specs);
+  if (untracked && !against) out += git('ls-files', '-z', '--others', '--exclude-standard', '--', ...specs);
   const under = f => !paths.length || paths.some(p => p === '.' || f === p || f.startsWith(`${p}/`));
   // A file in a merge conflict is listed once per stage.
   const files = [...new Set(out.split('\0'))];
   return files.filter(f => f && under(f) && (against || fs.existsSync(f)));
+}
+
+// The untracked files among `files`. Every line of one is an added line.
+export function untrackedAmong(files) {
+  if (!files.length) return new Set();
+  const out = git('ls-files', '-z', '--others', '--exclude-standard');
+  const all = new Set(out.split('\0'));
+  return new Set(files.filter(f => all.has(f)));
 }
 
 export function mergeBase(base, head = 'HEAD') {
@@ -169,8 +192,17 @@ export const comments = (config, files, passthrough) => matches(config, 'comment
 // with a base, or all of them. A finding with an endLine is kept when any
 // of its lines is added. The local reporter prints the kept findings as it
 // read them, so each carries its index and comes back whole.
-export function report(findings, { base, reporter = 'local', name, failOn = 'none' }) {
+export function report(findings, { base, reporter = 'local', name, failOn = 'none', allAdded }) {
   if (!findings.length) return { kept: [], status: 0 };
+  // git diff shows no untracked file, so reviewdog would drop every finding
+  // in one. Those findings pass without the filter.
+  if (base && allAdded?.size) {
+    const inNew = findings.filter(f => allAdded.has(f.file));
+    const rest = report(findings.filter(f => !allAdded.has(f.file)), { base, reporter, name, failOn });
+    const whole = report(inNew, { reporter, name, failOn });
+    const order = new Map(findings.map((f, i) => [f, i]));
+    return { kept: [...rest.kept, ...whole.kept].sort((a, b) => order.get(a) - order.get(b)), status: Math.max(rest.status, whole.status) };
+  }
   const lines = findings.map((f, i) =>
     JSON.stringify({
       message: f.message,

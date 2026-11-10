@@ -1,25 +1,27 @@
 #!/usr/bin/env node
 // Print every comment line of the selected files as file:line:column:text,
 // found by ast-grep's parser, so a string that holds // is not a comment.
-import { cli, comments, finish, listFiles, loadConfig, mergeBase, report } from '../lib/common.mjs';
+import { cli, comments, finish, listFiles, loadConfig, mergeBase, report, untrackedAmong } from '../lib/common.mjs';
 
-const USAGE = `usage: comment-extract [--base <rev>] [--config <file>] [path...] [-- <ast-grep option>...]
+const USAGE = `usage: comment-extract [--base <rev>] [--config <file>] [--untracked] [path...] [-- <ast-grep option>...]
 
 Reads the working tree. With --base, prints only the comment lines added
 since the merge base of <rev> and HEAD, uncommitted changes included.
 The ast-grep config is the "astGrep.comments" key of comments.json.
+--untracked also reads the files that git does not track and does not
+ignore. Every line of one counts as added.
 
 Exits 0, or 2 when it cannot run.`;
 
-const opts = cli({ base: { type: 'string' }, config: { type: 'string' } }, USAGE);
+const opts = cli({ base: { type: 'string' }, config: { type: 'string' }, untracked: { type: 'boolean' } }, USAGE);
 const config = loadConfig(opts.config);
 const base = opts.base && mergeBase(opts.base);
-const files = listFiles(config, opts.paths, { base });
+const files = listFiles(config, opts.paths, { base, untracked: opts.untracked });
 
 // A comment of several lines becomes one row per line. The first line
 // starts at the comment's column; the others at column 1.
 let rows = comments(config, files, opts.passthrough).flatMap(c =>
   c.text.split('\n').map((text, i) => ({ file: c.file, line: c.line + i, column: i ? 1 : c.column, message: text.trimEnd() }))
 );
-if (base && rows.length) rows = report(rows, { base, name: 'comment-extract' }).kept;
+if (base && rows.length) rows = report(rows, { base, name: 'comment-extract', allAdded: opts.untracked ? untrackedAmong(files) : undefined }).kept;
 finish(rows.map(r => `${r.file}:${r.line}:${r.column}:${r.message}\n`).join(''), 0);

@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+// Make sure that every pointer in the documents and in the code comments
+// lands on something that exists. A pointer is one of these:
+//
+//   SPEC §8, SPEC.md §10       a numbered section of a document
+//   SECURITY_MODEL.md, "The trust model"
+//                              a heading of a document, by its text
+//   [text](path#anchor)        a markdown link to a file in the repository
+//   `okf/store/lib/bundle.js`  a path in a code span
+//   test "the name of a test"  a test, by its exact name
+//
+// A link checker such as lychee proves the third form. It does not know
+// that "SPEC §8" is a pointer, and the comment pass left hundreds of those.
+import fs from 'node:fs';
+import path from 'node:path';
+import { cli, finish, listFiles, loadConfig, matches } from '../lib/common.mjs';
+import { anchor, readLines } from '../lib/markdown.mjs';
+
+const USAGE = `usage: doc-pointers [--under <dir>]... [--all] [--config <file>] [--untracked] [path...]
+
+Reads the documents that the "docs" key of comments.json selects and the
+comments of the code files it selects, from the working tree.
+
+--under  another directory that a cited path can be relative to, such as
+         the root of a dependency whose files a document cites. It is
+         relative to the repository root. Repeatable.
+--all    also print each pointer that resolves
+
+A cited path resolves when it exists relative to the repository root, to
+a directory above the citing file, or to an --under directory.
+
+Exits 1 when a pointer does not resolve, and 2 when it cannot run.`;
+
+const opts = cli({ under: { type: 'string', multiple: true }, all: { type: 'boolean' }, config: { type: 'string' }, untracked: { type: 'boolean' } }, USAGE);
+const config = loadConfig(opts.config);
+// Pointers are checked against every document of the repository, also when
+// a path narrows what is read.
+const docs = listFiles(config, [], { set: 'docs', untracked: opts.untracked });
+const readDocs = listFiles(config, opts.paths, { set: 'docs', untracked: opts.untracked });
+const code = listFiles(config, opts.paths, { untracked: opts.untracked });
+const roots = opts.under ?? [];
+
+const parsed = new Map();
+const doc = file => {
+  if (!parsed.has(file)) parsed.set(file, readLines(file));
+  return parsed.get(file);
+};
+// "SPEC" or "SPEC.md" names the document whose base name is SPEC.md. The
+// nearest one to the citing file wins.
+function named(name, from) {
+  const base = name.endsWith('.md') ? name : `${name}.md`;
+  const hits = docs.filter(d => d === base || d.endsWith(`/${base}`) || path.basename(d).toLowerCase() === path.basename(base).toLowerCase());
+  const shared = d => {
+    const a = d.split('/');
+    const b = from.split('/');
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    return i;
+  };
+  return hits.sort((x, y) => shared(y) - shared(x) || x.length - y.length)[0];
+}
+const hasSection = (file, n) => doc(file).headings.some(h => new RegExp(`^${n.replace('.', '\\.')}(?:[.\\s:]|$)`).test(h.text));
+const flat = s => s.toLowerCase().replace(/[`*_]/g, '').replace(/\s+/g, ' ').trim();
+const hasHeading = (file, text) => doc(file).headings.some(h => flat(h.text) === flat(text) || flat(h.text).startsWith(flat(text)));
+function exists(cited, from) {
+  const clean = cited.replace(/^\.\//, '');
+  const tries = [clean, ...roots.map(r => path.join(r, clean))];
+  for (let dir = path.dirname(from); ; dir = path.dirname(dir)) {
+    tries.push(path.join(dir, clean));
+    if (dir === '.' || dir === '/') break;
+  }
+  return tries.some(t => fs.existsSync(t));
+}
+
+// Test names, for `test "..."`. A name with ${...} matches by pattern.
+let testNames;
+function isTest(name) {
+  if (!testNames) {
+    const unquote = s => (s ? s.replace(/^[`'"]|[`'"]$/g, '').replace(/\\(['"`])/g, '$1') : '');
+    const all = config.astGrep.tests ? matches(config, 'tests', listFiles(config, [], { untracked: opts.untracked })).map(m => unquote(m.vars.NAME)) : [];
+    const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    testNames = { exact: new Set(all.map(n => n.replace(/\s+/g, ' '))), templates: all.filter(n => n.includes('${')).map(n => new RegExp(`^${n.split(/\$\{[^}]*\}/).map(escape).join('.+')}$`)) };
+  }
+  const n = name.replace(/\s+/g, ' ');
+  return testNames.exact.has(n) || testNames.templates.some(t => t.test(n));
+}
+
+const findings = [];
+const ok = [];
+const DOCNAME = String.raw`([A-Z][A-Za-z_-]*(?:\.md)?|[\w./-]+\.md)`;
+function scan(file, lineNo, text, { markdown }) {
+  const note = (good, kind, what, why) => (good ? ok : findings).push(`${file}:${lineNo}: ${good ? 'ok' : why}: ${kind} ${what}`);
+  // SPEC §8, SPEC.md §8 to §10, §3.1 of SPEC
+  for (const m of text.matchAll(new RegExp(String.raw`\b${DOCNAME}\s+((?:§\d+(?:\.\d+)?(?:(?:\s*(?:,|and|to|or|–|-)\s*)(?=§))?)+)`, 'g'))) {
+    const target = named(m[1], file);
+    if (!target) continue; // "OKF §6" names a specification outside the repository
+    for (const s of m[2].matchAll(/§(\d+(?:\.\d+)?)/g)) note(hasSection(target, s[1]), 'section', `${m[1]} §${s[1]}`, `${target} has no section ${s[1]}`);
+  }
+  // In a document, a bare §8 points into the document itself, when it numbers its sections.
+  if (markdown && doc(file).headings.some(h => /^\d+\.\s/.test(h.text))) {
+    for (const m of text.matchAll(/(?<![\w.]\s|[\w.])§(\d+)(?!\.\d)/g)) {
+      const before = text.slice(Math.max(0, m.index - 24), m.index);
+      if (/\b[A-Z][A-Za-z_.-]*\s*(?:v[\d.]+\s*)?$/.test(before)) continue; // "OKF §6", "vault-ld spec §8.3"
+      note(hasSection(file, m[1]), 'section', `§${m[1]}`, `${file} has no section ${m[1]}`);
+    }
+  }
+  // SECURITY_MODEL.md, "The trust model"  /  DEVIATIONS.md ("Substrate behaviour ...")
+  for (const m of text.matchAll(new RegExp(String.raw`\b${DOCNAME}\`?(?:,|:|\s*\()?\s*(?:section\s+|the\s+)?["“]([^"”]{3,90})["”]`, 'g'))) {
+    const target = named(m[1], file);
+    if (!target || !/\.md$|^[A-Z_]+$/.test(m[1])) continue;
+    note(hasHeading(target, m[2]), 'heading', `${m[1]} "${m[2]}"`, `${target} has no heading`);
+  }
+  // [text](path#anchor)
+  if (markdown) {
+    for (const m of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+      const [href, frag] = m[1].split('#');
+      if (/^[a-z][a-z0-9+.-]*:|^\/\//i.test(href)) continue;
+      const target = href ? path.normalize(path.join(path.dirname(file), href)) : file;
+      if (href && !fs.existsSync(target)) note(false, 'link', m[1], 'no such file');
+      else if (frag !== undefined && target.endsWith('.md')) note(doc(target).headings.some(h => h.anchor === frag.toLowerCase()), 'link', m[1], `${target} has no heading with this anchor`);
+      else note(true, 'link', m[1]);
+    }
+  }
+  // `okf/store/lib/bundle.js`, with or without a :line
+  for (const m of text.matchAll(/`((?:\.{1,2}\/)?(?:[\w@.-]+\/)+[\w.-]+\.(?:m?js|json|md|ya?ml|cddl))(?::[\d-]+)?`/g)) {
+    if (/[*<>{}$]|node_modules/.test(m[1])) continue;
+    note(exists(m[1], file), 'path', m[1], 'no such file');
+  }
+  // test "name", tests "a" and "b"
+  for (const m of text.matchAll(/\b[Tt]ests?:?\s+((?:"[^"]{8,}"(?:\s*(?:,|and|or)\s*)?)+)/g)) {
+    for (const q of m[1].matchAll(/"([^"]{8,})"/g)) note(isTest(q[1]), 'test', `"${q[1].slice(0, 60)}${q[1].length > 60 ? '...' : ''}"`, 'no test has this name');
+  }
+}
+
+for (const file of readDocs) {
+  // A paragraph is one text: a pointer can wrap over a line end.
+  const { lines } = doc(file);
+  let start = 0;
+  let buf = '';
+  const flush = () => {
+    if (buf) scan(file, start, buf, { markdown: true });
+    buf = '';
+  };
+  for (const l of lines) {
+    if (l.kind === 'prose' || l.kind === 'heading') {
+      if (!buf) start = l.n;
+      buf += `${l.text.trim()} `;
+    } else flush();
+  }
+  flush();
+}
+if (code.length && config.astGrep.comments) {
+  for (const c of matches(config, 'comments', code)) scan(c.file, c.line, c.text.replace(/\n\s*(?:\/\/|\*)\s?/g, ' '), { markdown: false });
+}
+
+const unique = [...new Set(findings)];
+let text = unique.map(f => `${f}\n`).join('');
+if (opts.all) text += [...new Set(ok)].map(f => `${f}\n`).join('');
+text += `${new Set(ok).size} pointers resolve, ${unique.length} do not\n`;
+finish(text, unique.length ? 1 : 0);

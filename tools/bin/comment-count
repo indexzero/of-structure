@@ -16,8 +16,10 @@ file is the "cloc" key of comments.json.
 --check applies limits.ratio (comment lines per code line) to each file,
 and limits.physical (lines per file) without --base. With --base, a file
 with fewer than limits.minLines written lines is not held to the ratio.
---json prints the rows. A ratio is null when a file has comment lines and
-no code lines.
+A file with comment lines and no code lines has no ratio. Its row shows
+n/a, and --json gives null. Without --base that file is all comment, and
+--check reports it. With --base the change wrote only comments there, which
+is what a comment edit does, and --check does not report it.
 
 Exits 1 when --check finds a file over a limit, and 2 when it cannot run.`;
 
@@ -89,7 +91,9 @@ if (opts.check) {
     const maxRatio = exception.ratio ?? limits.ratio;
     const maxPhysical = exception.physical ?? limits.physical;
     if (opts.base && r.comment + r.code < (limits.minLines ?? 0)) continue;
-    if (maxRatio != null && ratio(r) > maxRatio) violations.push(`${r.file}: ratio ${ratio(r).toFixed(2)} > ${maxRatio}`);
+    const commentOnly = r.code === 0 && r.comment > 0;
+    if (maxRatio != null && commentOnly && !opts.base) violations.push(`${r.file}: comment lines and no code lines`);
+    else if (maxRatio != null && !commentOnly && ratio(r) > maxRatio) violations.push(`${r.file}: ratio ${ratio(r).toFixed(2)} > ${maxRatio}`);
     if (!opts.base && maxPhysical != null && r.physical > maxPhysical) violations.push(`${r.file}: physical ${r.physical} > ${maxPhysical}`);
   }
   // An exception outlives its file only by mistake. Checked on full runs,
@@ -107,7 +111,7 @@ if (opts.json) {
   const json = r => ({ ...r, ratio: Number.isFinite(ratio(r)) ? ratio(r) : null });
   text = `${JSON.stringify({ rows: rows.map(json), total: json(total), violations }, null, 2)}\n`;
 } else {
-  const show = n => (Number.isFinite(n) ? n.toFixed(2) : 'inf');
+  const show = n => (Number.isFinite(n) ? n.toFixed(2) : 'n/a');
   const width = Math.max(20, ...rows.map(r => r.file.length));
   const line = (f, c, k, q) => `${f.padEnd(width)} ${String(c).padStart(6)} ${String(k).padStart(6)} ${q.padStart(6)}\n`;
   text = line('file', 'cmt', 'code', 'ratio');

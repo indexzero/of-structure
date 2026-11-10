@@ -6,7 +6,6 @@ extends: existence
 message: "'%s' describes the past. History belongs to the log; keep only a trap the next reader could meet."
 link: https://github.com/indexzero/of-structure/blob/main/skills/elements-of-structure/references/rules.md#rule-18-sign-the-cliffs-skip-the-coastline-comments
 level: warning
-scope: comment
 ignorecase: true
 tokens:
   - '(?:this|it|the code) used to'

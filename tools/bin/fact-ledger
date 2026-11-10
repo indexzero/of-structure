@@ -1,0 +1,201 @@
+#!/usr/bin/env node
+// Keep the facts of a set of documents through a rewrite.
+//
+//   fact-ledger extract [path...] > ledger.json
+//   fact-ledger check --ledger ledger.json [path...]
+//
+// extract lists every normative sentence of the selected documents: one
+// that states a requirement, a rejection, a refusal, a limit or a residual.
+// check reads a later tree and reports each fact of the ledger that no
+// paragraph states any more (missing), and each fact that more than one
+// paragraph states (several homes).
+//
+// No off-the-shelf tool does this job. A link checker proves that a
+// pointer resolves, not that the rule it replaced still exists. A diff
+// shows every changed line of a rewrite, and so shows nothing.
+//
+// A rewrite changes the words of a fact, so check does not compare text.
+// It compares terms. The terms of a fact are its code spans, its upper-case
+// codes and its content words. Each term weighs log(units / units that
+// hold it), and a code span counts twice, because a rewrite keeps
+// identifiers and changes prose. A paragraph states a fact when it holds at
+// least --present (default 0.6) of the weight of the fact's terms. It is a
+// home of the fact at --home (default 0.8).
+//
+// Both results are CANDIDATES with a score. A missing fact can be a fact
+// that the rewrite split over two paragraphs. Read the best match that the
+// report prints before you restore text.
+import fs from 'node:fs';
+import { cli, fail, finish, listFiles, loadConfig } from '../lib/common.mjs';
+import { readLines } from '../lib/markdown.mjs';
+
+const USAGE = `usage: fact-ledger extract [--config <file>] [--untracked] [path...]
+       fact-ledger check --ledger <ledger.json> [--present <0..1>] [--home <0..1>] [--strict-homes] [--json] [--config <file>] [--untracked] [path...]
+
+Reads the documents that the "docs" key of comments.json selects, from the
+working tree.
+
+extract  print the ledger as JSON: one entry per normative sentence, with
+         its file, line, section, kind and text
+check    exit 1 when a fact of the ledger is missing. With --strict-homes,
+         also exit 1 when a fact has more than one home.
+
+Exits 2 when it cannot run.`;
+
+const opts = cli(
+  {
+    config: { type: 'string' },
+    untracked: { type: 'boolean' },
+    present: { type: 'string', default: '0.6' },
+    home: { type: 'string', default: '0.8' },
+    'strict-homes': { type: 'boolean' },
+    json: { type: 'boolean' },
+    ledger: { type: 'string' },
+  },
+  USAGE,
+  { rawPositionals: 1 }
+);
+const [mode] = opts.raw;
+if (mode !== 'extract' && mode !== 'check') fail(USAGE);
+const config = loadConfig(opts.config);
+const ledgerFile = opts.ledger;
+if (mode === 'check' && !ledgerFile) fail(USAGE);
+const files = listFiles(config, opts.paths, { set: 'docs', untracked: opts.untracked });
+
+// A unit is a paragraph or one list item: the smallest block that states a
+// fact whole.
+function units(file) {
+  const { lines, headings } = readLines(file);
+  const out = [];
+  let cur = null;
+  const close = () => {
+    if (cur) out.push(cur);
+    cur = null;
+  };
+  for (const l of lines) {
+    if (l.kind !== 'prose') {
+      close();
+      continue;
+    }
+    const item = /^\s*(?:[-*+]|\d+[.)])\s+/.test(l.text);
+    const row = /^\s*\|/.test(l.text);
+    if (item || row || !cur) {
+      close();
+      cur = { file, line: l.n, section: headings[l.section]?.text ?? '', text: '' };
+    }
+    cur.text += `${l.text.trim()} `;
+    if (row) close();
+  }
+  close();
+  for (const u of out) u.text = u.text.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '').replace(/\s+/g, ' ').trim();
+  return out;
+}
+
+const KINDS = [
+  ['requirement', /\b(?:MUST(?: NOT)?|SHALL(?: NOT)?|SHOULD(?: NOT)?|REQUIRED|MAY)\b|\b(?:must(?: not| never)?|never|always|cannot|can not|only (?:an?|the|when|if|once)|is not (?:representable|retroactive)|does not depend)\b/],
+  ['rejection', /\b(?:reject(?:s|ed)?|refus(?:es|ed|al)|is ignored|fails? (?:the|by name)|throws?|exits? [0-9])\b/i],
+  ['limit', /\b(?:at most|at least|no more than|bounded|ceiling|floor|limit|default(?:s)? (?:is|to)|pinned? at|exactly)\b/i],
+  ['residual', /\b(?:residual|known (?:issue|limitation)|cannot stop|can keep writing|not (?:closed|bounded|verified|proof)|accepted|trusted-operator|best-effort)\b/i],
+];
+const kindOf = s => KINDS.find(([, re]) => re.test(s))?.[0];
+// A period inside a code span, such as `report.lossy`, ends no sentence.
+function sentences(text) {
+  const spans = [];
+  const masked = text.replace(/`[^`]*`/g, m => `\u0000${spans.push(m) - 1}\u0000`);
+  const parts = masked.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g) ?? [masked];
+  return parts.map(p => p.replace(/\u0000(\d+)\u0000/g, (_, i) => spans[i]).trim()).filter(Boolean);
+}
+
+const STOP = new Set(
+  ('the a an and or of to in is it that this for on as at by be are was so not no but with from has have its if than then which what when ' +
+   'where how why can will one two only also here there they them their we you your our all any each every some more most other same such ' +
+   'does do into over under after before must never always cannot may should shall').split(' ')
+);
+function terms(text) {
+  const out = new Map();
+  const add = (t, w) => out.set(t, Math.max(out.get(t) ?? 0, w));
+  for (const m of text.matchAll(/`([^`]+)`/g)) add(`\`${m[1].toLowerCase()}`, 2);
+  for (const m of text.matchAll(/\b[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)+\b/g)) add(`\`${m[0].toLowerCase()}`, 2);
+  const prose = text.replace(/`[^`]+`/g, ' ').toLowerCase().replace(/[^a-z0-9\s/_-]/g, ' ');
+  for (const w of prose.split(/\s+/)) {
+    const stem = w.replace(/(?:ing|ed|es|s)$/, '');
+    if (w.length > 2 && !STOP.has(w)) add(stem.length > 2 ? stem : w, 1);
+  }
+  return out;
+}
+
+if (mode === 'extract') {
+  const facts = [];
+  for (const file of files) {
+    for (const u of units(file)) {
+      for (const s of sentences(u.text)) {
+        const kind = kindOf(s);
+        if (kind && terms(s).size >= 4) facts.push({ id: facts.length + 1, file, line: u.line, section: u.section, kind, text: s });
+      }
+    }
+  }
+  finish(`${JSON.stringify(facts, null, 2)}\n`, 0);
+} else {
+  let facts;
+  try {
+    facts = JSON.parse(fs.readFileSync(ledgerFile, 'utf8'));
+  } catch (e) {
+    fail(`${ledgerFile}: ${e.message}`);
+  }
+  const PRESENT = Number(opts.present);
+  const HOME = Number(opts.home);
+  if (!(PRESENT > 0 && PRESENT <= 1 && HOME >= PRESENT && HOME <= 1)) fail(`--present and --home must hold 0 < present <= home <= 1\n\n${USAGE}`);
+
+  const all = files.flatMap(units).map(u => ({ ...u, terms: terms(u.text) }));
+  const df = new Map();
+  for (const u of all) for (const t of u.terms.keys()) df.set(t, (df.get(t) ?? 0) + 1);
+  // A term that no unit holds weighs as much as a term that one unit holds.
+  const idf = t => Math.log((all.length + 1) / (df.get(t) ?? 1));
+  // Index the units by term, so that a fact meets only the units that share a term.
+  const byTerm = new Map();
+  all.forEach((u, i) => {
+    for (const t of u.terms.keys()) {
+      if (!byTerm.has(t)) byTerm.set(t, []);
+      byTerm.get(t).push(i);
+    }
+  });
+
+  const missing = [];
+  const several = [];
+  for (const f of facts) {
+    const ft = terms(f.text);
+    let mass = 0;
+    for (const [t, w] of ft) mass += w * idf(t);
+    const score = new Map();
+    for (const [t, w] of ft) for (const i of byTerm.get(t) ?? []) score.set(i, (score.get(i) ?? 0) + w * idf(t));
+    const ranked = [...score].map(([i, s]) => ({ unit: all[i], share: mass ? s / mass : 0 })).sort((a, b) => b.share - a.share);
+    const best = ranked[0];
+    const where = r => ({ file: r.unit.file, line: r.unit.line, share: Math.round(r.share * 100) / 100, text: r.unit.text });
+    if (!best || best.share < PRESENT) missing.push({ ...f, best: best && where(best) });
+    else {
+      const homes = ranked.filter(r => r.share >= HOME);
+      if (homes.length > 1) several.push({ ...f, homes: homes.map(where) });
+    }
+  }
+
+  const failed = missing.length > 0 || (opts['strict-homes'] && several.length > 0);
+  let text;
+  if (opts.json) {
+    text = `${JSON.stringify({ facts: facts.length, missing, several }, null, 2)}\n`;
+  } else {
+    const cut = s => (s.length > 150 ? `${s.slice(0, 147)}...` : s);
+    text = `${facts.length} facts in the ledger, ${all.length} paragraphs and list items in ${files.length} documents\n`;
+    text += `\nMISSING: ${missing.length} fact(s) that no paragraph states\n`;
+    for (const m of missing) {
+      text += `\n  #${m.id} ${m.kind}, was ${m.file}:${m.line} (${m.section})\n    ${cut(m.text)}\n`;
+      text += m.best ? `    best match ${Math.round(m.best.share * 100)}% at ${m.best.file}:${m.best.line}\n    ${cut(m.best.text)}\n` : '    no paragraph shares a term\n';
+    }
+    text += `\nSEVERAL HOMES: ${several.length} fact(s) that more than one paragraph states\n`;
+    for (const s of several) {
+      text += `\n  #${s.id} ${s.kind}: ${cut(s.text)}\n`;
+      for (const h of s.homes) text += `    ${Math.round(h.share * 100)}% ${h.file}:${h.line}\n`;
+    }
+    text += '\nEach result is a candidate. Read the paragraphs before you restore or cut text.\n';
+  }
+  finish(text, failed ? 1 : 0);
+}

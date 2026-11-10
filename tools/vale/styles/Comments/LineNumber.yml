@@ -7,7 +7,6 @@ extends: existence
 message: "'%s' cites a line number. Name the symbol instead."
 link: https://github.com/indexzero/of-structure/blob/main/skills/elements-of-structure/references/rules.md#rule-18-sign-the-cliffs-skip-the-coastline-comments
 level: warning
-scope: comment
 nonword: true
 raw:
   - '(?:[\w@./-]+\.(?:[cm]?[jt]sx?|py|go|rs|rb|java|kt|swift|c|cc|cpp|h|md|json|ya?ml):\d+(?:-\d+)?|(?<=[\s(,]):\d+(?:-\d+)?\b|/blob/(?:main|master|HEAD)/\S+#L\d+|\.[cm]?[jt]sx? line \d+)'

@@ -5,7 +5,6 @@ extends: existence
 message: "'%s' narrates the work. State what is true of the code."
 link: https://github.com/indexzero/of-structure/blob/main/skills/elements-of-structure/references/rules.md#the-fifteen-sins
 level: warning
-scope: comment
 ignorecase: true
 nonword: true
 tokens:

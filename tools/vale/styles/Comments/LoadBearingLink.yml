@@ -7,7 +7,6 @@ extends: existence
 message: "'%s' points at a record the reader may not have. State the reason here, or drop the reference."
 link: https://github.com/indexzero/of-structure/blob/main/skills/elements-of-structure/references/rules.md#the-fifteen-sins
 level: warning
-scope: comment
 nonword: true
 tokens:
   - '(?<![\w&''"])#(?![0-9]{6}\b)\d+\b'

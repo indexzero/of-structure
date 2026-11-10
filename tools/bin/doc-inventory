@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+// Lines and words per document, and per section with --sections. A section
+// runs from a heading to the next heading of any level.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { cli, finish, listFiles, loadConfig, mergeBase, run } from '../lib/common.mjs';
+import { readLines, words } from '../lib/markdown.mjs';
+
+const USAGE = `usage: doc-inventory [--base <rev>] [--sections] [--json] [--config <file>] [--untracked] [path...]
+
+Reads the documents that the "docs" key of comments.json selects, from the
+working tree. Lines and words count prose and headings. Code and
+frontmatter have their own line count.
+
+--base      add the lines and words of each document at the merge base of
+            <rev> and HEAD, and the change
+--sections  one row per heading section, under each document
+
+Exits 0, or 2 when it cannot run.`;
+
+const opts = cli(
+  { base: { type: 'string' }, sections: { type: 'boolean' }, json: { type: 'boolean' }, config: { type: 'string' }, untracked: { type: 'boolean' } },
+  USAGE
+);
+const config = loadConfig(opts.config);
+const base = opts.base && mergeBase(opts.base);
+const files = listFiles(config, opts.paths, { set: 'docs', untracked: opts.untracked });
+
+function measure(file) {
+  const { lines, headings } = readLines(file);
+  const zero = () => ({ lines: 0, words: 0, code: 0 });
+  const total = zero();
+  const sections = [{ heading: '(before the first heading)', level: 0, line: 1, ...zero() }, ...headings.map(h => ({ heading: h.text, level: h.level, line: h.line, ...zero() }))];
+  for (const l of lines) {
+    const s = sections[l.section + 1];
+    if (l.kind === 'prose' || l.kind === 'heading') {
+      for (const t of [total, s]) {
+        t.lines++;
+        t.words += words(l.text);
+      }
+    } else if (l.kind === 'code' || l.kind === 'frontmatter') {
+      total.code++;
+      s.code++;
+    }
+  }
+  return { file, ...total, sections: sections.filter(s => s.lines || s.code) };
+}
+
+const docs = files.map(measure);
+if (base) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'doc-inventory-'));
+  for (const d of docs) {
+    const r = run('git', ['show', `${base}:${d.file}`], { check: false });
+    if (r.status !== 0) {
+      d.base = { lines: 0, words: 0 };
+      continue;
+    }
+    const copy = path.join(tmp, 'doc.md');
+    fs.writeFileSync(copy, r.stdout);
+    const b = measure(copy);
+    d.base = { lines: b.lines, words: b.words };
+  }
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+
+let text;
+if (opts.json) {
+  text = `${JSON.stringify(docs, null, 2)}\n`;
+} else {
+  const sorted = [...docs].sort((a, b) => b.words - a.words);
+  const width = Math.max(10, ...sorted.map(d => d.file.length), ...(opts.sections ? sorted.flatMap(d => d.sections.map(s => Math.min(70, 2 * s.level + s.heading.length))) : []));
+  const signed = n => (n > 0 ? `+${n}` : String(n));
+  const row = (name, d, b) =>
+    `${name.padEnd(width)} ${String(d.lines).padStart(6)} ${String(d.words).padStart(7)} ${String(d.code).padStart(5)}` +
+    (b ? ` ${String(b.lines).padStart(6)} ${signed(d.lines - b.lines).padStart(6)} ${signed(d.words - b.words).padStart(7)}` : '') + '\n';
+  text = `${'document'.padEnd(width)}  lines   words  code${base ? '   base  lines   words' : ''}\n`;
+  const sum = { lines: 0, words: 0, code: 0 };
+  const sumBase = { lines: 0, words: 0 };
+  for (const d of sorted) {
+    text += row(d.file, d, d.base);
+    for (const k of ['lines', 'words', 'code']) sum[k] += d[k];
+    if (d.base) for (const k of ['lines', 'words']) sumBase[k] += d.base[k];
+    if (opts.sections) for (const s of d.sections) text += row(`  ${'  '.repeat(Math.max(0, s.level - 1))}${s.heading}`.slice(0, width), s);
+  }
+  text += `${'-'.repeat(width + 21)}\n${row(`TOTAL (${docs.length} documents)`, sum, base ? sumBase : undefined)}`;
+}
+finish(text, 0);

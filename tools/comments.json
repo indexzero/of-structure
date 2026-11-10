@@ -42,5 +42,29 @@
     "comments": "ast-grep/comments.sgconfig.yml",
     "tests": "ast-grep/tests.sgconfig.yml"
   },
-  "cloc": "cloc/options.txt"
+  "cloc": "cloc/options.txt",
+  "docs": {
+    "include": [
+      "**/*.md"
+    ],
+    "exclude": [
+      {
+        "glob": "**/node_modules/**",
+        "reason": "Other packages' documents."
+      },
+      {
+        "glob": "**/out/**",
+        "reason": "Generated bundles are output, not authored documents."
+      },
+      {
+        "glob": "**/CHANGELOG.md",
+        "reason": "A changelog is history by design."
+      },
+      {
+        "glob": "**/fixtures/**",
+        "reason": "Test input reproduces outside data."
+      }
+    ],
+    "vale": "vale/docs.vale.ini"
+  }
 }

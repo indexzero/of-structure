@@ -20,8 +20,10 @@ const config = {
   limits: { ratio: 1, physical: 1000, minLines: 3 },
   exceptions: {},
   vale: 'vale.ini',
+  docs: { include: ['**/*.md'], exclude: [], vale: 'docs.vale.ini' },
   astGrep: { comments: path.join(TOOLS, 'ast-grep', 'comments.sgconfig.yml'), tests: path.join(TOOLS, 'ast-grep', 'tests.sgconfig.yml') },
 };
+const DOCS_VALE = `StylesPath = ${path.join(TOOLS, 'vale', 'styles')}\nMinAlertLevel = warning\nIgnoredScopes = nothing\n[*]\nBasedOnStyles = Comments, Prose\nComments.Essay = NO\n`;
 const VALE = `StylesPath = ${path.join(TOOLS, 'vale', 'styles')}\nMinAlertLevel = suggestion\n[*]\nBasedOnStyles = Comments\n`;
 
 const repos = [];
@@ -44,6 +46,7 @@ function repo() {
   r.sh('git', ['init', '-q', '-b', 'main']);
   r.write('.comments.json', JSON.stringify(config));
   r.write('vale.ini', VALE);
+  r.write('docs.vale.ini', DOCS_VALE);
   return r;
 }
 
@@ -126,7 +129,9 @@ test('comment-count --base counts written lines, follows renames, and holds them
   assert.deepEqual([row('src/new.js').comment, row('src/new.js').code], [3, 0]);
   assert.ok(row('src/café.js'), 'a non-ASCII name is counted');
   assert.ok(out.violations.some(v => v.startsWith('src/a.js: ratio 2.00 > 1')), out.violations.join('\n'));
-  assert.ok(out.violations.some(v => v.startsWith('src/new.js: ratio')), out.violations.join('\n'));
+  // new.js wrote 3 comment lines and no code line: a comment edit, not a ratio.
+  assert.ok(!out.violations.some(v => v.startsWith('src/new.js')), out.violations.join('\n'));
+  assert.equal(row('src/new.js').ratio, null);
   // note.js wrote 2 comment lines and no code: under minLines, so the
   // ratio does not apply.
   assert.ok(!out.violations.some(v => v.startsWith('src/note.js')), out.violations.join('\n'));
@@ -276,3 +281,130 @@ test('repeated-tests finds names that share rare words and bodies that assert th
   assert.match(r.stdout, /cli\.test\.js:2.*\n.*lib\.test\.js:2/);
   assert.doesNotMatch(r.stdout, /lib\.test\.js:8/);
 });
+
+// ---------- documents ----------
+
+const SPEC = [
+  '# Spec',
+  '',
+  'A short opening.',
+  '',
+  '## 1. Writers',
+  '',
+  'Apply MUST reject an op from a writer with no `gov/writer` record, reason `not-a-writer`.',
+  'The rate ceiling defaults to 1024 ops.',
+  '',
+  '```',
+  'not.prose.js:12 MUST be skipped',
+  '```',
+  '',
+  '## 2. Import',
+  '',
+  'Import refuses a face that holds `.okf-encrypted` without a key (`IMPORT_ENCRYPTION_KEY_REQUIRED`).',
+  'See `lib/apply.js:95` and D-060 for why. See SPEC §1 and SPEC §7.',
+  'See GUIDE.md, "Setting up", and GUIDE.md, "No such heading here".',
+  'Read [the guide](GUIDE.md#setting-up), [a dead anchor](GUIDE.md#nope) and [a dead file](gone.md).',
+  'The test "the ledger rotates keys" proves it, and the test "no test has this long name" does not exist.',
+];
+
+function docsRepo() {
+  const d = repo();
+  d.write('SPEC.md', SPEC);
+  d.write('GUIDE.md', ['# Guide', '', '## Setting up', '', 'Run `init`. Apply MUST reject an op from a writer with no `gov/writer` record, with the reason `not-a-writer`.']);
+  d.write('lib/apply.js', ['// See SPEC §2 and SPEC §9.', 'export const a = 1;']);
+  d.write('a.test.js', ["import { test } from 'node:test';", "test('the ledger rotates keys', () => {});"]);
+  d.commit('docs');
+  return d;
+}
+
+test('doc-inventory counts lines and words per document and per section, and not code', { skip }, () => {
+  const d = docsRepo();
+  const r = d.tool('doc-inventory', '--json', 'SPEC.md');
+  assert.equal(r.status, 0, r.stderr);
+  const [spec] = JSON.parse(r.stdout);
+  assert.equal(spec.code, 3);
+  assert.equal(spec.lines, 11);
+  assert.deepEqual(spec.sections.map(s => [s.heading, s.lines]), [['Spec', 2], ['1. Writers', 3], ['2. Import', 6]]);
+  d.write('SPEC.md', [...SPEC, '', 'One more line of prose.']);
+  const b = d.tool('doc-inventory', '--base', 'HEAD', '--json', 'SPEC.md');
+  assert.deepEqual(JSON.parse(b.stdout)[0].base, { lines: 11, words: spec.words });
+});
+
+test('doc-lint reads prose and inline code, and skips fenced code', { skip }, () => {
+  const d = docsRepo();
+  const r = d.tool('doc-lint', 'SPEC.md');
+  assert.equal(r.status, 1, r.stderr);
+  assert.match(r.stdout, /^SPEC\.md:17:\d+:Comments\.LineNumber:'lib\/apply\.js:95'/m);
+  assert.match(r.stdout, /^SPEC\.md:17:\d+:Comments\.LoadBearingLink:'D-060'/m);
+  assert.doesNotMatch(r.stdout, /not\.prose\.js/);
+});
+
+test('doc-extract prints prose lines, and repeated-facts finds a fact in two documents', { skip }, () => {
+  const d = docsRepo();
+  const r = d.tool('doc-extract');
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(r.stdout.includes('SPEC.md:7:1:Apply MUST reject'));
+  assert.ok(!r.stdout.includes('not.prose.js'));
+  const facts = d.sh(bin('repeated-facts'), [], { input: r.stdout });
+  assert.match(facts.stdout, /terms: .*(reject|writer|apply)/);
+  assert.match(facts.stdout, /GUIDE\.md:\d/);
+  assert.match(facts.stdout, /SPEC\.md:\d/);
+});
+
+test('doc-pointers reports each pointer that lands on nothing, in documents and in comments', { skip }, () => {
+  const d = docsRepo();
+  const r = d.tool('doc-pointers');
+  assert.equal(r.status, 1, r.stderr);
+  const bad = r.stdout.trim().split('\n').slice(0, -1).map(l => l.replace(/^([^:]+):\d+: /, '$1: '));
+  assert.deepEqual(bad.sort(), [
+    'SPEC.md: GUIDE.md has no heading with this anchor: link GUIDE.md#nope',
+    'SPEC.md: GUIDE.md has no heading: heading GUIDE.md "No such heading here"',
+    'SPEC.md: SPEC.md has no section 7: section SPEC §7',
+    'SPEC.md: no such file: link gone.md',
+    'SPEC.md: no test has this name: test "no test has this long name"',
+    'lib/apply.js: SPEC.md has no section 9: section SPEC §9',
+  ].sort(), r.stdout);
+  assert.match(r.stdout, /pointers resolve, 6 do not/);
+});
+
+test('fact-ledger keeps a reworded fact, reports a cut fact, and counts the homes of a fact', { skip }, () => {
+  const d = docsRepo();
+  const ledger = path.join(d.dir, 'ledger.json');
+  const x = d.tool('fact-ledger', 'extract', 'SPEC.md');
+  assert.equal(x.status, 0, x.stderr);
+  fs.writeFileSync(ledger, x.stdout);
+  const facts = JSON.parse(x.stdout);
+  assert.deepEqual(facts.map(f => f.kind), ['requirement', 'limit', 'rejection']);
+
+  const same = d.tool('fact-ledger', 'check', '--ledger', ledger);
+  assert.equal(same.status, 0, same.stdout);
+  assert.match(same.stdout, /MISSING: 0 /);
+  // GUIDE.md states the first fact again.
+  assert.match(same.stdout, /SEVERAL HOMES: 1 fact/);
+  assert.equal(d.tool('fact-ledger', 'check', '--ledger', ledger, '--strict-homes').status, 1);
+
+  // A rewrite in other words keeps the fact. A deletion loses it.
+  d.write('SPEC.md', SPEC.map(l =>
+    l.startsWith('Apply MUST') ? 'A writer needs a `gov/writer` record. Without one, apply rejects each op of the writer as `not-a-writer`.'
+      : l.startsWith('The rate ceiling') ? '' : l));
+  d.write('GUIDE.md', ['# Guide', '', '## Setting up', '', 'Run `init`. See SPEC §1.']);
+  const after = d.tool('fact-ledger', 'check', '--ledger', ledger);
+  assert.equal(after.status, 1, after.stdout);
+  assert.match(after.stdout, /MISSING: 1 fact/);
+  assert.match(after.stdout, /The rate ceiling defaults to 1024 ops/);
+  assert.match(after.stdout, /SEVERAL HOMES: 0 fact/);
+});
+
+test('--untracked reads a new file, and every line of it counts as added', { skip }, () => {
+  const d = docsRepo();
+  d.write('new.test.js', ["import { test } from 'node:test';", '// See #99 for why.', "test('a new test in an untracked file', () => {});"]);
+  d.write('NEW.md', ['# New', '', 'See D-047 for why.']);
+  assert.doesNotMatch(d.tool('test-inventory').stdout, /new\.test\.js/);
+  assert.match(d.tool('test-inventory', '--untracked').stdout, /^new\.test\.js:3-3:a new test in an untracked file$/m);
+  assert.match(d.tool('test-inventory', '--untracked', '--base', 'HEAD').stdout, /new\.test\.js/);
+  assert.match(d.tool('comment-extract', '--untracked', '--base', 'HEAD').stdout, /^new\.test\.js:2:1:\/\/ See #99 for why\.$/m);
+  assert.match(d.tool('comment-lint', '--untracked', '--base', 'HEAD').stdout, /new\.test\.js:2:.*LoadBearingLink/);
+  assert.match(d.tool('doc-lint', '--untracked', '--base', 'HEAD').stdout, /NEW\.md:3:.*LoadBearingLink.*D-047/);
+  assert.equal(d.tool('doc-lint', '--base', 'HEAD').stdout, '');
+});
+

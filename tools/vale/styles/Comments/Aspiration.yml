@@ -5,7 +5,6 @@ extends: existence
 message: "'%s' promises later work. File it where work is tracked."
 link: https://github.com/indexzero/of-structure/blob/main/skills/elements-of-structure/references/rules.md#rule-18-sign-the-cliffs-skip-the-coastline-comments
 level: warning
-scope: comment
 nonword: true
 tokens:
   - '\bTODO\b(?!\.md)'

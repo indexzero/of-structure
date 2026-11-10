@@ -14,6 +14,11 @@ compares two commits itself.
 | `bin/repeated-facts` | one fact stated in several files (Rule 15) | none; see below |
 | `bin/test-inventory` | every test, as `file:line-endLine:name`, with a summary per file and per marker | [ast-grep] |
 | `bin/repeated-tests` | tests that cover one behavior twice | none; see below |
+| `bin/doc-inventory` | lines and words per document and per section | none: a heading scan |
+| `bin/doc-lint` | the same sins, in documents | [Vale] |
+| `bin/doc-extract` | every prose line of the documents, for `repeated-facts` | none: a block scan |
+| `bin/doc-pointers` | each pointer that lands on nothing: `SPEC §8`, a heading, a link, a path, a test name | [ast-grep] for comments and tests |
+| `bin/fact-ledger` | the facts of the documents, kept through a rewrite | none; see below |
 
 Install the tools:
 
@@ -35,7 +40,8 @@ $TOOLS/comment-lint --base main src
 $TOOLS/comment-extract --base main | $TOOLS/repeated-facts
 ```
 
-The scripts read tracked files only. Paths after the options narrow the
+The scripts read tracked files only, unless `--untracked` adds the files
+that git does not track and does not ignore. Paths after the options narrow the
 selection, and a path that does not exist is an error. Everything after
 `--` goes to the wrapped tool:
 
@@ -63,7 +69,10 @@ history for the merge base, for example `fetch-depth: 0` in
 |---|---|---|---|
 | `comment-count` | clean, or no `--check` | `--check` finds a file over a limit | it cannot run |
 | `comment-lint` | no findings | any finding | it cannot run |
-| `comment-extract`, `test-inventory` | always, on success | never | it cannot run |
+| `comment-extract`, `test-inventory`, `doc-extract`, `doc-inventory` | always, on success | never | it cannot run |
+| `doc-lint` | no findings | any finding | it cannot run |
+| `doc-pointers` | every pointer resolves | a pointer lands on nothing | it cannot run |
+| `fact-ledger check` | no fact is missing | a fact is missing | it cannot run |
 | `repeated-facts`, `repeated-tests` | always, on success | never | bad options, or stdin is a terminal |
 
 ## Configuration
@@ -86,6 +95,8 @@ Configs do not merge.
 | `astGrep.comments` | the ast-grep config whose rules match comments, relative to `comments.json` |
 | `astGrep.tests` | the ast-grep config whose rules match test calls |
 | `cloc` | a cloc options file, one option per line, relative to `comments.json` |
+| `docs.include`, `docs.exclude` | the globs of the documents, with a reason for each exclude |
+| `docs.vale` | the Vale config for documents |
 
 git matches the globs as `:(glob)` pathspecs. `**` crosses every directory,
 dot-directories too, and braces are not supported.
@@ -156,14 +167,57 @@ view keys and commands in their literals, weighted by rarity. Identifiers
 are not subjects, because small tests share their scaffolding and nothing
 else. Each result is a candidate to read, not a verdict.
 
-## Why repeated-facts and repeated-tests are bespoke
+## Documents
+
+The `docs` key of `comments.json` selects the documents: `include`,
+`exclude` with a reason for each entry, and `vale`, the Vale config for
+prose. `vale/docs.vale.ini` reads inline code, because a document cites a
+line number inside a code span as often as outside one. It skips fenced
+code. The Comments rules apply to a document as they apply to a comment.
+`Prose.LongParagraph` stands in for `Essay`, at 150 words.
+
+```sh
+$TOOLS/doc-inventory --base main --sections docs
+$TOOLS/doc-lint docs
+($TOOLS/doc-extract; $TOOLS/comment-extract) | $TOOLS/repeated-facts
+$TOOLS/doc-pointers --under node_modules/some-dependency
+```
+
+`doc-pointers` reads the documents and the comments of the code. It
+reports a numbered section that the named document does not have, a
+quoted heading that it does not have, a markdown link to a missing file
+or anchor, a path in a code span that does not exist, and a quoted test
+name that no test has. A cited path can be relative to the repository
+root, to a directory above the citing file, or to an `--under` directory.
+
+### Keep the facts through a rewrite
+
+A rewrite of a document has no check like the one for a comment edit,
+where the code must stay the same. `fact-ledger` gives one:
+
+```sh
+$TOOLS/fact-ledger extract docs > ledger.json     # before the rewrite
+$TOOLS/fact-ledger check --ledger ledger.json docs  # after it
+```
+
+`extract` lists every normative sentence: a requirement, a rejection, a
+limit or a residual. `check` reports each fact that no paragraph of the
+later tree states, and each fact that more than one paragraph states. It
+compares terms, not text, so a fact survives a rewrite in other words. A
+code span counts twice, because a rewrite keeps identifiers. `check` exits
+1 on a missing fact, and with `--strict-homes` on a fact with several
+homes. Each result is a candidate, printed with its best match.
+
+## Why repeated-facts, repeated-tests and fact-ledger are bespoke
 
 Rule 15 asks whether one fact has several homes. Clone detectors such as
 [jscpd], PMD CPD and Dolos match tokens, so they find only pasted prose or
 pasted code. A fact restated in different words shares only its rare
 words, and two tests that assert one behavior in different code share only
 their subjects. The term pass in `repeated-facts` and the two passes in
-`repeated-tests` look for those.
+`repeated-tests` look for those. `fact-ledger` asks the reverse question,
+whether a fact still has a home after an edit. A link checker proves that
+a pointer resolves, not that the rule it replaced still exists.
 
 ## Considered, not adopted
 

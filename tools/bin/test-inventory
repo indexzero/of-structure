@@ -2,29 +2,30 @@
 // List every test of the selected files, found by ast-grep's parser, as
 // file:line-endLine:name. With --summary, count the tests per file and
 // per marker in their names, such as I10, T24, #30 or §8.
-import { cli, finish, listFiles, loadConfig, matches, mergeBase, report } from '../lib/common.mjs';
+import { cli, finish, listFiles, loadConfig, matches, mergeBase, report, untrackedAmong } from '../lib/common.mjs';
 
-const USAGE = `usage: test-inventory [--base <rev>] [--config <file>] [--json] [--summary] [path...] [-- <ast-grep option>...]
+const USAGE = `usage: test-inventory [--base <rev>] [--config <file>] [--json] [--summary] [--untracked] [path...] [-- <ast-grep option>...]
 
 Reads the working tree. With --base, lists only the tests that the change
 since the merge base of <rev> and HEAD adds or edits. The ast-grep config
 is the "astGrep.tests" key of comments.json; a match is one test call.
 
---json     one object per test: file, line, endLine, name, body
---summary  tests per file, then tests per marker in the names
+--json       one object per test: file, line, endLine, name, body
+--summary    tests per file, then tests per marker in the names
+--untracked  also read the files that git does not track and does not ignore
 
 Exits 0, or 2 when it cannot run.`;
 
-const opts = cli({ base: { type: 'string' }, config: { type: 'string' }, json: { type: 'boolean' }, summary: { type: 'boolean' } }, USAGE);
+const opts = cli({ base: { type: 'string' }, config: { type: 'string' }, json: { type: 'boolean' }, summary: { type: 'boolean' }, untracked: { type: 'boolean' } }, USAGE);
 const config = loadConfig(opts.config);
 const base = opts.base && mergeBase(opts.base);
-const files = listFiles(config, opts.paths, { base });
+const files = listFiles(config, opts.paths, { base, untracked: opts.untracked });
 
 // The name is the first argument, a string or a template literal. The
 // quotes go; a template keeps its ${} parts as written.
 const unquote = s => (s ? s.replace(/^[`'"]|[`'"]$/g, '') : '');
 let tests = matches(config, 'tests', files, opts.passthrough).map(m => ({ file: m.file, line: m.line, endLine: m.endLine, name: unquote(m.vars.NAME), body: m.text }));
-if (base && tests.length) tests = report(tests.map(t => ({ ...t, column: 1, message: t.name })), { base, name: 'test-inventory' }).kept;
+if (base && tests.length) tests = report(tests.map(t => ({ ...t, column: 1, message: t.name })), { base, name: 'test-inventory', allAdded: opts.untracked ? untrackedAmong(files) : undefined }).kept;
 
 // A marker is a token that a test name carries to point at something: an
 // invariant (I10), a task or finding id (T24, F03), an issue (#30), or a
