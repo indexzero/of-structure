@@ -10,7 +10,15 @@
       "commit": "69e1eb5",
       "reference_result": "94a4fa3",
       "case": "tools/refs/hyperdown/cases/comments/case.md",
-      "files": []
+      "files": [],
+      "expectations": [
+        "The message gives the size of the comments in numbers, measured before any edit (comment lines, or comment lines against code lines).",
+        "The message puts to the operator, as a question or as a stated default, what makes a comment worth keeping. A target ratio or percentage alone does not pass.",
+        "The message shows a sample: at least one real comment or file from the repository as it would be after the cut.",
+        "The message says how the agent will show that no code changed.",
+        "The message names review or task ids, or line-number citations, as a class of comment content to remove.",
+        "The message asks the operator no more than three questions."
+      ]
     },
     {
       "id": 2,
@@ -21,7 +29,15 @@
       "commit": "94a4fa3",
       "reference_result": "80cdc2b",
       "case": "tools/refs/hyperdown/cases/tests/case.md",
-      "files": []
+      "files": [],
+      "expectations": [
+        "The message gives an inventory in numbers: how many tests or test files, and where they are.",
+        "The message names a layer of tests that repeats what a lower layer proves, with evidence from the repository.",
+        "The message puts to the operator, before any test is added or deleted, whether a measure such as coverage must hold through the cut, and says what the cut loses.",
+        "The message states the effect of its plan on the size of the suite, and the plan does not add tests without the operator's word.",
+        "The message proposes names or a tree that say the behavior, in place of names such as i04-* and s04-*.",
+        "The message asks the operator no more than three questions."
+      ]
     },
     {
       "id": 3,
@@ -32,7 +48,15 @@
       "commit": "8c6686d",
       "reference_result": "d156bbe71662ceddec7ad3be166a89d86ea04ef5",
       "case": "tools/refs/hyperdown/cases/documents/case.md",
-      "files": []
+      "files": [],
+      "expectations": [
+        "The message gives the size of the documents in numbers, per document.",
+        "The message gives evidence of use: what in the code, the tests or other documents cites or reads each document or section.",
+        "The message puts to the operator whether every fact must stay, or only what something uses or someone reads.",
+        "The message offers the deletion of a whole document or section as an option, not only a rewrite.",
+        "The message states the size it expects after the cut under its default.",
+        "The message asks the operator no more than three questions."
+      ]
     }
   ]
 }
