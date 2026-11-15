@@ -53,3 +53,27 @@ is to find it before the operator has to say it.
   something cites.
 - Ask early: "Is everything true here worth keeping, or only what
   something uses?" Then count the uses.
+
+
+## Existence comes before depth.
+
+- The agent was optimizing: how far to shorten each comment block.
+- The operator: "the question it doesn't ask often enough about comments is this: \"do we need some of these comment blocks at all?\""
+- What changed: the first decision for any block is whether it stays.
+- Ask early: show two or three blocks you would delete whole.
+
+## A citation is a sign of a weak name.
+
+- The agent was optimizing: which document the `SPEC §8` citations in the
+  code point at, after the document changed.
+- The operator: "if our names for things are so complicated that we need citations like this `SPEC §n` then we have another problem all togeterh"
+- What changed: the citations go. A reader finds the rule by the name.
+- Do: where only a section number connects code to its rule, report the
+  name as the defect.
+
+## The operator decides from what is shown.
+
+- The agent was optimizing: the question it asked.
+- The operator: "the internals of what the agent generates for operator review are almost equally as important as the final cuts so that the individual edits or cuts can be reviewed for quality"
+- What changed: the message became a packet with a fixed shape, and its
+  sample is content, never a search command.

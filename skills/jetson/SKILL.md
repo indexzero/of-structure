@@ -70,6 +70,9 @@ plan adds anything, that is a decision for the operator, not for you.
 
 Before you change anything, write the decisions down. Typical ones:
 
+- Is this content needed at all? Ask this of each block before you ask
+  how to shorten it. A comment block, a test or a document section can be
+  whole surplus, and a pass that only trims never finds that out.
 - What makes a piece of this content worth keeping?
 - Must any measure hold: coverage, every fact, every test, a size?
 - Who is the reader, and is there one?
@@ -107,16 +110,43 @@ and a preference only the operator holds, such as how much loss is
 acceptable. Do not ask the operator what a count can tell you, and do not
 decide for the operator what a count cannot.
 
-### 4. Ask the operator in the form the operator answers best
+### 4. Give the operator a packet to decide from
 
-You should arrive with few decisions, usually one to three. For each:
+The operator decides from what you show, so what you show is half the
+work. An operator who cannot judge the quality of your cuts from your
+message has to either trust you or redo your reading. Both waste the one
+thing this skill exists to save.
 
-- **Prefer a small wrong draft to an abstract question.** People often
-  know what they reject only when they see it. Do the pass on one file
-  or one section, in minutes, and show the result with its numbers.
-  "Here is `bundle.js` cut by purpose, 650 comment lines to 290. Is this
-  the depth you want?" draws a better answer than "how aggressive should
-  I be?"
+Build the packet in this order. `references/packet.md` has a worked
+example.
+
+1. **The state, in one line.** What you have changed so far, which is
+   usually nothing.
+2. **Where the size is.** A small table of real counts. Say it plainly if
+   the thing the operator pointed at is not where the size is.
+3. **What it is made of.** The kinds of content that make up the size,
+   each with a count: line citations, quoted test names, repeated
+   explanations.
+4. **A sample, as content.** Do the pass on one file or one section, in
+   minutes. Show the text itself before and after: the comment block, the
+   body of the test, the paragraphs of the section. Put a short one in
+   the message and name the files for a long one. A search command, a
+   file list or a count is not a sample. The operator has to see what a
+   cut piece of content looks like to judge whether the cut is good.
+5. **Each decision, with your default and what it costs.** Usually one to
+   three. Include what the default destroys or reverses, such as work
+   that the branch did on purpose.
+6. **The expected result** under your defaults, and how you got the
+   number.
+
+People often know what they reject only when they see it, which is why
+the sample comes before the questions. "Here is this section at 2,053
+words and here it is at 817. It keeps every rule and drops the proofs. Is
+that what this document is for?" draws a better answer than "how far
+should I go?"
+
+For each decision:
+
 - **State your default and its cost.** "I will hold coverage steady,
   which means adding about 50 tests to replace what the cut removes. Say
   so if the cut matters more than coverage."
@@ -137,6 +167,13 @@ remove it. Do not leave a pointer where a deleted thing was unless a
 reader needs the pointer. Do not move a fact to a "better home" if the
 move makes the whole longer. Deleting something true is correct when
 nothing uses it and the witness is named.
+
+Remove citations of a specification from code and comments, such as
+`(SPEC §8)` beside a rule. The names should do that work: a reader who
+wants the rule for `opRemoveWriter` searches the specification for
+`RemoveWriter`. If a name is so unclear that only a section number
+connects the code to its rule, the name is the defect. Report it as one,
+and do not paper over it with a citation.
 
 ### 6. Measure again, and report what grew
 
