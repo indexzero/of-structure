@@ -2,9 +2,9 @@
 name: update-stale-code-refs
 description: >-
   A note about other code records that code at one named commit. When you read
-  the code at a newer commit, move the whole note forward: never mix commits in
-  one note, and never leave a reference you know is stale. Covers how to name
-  the commit, how to move it, and what to cite.
+  the code at a newer commit, move the note forward and update its footer, and
+  never leave a reference you know is stale. Covers where to name the commit,
+  how to move it, and what to cite.
 metadata:
   applies-to: [docs, comment]
   tags: research, code-references, staleness, documentation
@@ -30,12 +30,18 @@ metadata:
 
 ## The rule
 
-**One note, one commit. When you learn that a reference is stale, update it or
-delete it in the same change.**
+**One note, one commit, named once. When you learn that a reference is stale,
+update it or delete it in the same change.**
 
-A note about other code is true of that code at one commit. Name the commit at
-the top of the note. Every fact in the note is then a claim about that commit,
-and a reader knows how old it is.
+A note about other code is true of that code at one commit. Name it once, in a
+footer at the end of the note:
+
+```md
+This content was last checked against widget `3f2a9c1`.
+```
+
+Every fact in the note is then a claim about that commit, and a reader knows how
+old it is. Do not repeat the commit in each section or beside each fact.
 
 ## Where the explanation lives
 
@@ -49,12 +55,14 @@ they drift apart.
 1. Read the code at the new commit. Do not update a fact from memory, or from
    another document.
 2. Check every fact of the note against it, not only the one you came for.
-3. Change the commit named at the top, and the facts, in one change.
+3. Change the footer, and the facts, in one change.
 4. Fix or remove each line number. Prefer a symbol: a function's name outlives
    its line.
 
-A note that is half at one commit and half at another is worse than an old one.
-The reader cannot tell which half to trust.
+Aim for one commit. A note that is half at one commit and half at another is
+worse than an old one, because the reader cannot tell which half to trust. This
+is a habit, not a dogma: when one fact is true only at another commit, say so in
+that sentence.
 
 ## When you cannot re-read
 
