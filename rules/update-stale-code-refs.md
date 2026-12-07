@@ -26,6 +26,7 @@ metadata:
 - A document cites a file and a line of another repository.
 - Two documents cite the same code at two commits.
 - A design document explains how other code works, at length.
+- The docs of a package explain a rule of a package that it depends on.
 - You just read the code, and it differs from the note.
 
 ## The rule
@@ -49,6 +50,12 @@ How other code works is explained once, in the note about that code. A design
 document states the one fact it needs, and links the phrase to the note. It does
 not explain the other code again. Two explanations are read at two commits, and
 they drift apart.
+
+The same holds across packages. A rule of a library is explained in the docs of
+that library. The docs of a package that depends on it state that package's own
+duty, such as which check it runs and in what order, and link the phrase to the
+rule. When one change lands in a library and in each of its dependents, the
+rule is written once, in the library, and each dependent links to it.
 
 ## Moving a note forward
 
