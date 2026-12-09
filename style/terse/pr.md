@@ -56,6 +56,7 @@ Assisted-By: <model> <address>
   itself. No footer and no 🤖. Leave the comment open: GitHub hides it, and a
   closing `-->` hides the trailer from git too.
 - **Release.** The title is the bare version, such as `1.4.0`. The body is empty.
+- **Wrap.** At the [`wrap` setting](../README.md#settings), 72 columns by default.
 
 ## When the repository squashes
 

@@ -35,3 +35,12 @@ Each file has the same sections, in this order:
 
 A style guide links to a rule, and does not restate it. A rule changes in one
 place, and every style that applies it follows.
+
+## Settings
+
+A style leaves some choices to the repository. Each such choice is a setting,
+and the style gives its default.
+
+| Setting | Default | What it sets |
+|---|---|---|
+| `wrap` | 72 columns | The width of a PR body and of a commit body. A body that lands as a commit on the main branch reads at that width in `git log` |

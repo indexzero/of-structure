@@ -44,7 +44,8 @@ Assisted-By: <model> <address>
 - **Subject.** The path covers every file that the commit changes. With no
   such path, the subject has none. Aim for 50 characters. Never pass 72.
 - **Body.** Owed when a reader of the diff still has a question. A typo fix
-  owes none. Wrap it at 72 columns.
+  owes none. Wrap it at the [`wrap` setting](../README.md#settings), 72
+  columns by default.
 - **Fixes.** Its own paragraph. In the trailer paragraph, it stops git from
   reading the trailer.
 - **Trailer.** The last paragraph, one `Assisted-By:` line for each model,
