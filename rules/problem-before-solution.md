@@ -1,0 +1,79 @@
+---
+name: problem-before-solution
+description: >-
+  A commit body opens with the problem, as a fact that a stranger believes.
+  Then it states what holds after the change. Covers the order of a body, the
+  repository that squashes a PR, and the commit that owes no problem.
+metadata:
+  applies-to: [commit]
+  tags: commits, bodies, order, why
+  book: Rule 6
+---
+
+# Problem before solution
+
+## Applies to
+
+| Context | Applies | Note |
+|---|---|---|
+| commit | yes | The home of this rule: the body |
+| pr | no | [lede-first](lede-first.md) and [say-what-it-does](say-what-it-does.md) govern a PR. It opens with what it does |
+| comment | no | |
+| docs | no | |
+
+## High-signal triggers
+
+- The body opens with a verb of the change: "Switch", "Add", "Move", "Track".
+- The problem comes last, or not at all.
+- A reader learns the fix before she believes that anything was wrong.
+- The fix is a list of steps, not what holds after them.
+
+## The rule
+
+**Open the body with the problem, as a fact. Then state what holds after the
+change.**
+
+Wrong:
+
+```md
+Track leases in a map keyed by worker, and release a worker's leases
+in its exit handler.
+```
+
+Right:
+
+```md
+A job leased to a worker that exits waits out its full hour of lease
+before another worker can take it.
+
+The exit handler releases every lease its worker holds. A job stays
+leased only while a live worker holds it.
+```
+
+A body that opens with the fix is a proof with no theorem. The first paragraph
+earns the reader's belief that a problem exists. One sentence of fact is the
+usual size, as [say-what-it-does](say-what-it-does.md) asks of a commit. The
+second paragraph states the fix as intent: the invariant that holds after it. A
+third, only when needed, gives the alternatives refused, by
+[record-what-evaporates](record-what-evaporates.md).
+
+## The test
+
+Read the first paragraph to a stranger. If they believe that something was
+wrong, and can say what, the problem comes first. Then read the second. If it
+names an invariant they could test, the body is in order.
+
+## When a PR becomes the commit
+
+Some repositories squash a PR into one commit, whose body is the PR body. That
+body opens with what the change does, by [lede-first](lede-first.md). This rule
+and that one then ask two orders of one text. The style guides for `pr` and
+`commit` choose the form for that case.
+
+## What it does not forbid
+
+- A commit with no body. A change whose why is plain from its diff owes no
+  problem.
+- A change that fixes nothing, such as a move of code. Its body is the claim "No
+  behavior change."
+- A feature. Its problem is the need: what a caller could not do before it.
