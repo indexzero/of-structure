@@ -46,9 +46,10 @@ When there is one, the test belongs there, beside the tests it would otherwise
 repeat. When a doc table is pinned row by row, a new row goes to the test of
 that table.
 
-`repeated-tests` lists pairs of tests in different files that assert the same
-subjects. At a low threshold, such as `--min-shared 0.25`, each pair across the
-new file and an older one is a test that may have a home already.
+A tool can list the pairs of tests in different files that assert the same
+subjects. Set its threshold low, such as a quarter of the subjects shared. Each
+pair across the new file and an older one is then a test that may have a home
+already.
 
 ## The test
 

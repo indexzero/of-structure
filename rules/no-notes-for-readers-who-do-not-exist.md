@@ -24,13 +24,13 @@ metadata:
 
 - "still", "breaking", "no longer decodes", "made before".
 - "must follow", "needs a follow-up", "callers must".
-- A sentence that reassures a reader about old behaviour.
+- A sentence that reassures a reader about old behavior.
 - A paragraph on what other repositories must change.
 
 ## The rule
 
 **Write for the reader who exists. Before release, nobody depends on the old
-behaviour, so nobody needs to be told that it changed.**
+behavior, so nobody needs to be told that it changed.**
 
 A compatibility note costs words and claims a duty. Before release the duty is
 empty. The words teach the next reader that the project has users to protect,

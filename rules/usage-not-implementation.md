@@ -34,16 +34,17 @@ metadata:
 Wrong, the body of the change:
 
 ```js
-function reportHash(report) {
-  return hash(concat([report.payload, report.signature]))
+function retryDelay(attempt) {
+  return Math.min(base * 2 ** attempt, cap)
 }
 ```
 
 Right, what a caller gains:
 
 ```js
-const { report } = lib.verifyReport(bytes, { issuers })
-// report.request.signature.byteLength: 0
+const queue = createQueue({ retry: { base: 100, cap: 2000 } })
+queue.retryDelay(5)
+// 2000
 ```
 
 ## Make it real

@@ -1,7 +1,7 @@
 ---
 name: say-what-it-does
 description: >-
-  State the behaviour in positive form with an active verb. Give no account of
+  State the behavior in positive form with an active verb. Give no account of
   what used to be wrong. Covers the words that signal negative framing and the
   rewrite.
 metadata:
@@ -24,7 +24,7 @@ metadata:
 
 - "dropped", "lacked", "failed to", "did not", "was missing".
 - "no longer", "used to", "previously", "now".
-- A sentence whose subject is the old behaviour.
+- A sentence whose subject is the old behavior.
 - A paragraph that a reader must invert to learn what the code does.
 
 ## The rule
@@ -34,26 +34,26 @@ metadata:
 Wrong:
 
 ```md
-A report dropped the request that it answered, so nothing recorded who asked.
+A retry dropped the error that started it, so nothing recorded why it ran.
 ```
 
 Right:
 
 ```md
-This PR adds `report.request`, the request that a report answers.
+This PR adds `retry.cause`, the error that starts a retry.
 ```
 
-The first makes the reader build the new behaviour out of the old one. The
+The first makes the reader build the new behavior out of the old one. The
 second hands it over. "Now" is the tell: a sentence that needs it is still
 talking about the past.
 
 ## The test
 
-Strike every clause about the old behaviour. If the reader loses a fact about
-the new behaviour, write that fact as its own positive sentence. If the reader
+Strike every clause about the old behavior. If the reader loses a fact about
+the new behavior, write that fact as its own positive sentence. If the reader
 loses nothing, the clause was history, and history has git.
 
 ## What it does not forbid
 
-A limit. "It does not reach an offline verifier" states what the thing does
+A limit. "It does not retry a write" states what the thing does
 not do today, and a reader needs it.

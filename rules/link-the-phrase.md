@@ -34,13 +34,13 @@ metadata:
 Wrong:
 
 ```md
-A device signs for the identity with a proof (the README of `widget`, "Proof").
+A failed job runs again after a delay (the README of `widget`, "Backoff").
 ```
 
 Right:
 
 ```md
-A device signs for the identity [with a proof](https://github.com/acme/widget/blob/main/README.md#proof).
+A failed job runs again [after a delay](https://github.com/acme/widget/blob/main/README.md#backoff).
 ```
 
 The second is shorter. It takes the reader to the definition in one step. A
