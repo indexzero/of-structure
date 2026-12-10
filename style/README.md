@@ -27,13 +27,16 @@ A writer makes three choices, in this order.
 1. **The motivation gives the content.** Name the one motivation of the change,
    by [one-motivation-per-change](../rules/one-motivation-per-change.md). Its
    rule is one of [the rules of type motivation](../rules/README.md#motivation).
-   It says what the message holds: the topic sentence, the delta, the evidence,
-   who must act, and whether a changelog entry is owed.
+   It says what the message holds: its mark, the delta, the evidence, who must
+   act, and whether a changelog entry is owed. The motivation shows as its mark,
+   by [mark-the-motivation](../rules/mark-the-motivation.md), and never enters a title.
 2. **The style gives the voice.** It decides how that content reads: a list or
    sentences, labels or blocks of code, one line or a paragraph.
 3. **The artifact gives the container.** The file `<style>/<artifact>.md` gives
-   the form. The content fills its slots, and the delta sits where
-   [state-the-delta](../rules/state-the-delta.md) puts it.
+   the form. The content fills its slots. In a PR or a commit, the marks lead,
+   the change follows in the imperative, by [body-opens-with-the-change](../rules/body-opens-with-the-change.md),
+   and the delta sits where [state-the-delta](../rules/state-the-delta.md) puts it.
+   The title names the operation of the diff, by [name-the-operation](../rules/name-the-operation.md).
 
 A change with two motivations is two changes. Each makes the three choices on
 its own.
@@ -48,13 +51,13 @@ motivation asks.
 | Motivation | Style | Why it serves |
 |---|---|---|
 | [break-old-beside-new](../rules/break-old-beside-new.md) | teacher | It [shows the old call beside the new, each as run](teacher/pr.md#where-it-departs). A user matches the pair against her own code |
-| [feature-need-then-usage](../rules/feature-need-then-usage.md) | terse | Its list names what a caller can do. Its [usage block](terse/pr.md#the-form) holds the call, with the output that a run printed |
+| [feature-need-then-usage](../rules/feature-need-then-usage.md) | terse | Its [usage block](terse/pr.md#the-form) is the mark of a feature: the call, with the output that a run printed. Its list names the rest of what the change adds |
 | [fix-before-and-after](../rules/fix-before-and-after.md) | teacher | Sin beside obedience: its [Before block](teacher/pr.md#the-form) holds "the wrong result it gave, as run", and its fix "the invariant that holds after it" |
-| [follow-upstream](../rules/follow-upstream.md) | minimalist | It writes [only what the diff cannot hold](minimalist/commit.md#the-form). A bump owes its upstream cause, the response, and what a caller sees, often nothing |
+| [follow-upstream](../rules/follow-upstream.md) | minimalist | It writes [only what the diff cannot hold](minimalist/commit.md#the-form). A bump owes its mark, `Depends on`, then the response, and what a caller sees, often nothing |
 | [foundation-consequence-first](../rules/foundation-consequence-first.md) | auditor | It weighs a body ["by the consequence of the diff, never by its size"](auditor/commit.md#the-form), and gives a one-character change to a bound its sentence |
 | [harden-name-the-failure-class](../rules/harden-name-the-failure-class.md) | auditor | `Held by CI` names the test that holds the invariant. `Not verified:` lists what was not run, ["never a guess at what is weak"](auditor/pr.md#where-it-departs) |
 | [measure-with-numbers](../rules/measure-with-numbers.md) | auditor | [Each claim names its instrument](auditor/pr.md#the-form), and the method is the instrument of a number. `Not verified:` names the load that did not run |
-| [refactor-no-behavior-change](../rules/refactor-no-behavior-change.md) | clerk | Its form gives [a change of structure alone one claim](clerk/commit.md#the-form), "No behavior change.", and its deletion pass strikes each moved name |
+| [refactor-no-behavior-change](../rules/refactor-no-behavior-change.md) | clerk | Its form gives [a change of structure alone its mark](clerk/commit.md#the-form), "No behavior change.", and its deletion pass strikes each moved name |
 | [remove-with-evidence](../rules/remove-with-evidence.md) | engineer | It removes what it deprecated, in [the version the notice named](engineer/docs.md#where-it-departs): "announce, date, remove". The warning that came first is the evidence |
 | [revert-what-and-why](../rules/revert-what-and-why.md) | engineer | It makes the commit ["where the past lives"](engineer/commit.md#where-it-departs). A revert is all past: the change it undoes, and a fault that a reader with no context believes |
 | [shift-describe-the-new-system](../rules/shift-describe-the-new-system.md) | stylist | It states ["the change, its reason and its price in plain sentences"](stylist/pr.md), and its ledger names who pays. A shift owes the reason, the cost and who must act |
@@ -65,7 +68,9 @@ motivation asks.
 Each file has the same sections, in this order:
 
 1. **The reader.** Who reads the artifact, and what they hold already.
-2. **The form.** The skeleton that a writer fills in.
+2. **The form.** The skeleton that a writer fills in. A PR or a commit form
+   keeps the order of [lede-first](../rules/lede-first.md): the marks, the
+   change, the list, the delta, the further points, usage, the trailers.
 3. **The rules it applies.** A link to each rule, and what it asks of this
    artifact.
 4. **Where it departs.** Where the style weighs a rule differently, and why.

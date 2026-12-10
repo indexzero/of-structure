@@ -6,9 +6,9 @@ description: >-
 metadata:
   style: minimalist
   artifact: commit
-  rules: [one-motivation-per-change, state-the-delta, subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism,
-    title-path-covers-the-diff, topic-sentence, record-what-evaporates, problem-before-solution,
-    paragraph-is-the-unit, trailers-exactly-spelled]
+  rules: [one-motivation-per-change, mark-the-motivation, state-the-delta, subject-address-claim, imperative-subject, falsifiable-subject, name-the-operation,
+    effect-not-mechanism, title-path-covers-the-diff, body-opens-with-the-change, topic-sentence, record-what-evaporates, problem-before-solution,
+    paragraph-is-the-unit, usage-not-implementation, trailers-exactly-spelled]
 ---
 
 # Minimalist: the commit
@@ -20,10 +20,13 @@ The engineer who bisects to this commit has the diff, and nothing else.
 ## The form
 
 ```text
-<path>: <imperative claim>
-<topic sentence: the why, in one line>
+<path>: <the operation of the diff, or else the imperative claim>
+<marks, only those the motivation owes: Depends on OWNER/REPO#NN>
+<the change, in the imperative, in one line>
+<a list, in the imperative, only of what the diff hides>
 <Before: the problem, one paragraph. The delta, if the motivation owes one>
 <After: what holds, one paragraph, and the path tried and rejected, if any>
+<one indented snippet, if a caller gains a call>
 Fixes: #<n>
 Assisted-By: <model> <address>
 ```
@@ -34,17 +37,19 @@ question. A release is the bare version. After a squash, the [minimalist PR](pr.
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [state-the-delta](../../rules/state-the-delta.md) | One motivation. Its two paragraphs are [the delta it owes](../../rules/state-the-delta.md#when-a-delta-is-owed), or the body has none |
-| [subject-address-claim](../../rules/subject-address-claim.md), [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | A path, an act, and a claim the diff confirms |
-| [topic-sentence](../../rules/topic-sentence.md), [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | One sentence of why opens the body. Each paragraph after it opens with its point |
-| [record-what-evaporates](../../rules/record-what-evaporates.md), [problem-before-solution](../../rules/problem-before-solution.md), [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | Two paragraphs after the topic sentence at most, or no body. Trailers last |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md), [state-the-delta](../../rules/state-the-delta.md) | One motivation, shown as its mark. Its two paragraphs are [the delta it owes](../../rules/state-the-delta.md#when-a-delta-is-owed), or the body has none |
+| [subject-address-claim](../../rules/subject-address-claim.md), [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | A path, an act, and a claim the diff confirms |
+| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The operation of the diff, where one fits. Else the effect |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md), [topic-sentence](../../rules/topic-sentence.md) | The change, in the imperative, opens the body. Each paragraph after it opens with its point |
+| [record-what-evaporates](../../rules/record-what-evaporates.md), [problem-before-solution](../../rules/problem-before-solution.md), [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | Two paragraphs after the change at most, or no body |
+| [usage-not-implementation](../../rules/usage-not-implementation.md), [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | One bare snippet. Trailers last |
 
 ## Where it departs
 
 Each quote is from [the Minimalist's draft](../../skills/elements-of-documentation/bundle/drafts/the-minimalist.md).
-- **`problem-before-solution`: two paragraphs.** [`terse`](../terse/commit.md) allows three after its topic sentence, the book three in all. Rule 6 stops at `Paragraph two`.
+- **`problem-before-solution`: two paragraphs.** [`terse`](../terse/commit.md) allows three after its change, the book three in all. Rule 6 stops at `Paragraph two`.
 - **`record-what-evaporates`: the path tried.** Not every path considered. Rule 5: `what was tried and rejected`.
-- **The topic sentence is the why.** `terse` puts what the change allows there. Rule 4 gives that to the subject: `the behavior the reader can now rely on`.
+- **The why is the before.** `terse` may add a paragraph for the trap. Here the why lives in the before. Rule 4 gives the effect to the subject: `the behavior the reader can now rely on`.
 
 ## Worked example
 
@@ -53,12 +58,12 @@ Right:
 ```text
 queue: delay a failed job before its retry
 
-Against a down host, one failed job starved every job behind it.
+Requeue a failed job at the tail, behind its retry delay.
 
-Before: it ran again at once, from the head of the queue, and failed
-in a loop.
+Before: against a down host, one failed job starved every job behind
+it. It ran again at once, from the head of the queue, and failed in a loop.
 
-After: a failed job waits at the tail for its delay. A sleep in the
+After: each job behind a failed one runs while it waits. A sleep in the
 worker was tried first. It blocked every other job.
 
 Assisted-By: <model> <address>
@@ -67,7 +72,7 @@ The two untried alternatives and the test report are gone.
 
 ## The test
 
-- The subject alone is a claim the diff can confirm.
-- The message names one motivation, and gives the delta that its rule owes.
-- A body exists only if the diff leaves a question. It opens with one sentence of why, and stops two paragraphs after it.
+- The subject alone is a claim the diff can confirm. Its verb names the operation, where one fits.
+- The message names one motivation, shows its mark, and gives the delta that its rule owes.
+- A body exists only if the diff leaves a question. It opens with the change, in the imperative, and stops two paragraphs after it.
 - The trailers are last, one to a line.

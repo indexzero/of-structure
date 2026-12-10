@@ -2,16 +2,15 @@
 name: agents-commit
 description: >-
   A commit on a branch that no human reads, one that is squashed or thrown away.
-  Its reader is the next agent on the branch. Covers the subject, the check
-  lines, the body that stands alone, and the merge that brings a human after all.
+  Its reader is the next agent on the branch. Covers the subject, the marks, the
+  check lines, the body that stands alone, and the merge that brings a human.
 metadata:
   style: agents
   artifact: commit
-  rules: [one-motivation-per-change, subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism,
-    title-path-covers-the-diff, one-concept-one-word, topic-sentence, state-the-delta, problem-before-solution,
-    paragraph-is-the-unit, record-what-evaporates,
-    conclusion-not-afternoon, nothing-the-diff-holds, no-hedge, address-posterity,
-    trailers-exactly-spelled, only-public-is-public]
+  rules: [one-motivation-per-change, mark-the-motivation, subject-address-claim, title-path-covers-the-diff, imperative-subject,
+    falsifiable-subject, name-the-operation, effect-not-mechanism, one-concept-one-word, body-opens-with-the-change, state-the-delta,
+    problem-before-solution, record-what-evaporates, paragraph-is-the-unit, topic-sentence, conclusion-not-afternoon,
+    nothing-the-diff-holds, usage-not-implementation, no-hedge, address-posterity, trailers-exactly-spelled, only-public-is-public]
 ---
 
 # Agents: the commit
@@ -25,15 +24,19 @@ of the work, takes each line as true, and searches the log by exact term.
 ## The form
 
 ```text
-<path>: <imperative, falsifiable claim>      subject: as terse, in the words of the code
+<path>: <operation or effect, imperative, falsifiable>  subject: as terse, in the words of the code
 
-<Actor> <does what>, <and why it matters>.  topic sentence: the actor, in the words of the code
+Depends on OWNER/REPO#NN                     marks: only those the motivation owes, first
+<Verb> <what changed>.                       the change, in the imperative, in the words of the code
+- <Verb> <each further thing>                one line for each, only when it does several
 
 Before: <the problem, in one or two sentences>   the delta, one block: only when the motivation owes one
 After: <what holds after this commit>            the invariant, in the words of the code
 
 Checked: `<exact command>` <result>          one line for each check that ran
 Not checked: <claim>. <Why>.                 one line for each claim that did not
+
+    <the call, and the output it printed>    usage, indented: only when a caller gains a call
 
 Fixes: #<n>                                  trailers: alone in the last paragraph
 Assisted-By: <model> <address>
@@ -43,23 +46,20 @@ Assisted-By: <model> <address>
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation to a commit. A second motivation is a second commit, even on a branch that no human reads |
-| [subject-address-claim](../../rules/subject-address-claim.md) | `path: claim`, lowercase, with no period |
-| [imperative-subject](../../rules/imperative-subject.md) | The verb names the act: `keep`, not `kept` |
-| [falsifiable-subject](../../rules/falsifiable-subject.md) | A checkpoint still names what it holds. Never `wip` |
-| [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The subject states the behavior the next agent can rely on |
-| [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | The path covers every file the commit changes |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation to a commit, shown as its mark. A second motivation is a second commit, even on a branch that no human reads |
+| [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | `path: claim`, lowercase, with no period. The path covers every file the commit changes |
+| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | The verb names the act: `keep`, not `kept`. A checkpoint still names what it holds. Never `wip` |
+| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The verb is the operation of the diff: rename, move, bump, revert. When none fits, the subject states the behavior the next agent can rely on |
 | [one-concept-one-word](../../rules/one-concept-one-word.md) | The subject uses the identifiers of the code, the terms a search of the log finds |
-| [topic-sentence](../../rules/topic-sentence.md) | The first line of the body names the actor and the point, in the words of the code |
-| [state-the-delta](../../rules/state-the-delta.md) | `Before:` and `After:` follow the topic sentence, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed) |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first sentence states the change in the imperative, in the words of the code |
+| [state-the-delta](../../rules/state-the-delta.md) | `Before:` and `After:` follow the change, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [problem-before-solution](../../rules/problem-before-solution.md), [record-what-evaporates](../../rules/record-what-evaporates.md) | `Before:` holds the problem, then `After:` what holds. The why is gone when the context is |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The topic sentence has a paragraph. The delta and the check lines are each one block |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | The change has a paragraph. The delta and the check lines are each one block, each line opened by its label |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | No account of the order in which the writer worked |
-| [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No list of files, and no paraphrase of a line of the diff |
+| [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md), [usage-not-implementation](../../rules/usage-not-implementation.md) | No list of files, and no paraphrase of a line of the diff. Code in the body is a call and its output |
 | [no-hedge](../../rules/no-hedge.md) | The check lines say plainly what ran and what did not |
 | [address-posterity](../../rules/address-posterity.md) | No plan, step number, scratch path or "as discussed" |
-| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>` and `Assisted-By:`, never `Co-Authored-By:`, alone in the last paragraph |
-| [only-public-is-public](../../rules/only-public-is-public.md) | In a public repository, no private name, path or number |
+| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md), [only-public-is-public](../../rules/only-public-is-public.md) | `Fixes: #<n>` and `Assisted-By:`, never `Co-Authored-By:`, alone in the last paragraph. In a public repository, no private name, path or number |
 
 ## Where it departs
 
@@ -118,11 +118,10 @@ Right:
 ```text
 csv: keep a quoted newline inside one field
 
-The parser returns one row for each record, even where a quoted field
-holds a newline.
+End a row in `parse()` only at a newline outside quotes.
 
 Before: a quoted field that held a newline split into two rows.
-After: the parser ends a row only at a newline outside quotes.
+After: the parser returns one row for each record.
 
 Checked: `npm test` passes.
 Not checked: files over 1 GB. The streaming path has no test of its own.
@@ -131,14 +130,14 @@ Fixes: #88
 Assisted-By: acme-coder 2 <noreply@acme.example>
 ```
 
-The second makes a claim the diff can confirm, names the actor, gives the
-delta, says what ran, and points at no plan.
+The second makes a claim the diff can confirm, opens with the change, gives
+the delta, says what ran, and points at no plan.
 
 ## The test
 
-- The subject is `path: claim`, imperative and falsifiable, and the path covers the diff.
-- The topic sentence names the actor and the point. Each point has a paragraph or a block of its own.
-- The message names one motivation, and gives the delta that its rule owes.
+- The subject is `path: claim`, imperative and falsifiable, and the path covers the diff. Its verb names the operation, where one fits.
+- After the marks, the first sentence states the change in the imperative. It could not have been true before the change.
+- The message names one motivation, shows its mark, and gives the delta that its rule owes.
 - `Checked:` names each command that ran and its result. `Not checked:` names each claim that did not.
 - No plan, step number, scratch path or "as discussed" appears.
 - `git interpret-trailers --parse` prints `Fixes:`, if any, and the `Assisted-By:` line.

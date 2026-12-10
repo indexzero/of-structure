@@ -2,17 +2,16 @@
 name: teacher-commit
 description: >-
   The commit message as a lesson for the engineer who bisects to it at
-  midnight. The body states the fault, the fix and the shape of the trap, then
-  one line for the log. Covers the subject, the body and the short version.
+  midnight. The body states the change, the fault, the fix and the shape of the
+  trap, then one line for the log. Covers the subject, the body and the short version.
 metadata:
   style: teacher
   artifact: commit
-  rules: [one-motivation-per-change, subject-address-claim, title-path-covers-the-diff, imperative-subject,
-    falsifiable-subject, effect-not-mechanism, topic-sentence, state-the-delta, record-what-evaporates,
-    problem-before-solution, paragraph-is-the-unit, say-what-it-does, conclusion-not-afternoon,
-    earn-the-aphorism, one-claim-one-sentence, nothing-the-diff-holds,
-    address-posterity, trailers-exactly-spelled, author-in-the-background,
-    no-hedge, no-false-inversion]
+  rules: [one-motivation-per-change, mark-the-motivation, subject-address-claim, title-path-covers-the-diff, imperative-subject,
+    falsifiable-subject, name-the-operation, effect-not-mechanism, body-opens-with-the-change, state-the-delta, record-what-evaporates,
+    problem-before-solution, paragraph-is-the-unit, topic-sentence, say-what-it-does, conclusion-not-afternoon,
+    earn-the-aphorism, no-false-inversion, one-claim-one-sentence, nothing-the-diff-holds, usage-not-implementation,
+    address-posterity, trailers-exactly-spelled, author-in-the-background, no-hedge]
 ---
 
 # Teacher: the commit message
@@ -26,9 +25,13 @@ experience to see the trap that the fix avoids.
 ## The form
 
 ~~~md
-<path>: <imperative claim about the effect>
+<path>: <the operation of the diff, or else an imperative claim about the effect>
 
-<Lead: the topic sentence. What the commit does, and why that matters.>
+<Marks, only those the motivation owes: Depends on OWNER/REPO#NN, This reverts commit <sha>.>
+
+<Lead: the change, in the imperative.>
+
+- <one line for each further thing, in the imperative, when it does several>
 
 <Before: the fault, from cause to symptom, stated so a reader with no
 context believes it. As many sentences as she needs, and no more.>
@@ -36,6 +39,8 @@ context believes it. As many sentences as she needs, and no more.>
 <After: the fix, as the invariant that holds after the change.>
 
 <The trap: one sentence on why the fault hid. Its shape, never the search.>
+
+    <the call a user makes, and the result it gives, as run, when a caller gains a call>
 
 Short version for the log: <the lesson in one plain line, after the why>
 
@@ -59,23 +64,20 @@ Assisted-By: <model> <address>
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation, one lesson. A second motivation is a second commit |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, one lesson, shown as its mark. A second motivation is a second commit |
 | [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | An address, a colon, one lowercase claim, no period. The path covers every file in `git show --stat` |
 | [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | The claim names the act: "keep", not "kept". A reader checks it against the diff in thirty seconds |
-| [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The subject states the behavior, unless the mechanism is a landmine |
-| [topic-sentence](../../rules/topic-sentence.md) | The lead sets up the lesson: who acts, what it does, and why |
+| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The verb is the operation of the diff: rename, move, bump, revert. When none fits, the subject states the behavior, unless the mechanism is a landmine |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the lead states the change in the imperative, the mood of the subject |
 | [state-the-delta](../../rules/state-the-delta.md) | The Before and After paragraphs, side by side, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed). A refactor writes "No behavior change." |
-| [record-what-evaporates](../../rules/record-what-evaporates.md) | The body holds the why. Nothing the diff holds |
-| [problem-before-solution](../../rules/problem-before-solution.md) | After the lead, the Before paragraph gives the fault, then the After paragraph the invariant |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The before, the after and the trap each have a paragraph, opened by its point |
-| [say-what-it-does](../../rules/say-what-it-does.md) | The After paragraph states what holds, in the present tense |
+| [record-what-evaporates](../../rules/record-what-evaporates.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | Past the lead, the body holds the why. Nothing the diff holds. No file list, no changed line in prose |
+| [problem-before-solution](../../rules/problem-before-solution.md), [say-what-it-does](../../rules/say-what-it-does.md) | After the lead, the Before paragraph gives the fault. The After paragraph then states the invariant, in the present tense |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | The before, the after and the trap each have a paragraph, opened by its point |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | The trap sentence names a shape. A derivation is allowed, the afternoon never |
 | [earn-the-aphorism](../../rules/earn-the-aphorism.md), [no-false-inversion](../../rules/no-false-inversion.md) | The short version comes after the why it compresses. It is a plain claim, not a koan |
-| [one-claim-one-sentence](../../rules/one-claim-one-sentence.md) | One claim and its cause to a sentence, 25 words at most |
-| [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No file list, no changed line in prose |
-| [address-posterity](../../rules/address-posterity.md) | No note to the reviewer. The why stands without the linked issue |
+| [one-claim-one-sentence](../../rules/one-claim-one-sentence.md), [usage-not-implementation](../../rules/usage-not-implementation.md) | One claim and its cause to a sentence, 25 words at most. A code block is a call and its result, as run |
+| [address-posterity](../../rules/address-posterity.md), [author-in-the-background](../../rules/author-in-the-background.md) | No note to the reviewer. The why stands without the linked issue. Blunt about the code, silent about its author |
 | [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>`, then `Assisted-By:` lines, together in the last paragraph |
-| [author-in-the-background](../../rules/author-in-the-background.md) | Blunt about the code, silent about its author |
 | [no-hedge](../../rules/no-hedge.md) | No "seems to fix". Say what was run, and what was not |
 
 ## Where it departs
@@ -115,8 +117,7 @@ Right:
 ~~~md
 lib/schedule.js: keep daily jobs at their set local time
 
-A daily job runs at its set local time on the day the clocks move, as
-it does on every other day.
+Add a calendar day to the last run, in place of 24 hours.
 
 Before: a daily job set for 02:30 ran at 03:30 after the clocks moved
 forward. It stayed an hour late until the process restarted. The
@@ -134,17 +135,16 @@ Fixes: #142
 Assisted-By: <model> <address>
 ~~~
 
-The right one leads with the point and drops the search. It makes a stranger
+The right one opens with the change and drops the search. It makes a stranger
 believe the before, states the after, names why it hid, and ends on the lesson.
 
 ## The test
 
-- The subject is an imperative claim, under a path that covers the diff.
-- With the subject, the lead tells a reader what changed and why it matters.
+- The subject is an imperative claim, under a path that covers the diff. Its verb names the operation, where one fits.
+- After the marks, the lead states the change in the imperative. It could not have been true before the change.
 - A stranger who reads the Before paragraph believes the fault. The After paragraph
   states an invariant she could test. No sentence narrates the search.
-- The message names one motivation, and gives the delta that its rule owes.
+- The message names one motivation, shows its mark, and gives the delta that its rule owes.
 - The trap sentence names a shape another bug can share.
-- The short version sits last before the trailers, and claims nothing the body
-  does not derive.
+- The short version sits last before the trailers, and claims nothing the body does not derive.
 - Each paragraph is one the stranger needs. Past that is the Confident Essay, Sin 15.

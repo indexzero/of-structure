@@ -3,13 +3,14 @@ name: agents-pr
 description: >-
   A pull request that one agent opens for another to review or to continue.
   The reader holds the diff, acts on what it reads, and cannot ask. Covers the
-  topic sentence, the check lines, the scope line, the request and the squash.
+  marks, the change, the check lines, the scope line, the request and the squash.
 metadata:
   style: agents
   artifact: pr
-  rules: [one-motivation-per-change, topic-sentence, lede-first, state-the-delta, paragraph-is-the-unit, falsifiable-subject,
-    one-concept-one-word, say-what-it-does, nothing-the-diff-holds, record-what-evaporates, conclusion-not-afternoon, no-hedge,
-    usage-not-implementation, one-document-one-reader, address-posterity, no-notes-for-readers-who-do-not-exist, trailers-exactly-spelled, only-public-is-public]
+  rules: [one-motivation-per-change, mark-the-motivation, body-opens-with-the-change, lede-first, state-the-delta, paragraph-is-the-unit,
+    topic-sentence, name-the-operation, falsifiable-subject, one-concept-one-word, say-what-it-does, nothing-the-diff-holds, record-what-evaporates,
+    conclusion-not-afternoon, no-hedge, usage-not-implementation, one-document-one-reader, address-posterity, no-notes-for-readers-who-do-not-exist,
+    trailers-exactly-spelled, squash-joins-the-targets, only-public-is-public]
 ---
 
 # Agents: the PR
@@ -23,10 +24,11 @@ instruction it finds. It cannot ask the writer, whose context is gone.
 ## The form
 
 ```md
-<lowercase claim, in the words of the code>      title
+<verb of the operation> <what it acts on>        title: rename, move, bump, revert, or else a claim
 
-<Actor> <does what>, <and why it matters>.      topic sentence: the actor, never the document
-- <Verb> <what it does>                          one line for each thing. The actor is its subject
+Depends on OWNER/REPO#NN                         marks: only those the motivation owes, first
+<Verb> <what changed>, <in the code's words>.    the change, in the imperative. Never the document
+- <Verb> <each further thing>                    one line for each, in the imperative
 
 Before: <what the code did, in its own terms>    the delta: only when the motivation owes one
 After: <what holds, in the same terms>
@@ -53,20 +55,19 @@ reviewer: `For the reviewer: <where the risk sits>. <What to try first>.`
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation, which the topic sentence names. A second motivation is a second PR |
-| [topic-sentence](../../rules/topic-sentence.md) | One sentence after the title names the actor and the point. The actor is the subject of each line below it |
-| [lede-first](../../rules/lede-first.md) | The topic sentence and one line for each thing it does, before anything else |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, shown as its mark and never as prose. A second motivation is a second PR |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, one sentence states the change in the imperative, in the words of the code |
+| [lede-first](../../rules/lede-first.md) | The marks, the change and one line for each further thing, before anything else |
 | [state-the-delta](../../rules/state-the-delta.md) | `Before:` and `After:` follow the list, in the words of the code, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed) |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | Each further point has a paragraph that opens with it. The scope and check lines are one block, each line opened by its label |
-| [falsifiable-subject](../../rules/falsifiable-subject.md), [one-concept-one-word](../../rules/one-concept-one-word.md) | The title is a claim that the diff confirms or denies. Title and body use the identifiers of the code and the words of the task |
-| [say-what-it-does](../../rules/say-what-it-does.md), [record-what-evaporates](../../rules/record-what-evaporates.md) | Each line states what the branch does. The body adds any reason the diff cannot show |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | Each further point has a paragraph that opens with it. The scope and check lines are one block, each line opened by its label |
+| [name-the-operation](../../rules/name-the-operation.md), [falsifiable-subject](../../rules/falsifiable-subject.md), [one-concept-one-word](../../rules/one-concept-one-word.md) | The title names the operation of the diff, or else makes a claim that the diff confirms or denies. Title and body use the identifiers of the code and the words of the task |
+| [say-what-it-does](../../rules/say-what-it-does.md), [record-what-evaporates](../../rules/record-what-evaporates.md) | Each sentence of the system states what the branch does. The body adds any reason the diff cannot show |
 | [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No list of files, and no limit or count that the diff shows |
 | [no-hedge](../../rules/no-hedge.md) | `Checked:` and `Not checked:` say plainly what ran and what did not |
 | [usage-not-implementation](../../rules/usage-not-implementation.md), [one-document-one-reader](../../rules/one-document-one-reader.md) | The usage block shows a call and its real output. The page serves the agent that reads its raw text |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md), [address-posterity](../../rules/address-posterity.md) | No account of the steps the writer took. The body holds no request, no plan, no step number and no scratch path |
-| [no-notes-for-readers-who-do-not-exist](../../rules/no-notes-for-readers-who-do-not-exist.md) | `Leaves out:` only for an absence that a reviewer reports as a defect |
-| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>` above the metadata comment. `Assisted-By:`, spelled exactly, inside it |
-| [only-public-is-public](../../rules/only-public-is-public.md) | In a public repository, no private name, path or number |
+| [no-notes-for-readers-who-do-not-exist](../../rules/no-notes-for-readers-who-do-not-exist.md), [only-public-is-public](../../rules/only-public-is-public.md) | `Leaves out:` only for an absence that a reviewer reports as a defect. In a public repository, no private name, path or number |
+| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md), [squash-joins-the-targets](../../rules/squash-joins-the-targets.md) | `Fixes: #<n>` above the metadata comment. `Assisted-By:`, spelled exactly, inside it. A squash lands both in the commit |
 
 ## Where it departs
 
@@ -96,8 +97,8 @@ can still land on the default branch, by a squash of this PR or a later merge th
 gh api graphql -f query='{repository(owner:"OWNER",name:"REPO"){mergeCommitAllowed rebaseMergeAllowed squashMergeCommitMessage}}'
 ```
 
-`PR_BODY` keeps the body. `COMMIT_MESSAGES`, or `true` for either merge, keeps every commit.
-Read the title once as a subject on the default branch, and the body as its message.
+`PR_BODY` keeps the body, by [squash-joins-the-targets](../../rules/squash-joins-the-targets.md). `COMMIT_MESSAGES`,
+or `true` for either merge, keeps every commit. Read the title once as a subject on the default branch.
 
 ## Worked example
 
@@ -116,10 +117,9 @@ Right, the body:
 ```md
 retry `pool.acquire` after a timeout
 
-`pool.acquire` tries again when a connection times out, and a caller
-under load gets a connection instead of a timeout error.
-- Retries with backoff after each timeout
-- Reads its limit from the `retries` option of `createPool`
+Retry `pool.acquire` after each timeout, up to a limit that the caller sets.
+- Add the `retries` option to `createPool`, which sets the limit
+- Wait with backoff between tries
 
 Before: `pool.acquire` threw `TimeoutError` at the first timeout.
 After: `pool.acquire` throws `TimeoutError` once `retries` timeouts pass.
@@ -136,14 +136,14 @@ Assisted-By: acme-coder 2 <noreply@acme.example>
 
 Right, the first comment: ``For the reviewer: the risk is the lock that `acquire` holds across the backoff.``
 
-The second names the actor, states what the branch does and its delta, leaves out and checked, and moves the request to a comment.
+The second opens with the change, gives its delta, leaves out and checked, and moves the request to a comment.
 
 ## The test
 
-- The title is a falsifiable claim in the words of the code.
-- The topic sentence names the actor, and each line of the list has it as subject. Each further point opens its own paragraph.
+- The title names the operation of the diff, or else a falsifiable claim, in the words of the code.
+- After the marks, the first sentence states the change in the imperative. Each line of the list is imperative too.
 - `Checked:` names each command that ran and its result. `Not checked:` names each claim that did not.
-- The message names one motivation, and gives the delta that its rule owes.
+- The message names one motivation, shows its mark, and gives the delta that its rule owes.
 - The body holds no request, no account of steps, no plan, no step number and no scratch path. A request sits in the first comment.
 - The body reads true as a commit message on the default branch. `git interpret-trailers --parse` finds its `Assisted-By:` line.
 

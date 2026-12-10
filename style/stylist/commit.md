@@ -2,17 +2,16 @@
 name: stylist-commit
 description: >-
   A commit message in the Stylist's voice, for the engineer who bisects to it
-  years later and cannot ask. It records the why, its price, and where to look
-  if it fails. Covers the subject as form, the body as a ledger, and the suspect.
+  years later and cannot ask. It records the change, the why, its price, and
+  where to look if it fails. Covers the subject as form, the body as a ledger, and the suspect.
 metadata:
   style: stylist
   artifact: commit
-  rules: [subject-address-claim, title-path-covers-the-diff, imperative-subject,
-    falsifiable-subject, effect-not-mechanism, topic-sentence, record-what-evaporates,
-    problem-before-solution, paragraph-is-the-unit, conclusion-not-afternoon, address-posterity,
-    trailers-exactly-spelled, nothing-the-diff-holds, one-concept-one-word,
-    author-in-the-background, no-hedge, earn-the-aphorism,
-    one-claim-one-sentence, say-what-it-does, one-motivation-per-change, state-the-delta]
+  rules: [subject-address-claim, title-path-covers-the-diff, imperative-subject, falsifiable-subject, name-the-operation,
+    effect-not-mechanism, mark-the-motivation, body-opens-with-the-change, record-what-evaporates, problem-before-solution,
+    paragraph-is-the-unit, topic-sentence, conclusion-not-afternoon, address-posterity, trailers-exactly-spelled,
+    nothing-the-diff-holds, one-concept-one-word, usage-not-implementation, author-in-the-background, no-hedge,
+    earn-the-aphorism, one-claim-one-sentence, say-what-it-does, one-motivation-per-change, state-the-delta]
 ---
 
 # Stylist: the commit
@@ -26,9 +25,11 @@ The why, the price and the suspect exist only here.
 ## The form
 
 ```text
-<path>: <imperative claim, lowercase, no period>
+<path>: <the operation of the diff, or else its effect. Imperative, lowercase, no period>
 
-<lede: the topic sentence. Who acts, what it does, and why that matters>
+<marks: only those the motivation owes, such as Depends on OWNER/REPO#NN>
+
+<lede: the change, in the imperative. Then each further thing, one imperative sentence each>
 
 <before: the problem, what was wrong, stated so a stranger believes it>
 
@@ -37,6 +38,8 @@ The why, the price and the suspect exist only here.
 <suspect: if this regresses, where to look first>
 
 <earned line: the short version for the log>
+
+<usage: an indented call and the output a run printed, when a caller gains a call>
 
 Fixes: #<n>
 Assisted-By: <model> <address>
@@ -56,18 +59,16 @@ Assisted-By: <model> <address>
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation to a commit. A second motivation is a second commit, with a ledger of its own |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation to a commit, shown as its mark. A second motivation is a second commit, with a ledger of its own |
 | [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | `path:`, then the claim. The path covers every changed file |
-| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | The act, named in terms the diff can confirm |
-| [effect-not-mechanism](../../rules/effect-not-mechanism.md) | What she can rely on, unless the mechanism is the warning |
-| [topic-sentence](../../rules/topic-sentence.md) | The lede is one sentence: who acts, what it does, and why. It never names the commit |
-| [record-what-evaporates](../../rules/record-what-evaporates.md) | The why, the price accepted and the suspect. Never the diff in prose |
+| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md), [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The act, named in terms the diff can confirm: its operation where one fits, such as a rename. Else what she can rely on, unless the mechanism is the warning |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | The lede opens with the change, in the imperative. It never names the commit |
+| [record-what-evaporates](../../rules/record-what-evaporates.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | The why, the price accepted and the suspect. Never the diff in prose. No file list, renamed symbol or count of tests |
 | [problem-before-solution](../../rules/problem-before-solution.md), [state-the-delta](../../rules/state-the-delta.md) | After the lede, the before makes a stranger believe the problem. The after states the invariant, when [the motivation owes a delta](../../rules/state-the-delta.md#when-a-delta-is-owed) |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The before, the after and the suspect each have a paragraph, opened by its point |
-| [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md), [address-posterity](../../rules/address-posterity.md) | Order of importance. A derivation stays when the fix looks insane without it. No note to the reviewer |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | The before, the after and the suspect each have a paragraph, opened by its point |
+| [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md), [address-posterity](../../rules/address-posterity.md), [author-in-the-background](../../rules/author-in-the-background.md), [no-hedge](../../rules/no-hedge.md) | Order of importance. A derivation stays when the fix looks insane without it. No note to the reviewer. Blunt about the code, silent about people. Say what a run showed |
 | [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | Trailers last, one to a line, in the machine's spelling: `Fixes: #<n>` with its colon |
-| [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md), [one-concept-one-word](../../rules/one-concept-one-word.md) | No file list, renamed symbol or count of tests. One name for each thing, the name the code uses |
-| [author-in-the-background](../../rules/author-in-the-background.md), [no-hedge](../../rules/no-hedge.md) | Blunt about the code, silent about people. Say what a run showed |
+| [one-concept-one-word](../../rules/one-concept-one-word.md), [usage-not-implementation](../../rules/usage-not-implementation.md) | One name for each thing, the name the code uses. Code in the body is a call and the output a run printed |
 | [earn-the-aphorism](../../rules/earn-the-aphorism.md) | One short version for the log, after the explanation it compresses |
 | [one-claim-one-sentence](../../rules/one-claim-one-sentence.md), [say-what-it-does](../../rules/say-what-it-does.md) | Weighed below the ledger and the problem paragraph. See below |
 
@@ -114,17 +115,17 @@ Right:
 ```text
 cache: bound memory by the bytes held
 
-The cache holds no more memory than its limit, whatever the size of
-the entries it caches.
+Evict by the bytes the cache holds, under a maxBytes limit that
+replaces maxEntries.
 
 Before this change, the cache evicted by entry count, and a count says
 nothing about memory when one entry is a short string and the next is
 a whole response body. Two processes with the same limit held memory
 two hundred times apart, depending only on what they cached.
 
-After it, eviction counts bytes. The cache drops its oldest entries
-until what it holds fits under maxBytes, and it refuses an entry larger
-than the limit; the price is one length read on every insert.
+After it, the cache holds no more memory than its limit. It drops its
+oldest entries until what it holds fits under maxBytes, and it refuses
+an entry larger than the limit; the price is one length read on every insert.
 
 If the hit rate falls after this change, suspect maxBytes: a limit
 sized for a count of small entries holds few large ones.
@@ -135,14 +136,14 @@ Fixes: #318
 Assisted-By: <model> <address>
 ```
 
-The rewrite trades a recital and a hedge for the point, the delta, the price,
+The rewrite trades a recital and a hedge for the change, the delta, the price,
 the suspect, and a line the log can quote.
 
 ## The test
 
 - `git show --stat` lists only files under the subject's path, or their tests. The trailers are last, spelled exactly.
-- The lede names the actor and the point. With the subject, it says what changed and why.
-- The message names one motivation, and gives the delta that its rule owes.
+- After the marks, the first sentence states the change in the imperative. It could not have been true before the change.
+- The message names one motivation, shows its mark, and gives the delta that its rule owes.
 - The before makes a stranger believe the problem, with no afternoon in it.
 - No sentence recites the diff, speaks to the reviewer, or leaves its why on the forge.
 - For each paragraph, name who pays if it goes. If only the writer pays, it goes.

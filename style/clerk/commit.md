@@ -3,15 +3,15 @@ name: clerk-commit
 description: >-
   The commit message as an entry in the record. The subject filters the body,
   the body filters the diff, and a line that adds nothing is struck. Covers the
-  address, the body owed, the record lines and the writer's passes.
+  address, the marks, the change, the record lines and the writer's passes.
 metadata:
   style: clerk
   artifact: commit
-  rules: [one-motivation-per-change, subject-address-claim, title-path-covers-the-diff, imperative-subject,
-    falsifiable-subject, effect-not-mechanism, topic-sentence, state-the-delta, record-what-evaporates,
-    problem-before-solution, paragraph-is-the-unit, conclusion-not-afternoon, earn-the-aphorism,
-    nothing-the-diff-holds, one-claim-one-sentence, address-posterity,
-    trailers-exactly-spelled, author-in-the-background, no-hedge]
+  rules: [one-motivation-per-change, mark-the-motivation, subject-address-claim, title-path-covers-the-diff, imperative-subject,
+    falsifiable-subject, name-the-operation, effect-not-mechanism, body-opens-with-the-change, state-the-delta, record-what-evaporates,
+    problem-before-solution, paragraph-is-the-unit, topic-sentence, conclusion-not-afternoon, earn-the-aphorism,
+    nothing-the-diff-holds, usage-not-implementation, one-claim-one-sentence, no-hedge, address-posterity,
+    trailers-exactly-spelled, author-in-the-background]
 ---
 
 # Clerk: the commit message
@@ -25,15 +25,21 @@ layer below cannot tell her.
 ## The form
 
 ~~~md
-<address>: <imperative claim>
+<address>: <the operation of the diff, or else an imperative claim>
 
-<Topic sentence: the why that the subject does not say. The fault or the need.>
+<Marks, only those the motivation owes: Depends on OWNER/REPO#NN, This reverts commit <sha>.>
+
+<The change, in the imperative: the act on the code, never the words of the subject.>
+
+- <each further change, in the imperative, only when the change does several>
 
 Before: <the cause, in the fewest words that make a stranger believe it>
 After: <the invariant: what holds after the change>
 Rejected: <the alternative a reader would ask about, and why>
 Cost: <the price accepted knowingly>
 If wrong: <where to look first>
+
+    <an indented call and its output, only when no line above states it>
 
 Fixes: #<n>
 Assisted-By: <model> <address>
@@ -44,7 +50,7 @@ Assisted-By: <model> <address>
 - **The body owed.** Only when a competent reader of the diff would still have a
   question. An empty body under a typo fix is the standard, applied.
 - **The record lines.** Each appears only when owed, in this order. A change of
-  structure alone states its claim instead: "No behavior change."
+  structure alone gives its mark instead: "No behavior change."
 - **The writer's passes.** Write the message before your last read of the diff.
   Read the diff against it as a stranger would. Read the message aloud, or wait
   a day. Then run the deletion pass on each sentence, then on each paragraph.
@@ -56,25 +62,21 @@ Assisted-By: <model> <address>
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation. A subject that needs "and" to cover the diff covers two, and the commit splits |
-| [subject-address-claim](../../rules/subject-address-claim.md) | An address, a colon, one lowercase claim, no period. Every subject has the same shape |
-| [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | The address covers every file in `git show --stat` |
-| [imperative-subject](../../rules/imperative-subject.md) | The claim names the act: "keep", not "kept" |
-| [falsifiable-subject](../../rules/falsifiable-subject.md) | A subject that omits part of the diff lies by omission |
-| [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The subject states the behavior, unless the mechanism is the news |
-| [topic-sentence](../../rules/topic-sentence.md) | The first line of the body is the why the subject lacks. It never repeats the subject |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, shown as its mark. A subject that needs "and" to cover the diff covers two, and the commit splits |
+| [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | An address, a colon, one lowercase claim, no period. Every subject has the same shape. The address covers every file in `git show --stat` |
+| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | The claim names the act: "keep", not "kept". A subject that omits part of the diff lies by omission |
+| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The verb is the operation of the diff: rename, move, bump, revert. When none fits, the subject states the behavior |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first line states the change in the imperative, as an act on the code. It never repeats the subject |
 | [state-the-delta](../../rules/state-the-delta.md) | `Before:` and `After:` open the record lines, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [record-what-evaporates](../../rules/record-what-evaporates.md) | The why, the way rejected, the cost. Not the file list |
-| [problem-before-solution](../../rules/problem-before-solution.md) | After the topic sentence, `Before:` gives the fault and `After:` the invariant. The other record lines follow |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The topic sentence has a paragraph. The delta and the other record lines are one block |
+| [problem-before-solution](../../rules/problem-before-solution.md) | After the change, `Before:` gives the fault and `After:` the invariant. The other record lines follow |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | The change has a paragraph. The delta and the other record lines are one block |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | The finding only. What the trap teaches goes on the "If wrong" line |
 | [earn-the-aphorism](../../rules/earn-the-aphorism.md) | No short version. The body is the explanation, and nothing compresses it |
-| [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No line the diff could rebuild |
-| [one-claim-one-sentence](../../rules/one-claim-one-sentence.md) | One claim to a sentence, 25 words at most |
-| [address-posterity](../../rules/address-posterity.md) | No thanks, no note to the reviewer. The why stands without the issue |
+| [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md), [usage-not-implementation](../../rules/usage-not-implementation.md) | No line the diff could rebuild. A call and its output stay only when no line states them |
+| [one-claim-one-sentence](../../rules/one-claim-one-sentence.md), [no-hedge](../../rules/no-hedge.md) | One claim to a sentence, 25 words at most. What was not run is stated as not run |
+| [address-posterity](../../rules/address-posterity.md), [author-in-the-background](../../rules/author-in-the-background.md) | No thanks, no note to the reviewer. The why stands without the issue. The record names the code, not the person |
 | [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>`, then `Assisted-By:` lines, together in the last paragraph |
-| [author-in-the-background](../../rules/author-in-the-background.md) | The record names the code, not the person |
-| [no-hedge](../../rules/no-hedge.md) | What was not run is stated as not run |
 
 ## Where it departs
 
@@ -117,11 +119,10 @@ Right:
 ~~~md
 lib/schedule.js: keep daily jobs at their set local time
 
-Twice a year, a daily job ran an hour off its set time until the
-process restarted.
+Add a calendar day to the last run in `nextRun()`, in place of 24 hours.
 
-Before: the next run was the last run plus 24 hours. The day of a clock
-change is 23 or 25 hours long.
+Before: twice a year, a daily job ran an hour off its set time until the
+process restarted. The day of a clock change is 23 or 25 hours long.
 After: the next run is the set local time on the next calendar day.
 Rejected: running every job in UTC. A user sets a job in local time.
 Cost: a job set inside the skipped hour runs late once a year.
@@ -131,15 +132,15 @@ Fixes: #142
 Assisted-By: <model> <address>
 ~~~
 
-The pass struck the line that repeats the subject, the lines the diff holds,
-the thanks and the short version. The delta became two record lines, and the
-trap an instruction.
+The pass struck the line that repeats the subject, the file list, the thanks and
+the short version. The change names the act on the code once. The delta became
+two record lines, and the trap an instruction.
 
 ## The test
 
-- The subject has an address that covers the diff, and a claim the diff confirms.
-- The topic sentence says the why that the subject lacks. No line repeats the subject, or says what the diff says.
-- The message names one motivation, and gives the delta that its rule owes.
+- The subject has an address that covers the diff, and a claim the diff confirms. Its verb names the operation, where one fits.
+- After the marks, the first line states the change in the imperative. Past it, no line repeats the subject, or says what the diff says.
+- The message names one motivation, shows its mark, and gives the delta that its rule owes.
 - Is the subject true? Does the body say why? Does any line contradict the
   diff? Does the diff hold a change the message hides?
 - Each record line is there because it is owed.

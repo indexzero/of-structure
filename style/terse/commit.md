@@ -2,17 +2,16 @@
 name: terse-commit
 description: >-
   A commit message in the house style. Its reader finds it in `git log` years
-  later, and cannot ask the author. Covers the subject, the body, the trailer,
-  the release commit, and which form lands when a repository squashes.
+  later, and cannot ask the author. Covers the subject, the marks, the change
+  in the imperative, the trailer, the release commit, and which form lands.
 metadata:
   style: terse
   artifact: commit
-  rules: [one-motivation-per-change, subject-address-claim, title-path-covers-the-diff, imperative-subject,
-    falsifiable-subject, effect-not-mechanism, topic-sentence, state-the-delta, record-what-evaporates,
-    problem-before-solution, paragraph-is-the-unit, say-what-it-does, conclusion-not-afternoon,
-    address-posterity, trailers-exactly-spelled, nothing-the-diff-holds,
-    usage-not-implementation, author-in-the-background, one-claim-one-sentence,
-    no-notes-for-readers-who-do-not-exist, no-hedge, only-public-is-public]
+  rules: [one-motivation-per-change, mark-the-motivation, subject-address-claim, title-path-covers-the-diff, name-the-operation,
+    effect-not-mechanism, imperative-subject, falsifiable-subject, body-opens-with-the-change, state-the-delta, record-what-evaporates,
+    nothing-the-diff-holds, problem-before-solution, paragraph-is-the-unit, topic-sentence, say-what-it-does, conclusion-not-afternoon,
+    address-posterity, author-in-the-background, trailers-exactly-spelled, usage-not-implementation, one-claim-one-sentence,
+    no-hedge, no-notes-for-readers-who-do-not-exist, only-public-is-public]
 ---
 
 # Terse: the commit
@@ -26,14 +25,20 @@ cannot ask the author anything.
 ## The form
 
 ```text
-<path>: <what the commit does, a lowercase imperative claim, no period>
+<path>: <the operation of the diff, or else its effect. A lowercase imperative claim, no period>
 
-<Topic sentence: who acts, what it does, and why that matters.>
+<The marks that lead, if the motivation has one: Depends on OWNER/REPO#NN, or This reverts commit <sha>.>
+
+<The change, in the imperative. Its verb is the operation, and its object is what changed.>
+
+- <One line for each further thing, in the imperative, if it does several>
 
 <The delta, as the motivation owes it. Before: the fault or the need, in
-one or two sentences of fact. After: what holds after the change.>
+one or two sentences of fact. After: what holds. Or: No behavior change.>
 
 <The shape of the trap, or the way not taken, if it teaches.>
+
+    <the call a caller writes, and its output, indented, if a caller gains one>
 
 Fixes: #<n>
 Assisted-By: <model> <address>
@@ -42,8 +47,8 @@ Assisted-By: <model> <address>
 - **Subject.** The path covers every file that the commit changes. With no
   such path, the subject has none. Aim for 50 characters. Never pass 72.
 - **Body.** Owed when a reader of the diff still has a question. A typo fix
-  owes none. Each point after the topic sentence is a paragraph that opens
-  with it. Wrap it at the [`wrap` setting](../README.md#settings), 72 columns.
+  owes none. Each point after the change is a paragraph that opens with it.
+  Wrap it at the [`wrap` setting](../README.md#settings), 72 columns.
 - **Trailers.** The last paragraph: `Fixes: #<n>`, with its colon, for an issue it
   closes, then one `Assisted-By:` line for each model, as it names itself. No HTML comment.
 - **Release.** The bare version, such as `1.4.0`, with no body and no trailer.
@@ -60,36 +65,30 @@ Ask GitHub, which answers any reader:
 `gh api graphql -f query='{ repository(owner: "OWNER", name: "REPO") { squashMergeCommitMessage } }'`.
 `PR_BODY` is the second row, and `COMMIT_MESSAGES` is the third.
 
-In the second row, the commits on a branch are gone after the merge. Their
-subjects still follow this form, for the reviewer who reads them one at a time.
-Their why lives in the PR.
+In the second row, the PR lands as the commit, by [squash-joins-the-targets](../../rules/squash-joins-the-targets.md).
+The commits on a branch are gone after the merge. Their subjects still follow
+this form, for the reviewer who reads them one at a time. Their why lives in the PR.
 
 ## The rules it applies
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation to a commit. Its rule gives the topic sentence, the delta and the evidence |
-| [subject-address-claim](../../rules/subject-address-claim.md) | `path:`, then the claim, lowercase, with no period |
-| [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | Every changed file sits under the path, or is a test of the file it names |
-| [imperative-subject](../../rules/imperative-subject.md) | "free", not "freed" or "frees" |
-| [falsifiable-subject](../../rules/falsifiable-subject.md) | The diff can confirm the claim. "cleanup" and "various fixes" never can |
-| [effect-not-mechanism](../../rules/effect-not-mechanism.md) | What a caller can rely on. A revert or a rename names itself |
-| [topic-sentence](../../rules/topic-sentence.md) | The first line of the body sets up the change, and says why it matters |
-| [state-the-delta](../../rules/state-the-delta.md) | After the topic sentence, one before beside one after, as [the motivation owes it](../../rules/state-the-delta.md#when-a-delta-is-owed) |
-| [record-what-evaporates](../../rules/record-what-evaporates.md) | The body holds only what the diff cannot: the fault, the reason, the trap |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation to a commit. Its rule gives the mark, the delta and the evidence. The mark is never prose about itself |
+| [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | `path:`, then the claim, lowercase, with no period. Every changed file sits under the path, or is a test of the file it names |
+| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The verb names the operation of the diff: rename, move, bump, revert. When none fits, the subject states what a caller can rely on |
+| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | "free", not "freed" or "frees". The diff can confirm the claim. "cleanup" and "various fixes" never can |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first sentence states the change in the imperative, the mood of the subject |
+| [state-the-delta](../../rules/state-the-delta.md) | After the change, one before beside one after, as [the motivation owes it](../../rules/state-the-delta.md#when-a-delta-is-owed) |
+| [record-what-evaporates](../../rules/record-what-evaporates.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | Past the change, the body holds only what the diff cannot: the fault, the reason, the trap. No file list, no renamed symbols, no counts |
 | [problem-before-solution](../../rules/problem-before-solution.md) | The fault or the need is the before of the delta. What holds after the change is its after |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The delta and the trap each have a paragraph, which opens with its point |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | The delta and the trap each have a paragraph, which opens with its point |
 | [say-what-it-does](../../rules/say-what-it-does.md) | The before is a fact in the past tense. The after is in the present, without "now" |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | No "first I looked at". A derivation stays when the fix looks wrong without it |
-| [address-posterity](../../rules/address-posterity.md) | No "please review". The why stands without the link it cites |
+| [address-posterity](../../rules/address-posterity.md), [author-in-the-background](../../rules/author-in-the-background.md) | No "please review". The why stands without the link it cites. Blunt about code, silent about people. Name the vendor whose fault caused the bug |
 | [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>` and `Assisted-By:`, never `Co-Authored-By`, in the last paragraph |
-| [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No file list, no renamed symbols, no counts |
 | [usage-not-implementation](../../rules/usage-not-implementation.md) | Code in a body is a call and its output, never a line of the diff |
-| [author-in-the-background](../../rules/author-in-the-background.md) | Blunt about code, silent about people. Name the vendor whose fault caused the bug |
-| [one-claim-one-sentence](../../rules/one-claim-one-sentence.md) | One claim to a sentence, 25 words at most |
-| [no-notes-for-readers-who-do-not-exist](../../rules/no-notes-for-readers-who-do-not-exist.md) | Before the first release, no compatibility note |
-| [no-hedge](../../rules/no-hedge.md) | Claim a fix that a run showed. Say plainly what was not run |
-| [only-public-is-public](../../rules/only-public-is-public.md) | No name, path or hash from a private repository |
+| [one-claim-one-sentence](../../rules/one-claim-one-sentence.md), [no-hedge](../../rules/no-hedge.md) | One claim to a sentence, 25 words at most. Claim a fix that a run showed. Say plainly what was not run |
+| [no-notes-for-readers-who-do-not-exist](../../rules/no-notes-for-readers-who-do-not-exist.md), [only-public-is-public](../../rules/only-public-is-public.md) | Before the first release, no compatibility note. No name, path or hash from a private repository |
 
 ## Where it departs from the book
 
@@ -99,8 +98,8 @@ Their why lives in the PR.
 - **No "so", no "now", no semicolon.** The book's own bodies join two claims
   with "so" or a semicolon, and mark the present with "now". terse writes two
   sentences, and states the present plainly.
-- **The topic sentence.** The book opens a body with the problem. terse opens
-  it with one sentence on what the change does and why that matters.
+- **The change first.** The book opens a body with the problem. terse opens it
+  with the change, in the imperative, and the problem follows as its before.
 
 ## Worked example
 
@@ -122,8 +121,8 @@ Right:
 ```text
 lib/pool.js: free the slot of a connection that idles out
 
-A pool stays usable through any number of idle timeouts, because each
-timeout returns its slot.
+Return the slot of a connection to the pool when its idle timeout
+closes it.
 
 Before: a connection that idled out closed and kept its slot. Once
 `max` connections had idled out, each `get()` waited on a full pool.
@@ -135,15 +134,15 @@ Fixes: #12
 Assisted-By: Example Model 4 <noreply@example.com>
 ```
 
-The right one trades the afternoon and the file list for the point, the
+The right one trades the afternoon and the file list for the change, the
 delta and the trap.
 
 ## The test
 
-- `git show --stat` lists only files under the subject's path, or its tests. The diff confirms the subject.
-- From the subject and the topic sentence, a reader says what changed and why.
-- The message names one motivation, and gives the delta that its rule owes.
-- The delta follows the topic sentence. Nothing in the body is in the diff.
+- `git show --stat` lists only files under the subject's path, or its tests. The subject names the operation, or else the effect, and the diff confirms it.
+- After the marks, the first sentence states the change in the imperative. It could not have been true before the change.
+- The message names one motivation, shows its mark, and gives the delta that its rule owes.
+- Past the change, nothing in the body is in the diff.
 - `git interpret-trailers --parse` prints `Fixes:`, if any, and every `Assisted-By:` line.
 - A release commit is the bare version, alone.
 - Each sentence: one claim, 25 words at most, no semicolon, dash, `should` or contraction.

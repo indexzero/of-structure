@@ -1,14 +1,14 @@
 ---
 name: engineer-commit
 description: >-
-  A commit message as the Engineer writes it: the mechanical form, then a
-  four-part body, tersely. Read by the engineer who bisects to it years later.
-  Covers the subject form, the skeleton, and the commit as the home of the past.
+  A commit message as the Engineer writes it: the mechanical form, the change,
+  then a four-part body, tersely. Read by the engineer who bisects to it years
+  later. Covers the subject form, the skeleton, and the commit as the home of the past.
 metadata:
   style: engineer
   artifact: commit
-  rules: [subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism, title-path-covers-the-diff, topic-sentence, problem-before-solution, paragraph-is-the-unit, record-what-evaporates, nothing-the-diff-holds, conclusion-not-afternoon, address-posterity, trailers-exactly-spelled, say-what-it-does, no-notes-for-readers-who-do-not-exist, docs-in-the-same-change, changelog-for-the-operator, one-claim-one-sentence, author-in-the-background,
-    only-public-is-public, one-motivation-per-change, state-the-delta]
+  rules: [subject-address-claim, title-path-covers-the-diff, imperative-subject, falsifiable-subject, name-the-operation, effect-not-mechanism, mark-the-motivation, body-opens-with-the-change, problem-before-solution, paragraph-is-the-unit, topic-sentence, record-what-evaporates, nothing-the-diff-holds, conclusion-not-afternoon, say-what-it-does, address-posterity,
+    no-notes-for-readers-who-do-not-exist, docs-in-the-same-change, changelog-for-the-operator, trailers-exactly-spelled, one-claim-one-sentence, author-in-the-background, only-public-is-public, one-motivation-per-change, state-the-delta]
 ---
 
 # Engineer: the commit
@@ -24,16 +24,22 @@ subject concerns her. She cannot ask you anything.
 The mechanical form first, because you need it before the philosophy.
 
 ```md
-<address>: <claim>
+<address>: <the operation of the diff, or else the claim>
 
-<The topic sentence: the symptom, in one line.>
+<The marks the motivation owes: Depends on OWNER/REPO#NN, This reverts commit <sha>.>
 
-<1. Before: the problem.>
+<The change, in the imperative, in one line.>
+
+<The list: the parts of that one change, in the imperative, only when one line cannot hold them.>
+
+<1. Before: the problem, opened by the symptom.>
 
 <2. After: the fix, as intent.>
 
 <3. Only if needed: the alternative rejected, the cost accepted, where to
 look first, the shape of the trap.>
+
+<Usage: none here. The docs hunk of this commit holds the example.>
 
 <4. The trailers.>
 ```
@@ -41,8 +47,8 @@ look first, the shape of the trap.>
 - **Address.** The package, subsystem or directory. Then a colon and a space.
 - **Claim.** Lowercase imperative, no period. Aim under 50 characters. Past
   70, every tool cuts the end. Put the news in the front half.
-- **Topic sentence.** The symptom a reader saw. The subject names the cure.
-- **Problem.** Make a reader with no context believe it. A problem you cannot state is one you may not have.
+- **Change.** The act on the code, in the mood of the subject. The subject names the cure.
+- **Problem.** Open with the symptom a reader saw. Make a reader with no context believe it. A problem you cannot state is one you may not have.
 - **Fix, as intent.** The invariant that holds now and did not before.
 - **Only if needed.** One sentence on the shape of the trap, when the bug was interesting. Never the story of finding it.
 - **Trailers.** After a blank line, one per line: `Fixes: #<n>` with its colon, then `Assisted-By:`.
@@ -54,24 +60,19 @@ look first, the shape of the trap.>
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | Name the one motivation before you write. Send a rename to its own commit |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | Name the one motivation before you write, and show its mark. Send a rename to its own commit |
 | [state-the-delta](../../rules/state-the-delta.md) | Write the problem as the before and the fix as the after, once, when [the motivation owes a delta](../../rules/state-the-delta.md#when-a-delta-is-owed) |
-| [subject-address-claim](../../rules/subject-address-claim.md) | Write `address: claim`. Lowercase after the colon, no period |
-| [imperative-subject](../../rules/imperative-subject.md) | Name the act: `fix`, never `fixed` or `fixes` |
-| [falsifiable-subject](../../rules/falsifiable-subject.md) | Make the subject checkable against the diff in a minute |
-| [effect-not-mechanism](../../rules/effect-not-mechanism.md) | Name the effect. Name the mechanism when it is the news, or a landmine |
-| [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | Use a path only when every changed file is under it |
-| [topic-sentence](../../rules/topic-sentence.md) | Open the body with one sentence that names the symptom. Never name the commit |
-| [problem-before-solution](../../rules/problem-before-solution.md) | Follow the topic sentence with the problem. The fix follows as an invariant |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | Give each part of the skeleton its own paragraph. Open each with its point |
-| [record-what-evaporates](../../rules/record-what-evaporates.md) | Write the why, the alternatives, the costs. Nothing the reader holds |
-| [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No file list. No recited hunks |
+| [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | Write `address: claim`. Lowercase after the colon, no period. Use a path only when every changed file is under it |
+| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | Name the act: `fix`, never `fixed` or `fixes`. Make the subject checkable against the diff in a minute |
+| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | Name the operation of the diff: rename, move, bump, revert. When none fits, name the effect. Name a landmine always |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | Open the body with the change, in the imperative, in one line. Never name the commit |
+| [problem-before-solution](../../rules/problem-before-solution.md) | Follow the change with the problem, opened by the symptom. The fix follows as an invariant |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | Give each part of the skeleton its own paragraph. Open each with its point |
+| [record-what-evaporates](../../rules/record-what-evaporates.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | Write the why, the alternatives, the costs. Nothing the reader holds. No file list. No recited hunks |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | Order by importance. A derivation may lead, an afternoon never |
 | [say-what-it-does](../../rules/say-what-it-does.md) | Give the past its paragraph here, as the before, and nowhere else |
-| [address-posterity](../../rules/address-posterity.md) | Write for the log. The why stands without the tracker |
-| [no-notes-for-readers-who-do-not-exist](../../rules/no-notes-for-readers-who-do-not-exist.md) | Write no TODO and no follow-up, before release or after |
-| [docs-in-the-same-change](../../rules/docs-in-the-same-change.md) | Put the docs hunk in this commit |
-| [changelog-for-the-operator](../../rules/changelog-for-the-operator.md) | Keep the changelog line out of the body. It has its own reader |
+| [address-posterity](../../rules/address-posterity.md), [no-notes-for-readers-who-do-not-exist](../../rules/no-notes-for-readers-who-do-not-exist.md) | Write for the log. The why stands without the tracker. Write no TODO and no follow-up, before release or after |
+| [docs-in-the-same-change](../../rules/docs-in-the-same-change.md), [changelog-for-the-operator](../../rules/changelog-for-the-operator.md) | Put the docs hunk, and its example, in this commit. Keep the changelog line out of the body. It has its own reader |
 | [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | End with `Fixes: #<n>` and `Assisted-By:`, together, exactly spelled |
 | [one-claim-one-sentence](../../rules/one-claim-one-sentence.md), [author-in-the-background](../../rules/author-in-the-background.md) | One claim to a sentence. Be blunt about code. Name a vendor when the vendor caused the bug |
 | [only-public-is-public](../../rules/only-public-is-public.md) | Name nothing private |
@@ -82,7 +83,7 @@ Each departure is a command, its reason, then obedience and sin.
 
 **Make the commit the home of the past.** The Engineer strikes history from comments and docs, and
 sends it here: "the commit message is where the past lives". `terse` gives the fault one or two
-sentences, by `say-what-it-does`. The Engineer gives it the first paragraph after the symptom, and
+sentences, by `say-what-it-does`. The Engineer gives it the first paragraph after the change, and
 takes in the history that the diff deletes from comments.
 Obedience: `The cache evicted the oldest insert.` in the body. Sin: `// previously evicted by insertion order` left in the code.
 
@@ -92,13 +93,12 @@ delete it. A limit that stays is a cost, in the present tense. `terse` bans foll
 `no-notes-for-readers-who-do-not-exist`, before release. The Engineer bans them always. Obedience:
 `Clock skew between hosts is not handled.` Sin: `TODO: handle skew.`
 
-**Name the symptom, not the value.** `terse` opens the body with what the change allows. The
-Engineer opens it with what broke, and ends on the invariant: "The fix, as intent", then only what
-a reader would ask. The value is the subject's job.
+**Name the symptom, not the value.** After the change, the Engineer opens the before with what broke.
+The body ends on the invariant: "The fix, as intent", then only what a reader would ask. The value is the subject's job.
 Obedience: `The hit rate fell as the cache filled.` Sin: `Callers can trust the hit rate.`
 
 From the book: it states `problem-before-solution` as prose. The Engineer makes it a four-part
-skeleton under the topic sentence, "in this order", trailers last.
+skeleton under the change, "in this order", trailers last.
 
 ## Worked example
 
@@ -120,13 +120,13 @@ Right:
 ```md
 cache: evict the entry closest to expiry
 
-The hit rate fell as the cache filled.
+Evict the entry with the earliest expiry, from a heap keyed on expiry.
 
-Before: when full, the cache evicted the oldest insert. A long-lived
-entry written early went before entries that had already expired.
+Before: the hit rate fell as the cache filled. When full, the cache
+evicted the oldest insert. A long-lived entry written early went before
+entries that had already expired.
 
-After: eviction takes the entry with the earliest expiry. Expired
-entries always leave first.
+After: expired entries always leave first.
 
 The tests missed it because every test entry had the same TTL. Clock
 skew between hosts is not handled. Each host evicts by its own clock.
@@ -141,10 +141,10 @@ the present, and the rename left for its own commit.
 ## The test
 
 - Read the subject in `git log --oneline`. It is `address: claim`, imperative,
-  and its news sits in the first 50 characters.
-- Read the topic sentence alone. It names the symptom, and the subject names the cure.
-- Read the paragraph after it, the before. You believe a problem exists.
-- Name the motivation in one word. The body gives the delta that its rule owes.
+  and its news sits in the first 50 characters. A rename, a move or a bump names its operation.
+- Read the first line after the marks alone. It states the change in the imperative, and could not have been true before it.
+- Read the paragraph after it, the before. It opens with the symptom, and you believe a problem exists.
+- Name the motivation in one word. The body shows its mark, and gives the delta that its rule owes.
 - Search for `TODO`, `follow-up`, `later`, `next`, `first I`, `then I`, `spent`. None appears.
 - Strike each sentence the diff could rebuild. Nothing of the why is lost.
 - Read the last paragraph. It holds only trailers, one per line.
