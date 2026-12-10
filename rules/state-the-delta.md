@@ -7,7 +7,7 @@ description: >-
   it differs from history.
 metadata:
   type: structure
-  applies-to: [pr, commit, changelog]
+  targets: [commit.body, pr.body, changelog.entry]
   tags: before-and-after, motivation, pull-requests, commits
   book: Rule 5, Rule 6, and Cox's confession
 ---
@@ -16,11 +16,11 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule. The delta follows the list |
-| commit | yes | The problem of [problem-before-solution](problem-before-solution.md) is the before of a fix |
-| changelog | yes | An entry that breaks a use states the old beside the new |
+| commit.body | yes | The problem of [problem-before-solution](problem-before-solution.md) is the before of a fix |
+| pr.body | yes | The home of this rule. The delta follows the list |
+| changelog.entry | yes | An entry that breaks a use states the old beside the new |
 | docs | no | A document describes the system as it is |
 | comment | no | A comment on what the code used to do is the Tombstone, Sin 4 |
 

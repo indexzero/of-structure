@@ -6,7 +6,7 @@ description: >-
   words, the plain form of doubt, and the "may" that states a contract.
 metadata:
   type: prose
-  applies-to: [pr, commit, comment, docs, changelog]
+  targets: [commit.body, pr.body, pr.comment, changelog.entry, docs, comment]
   tags: prose, certainty, verification, review
   book: Sin 12
 ---
@@ -15,13 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule: what the change was checked against |
-| commit | yes | |
-| comment | yes | A guess in a comment reads as a fact to the next reader |
+| commit.body | yes | |
+| pr.body | yes | The home of this rule: what the change was checked against |
+| pr.comment | yes | |
+| changelog.entry | yes | An entry the user cannot trust is an entry the user tests |
 | docs | yes | |
-| changelog | yes | An entry the user cannot trust is an entry the user tests |
+| comment | yes | A guess in a comment reads as a fact to the next reader |
 
 ## High-signal triggers
 
@@ -44,8 +45,8 @@ be faster too.
 Right:
 
 ```md
-This fixes the stall on files over 2 GB. A new test reads a 3 GB
-file. Speed was not measured.
+Fix the stall on files over 2 GB. A new test reads a 3 GB file.
+Speed was not measured.
 ```
 
 Doubt is honest. Vagueness about doubt is not. A hedge lets the writer skip the

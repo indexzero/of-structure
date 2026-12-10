@@ -2,11 +2,11 @@
 name: effect-not-mechanism
 description: >-
   A subject states the behavior a reader may rely on, not the means that the
-  diff shows. Covers the mechanism that is the news, the landmine that earns a
-  warning, and where else the rule reaches.
+  diff shows. Covers the operation that governs first, the landmine that earns
+  a warning, and the changelog entry.
 metadata:
   type: content
-  applies-to: [commit, pr, changelog]
+  targets: [commit.subject, pr.title, changelog.entry]
   tags: commits, subjects, titles, behavior
   book: Rule 4, Pike's confession
 ---
@@ -15,11 +15,11 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule: the subject |
-| pr | yes | The title, and each line of the list that [lede-first](lede-first.md) puts first |
-| changelog | yes | An entry is all effect: [changelog-for-the-operator](changelog-for-the-operator.md) |
+| commit.subject | in part | When no operation names the change. The home of this rule |
+| pr.title | in part | When no operation names the change |
+| changelog.entry | yes | An entry is all effect: [changelog-for-the-operator](changelog-for-the-operator.md) |
 | docs | no | A snippet shows the effect as a call and its result: [usage-not-implementation](usage-not-implementation.md) |
 | comment | no | A comment states intent or an invariant: [comment-what-code-cannot-say](comment-what-code-cannot-say.md) |
 
@@ -31,6 +31,10 @@ metadata:
 - A reader of the subject learns what was typed, and not what a caller gains.
 
 ## The rule
+
+When the diff has the shape of an operation, such as a rename, a move, a bump
+or a revert, [name-the-operation](name-the-operation.md) governs. This rule
+takes the change that no operation names: the change with an effect.
 
 **Spend the subject on the behavior a reader may rely on, not on the means the
 diff shows.**
@@ -60,12 +64,8 @@ the code, the subject names a mechanism.
 
 ## What it does not forbid
 
-- The mechanism that is the news. A revert, a dependency bump and a rename name
-  themselves: `parser: revert "accept dates before 1970"`.
 - A landmine. Pike's confession: when a mechanism will hurt the next person,
   name it in the subject even though the effect is small. The subject
   `signal: do not allocate in the handler` fixes a rare crash. Its job that day
   is to make the pattern radioactive. A subject can be a warning label, not a
   summary.
-- A change with no effect, such as a move of code. Its subject names the move,
-  and its body claims "No behavior change."

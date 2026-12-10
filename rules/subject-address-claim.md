@@ -6,7 +6,7 @@ description: >-
   the address, and what a PR title keeps of it.
 metadata:
   type: structure
-  applies-to: [commit, pr]
+  targets: [commit.subject, pr.title]
   tags: commits, subjects, titles, scanning
   book: Rule 1
 ---
@@ -15,11 +15,11 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | in part | The claim, yes. In `terse`, a PR title drops the address |
-| changelog | no | An entry has its own form: [changelog-for-the-operator](changelog-for-the-operator.md) |
+| commit.subject | yes | The home of this rule |
+| pr.title | in part | Only the claim. In `terse`, a PR title drops the address |
+| changelog.entry | no | An entry has its own form: [changelog-for-the-operator](changelog-for-the-operator.md) |
 | docs | no | |
 | comment | no | |
 
@@ -82,5 +82,5 @@ the diff. A wrong answer on either one is a failed subject.
 - A commit that a tool writes, such as a merge, or a release commit that a style
   writes as the bare version.
 - A PR title in `terse`, which is the claim alone. In a repository that squashes
-  on merge, that title is the subject on the main branch. The style guides for
-  `pr` and `commit` say how the two forms meet there.
+  on merge, that title becomes the subject, by
+  [squash-joins-the-targets](squash-joins-the-targets.md).

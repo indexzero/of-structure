@@ -6,7 +6,7 @@ description: >-
   narrative, and the trap worth one sentence.
 metadata:
   type: content
-  applies-to: [comment]
+  targets: [comment]
   tags: comments, invariants, history, locality
   book: Rule 18, Sin 4
 ---
@@ -15,11 +15,11 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| comment | yes | The home of this rule |
+| commit.body | no | The history this rule strikes from a comment goes here, as [record-what-evaporates](record-what-evaporates.md) asks |
 | docs | no | Internals stay out of documents. [no-document-for-what-the-code-records](no-document-for-what-the-code-records.md) |
-| commit | no | The history this rule strikes from a comment goes here, as [record-what-evaporates](record-what-evaporates.md) asks |
+| comment | yes | The home of this rule |
 
 ## High-signal triggers
 

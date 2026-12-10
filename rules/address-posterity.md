@@ -6,7 +6,7 @@ description: >-
   approver, the load-bearing link, and what a link may carry.
 metadata:
   type: content
-  applies-to: [commit, pr, comment]
+  targets: [commit.body, pr.body, docs, comment]
   tags: commits, bodies, links, review
   book: Rule 8, Sin 10
 ---
@@ -15,13 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | yes | A request to the reviewer goes in a review comment, which ends with the review |
+| commit.body | yes | The home of this rule |
+| pr.body | yes | A request to the reviewer goes in a review comment, which ends with the review |
+| pr.comment | no | The review is the place for a request to the reviewer |
+| changelog.entry | no | |
+| docs | in part | Where a document, such as a design, gives a why. It states its own why, and a link carries the evidence |
 | comment | yes | No note to the reviewer in the code, and no why behind a link |
-| docs | in part | A design states its own why. A link carries the evidence |
-| changelog | no | |
 
 ## High-signal triggers
 
@@ -45,10 +46,11 @@ See the discussion in #212 for why we went this way.
 Right:
 
 ```md
-A worker's exit handler deadlocked against drain(). The handler took
-the queue lock, which drain() holds while it waits for workers to
-exit. The handler copies its leases under the lock, and releases them
-outside it. Reproduction and timings are in #212.
+Release a worker's leases outside the queue lock, in its exit handler.
+
+The handler deadlocked against drain(). It took the queue lock, which
+drain() holds while it waits for workers to exit. Reproduction and
+timings are in #212.
 ```
 
 The review ends within the week. The log lasts as long as the repository. A

@@ -6,7 +6,7 @@ description: >-
   run, and the changes that owe the docs nothing.
 metadata:
   type: placement
-  applies-to: [pr, commit, docs, comment, tests, changelog]
+  targets: [commit.body, pr.body, changelog.entry, docs, comment, test]
   tags: documentation, review, drift, pull-requests
   book: Rule 19, Sin 9
 ---
@@ -15,14 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule: the unit of review |
-| commit | yes | The commit that changes the behavior carries the doc. A squash keeps them together |
+| commit.body | yes | The commit that changes the behavior carries the doc. A squash keeps them together |
+| pr.body | yes | The home of this rule: the PR is the unit of review |
+| changelog.entry | yes | The entry ships with the change that earns it |
 | docs | yes | The reference, the README, the manual page and the migration guide |
 | comment | yes | An interface comment changes with its declaration |
-| tests | yes | An example under test changes with the behavior it shows |
-| changelog | yes | The entry ships with the change that earns it |
+| test | yes | An example under test changes with the behavior it shows |
 
 ## High-signal triggers
 

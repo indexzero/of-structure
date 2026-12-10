@@ -6,7 +6,7 @@ description: >-
   what counts as private, how to check visibility, and what to write instead.
 metadata:
   type: privacy
-  applies-to: [docs, pr, commit, comment]
+  targets: [commit.subject, commit.body, pr.title, pr.body, pr.comment, changelog.entry, docs, comment, test]
   tags: privacy, repositories, examples, fixtures, visibility
 ---
 
@@ -14,12 +14,17 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| docs | yes | READMEs, examples, configs and test fixtures of a public repository |
-| pr | yes | Title, body, branch name and comments |
-| commit | yes | Message and diff |
+| commit.subject | yes | |
+| commit.body | yes | The message, and the diff it describes |
+| pr.title | yes | The title, and the branch name |
+| pr.body | yes | |
+| pr.comment | yes | |
+| changelog.entry | yes | |
+| docs | yes | READMEs, examples and configs of a public repository |
 | comment | yes | A code comment that cites other code |
+| test | yes | Test fixtures and sample rows |
 
 ## High-signal triggers
 
@@ -47,8 +52,8 @@ on in it. Neither is code, and both are private.
 
 A public artifact is every file committed to a public repository: code,
 comments, examples, test fixtures, docs and configs. It is also a commit message,
-a branch name, PR and issue text, a gist, a published package, and text sent to
-an outside service, such as a web search.
+a branch name, PR and issue text, a gist and a published package. Text sent to
+an outside service, such as a web search, is one as well.
 
 ## Check, do not guess
 

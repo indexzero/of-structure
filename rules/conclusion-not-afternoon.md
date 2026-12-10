@@ -6,7 +6,7 @@ description: >-
   Afternoon, the shape of the trap, and the derivation that earns its place.
 metadata:
   type: structure
-  applies-to: [commit, pr, comment, docs]
+  targets: [commit.body, pr.body, pr.comment, docs, comment]
   tags: commits, bodies, order, sentences
   book: Rule 7, Sin 2, Cox's confession
 ---
@@ -15,13 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule: the body |
-| pr | yes | [lede-first](lede-first.md) sets the order. Its list holds lines, and its prose holds sentences |
-| comment | yes | A comment states what holds, not how its author learned it |
+| commit.body | yes | The home of this rule. The finding follows the opening sentence of [body-opens-with-the-change](body-opens-with-the-change.md) |
+| pr.body | yes | [lede-first](lede-first.md) sets the order. Its list holds lines, and its prose holds sentences |
+| pr.comment | yes | A review comment states its finding first |
+| changelog.entry | no | |
 | docs | yes | A design note states its finding first |
-| changelog | no | |
+| comment | yes | A comment states what holds, not how its author learned it |
 
 ## High-signal triggers
 
@@ -44,10 +45,11 @@ evicted. turned out the clock was mocked. fixed. also refactor.
 Right:
 
 ```md
+Evict each entry by the clock that the cache is given.
+
 The cache kept every entry in tests. It read the system clock. The
-tests advanced a mocked one. Eviction reads the clock that the cache
-is given. A test that mocks time for one part leaves the rest on the
-real clock.
+tests advanced a mocked one. A test that mocks time for one part
+leaves the rest on the real clock.
 ```
 
 A sentence forces a claim. A fragment only gestures at one: "also refactor"
@@ -60,9 +62,10 @@ next reader to see a trap of that shape. Each sentence holds one claim, as
 
 ## The test
 
-Read the first sentence alone. If it states the finding, the order holds. Then
-strike each sentence whose subject is "I" or "we". Where a fact about the code
-is lost, write it again with the code as the subject.
+Read the first sentence alone. In a message body, read the first sentence after
+the change. If it states the finding, the order holds. Then strike each sentence
+whose subject is "I" or "we". Where a fact about the code is lost, write it
+again with the code as the subject.
 
 ## What it does not forbid
 

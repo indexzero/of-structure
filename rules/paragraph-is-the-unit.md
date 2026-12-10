@@ -6,7 +6,7 @@ description: >-
   becoming a wall. Covers the split, the opening sentence, and the limit.
 metadata:
   type: structure
-  applies-to: [pr, commit, docs]
+  targets: [commit.body, pr.body, docs]
   tags: structure, paragraphs, bodies, brevity
   book: Rule 7, and the paragraph as the unit of composition
 ---
@@ -15,13 +15,13 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | A body of why: the problem, the fix, the cost. Each its own paragraph |
-| pr | yes | Each point after the list: what it allows, the fault, the cost |
+| commit.body | yes | A body of why: the problem, the fix, the cost. Each its own paragraph |
+| pr.body | yes | Each point after the list: what it allows, the fault, the cost |
+| changelog.entry | no | An entry is one sentence |
 | docs | yes | Each section, and each paragraph in it |
 | comment | no | A comment is one statement |
-| changelog | no | An entry is one sentence |
 
 ## High-signal triggers
 
@@ -46,9 +46,10 @@ walk, and we tried a heap first but it doubled the memory.
 Right:
 
 ```md
-The cache grows without a bound when its keys never repeat.
+Drop each cache entry past its ttl, from a ticker that runs once a
+minute.
 
-A ticker drops each entry past its ttl, once a minute.
+The cache grows without a bound when its keys never repeat.
 
 The walk holds the lock for its length. A heap avoided that, at twice
 the memory.

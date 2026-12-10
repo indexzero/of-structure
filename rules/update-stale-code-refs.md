@@ -1,13 +1,13 @@
 ---
 name: update-stale-code-refs
 description: >-
-  A note about other code records that code at one named commit. When you read
-  the code at a newer commit, move the note forward and update its footer, and
-  never leave a reference you know is stale. Covers where to name the commit,
-  how to move it, and what to cite.
+  A note about other code records that code at one named commit. Read the code
+  at a newer commit, and you move the note forward and update its footer. Never
+  leave a reference you know is stale. Covers where to name the commit, how to
+  move it, and what to cite.
 metadata:
   type: placement
-  applies-to: [docs, comment]
+  targets: [docs, comment]
   tags: research, code-references, staleness, documentation
 ---
 
@@ -15,12 +15,12 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| commit.body | no | |
+| pr.body | no | A description cites the head it was written for |
 | docs | yes | Research notes, and any document that cites code of another repository |
 | comment | yes | A comment that cites a line or a symbol elsewhere |
-| pr | no | A description cites the head it was written for |
-| commit | no | |
 
 ## High-signal triggers
 
@@ -54,9 +54,9 @@ they drift apart.
 
 The same holds across packages. A rule of a library is explained in the docs of
 that library. The docs of a package that depends on it state that package's own
-duty, such as which check it runs and in what order, and link the phrase to the
-rule. When one change lands in a library and in each of its dependents, the
-rule is written once, in the library, and each dependent links to it.
+duty, such as which check it runs and in what order. They link the phrase to
+the rule. One change may land in a library and in each of its dependents. The
+rule is then written once, in the library, and each dependent links to it.
 
 ## Moving a note forward
 
@@ -68,7 +68,7 @@ rule is written once, in the library, and each dependent links to it.
    its line.
 
 Aim for one commit. A note that is half at one commit and half at another is
-worse than an old one, because the reader cannot tell which half to trust. This
+worse than an old one. The reader cannot tell which half to trust. This
 is a habit, not a dogma: when one fact is true only at another commit, say so in
 that sentence.
 

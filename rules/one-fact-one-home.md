@@ -6,7 +6,7 @@ description: >-
   apply this one at the size of a file and of another repository.
 metadata:
   type: placement
-  applies-to: [docs, comment, pr, commit, tests]
+  targets: [commit.body, pr.body, docs, comment, test]
   tags: duplication, drift, links, documentation
   book: Rule 15, Sin 14
 ---
@@ -15,13 +15,13 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| commit.body | yes | As for a PR body |
+| pr.body | yes | A limit copied into a description is a second home. [nothing-the-diff-holds](nothing-the-diff-holds.md) strikes it |
 | docs | yes | The home of this rule. At the size of a file it is [no-document-for-what-the-code-records](no-document-for-what-the-code-records.md) |
 | comment | yes | A comment that restates a value is a second home. [comment-what-code-cannot-say](comment-what-code-cannot-say.md) strikes it |
-| pr | yes | A limit copied into a description is a second home. [nothing-the-diff-holds](nothing-the-diff-holds.md) strikes it |
-| commit | yes | As for a PR |
-| tests | yes | A test is part of the home. It pins the value that the code sets, and a machine checks the two |
+| test | yes | A test is part of the home. It pins the value that the code sets, and a machine checks the two |
 
 ## High-signal triggers
 

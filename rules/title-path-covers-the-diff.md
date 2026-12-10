@@ -6,7 +6,7 @@ description: >-
   choose the path, and the test with git show --stat.
 metadata:
   type: structure
-  applies-to: [commit, pr]
+  targets: [commit.subject, pr.title]
   tags: commits, pull-requests, titles, scope
 ---
 
@@ -14,10 +14,10 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | yes | A title with a path prefix |
+| commit.subject | yes | The home of this rule |
+| pr.title | yes | A title with a path prefix |
 | docs | no | |
 | comment | no | |
 

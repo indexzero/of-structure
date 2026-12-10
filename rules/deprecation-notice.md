@@ -6,7 +6,7 @@ description: >-
   notice is owed at all.
 metadata:
   type: structure
-  applies-to: [docs, comment, changelog, pr]
+  targets: [pr.body, changelog.entry, docs, comment]
   tags: deprecation, migration, documentation, releases
   book: the deprecation notice
 ---
@@ -15,12 +15,12 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| pr.body | in part | When the PR deprecates a call. The notice, the migration guide and the changelog line change together in it. [docs-in-the-same-change](docs-in-the-same-change.md) |
+| changelog.entry | yes | The release that deprecates says so, in the operator's terms. [changelog-for-the-operator](changelog-for-the-operator.md) |
 | docs | yes | The home of this rule: the reference entry of the deprecated thing |
 | comment | yes | The comment on the declaration carries the notice, as [prose-at-the-interface](prose-at-the-interface.md) asks |
-| changelog | yes | The release that deprecates says so, in the operator's terms. [changelog-for-the-operator](changelog-for-the-operator.md) |
-| pr | in part | The notice, the migration guide and the changelog line change together. [docs-in-the-same-change](docs-in-the-same-change.md) |
 
 ## High-signal triggers
 

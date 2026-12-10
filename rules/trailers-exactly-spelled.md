@@ -6,7 +6,7 @@ description: >-
   trailer paragraph, and the trailer for a model that helped.
 metadata:
   type: structure
-  applies-to: [commit, pr]
+  targets: [commit.body, pr.body]
   tags: commits, pull-requests, trailers, automation
   book: Rule 9
 ---
@@ -15,11 +15,11 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | yes | The forge reads a closing line in the body. A squash carries the body's trailers into the commit |
-| changelog | no | |
+| commit.body | yes | The home of this rule |
+| pr.body | yes | The forge reads a closing line in the body. A squash carries the body's trailers into the commit, by [squash-joins-the-targets](squash-joins-the-targets.md) |
+| changelog.entry | no | |
 | docs | no | |
 | comment | no | |
 

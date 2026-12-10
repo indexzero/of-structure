@@ -6,7 +6,7 @@ description: >-
   and a user sees nothing. Covers the reader, the delta, and the changelog.
 metadata:
   type: motivation
-  applies-to: [pr, commit]
+  targets: [commit.body, pr.body, changelog.entry]
   tags: motivation, tooling, ci, releases
   book: Rule 11, and the boundary dispute on the changelog
 ---
@@ -15,11 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | yes | A squash makes the PR the commit |
-| changelog | no | A user sees nothing. A CI tag makes no entry |
+| commit.body | yes | The home of this rule |
+| pr.body | yes | The form of a commit body, by [squash-joins-the-targets](squash-joins-the-targets.md) |
+| changelog.entry | in part | Only to strike an entry. A user sees nothing, and a CI tag makes no entry |
+
+The title states what the diff does to this repository, by
+[name-the-operation](name-the-operation.md). The motivation never enters it.
 
 ## High-signal triggers
 
@@ -45,8 +48,10 @@ Right:
 ```md
 ci: publish a release from the tag that names it
 
-A releaser cuts a release with one push of a tag, and the publish
-token never leaves CI.
+Publish each release from CI on a push of its tag, and delete
+`scripts/release.sh`.
+
+One push of a tag cuts a release, and the token never leaves CI.
 
 Before: the releaser ran `scripts/release.sh` on her own machine,
 with the token in her shell. After: `git push origin v1.4.0` publishes.
@@ -58,11 +63,16 @@ A change to the tools has one reader, and she is not the user. Told to the user,
 it claims a gain that nobody downstream can see. The delta is a workflow, which
 [state-the-delta](state-the-delta.md) owes to whoever relies on it.
 
+## The mark
+
+None of its own, by [mark-the-motivation](mark-the-motivation.md). The opening
+sentence and the delta carry it.
+
 ## The shape
 
 | Part | For tooling |
 |---|---|
-| Topic sentence | What a contributor or a releaser does, or gains |
+| Opening sentence | The change to the workflow, in the imperative. What a contributor or a releaser gains follows |
 | Delta | For the contributor, when her workflow changes: the old command beside the new. For a user, none |
 | Evidence | A run of the new workflow: a CI run, a dry release |
 | Who must act | Each contributor whose command changes. A user, never |

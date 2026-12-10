@@ -6,7 +6,7 @@ description: >-
   words to search for, the check against the diff, and the mixed diff.
 metadata:
   type: content
-  applies-to: [commit, pr]
+  targets: [commit.subject, pr.title, changelog.entry]
   tags: commits, subjects, titles, review
   book: Rule 3, Sin 3
 ---
@@ -15,11 +15,11 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | yes | The title. In `terse` it is the claim alone |
-| changelog | in part | An entry is a claim that a user can check: [changelog-for-the-operator](changelog-for-the-operator.md) |
+| commit.subject | yes | The home of this rule |
+| pr.title | yes | In `terse` it is the claim alone |
+| changelog.entry | in part | The claim of an entry, which a user checks against the release, not a diff: [changelog-for-the-operator](changelog-for-the-operator.md) |
 | docs | no | [no-hedge](no-hedge.md) asks the same of prose |
 | comment | no | |
 
@@ -30,6 +30,8 @@ metadata:
 - "better", "cleaner", "more robust": a comparison with no measure.
 - A file name and no act: "update config.yml".
 - "and" between two acts. Two claims are two commits.
+- A title verb that names the motivation: "follow", "update for", "adapt to",
+  "match". Its mark goes in the body, by [mark-the-motivation](mark-the-motivation.md).
 
 ## The rule
 
@@ -54,6 +56,9 @@ it can be checked. The reader must then check everything. The subject is the
 only part of most changes that anyone audits. A subject that no diff can
 contradict is decoration, and decoration invites forgery.
 
+Falsifiable is not detailed. The claim sits where a reader of
+`git log --oneline` scans, and the diff confirms it.
+
 ## The test
 
 Take the subject to the diff, and answer three questions in turn.
@@ -69,5 +74,5 @@ Take the subject to the diff, and answer three questions in turn.
 - A change with no effect, stated as a claim. A move of code has the body "No
   behavior change.", and any reader can check that against the diff.
 - A small claim for a small change: `spell: fix a typo in an error message`.
-- A mechanism, when the mechanism is the news:
-  [effect-not-mechanism](effect-not-mechanism.md).
+- An operation as the claim: `parser: rename record internals`, by
+  [name-the-operation](name-the-operation.md).

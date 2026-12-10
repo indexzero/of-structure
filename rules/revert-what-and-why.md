@@ -1,12 +1,12 @@
 ---
 name: revert-what-and-why
 description: >-
-  A revert names the change it undoes, and says why it undoes it. The mechanism
-  is the news, and the subject names it. Covers the name, the why, and when a
-  user is owed an entry.
+  A revert names the change it undoes, and says why it undoes it. The title
+  names the operation and the change, and the body gives the fault. Covers the
+  name, the why, and when a user is owed an entry.
 metadata:
   type: motivation
-  applies-to: [pr, commit, changelog]
+  targets: [commit.body, pr.body, changelog.entry]
   tags: motivation, reverts, commits, history
   book: Rule 4, Rule 22
 ---
@@ -15,11 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | yes | A squash makes the PR the commit. Its title names the revert |
-| changelog | in part | Owed when a release shipped the reverted change |
+| commit.body | yes | The home of this rule |
+| pr.body | yes | The form of a commit body, by [squash-joins-the-targets](squash-joins-the-targets.md) |
+| changelog.entry | in part | Owed when a release shipped the reverted change |
+
+The title states what the diff does to this repository, by
+[name-the-operation](name-the-operation.md). The motivation never enters it.
 
 ## High-signal triggers
 
@@ -45,24 +48,29 @@ Right:
 ```md
 parser: revert "accept a trailing comma in an array"
 
-The parser rejects a trailing comma, as each release has, because the
-change that accepted it also accepted an empty element.
-
-`[1,,2]` parsed as `[1, 2]`. A file that widget wrote from that input
-failed in every other reader of the format.
-
 This reverts commit 3f9c2a1.
+
+Reject a trailing comma in an array, as each release before it did.
+
+The reverted change also accepted an empty element. `[1,,2]` parsed
+as `[1, 2]`, and a file that widget wrote from that input failed in
+every other reader of the format.
 ```
 
-The subject names the revert and the change it undoes, because the mechanism is
-the news, by [effect-not-mechanism](effect-not-mechanism.md). A reader who meets
-the change and its revert needs the fault before she tries the change again.
+The title names the operation and the change it undoes, by
+[name-the-operation](name-the-operation.md). A reader who meets the change and
+its revert needs the fault before she tries the change again.
+
+## The mark
+
+`This reverts commit <sha>.`, the line git writes, by
+[mark-the-motivation](mark-the-motivation.md). It leads the body.
 
 ## The shape
 
 | Part | For a revert |
 |---|---|
-| Topic sentence | What is undone, by name, and the fault that undoes it |
+| Opening sentence | What the revert restores, in the imperative |
 | Delta | None of its own, by [state-the-delta](state-the-delta.md). The reverted change, read backward, is the delta |
 | Evidence | The reverted commit, by subject and hash. The fault, as a fact that a stranger believes |
 | Who must act | Nobody, when no release shipped the change. Otherwise each user of it, told what she loses |

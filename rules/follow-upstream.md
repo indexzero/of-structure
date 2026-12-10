@@ -6,7 +6,7 @@ description: >-
   nothing. Covers the bump, the delta a caller meets, and the test of none.
 metadata:
   type: motivation
-  applies-to: [pr, commit, changelog]
+  targets: [commit.body, pr.body, changelog.entry]
   tags: motivation, dependencies, upgrades, commits
   book: Rule 4, Rule 5
 ---
@@ -15,11 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule. A squash makes the PR the commit |
-| pr | yes | The three parts follow the topic sentence |
-| changelog | in part | Owed when a user sees the change, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
+| commit.body | yes | The home of this rule |
+| pr.body | yes | The three parts follow the opening sentence |
+| changelog.entry | in part | Owed when a user sees the change, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
+
+The title states what the diff does to this repository, by
+[name-the-operation](name-the-operation.md). The motivation never enters it.
 
 ## High-signal triggers
 
@@ -35,7 +38,7 @@ metadata:
 Wrong:
 
 ```md
-deps: bump acme-csv from 3.2.1 to 4.0.0
+deps: update for acme-csv 4
 
 Changes in 4.0.0: drops old runtimes, no longer trims fields, adds a
 strict option, fixes quoted newlines. Updated our code to match.
@@ -44,27 +47,34 @@ strict option, fixes quoted newlines. Updated our code to match.
 Right:
 
 ```md
-deps: move to acme-csv 4
+deps: bump acme-csv from 3.2.1 to 4.0.0
 
-widget moves to acme-csv 4, the one major line that still takes
-fixes, and a caller of widget sees no change.
+Depends on acme/csv#88
 
-acme-csv 4 leaves the whitespace around each field in place.
+Bump acme-csv to 4.0.0, and trim each field in `readRows()`.
 
-`readRows()` trims each field itself. The import tests pass unedited.
+acme-csv 4 is the one major line that still takes fixes. It leaves the
+whitespace around each field in place.
+
+A caller of widget sees no change. The import tests pass unedited.
 ```
 
 The reader came for this repository: what it does in response, and what reaches
-her. One line holds the upstream cause. The subject names the bump, a mechanism
-that is the news, by [effect-not-mechanism](effect-not-mechanism.md).
+her. One line holds the upstream cause, and the mark links it. The title names
+the bump, by [name-the-operation](name-the-operation.md).
+
+## The mark
+
+`Depends on OWNER/REPO#NN`, the first line of the body, by
+[mark-the-motivation](mark-the-motivation.md). It links the upstream change.
 
 ## The shape
 
 | Part | For a change that follows upstream |
 |---|---|
-| Topic sentence | What this repository follows, why, and what its callers see |
+| Opening sentence | The bump, in the imperative, and what this repository changes with it |
 | Delta | Owed only when a caller sees one, by [state-the-delta](state-the-delta.md). It takes the shape of what she meets: a [fix](fix-before-and-after.md), a [shift](shift-describe-the-new-system.md) or a [break](break-old-beside-new.md) |
-| Evidence | The tests, passing unedited. The upstream note as a link, by [address-posterity](address-posterity.md) |
+| Evidence | The tests, passing unedited. The upstream change behind the mark, by [address-posterity](address-posterity.md) |
 | Who must act | Nobody, when no caller sees a change |
 | Changelog | Owed when a user sees it, such as a raised minimum runtime. Not owed for a bump that nobody sees |
 

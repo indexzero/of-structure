@@ -6,7 +6,7 @@ description: >-
   Covers the before, the after, the evidence, and Bernstein's narrowing.
 metadata:
   type: motivation
-  applies-to: [pr, commit, changelog]
+  targets: [commit.body, pr.body, changelog.entry]
   tags: motivation, fixes, bugs, commits
   book: Rule 6, Rule 7, Bernstein's confession
 ---
@@ -15,11 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule. The before is the problem of [problem-before-solution](problem-before-solution.md) |
-| pr | yes | The before and the after follow the list, by [lede-first](lede-first.md) |
-| changelog | yes | Owed for a bug that a release shipped. The entry states the after |
+| commit.body | yes | The home of this rule. The before is the problem of [problem-before-solution](problem-before-solution.md) |
+| pr.body | yes | The before and the after follow the list, by [lede-first](lede-first.md) |
+| changelog.entry | yes | Owed for a bug that a release shipped. The entry states the after |
+
+The title states what the diff does to this repository, by
+[name-the-operation](name-the-operation.md). The motivation never enters it.
 
 ## High-signal triggers
 
@@ -45,24 +48,31 @@ Right:
 ```md
 sync: copy a source path that ends in a slash
 
-`widget sync` treats `src/` and `src` as one directory, and a path
-that a shell completes copies like one typed by hand.
+Strip the trailing slash from each source path of `widget sync`.
 
 Before: `widget sync src/ dest` exited 0 and copied nothing.
 After: a trailing slash names the same directory as the path without it.
 
-A test copies one tree through both forms, and compares the copies.
+A path that a shell completes copies like one typed by hand. A test
+copies one tree through both forms, and compares the copies.
+
+Fixes: #41
 ```
 
 A user who met the bug searches the log for what she saw. A tester can check an
 invariant, and cannot check a list of steps. The story of the search is the
 Afternoon, by [conclusion-not-afternoon](conclusion-not-afternoon.md).
 
+## The mark
+
+`Fixes: #N` among the trailers, when an issue exists, by
+[mark-the-motivation](mark-the-motivation.md). The forge closes the issue on it.
+
 ## The shape
 
 | Part | For a fix |
 |---|---|
-| Topic sentence | The behavior a user can rely on, which the fault broke |
+| Opening sentence | The change that ends the fault, in the imperative |
 | Delta | Owed, by [state-the-delta](state-the-delta.md). Before: the symptom, in one sentence. After: the invariant |
 | Evidence | A test that fails before the change and passes after it |
 | Who must act | Nobody, unless a user worked around the bug. Then the message says the workaround can go |

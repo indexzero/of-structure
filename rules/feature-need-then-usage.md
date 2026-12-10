@@ -6,7 +6,7 @@ description: >-
   Covers the need, the snippet, and the line that the changelog owes.
 metadata:
   type: motivation
-  applies-to: [pr, commit, changelog]
+  targets: [commit.body, pr.body, changelog.entry]
   tags: motivation, features, usage, pull-requests
   book: Rule 6, Rule 12
 ---
@@ -15,11 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule. The snippet follows the list, by [lede-first](lede-first.md) |
-| commit | yes | The need, and one snippet, indented in the body |
-| changelog | yes | Owed: one line that names the new call |
+| commit.body | yes | The need, and one snippet, indented in the body |
+| pr.body | yes | The home of this rule. The snippet follows the list, by [lede-first](lede-first.md) |
+| changelog.entry | yes | Owed: one line that names the new call |
+
+The title states what the diff does to this repository, by
+[name-the-operation](name-the-operation.md). The motivation never enters it.
 
 ## High-signal triggers
 
@@ -46,11 +49,11 @@ Right:
 ```md
 queue: let a caller wait for every pending job to finish
 
-A process can finish each job that its queue holds before it exits.
+Add `queue.drain()`, which resolves once no job is pending or running.
 
 Before: a caller could not tell when the last job ended, and a process
-that exited lost each job still running. After: `queue.drain()`
-resolves once no job is pending or running.
+that exited lost each job still running. After: a process awaits
+`queue.drain()`, and exits with no job lost.
 
     queue.push(sendMail, { to: "ops@example.com" })
     await queue.drain()   // resolves after sendMail returns
@@ -60,11 +63,16 @@ Without the need, a reviewer cannot judge whether the feature earns its cost.
 [problem-before-solution](problem-before-solution.md) makes it the before. The
 usage is the after, run, by [usage-not-implementation](usage-not-implementation.md).
 
+## The mark
+
+The usage block, by [mark-the-motivation](mark-the-motivation.md): the call and
+its result, run against the change.
+
 ## The shape
 
 | Part | For a feature |
 |---|---|
-| Topic sentence | What a caller can do, in the caller's terms |
+| Opening sentence | The new call, in the imperative: what the change adds |
 | Delta | The need is the before, and the usage is the after, by [state-the-delta](state-the-delta.md) |
 | Evidence | The snippet, run, with its result. The docs and the tests in the same change, by [docs-in-the-same-change](docs-in-the-same-change.md) |
 | Who must act | Nobody. A caller opts in |

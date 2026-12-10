@@ -6,7 +6,7 @@ description: >-
   the forms to search for, and the test of the missing words.
 metadata:
   type: prose
-  applies-to: [commit, pr]
+  targets: [commit.subject, pr.title]
   tags: commits, subjects, titles, grammar
   book: Rule 2
 ---
@@ -15,11 +15,13 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | in part | The title, yes. The body says what the change does, as [say-what-it-does](say-what-it-does.md) asks: "This PR adds" |
-| changelog | no | An entry states the user's world after the upgrade: [changelog-for-the-operator](changelog-for-the-operator.md) |
+| commit.subject | yes | The home of this rule |
+| commit.body | no | Its first sentence takes the mood of the subject, by [body-opens-with-the-change](body-opens-with-the-change.md) |
+| pr.title | yes | |
+| pr.body | no | As for a commit body |
+| changelog.entry | no | An entry states the user's world after the upgrade: [changelog-for-the-operator](changelog-for-the-operator.md) |
 | docs | no | |
 | comment | no | |
 
@@ -61,8 +63,10 @@ change for it to read, change that word in the subject.
 
 ## What it does not forbid
 
-- A body in the tense that its facts need. A problem is in the past: "A job
-  stayed leased to a worker that had exited." Only the subject is imperative.
+- A body in the tense that its facts need. A problem is in the past, such as
+  "A job stayed leased to a worker that had exited". The subject is
+  imperative, and so is the first sentence of the body, by
+  [body-opens-with-the-change](body-opens-with-the-change.md).
 - A negative imperative. `signal: do not allocate in the handler` is an order.
   [effect-not-mechanism](effect-not-mechanism.md) keeps it for a landmine.
 - A release commit that a style writes as the bare version, such as `1.4.0`.

@@ -6,7 +6,7 @@ description: >-
   that decides, and what replaces a label.
 metadata:
   type: content
-  applies-to: [docs]
+  targets: [docs]
   tags: labels, links, cross-references, documentation
 ---
 
@@ -14,11 +14,11 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| commit.body | no | |
+| pr.body | no | A description is too short to need one |
 | docs | yes | Design documents, RFCs, plans |
-| pr | no | A description is too short to need one |
-| commit | no | |
 | comment | no | |
 
 ## High-signal triggers

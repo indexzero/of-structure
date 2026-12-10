@@ -6,7 +6,7 @@ description: >-
   signal negative framing, the rewrite, and the delta that it leaves alone.
 metadata:
   type: prose
-  applies-to: [pr, comment, docs]
+  targets: [commit.body, pr.body, docs, comment]
   tags: prose, positive-form, pull-requests, comments
 ---
 
@@ -14,12 +14,12 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule |
+| commit.body | in part | Each sentence that describes the system, such as the after of a delta. [problem-before-solution](problem-before-solution.md) keeps the problem as one sentence of fact. The sentence that states the change follows [body-opens-with-the-change](body-opens-with-the-change.md) |
+| pr.body | in part | Each sentence that describes the system, such as the after of a delta. The sentence that states the change follows [body-opens-with-the-change](body-opens-with-the-change.md) |
+| docs | yes | The home of this rule. Describe the system as it is |
 | comment | yes | A comment on what the code used to do is the Tombstone, Sin 4 |
-| docs | yes | Describe the system as it is |
-| commit | in part | Rule 6 keeps the problem in a commit body. Give it one sentence of fact, then the change |
 
 ## High-signal triggers
 

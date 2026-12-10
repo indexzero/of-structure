@@ -6,7 +6,7 @@ description: >-
   rule governs a snippet in a PR.
 metadata:
   type: content
-  applies-to: [docs, tests]
+  targets: [docs, test]
   tags: examples, documentation, tutorials, readme
   book: Rule 12, Sin 6, McIlroy's confession
 ---
@@ -15,12 +15,12 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| commit.body | no | usage-not-implementation governs a code block in a body |
+| pr.body | no | [usage-not-implementation](usage-not-implementation.md) governs a snippet in a description |
 | docs | yes | The home of this rule: READMEs, tutorials and references |
-| tests | yes | An example in the build is prose under test |
-| pr | no | [usage-not-implementation](usage-not-implementation.md) governs a snippet in a description |
-| commit | no | usage-not-implementation governs a code block in a body |
+| test | yes | An example in the build is prose under test |
 
 This is the docs half of [usage-not-implementation](usage-not-implementation.md).
 In a PR or a commit, that rule governs: the call and its result, three to ten

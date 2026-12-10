@@ -6,7 +6,7 @@ description: >-
   Covers the merge, the cut, the table of renames, and the action.
 metadata:
   type: structure
-  applies-to: [changelog, pr, commit, docs]
+  targets: [changelog.entry, docs]
   tags: changelog, releases, upgrades, operators
   book: the boundary dispute on the changelog
 ---
@@ -15,12 +15,12 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| changelog | yes | The home of this rule. [no-notes-for-readers-who-do-not-exist](no-notes-for-readers-who-do-not-exist.md#when-the-reader-does-exist) sends here what a user is owed after release |
-| pr | in part | A PR that changes the user's world edits the next release's entries in the same change, by [docs-in-the-same-change](docs-in-the-same-change.md). It merges into an entry or replaces one, and appends none of its own |
-| commit | no | The commit log is the maintainer's record. Most commits make no entry, and one entry can stand for forty |
-| docs | in part | A migration guide holds what an entry cannot, and the entry links to it |
+| commit.body | no | The commit log is the maintainer's record. Most commits make no entry, and one entry can stand for forty |
+| pr.body | no | A PR that changes the user's world edits the next release's entries in its diff, by [docs-in-the-same-change](docs-in-the-same-change.md). It merges into an entry or replaces one, and appends none of its own |
+| changelog.entry | yes | The home of this rule. [no-notes-for-readers-who-do-not-exist](no-notes-for-readers-who-do-not-exist.md#when-the-reader-does-exist) sends here what a user is owed after release |
+| docs | in part | Only a migration guide. It holds what an entry cannot, and the entry links to it |
 
 ## High-signal triggers
 

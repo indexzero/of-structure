@@ -6,7 +6,7 @@ description: >-
   the motivation, how to split a change, and the one that leads.
 metadata:
   type: structure
-  applies-to: [pr, commit]
+  targets: [commit.subject, commit.body, pr.title, pr.body]
   tags: motivation, scope, splitting, pull-requests, commits
   book: Rule 3, and the worked example of the commit message
 ---
@@ -15,11 +15,13 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | yes | A squash makes the PR one commit |
-| changelog | no | An entry can sum up many changes of one motivation |
+| commit.subject | yes | A subject that needs "and" to cover the diff names two changes |
+| commit.body | yes | The home of this rule |
+| pr.title | yes | As for a commit subject |
+| pr.body | yes | A squash makes the PR one commit, by [squash-joins-the-targets](squash-joins-the-targets.md) |
+| changelog.entry | no | An entry can sum up many changes of one motivation |
 | docs | no | |
 | comment | no | |
 

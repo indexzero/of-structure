@@ -6,7 +6,7 @@ description: >-
   idiom that needs a context, and the one joke that a document may keep.
 metadata:
   type: prose
-  applies-to: [pr, commit, comment, docs]
+  targets: [commit.body, pr.body, pr.comment, docs, comment]
   tags: tone, brevity, review, humour
   book: Rule 22
 ---
@@ -15,13 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule: the review verdict |
-| commit | yes | A one-line verdict follows its reasons |
-| comment | yes | |
+| commit.body | yes | A one-line verdict follows its reasons |
+| pr.body | yes | |
+| pr.comment | yes | The home of this rule: the review verdict |
+| changelog.entry | no | An entry holds a change and an action, and nothing more |
 | docs | yes | A joke goes where nothing load-bearing stands |
-| changelog | no | An entry holds a change and an action, and nothing more |
+| comment | yes | |
 
 ## High-signal triggers
 

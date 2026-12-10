@@ -6,7 +6,7 @@ description: >-
   incident. Covers the class, the invariant, and the test that feeds the class.
 metadata:
   type: motivation
-  applies-to: [pr, commit, changelog]
+  targets: [commit.body, pr.body, changelog.entry]
   tags: motivation, invariants, validation, security
   book: Rule 17, Sin 12
 ---
@@ -15,11 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | yes | The class and the invariant follow the list |
-| changelog | in part | Owed when a user sees it, such as an input that a new check refuses |
+| commit.body | yes | The home of this rule |
+| pr.body | yes | The class and the invariant follow the list |
+| changelog.entry | in part | Owed when a user sees it, such as an input that a new check refuses |
+
+The title states what the diff does to this repository, by
+[name-the-operation](name-the-operation.md). The motivation never enters it.
 
 ## High-signal triggers
 
@@ -45,6 +48,8 @@ Right:
 ```md
 decode: refuse a length prefix that runs past its frame
 
+Check each length prefix against the bytes left in its frame.
+
 Every length that the decoder reads fits inside the frame that holds
 it, whatever the sender writes.
 
@@ -59,11 +64,16 @@ names none, and an incident that never happened is a claim nobody can check.
 Its invariant is a precondition, which prevents a class of bug, as
 [prose-at-the-interface](prose-at-the-interface.md) says.
 
+## The mark
+
+None of its own, by [mark-the-motivation](mark-the-motivation.md). The opening
+sentence and the delta carry it.
+
 ## The shape
 
 | Part | For a hardening |
 |---|---|
-| Topic sentence | The invariant, as what holds whatever the input |
+| Opening sentence | The check, in the imperative. The invariant follows, as what holds whatever the input |
 | Delta | Owed, by [state-the-delta](state-the-delta.md). Before: what the code allowed, never an event. After: the refusal |
 | Evidence | A test that feeds an input of the class, and sees the refusal |
 | Who must act | Nobody whose input is valid. A caller whose input breaks the invariant meets the refusal |

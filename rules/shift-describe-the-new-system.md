@@ -6,7 +6,7 @@ description: >-
   who must act. Covers a change of default, the foil, and who must act.
 metadata:
   type: motivation
-  applies-to: [pr, commit, changelog]
+  targets: [commit.body, pr.body, changelog.entry]
   tags: motivation, behavior, defaults, pull-requests
   book: Rule 6, and the boundary dispute on the changelog
 ---
@@ -15,11 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule. The docs of the new system change with it, by [docs-in-the-same-change](docs-in-the-same-change.md) |
-| commit | yes | In a squash, the PR body is the commit body |
-| changelog | yes | Owed, with who must act |
+| commit.body | yes | The form of the PR body, by [squash-joins-the-targets](squash-joins-the-targets.md) |
+| pr.body | yes | The home of this rule. The docs of the new system change with it, by [docs-in-the-same-change](docs-in-the-same-change.md) |
+| changelog.entry | yes | Owed, with who must act |
+
+The title states what the diff does to this repository, by
+[name-the-operation](name-the-operation.md). The motivation never enters it.
 
 ## High-signal triggers
 
@@ -45,10 +48,12 @@ Right:
 ```md
 queue: acknowledge a job after its handler returns
 
-Each job runs to completion at least once, even when its worker dies.
+Make `ack: "on-return"` the default, and acknowledge each job once its
+handler returns.
 
-The queue holds a job until its handler returns. The job of a worker
-that dies goes to the next worker. One job can run twice.
+Each job runs to completion at least once, even when its worker dies.
+The job of a worker that dies goes to the next worker. One job can
+run twice.
 
 Before: the queue acknowledged a job when a worker took it.
 
@@ -59,11 +64,16 @@ The reviewer weighs the system that a shift leaves behind, and the user learns
 it, from the same paragraph. The old system earns one line of contrast. The
 history of the decision belongs to git and to the review.
 
+## The mark
+
+None of its own, by [mark-the-motivation](mark-the-motivation.md). The opening
+sentence and the delta carry it.
+
 ## The shape
 
 | Part | For a shift |
 |---|---|
-| Topic sentence | What the system does after the change, and what a user gains |
+| Opening sentence | The new behavior, in the imperative. What the system does after it, and what a user gains, follow |
 | Delta | Owed, by [state-the-delta](state-the-delta.md). Mostly the after. The before in one line |
 | Evidence | The reason for the new behavior, and the cost it accepts |
 | Who must act | Each user who relied on the old behavior, and the setting that keeps it |

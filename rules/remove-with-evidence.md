@@ -6,7 +6,7 @@ description: >-
   that comes first, and the internal code that owes less.
 metadata:
   type: motivation
-  applies-to: [pr, commit, changelog]
+  targets: [commit.body, pr.body, changelog.entry]
   tags: motivation, removal, deprecation, evidence
   book: the deprecation notice, Rule 8
 ---
@@ -15,11 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | yes | The evidence follows the list |
-| changelog | in part | Owed when a user sees it: a public name, a flag, a format. Not owed for internal code |
+| commit.body | yes | The home of this rule |
+| pr.body | yes | The evidence follows the list |
+| changelog.entry | in part | Owed when a user sees it: a public name, a flag, a format. Not owed for internal code |
+
+The title states what the diff does to this repository, by
+[name-the-operation](name-the-operation.md). The motivation never enters it.
 
 ## High-signal triggers
 
@@ -45,10 +48,12 @@ Right:
 ```md
 cli: remove --legacy-format, deprecated in 2.3
 
-`widget export` picks its format through one flag, `--format`.
+Remove `--legacy-format` from `widget export`, and the code that only
+it reached.
 
-Before: `--legacy-format` printed the 1.x layout, with a warning.
-After: `--format v1` prints the same layout.
+- `--legacy-format`. Replaced by `--format v1`, the same 1.x layout.
+- The warning that 2.3 prints for it. No replacement.
+- `LEGACY_HEADER`, which only the flag read.
 
 Nothing outside this repository passes the flag. A search of public
 code finds no use, a year after 2.3 began to warn.
@@ -58,11 +63,16 @@ A removal is a claim about code that its author cannot see. Evidence turns it
 into a fact that a reviewer can weigh. Without it, the first user who needed the
 code learns of the removal from a failure.
 
+## The mark
+
+The list of what goes, and `Replaced by` when something replaces it, by
+[mark-the-motivation](mark-the-motivation.md). The list is the delta.
+
 ## The shape
 
 | Part | For a removal |
 |---|---|
-| Topic sentence | The system as it stands without what goes |
+| Opening sentence | The removal, in the imperative: what goes, by name |
 | Delta | Owed, by [state-the-delta](state-the-delta.md): what goes beside what replaces it, or a plain "no replacement" |
 | Evidence | That nothing needs it: a search of callers, the release that warned, the time since |
 | Who must act | Each user of what goes, and what she writes instead. Nobody, for internal code |

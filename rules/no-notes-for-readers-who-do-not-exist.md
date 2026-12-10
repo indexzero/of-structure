@@ -6,7 +6,7 @@ description: >-
   that address one who does not.
 metadata:
   type: content
-  applies-to: [pr, commit, docs]
+  targets: [commit.body, pr.body, docs]
   tags: pre-release, compatibility, migration, brevity
 ---
 
@@ -14,10 +14,10 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule |
-| commit | yes | |
+| commit.body | yes | |
+| pr.body | yes | The home of this rule |
 | docs | yes | No "migrating from" section for a version nobody ran |
 | comment | no | A comment on a real compatibility shim is a cliff sign. Keep it |
 
@@ -34,8 +34,8 @@ metadata:
 behavior, so nobody needs to be told that it changed.**
 
 A compatibility note costs words and claims a duty. Before release the duty is
-empty. The words teach the next reader that the project has users to protect,
-and they will write the next note with more care than the code.
+empty. The words teach the next reader that the project has users to protect.
+That reader writes the next note with more care than the code.
 
 ## The test
 

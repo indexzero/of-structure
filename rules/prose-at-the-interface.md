@@ -6,7 +6,7 @@ description: >-
   and the comment that overspends on how the body works.
 metadata:
   type: content
-  applies-to: [comment, docs]
+  targets: [docs, comment]
   tags: comments, interfaces, contracts, api
   book: Rule 17
 ---
@@ -15,11 +15,11 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| comment | yes | The home of this rule: the comment on a declaration |
+| pr.body | no | A description serves the reviewer. [lede-first](lede-first.md) governs it |
 | docs | yes | A reference built from those comments. The comment is the home, as [one-fact-one-home](one-fact-one-home.md) asks |
-| pr | no | A description serves the reviewer. [lede-first](lede-first.md) governs it |
+| comment | yes | The home of this rule: the comment on a declaration |
 
 ## High-signal triggers
 

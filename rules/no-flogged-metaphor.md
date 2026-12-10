@@ -6,7 +6,7 @@ description: >-
   Covers the two tests that catch it, and the figure that earns a name.
 metadata:
   type: prose
-  applies-to: [docs, pr, commit, comment]
+  targets: [commit.body, pr.body, pr.comment, docs, comment]
   tags: prose, smells, metaphor, repetition
   book: smells
 ---
@@ -15,11 +15,12 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| commit.body | yes | |
+| pr.body | yes | |
+| pr.comment | yes | |
 | docs | yes | The home of this rule: introductions, guides and design documents |
-| pr | yes | |
-| commit | yes | |
 | comment | yes | A figure in a comment hides the invariant it was meant to state |
 
 ## High-signal triggers

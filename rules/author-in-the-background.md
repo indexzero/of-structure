@@ -6,7 +6,7 @@ description: >-
   moods, and when the fault of a vendor is named.
 metadata:
   type: prose
-  applies-to: [commit, pr, comment, docs, changelog]
+  targets: [commit.subject, commit.body, pr.title, pr.body, pr.comment, changelog.entry, docs, comment]
   tags: tone, blame, commits, review
   book: Rule 20, de Raadt's confession
 ---
@@ -15,13 +15,16 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule. The log is permanent |
-| pr | yes | The description, and each review comment |
-| comment | yes | An apology in a comment is the Apology Tour: [comment-what-code-cannot-say](comment-what-code-cannot-say.md) |
+| commit.subject | yes | |
+| commit.body | yes | The home of this rule. The log is permanent |
+| pr.title | yes | |
+| pr.body | yes | The description |
+| pr.comment | yes | Each review comment |
+| changelog.entry | yes | |
 | docs | yes | |
-| changelog | yes | |
+| comment | yes | An apology in a comment is the Apology Tour: [comment-what-code-cannot-say](comment-what-code-cannot-say.md) |
 
 ## High-signal triggers
 

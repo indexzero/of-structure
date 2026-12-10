@@ -7,10 +7,18 @@ description: >-
   turns a claimed human-sync dependency into evidence.
 metadata:
   type: content
+  targets: [docs, comment]
   tags: dead-code, deletion, comments, documentation, refactor
 ---
 
 # No justifying the unused
+
+## Applies to
+
+| Target | Applies | Note |
+|---|---|---|
+| docs | yes | A paragraph that defends the shape of an unused file |
+| comment | yes | The home of this rule |
 
 ## High-signal triggers
 

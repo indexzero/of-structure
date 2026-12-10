@@ -6,7 +6,7 @@ description: >-
   the reader's test that catches all three.
 metadata:
   type: prose
-  applies-to: [docs, pr, commit, comment, changelog]
+  targets: [commit.body, pr.body, pr.comment, changelog.entry, docs, comment]
   tags: prose, smells, rhetoric, review
   book: smells
 ---
@@ -15,13 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| commit.body | yes | |
+| pr.body | yes | |
+| pr.comment | yes | |
+| changelog.entry | yes | |
 | docs | yes | The home of this rule: introductions, guides and essays |
-| pr | yes | |
-| commit | yes | |
 | comment | yes | |
-| changelog | yes | |
 
 ## High-signal triggers
 

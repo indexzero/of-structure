@@ -6,7 +6,7 @@ description: >-
   owed, and the test of the question that a reader still has.
 metadata:
   type: content
-  applies-to: [commit, pr]
+  targets: [commit.body, pr.body, comment]
   tags: commits, bodies, why, brevity
   book: Rule 5
 ---
@@ -15,17 +15,18 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | yes | What the change is for, and what it allows, as [nothing-the-diff-holds](nothing-the-diff-holds.md) puts it |
-| comment | in part | The why of one line goes at that line: [comment-what-code-cannot-say](comment-what-code-cannot-say.md) |
-| changelog | no | Its reader needs the effect: [changelog-for-the-operator](changelog-for-the-operator.md) |
+| commit.body | yes | The home of this rule |
+| pr.body | yes | What the change is for, and what it allows, as [nothing-the-diff-holds](nothing-the-diff-holds.md) puts it |
+| changelog.entry | no | Its reader needs the effect: [changelog-for-the-operator](changelog-for-the-operator.md) |
 | docs | no | |
+| comment | in part | Only the why of one line, which goes at that line: [comment-what-code-cannot-say](comment-what-code-cannot-say.md) |
 
 ## High-signal triggers
 
-- A body that recites the diff: "Raise the limit to 5." That is the Echo, Sin 8.
+- A body that recites the diff and stops: "Raise the limit to 5." That is the
+  Echo, Sin 8.
 - A changed number, default or limit, with no body.
 - A body that says what, and never why.
 - A one-character diff that changes behavior, with no body.
@@ -35,7 +36,7 @@ metadata:
 **The body holds the fact that exists nowhere else, and will exist nowhere once
 its author forgets it.**
 
-Wrong, for a diff of `-maxAttempts: 3` and `+maxAttempts: 5`:
+Wrong, the whole body, for a diff of `-maxAttempts: 3` and `+maxAttempts: 5`:
 
 ```md
 Raise maxAttempts from 3 to 5.
@@ -44,6 +45,8 @@ Raise maxAttempts from 3 to 5.
 Right, for the same diff:
 
 ```md
+Raise maxAttempts from 3 to 5.
+
 The upstream cache refuses connections for four seconds during its
 nightly restart. Three attempts span two seconds, too short to wait
 it out. Five attempts span six. A longer backoff was refused,
@@ -54,8 +57,8 @@ The diff keeps the what for as long as the repository exists. The why lives in
 its author's head, for a month at best. The body is where the why outlives the
 author: [the what and the why, not the how](https://chris.beams.io/git-commit#why-not-how).
 That is the reason, the alternatives refused, and the costs accepted, with any
-side effect a reader would not expect. Nothing that the reader already holds
-belongs there.
+side effect a reader would not expect. After the sentence that states the
+change, nothing that the reader already holds belongs there.
 
 Each of those is a paragraph of its own, which opens with its point, by
 [paragraph-is-the-unit](paragraph-is-the-unit.md). A body of why with no such

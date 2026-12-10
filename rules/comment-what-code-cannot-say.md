@@ -6,7 +6,7 @@ description: >-
   converse, and the four kinds of comment that earn their debt.
 metadata:
   type: content
-  applies-to: [comment, tests]
+  targets: [comment, test]
   tags: comments, deletion, code-review, tests
   book: Rule 16, Sins 1 and 5, Ritchie's confession
 ---
@@ -15,12 +15,12 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| comment | yes | The home of this rule |
-| tests | yes | A comment in a test states what no assertion shows |
-| pr | no | [nothing-the-diff-holds](nothing-the-diff-holds.md) is this rule for a description |
+| pr.body | no | [nothing-the-diff-holds](nothing-the-diff-holds.md) is this rule for a description |
 | docs | no | [no-document-for-what-the-code-records](no-document-for-what-the-code-records.md) is this rule for a file |
+| comment | yes | The home of this rule |
+| test | yes | A comment in a test states what no assertion shows |
 
 ## High-signal triggers
 

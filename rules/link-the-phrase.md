@@ -6,7 +6,7 @@ description: >-
   Covers the test for where the link goes and the check that keeps it true.
 metadata:
   type: placement
-  applies-to: [docs, pr]
+  targets: [pr.body, pr.comment, docs]
   tags: citations, links, documentation, prose
 ---
 
@@ -14,11 +14,12 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| commit.body | no | A commit body is plain text. Name the path once, or leave the source out |
+| pr.body | yes | GitHub renders the link |
+| pr.comment | yes | As for the body |
 | docs | yes | The home of this rule |
-| pr | yes | GitHub renders the link |
-| commit | no | A commit body is plain text. Name the path once, or leave the source out |
 | comment | no | A comment sits beside its source already |
 
 ## High-signal triggers

@@ -6,7 +6,7 @@ description: >-
   clause scale, and when a foil earns a place.
 metadata:
   type: prose
-  applies-to: [docs, pr]
+  targets: [pr.body, docs]
   tags: prose, smells, introductions, identity
   book: smells
 ---
@@ -15,10 +15,10 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| pr.body | yes | A description that opens on the old design. [say-what-it-does](say-what-it-does.md) owns its history |
 | docs | yes | The home of this rule: introductions, READMEs, the first paragraph of a section |
-| pr | yes | A description that opens on the old design. [say-what-it-does](say-what-it-does.md) owns its history |
 | comment | no | A comment opens on the line it governs |
 
 ## High-signal triggers

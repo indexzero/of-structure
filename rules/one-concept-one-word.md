@@ -6,7 +6,7 @@ description: >-
   the code's own word, the word with two meanings, and when a pronoun may rest.
 metadata:
   type: prose
-  applies-to: [docs, pr, commit, comment, changelog, tests]
+  targets: [commit.subject, commit.body, pr.title, pr.body, pr.comment, changelog.entry, docs, comment, test]
   tags: terminology, consistency, search, prose
   book: Rule 21, Sin 11, White's confession
 ---
@@ -15,14 +15,17 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| commit.subject | yes | The subject uses the word that the code uses |
+| commit.body | yes | |
+| pr.title | yes | As for a commit subject |
+| pr.body | yes | The description uses the word that the code uses |
+| pr.comment | yes | |
+| changelog.entry | yes | An entry uses the name that a user calls |
 | docs | yes | The home of this rule |
-| pr | yes | The description uses the word that the code uses |
-| commit | yes | |
 | comment | yes | |
-| changelog | yes | An entry uses the name that a user calls |
-| tests | yes | A test's name uses the word of its subject |
+| test | yes | A test's name uses the word of its subject |
 
 ## High-signal triggers
 

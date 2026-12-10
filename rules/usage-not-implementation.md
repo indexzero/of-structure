@@ -6,7 +6,7 @@ description: >-
   output, and how much to show.
 metadata:
   type: content
-  applies-to: [pr, commit, docs]
+  targets: [commit.body, pr.body, docs]
   tags: examples, snippets, pull-requests, documentation
 ---
 
@@ -14,10 +14,10 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule |
-| commit | yes | When the body carries a code block |
+| commit.body | yes | When the body carries a code block |
+| pr.body | yes | The home of this rule |
 | docs | yes | With Rule 12: lead with a worked example, and make it complete |
 | comment | no | A comment does not hold an example of its own code |
 

@@ -6,7 +6,7 @@ description: >-
   evidence, and a change to tests or docs alone.
 metadata:
   type: motivation
-  applies-to: [pr, commit]
+  targets: [commit.body, pr.body, changelog.entry]
   tags: motivation, refactoring, claims, commits
   book: Rule 3, and the worked example of the commit message
 ---
@@ -15,11 +15,14 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | yes | A squash makes the PR the commit |
-| changelog | no | A user sees nothing, and no entry is owed |
+| commit.body | yes | The home of this rule |
+| pr.body | yes | The form of a commit body, by [squash-joins-the-targets](squash-joins-the-targets.md) |
+| changelog.entry | in part | Only to strike an entry. A user sees nothing, and no entry is owed |
+
+The title states what the diff does to this repository, by
+[name-the-operation](name-the-operation.md). The motivation never enters it.
 
 ## High-signal triggers
 
@@ -45,23 +48,30 @@ into three functions, moved helpers to lex.js, renamed variables.
 Right:
 
 ```md
-parser: give each token kind a scanner of its own
+parser: split tokenize() by token kind
+
+Split `tokenize()` into one scanner for each token kind.
+
+No behavior change.
 
 A new token kind takes one scanner and one row of the dispatch
-table, and touches no other scanner.
-
-No behavior change. The parser tests pass, and no test changed.
+table. The parser tests pass, and no test changed.
 ```
 
 "No behavior change." is the strongest claim a refactor can make, and any reader
-can check it against the diff. What the new shape makes possible is its why. The
-moved names are in the diff, by [nothing-the-diff-holds](nothing-the-diff-holds.md).
+can check it against the diff. What the new shape makes possible is its why.
+Each moved name stays in the diff, by [nothing-the-diff-holds](nothing-the-diff-holds.md).
+
+## The mark
+
+`No behavior change.`, a line of its own, by
+[mark-the-motivation](mark-the-motivation.md). It stands where a delta would.
 
 ## The shape
 
 | Part | For a refactor |
 |---|---|
-| Topic sentence | What the new shape makes possible, for the next contributor |
+| Opening sentence | The operation, in the imperative: the rename, the move or the split. What the new shape makes possible follows |
 | Delta | None, by [state-the-delta](state-the-delta.md). "No behavior change." stands in its place |
 | Evidence | The tests pass with no test edited. A test that changed marks a behavior that changed |
 | Who must act | Nobody |

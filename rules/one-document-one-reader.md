@@ -6,7 +6,7 @@ description: >-
   that may braid two readers.
 metadata:
   type: structure
-  applies-to: [docs, changelog]
+  targets: [changelog.entry, docs]
   tags: documentation, audience, reference, tutorials
   book: Rule 11, Kernighan's confession
 ---
@@ -15,11 +15,11 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| pr.body | no | Its readers are fixed: the reviewer now, the maintainer later. [lede-first](lede-first.md) serves both |
+| changelog.entry | yes | Its reader is the operator. [changelog-for-the-operator](changelog-for-the-operator.md) governs its form |
 | docs | yes | The home of this rule: READMEs, references, tutorials and guides |
-| changelog | yes | Its reader is the operator. [changelog-for-the-operator](changelog-for-the-operator.md) governs its form |
-| pr | no | Its readers are fixed: the reviewer now, the maintainer later. [lede-first](lede-first.md) serves both |
 | comment | no | Its reader is the next maintainer of that line |
 
 ## High-signal triggers

@@ -6,7 +6,7 @@ description: >-
   opening denial, the roadmap, and the unit test for each adjective.
 metadata:
   type: structure
-  applies-to: [docs, comment]
+  targets: [docs, comment]
   tags: documentation, readme, first-sentence, adjectives
   book: Rule 10, Sin 7
 ---
@@ -15,12 +15,12 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| commit.subject | no | The subject is the identity. [subject-address-claim](subject-address-claim.md) governs it |
+| pr.body | no | [body-opens-with-the-change](body-opens-with-the-change.md) governs the opening of a description, in the order of [lede-first](lede-first.md) |
 | docs | yes | The home of this rule: a README, a reference page, a module's documentation |
-| comment | in part | The first sentence of a module or interface comment. [prose-at-the-interface](prose-at-the-interface.md) governs the rest |
-| pr | no | [lede-first](lede-first.md) governs the opening of a description |
-| commit | no | The subject is the identity. [subject-address-claim](subject-address-claim.md) governs it |
+| comment | in part | Only the first sentence of a module or interface comment. [prose-at-the-interface](prose-at-the-interface.md) governs the rest |
 
 ## High-signal triggers
 

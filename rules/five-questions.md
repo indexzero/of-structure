@@ -6,7 +6,7 @@ description: >-
   the map from question to section, and where the example goes.
 metadata:
   type: structure
-  applies-to: [docs]
+  targets: [docs]
   tags: documentation, reference, readme, structure
   book: Rule 13, Sin 13
 ---
@@ -15,10 +15,10 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| pr.body | no | [lede-first](lede-first.md) orders a description |
 | docs | yes | The home of this rule: a reference page, a manual page, a README's first screen |
-| pr | no | [lede-first](lede-first.md) orders a description |
 
 ## High-signal triggers
 

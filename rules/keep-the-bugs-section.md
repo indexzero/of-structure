@@ -6,7 +6,7 @@ description: >-
   plan to fix a fault goes, and silence in security documentation.
 metadata:
   type: structure
-  applies-to: [docs, pr, comment]
+  targets: [pr.body, docs, comment]
   tags: documentation, reference, limitations, honesty
   book: Rule 14, Bernstein's confession
 ---
@@ -15,11 +15,11 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| pr.body | in part | Only a sentence on a limit of the change, as [say-what-it-does](say-what-it-does.md) allows |
 | docs | yes | The home of this rule: a reference page, a manual page, a README |
-| pr | in part | One sentence on a limit of the change, as [say-what-it-does](say-what-it-does.md) allows |
-| comment | in part | A failure mode chosen at one line is a named degradation. [comment-what-code-cannot-say](comment-what-code-cannot-say.md) keeps it |
+| comment | in part | Only a failure mode chosen at one line, a named degradation. [comment-what-code-cannot-say](comment-what-code-cannot-say.md) keeps it |
 
 ## High-signal triggers
 
