@@ -6,6 +6,7 @@ description: >-
   consumer search, the information-not-the-file search, and the test that
   turns a claimed human-sync dependency into evidence.
 metadata:
+  type: content
   tags: dead-code, deletion, comments, documentation, refactor
 ---
 

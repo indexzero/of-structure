@@ -5,6 +5,7 @@ description: >-
   Virtues, history and comparison come after. Covers the adjective stack, the
   opening denial, the roadmap, and the unit test for each adjective.
 metadata:
+  type: structure
   applies-to: [docs, comment]
   tags: documentation, readme, first-sentence, adjectives
   book: Rule 10, Sin 7

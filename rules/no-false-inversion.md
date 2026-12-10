@@ -5,6 +5,7 @@ description: >-
   Covers the false inversion, its hyperbolic cut and the chiastic koan, and
   the reader's test that catches all three.
 metadata:
+  type: prose
   applies-to: [docs, pr, commit, comment, changelog]
   tags: prose, smells, rhetoric, review
   book: smells

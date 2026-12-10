@@ -5,6 +5,7 @@ description: >-
   its PRs, its paths and its data. Keep all of it out of public artifacts. Covers
   what counts as private, how to check visibility, and what to write instead.
 metadata:
+  type: privacy
   applies-to: [docs, pr, commit, comment]
   tags: privacy, repositories, examples, fixtures, visibility
 ---

@@ -5,6 +5,7 @@ description: >-
   explanation it compresses, never in its place. Covers the terse verdict, the
   idiom that needs a context, and the one joke that a document may keep.
 metadata:
+  type: prose
   applies-to: [pr, commit, comment, docs]
   tags: tone, brevity, review, humour
   book: Rule 22

@@ -5,6 +5,7 @@ description: >-
   thing is not. Covers the foil, the negation that follows it, the strawman at
   clause scale, and when a foil earns a place.
 metadata:
+  type: prose
   applies-to: [docs, pr]
   tags: prose, smells, introductions, identity
   book: smells

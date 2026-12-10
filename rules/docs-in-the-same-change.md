@@ -5,6 +5,7 @@ description: >-
   same review. Covers the Docs-to-Follow, the drift check that a machine can
   run, and the changes that owe the docs nothing.
 metadata:
+  type: placement
   applies-to: [pr, commit, docs, comment, tests, changelog]
   tags: documentation, review, drift, pull-requests
   book: Rule 19, Sin 9

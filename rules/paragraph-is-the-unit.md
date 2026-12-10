@@ -5,6 +5,7 @@ description: >-
   states its point. This is the structure that keeps a body of why from
   becoming a wall. Covers the split, the opening sentence, and the limit.
 metadata:
+  type: structure
   applies-to: [pr, commit, docs]
   tags: structure, paragraphs, bodies, brevity
   book: Rule 7, and the paragraph as the unit of composition

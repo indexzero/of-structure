@@ -5,6 +5,7 @@ description: >-
   when prose cites it from elsewhere and nothing can be linked. Covers the count
   that decides, and what replaces a label.
 metadata:
+  type: content
   applies-to: [docs]
   tags: labels, links, cross-references, documentation
 ---

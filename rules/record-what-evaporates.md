@@ -5,6 +5,7 @@ description: >-
   the why, the alternatives refused, the costs accepted. Covers when a body is
   owed, and the test of the question that a reader still has.
 metadata:
+  type: content
   applies-to: [commit, pr]
   tags: commits, bodies, why, brevity
   book: Rule 5

@@ -1,0 +1,80 @@
+---
+name: tooling-for-the-contributor
+description: >-
+  A change to CI, the build, packaging or the release is written for the
+  contributor and the releaser. It gives the before and after of their workflow,
+  and a user sees nothing. Covers the reader, the delta, and the changelog.
+metadata:
+  type: motivation
+  applies-to: [pr, commit]
+  tags: motivation, tooling, ci, releases
+  book: Rule 11, and the boundary dispute on the changelog
+---
+
+# Tooling: for the contributor
+
+## Applies to
+
+| Context | Applies | Note |
+|---|---|---|
+| commit | yes | The home of this rule |
+| pr | yes | A squash makes the PR the commit |
+| changelog | no | A user sees nothing. A CI tag makes no entry |
+
+## High-signal triggers
+
+- The diff touches only CI, build, release or lint config. No source changes.
+- "update CI", "fix build", "chore": a claim that no diff can check.
+- A changelog entry, or a note to users, for a change only contributors meet.
+- A list of the keys that changed in a config.
+
+## The rule
+
+**Write for the contributor or the releaser: the workflow before and after.**
+
+Wrong:
+
+```md
+ci: update workflows
+
+Added release.yml, removed release.sh. Faster releases for our users!
+```
+
+Right:
+
+```md
+ci: publish a release from the tag that names it
+
+A releaser cuts a release with one push of a tag, and the publish
+token never leaves CI.
+
+Before: the releaser ran `scripts/release.sh` on her own machine,
+with the token in her shell. After: `git push origin v1.4.0` publishes.
+
+A user of widget sees nothing. The package builds the same way.
+```
+
+A change to the tools has one reader, and she is not the user. Told to the user,
+it claims a gain that nobody downstream can see. The delta is a workflow, which
+[state-the-delta](state-the-delta.md) owes to whoever relies on it.
+
+## The shape
+
+| Part | For tooling |
+|---|---|
+| Topic sentence | What a contributor or a releaser does, or gains |
+| Delta | For the contributor, when her workflow changes: the old command beside the new. For a user, none |
+| Evidence | A run of the new workflow: a CI run, a dry release |
+| Who must act | Each contributor whose command changes. A user, never |
+| Changelog | Not owed, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
+
+## The test
+
+Name the reader who notices the change. If it is a user, the change is not
+tooling. It takes the motivation that the user meets. If it is a contributor,
+the message tells her what she runs.
+
+## What it does not forbid
+
+- A build change that alters what a user installs. It takes the motivation
+  that the user meets, such as a [break](break-old-beside-new.md).

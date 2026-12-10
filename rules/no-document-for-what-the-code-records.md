@@ -5,6 +5,7 @@ description: >-
   lives. Fewer documents is the goal. Covers the urge to complete a set, and
   what to write instead.
 metadata:
+  type: placement
   applies-to: [docs]
   tags: documentation, deletion, rfc, design-docs
 ---

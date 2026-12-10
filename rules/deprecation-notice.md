@@ -5,6 +5,7 @@ description: >-
   and the way out. Covers the four parts, the migration guide, and when a
   notice is owed at all.
 metadata:
+  type: structure
   applies-to: [docs, comment, changelog, pr]
   tags: deprecation, migration, documentation, releases
   book: the deprecation notice

@@ -5,6 +5,7 @@ description: >-
   counts, which files or tests changed. Covers the reconstruction test and
   where each such fact belongs instead.
 metadata:
+  type: content
   applies-to: [pr, commit, comment]
   tags: pull-requests, commits, echo, brevity
 ---

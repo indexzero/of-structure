@@ -5,6 +5,7 @@ description: >-
   fixes" and "improvements" claim nothing, and they are forbidden. Covers the
   words to search for, the check against the diff, and the mixed diff.
 metadata:
+  type: content
   applies-to: [commit, pr]
   tags: commits, subjects, titles, review
   book: Rule 3, Sin 3

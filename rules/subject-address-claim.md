@@ -5,6 +5,7 @@ description: >-
   reader who sees the subject and nothing else. Covers the form, the choice of
   the address, and what a PR title keeps of it.
 metadata:
+  type: structure
   applies-to: [commit, pr]
   tags: commits, subjects, titles, scanning
   book: Rule 1

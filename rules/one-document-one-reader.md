@@ -5,6 +5,7 @@ description: >-
   other away by a link. Covers the hybrid page, the cost it shifts, and the book
   that may braid two readers.
 metadata:
+  type: structure
   applies-to: [docs, changelog]
   tags: documentation, audience, reference, tutorials
   book: Rule 11, Kernighan's confession

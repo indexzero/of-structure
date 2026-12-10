@@ -5,6 +5,7 @@ description: >-
   reader infer a second thing, and makes a search find half the text. Covers
   the code's own word, the word with two meanings, and when a pronoun may rest.
 metadata:
+  type: prose
   applies-to: [docs, pr, commit, comment, changelog, tests]
   tags: terminology, consistency, search, prose
   book: Rule 21, Sin 11, White's confession

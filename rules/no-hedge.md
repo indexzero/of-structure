@@ -5,6 +5,7 @@ description: >-
   limit. Never blur the two with "probably" or "seems to". Covers the hedge
   words, the plain form of doubt, and the "may" that states a contract.
 metadata:
+  type: prose
   applies-to: [pr, commit, comment, docs, changelog]
   tags: prose, certainty, verification, review
   book: Sin 12

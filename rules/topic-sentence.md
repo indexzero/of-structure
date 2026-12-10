@@ -6,6 +6,7 @@ description: >-
   not yet know how to start. Covers the tic, the subject that a list shares, and
   the test of the title and one sentence.
 metadata:
+  type: structure
   applies-to: [pr, commit, docs]
   tags: structure, openings, pull-requests, commits
   book: Rule 10, and the topic sentence of a paragraph

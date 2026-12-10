@@ -5,6 +5,7 @@ description: >-
   those files, and does not open a file named for itself. Covers why such a file
   grows without limit, how to find each test's home, and when a new file is right.
 metadata:
+  type: placement
   applies-to: [tests]
   tags: tests, structure, duplication, placement
 ---

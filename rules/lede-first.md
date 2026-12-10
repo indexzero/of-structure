@@ -1,10 +1,11 @@
 ---
 name: lede-first
 description: >-
-  Say what the change does in the first lines, as a list when it does several
-  things. Illustration comes after. Covers the test for a buried lede and the
-  order of a description.
+  Say what the change does in its title and topic sentence, then as a list
+  when it does several things. Illustration comes after. Covers the test for a
+  buried lede and the order of a description.
 metadata:
+  type: structure
   applies-to: [pr, docs]
   tags: structure, pull-requests, documentation, prose
 ---

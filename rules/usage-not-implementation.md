@@ -5,6 +5,7 @@ description: >-
   never shows how the change is built. Covers what qualifies, how to prove the
   output, and how much to show.
 metadata:
+  type: content
   applies-to: [pr, commit, docs]
   tags: examples, snippets, pull-requests, documentation
 ---

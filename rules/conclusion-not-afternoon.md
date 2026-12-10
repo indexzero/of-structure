@@ -5,6 +5,7 @@ description: >-
   it is right. Never narrate the order in which the author found it. Covers the
   Afternoon, the shape of the trap, and the derivation that earns its place.
 metadata:
+  type: structure
   applies-to: [commit, pr, comment, docs]
   tags: commits, bodies, order, sentences
   book: Rule 7, Sin 2, Cox's confession

@@ -61,10 +61,14 @@ its shape.
 
 | Motivation | Delta |
 |---|---|
-| A fix, a shift, a break, a measure, a removal | Owed |
-| A feature | The need is the before, and the usage is the after |
-| A change that follows a dependency | Owed when a caller of this repository sees it |
-| A refactor, tooling, a revert | None. A refactor claims "No behavior change." |
+| [fix](fix-before-and-after.md), [shift](shift-describe-the-new-system.md), [break](break-old-beside-new.md), [measure](measure-with-numbers.md), [remove](remove-with-evidence.md) | Owed |
+| [feature](feature-need-then-usage.md) | The need is the before, and the usage is the after |
+| [foundation](foundation-consequence-first.md) | The consequence, before and after. The diff stays small |
+| [harden](harden-name-the-failure-class.md) | The failure that could happen before, and cannot after. No incident |
+| [follow-upstream](follow-upstream.md) | Owed when a caller of this repository sees it |
+| [tooling](tooling-for-the-contributor.md) | Owed to the contributor: their workflow before and after. None to a user |
+| [refactor](refactor-no-behavior-change.md) | None. It claims "No behavior change." |
+| [revert](revert-what-and-why.md) | What is undone, by name |
 
 ## The test
 

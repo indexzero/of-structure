@@ -5,6 +5,7 @@ description: >-
   The code tells the rest. Covers the Tombstone, the TODO, the implementation
   narrative, and the trap worth one sentence.
 metadata:
+  type: content
   applies-to: [comment]
   tags: comments, invariants, history, locality
   book: Rule 18, Sin 4

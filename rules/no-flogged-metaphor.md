@@ -5,6 +5,7 @@ description: >-
   the repetition passes for structure, hides the claim and often bends it.
   Covers the two tests that catch it, and the figure that earns a name.
 metadata:
+  type: prose
   applies-to: [docs, pr, commit, comment]
   tags: prose, smells, metaphor, repetition
   book: smells

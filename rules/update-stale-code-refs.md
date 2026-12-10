@@ -6,6 +6,7 @@ description: >-
   never leave a reference you know is stale. Covers where to name the commit,
   how to move it, and what to cite.
 metadata:
+  type: placement
   applies-to: [docs, comment]
   tags: research, code-references, staleness, documentation
 ---

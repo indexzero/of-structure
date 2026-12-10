@@ -5,6 +5,7 @@ description: >-
   shows its output. Covers the Greenhouse, where the example goes, and which
   rule governs a snippet in a PR.
 metadata:
+  type: content
   applies-to: [docs, tests]
   tags: examples, documentation, tutorials, readme
   book: Rule 12, Sin 6, McIlroy's confession

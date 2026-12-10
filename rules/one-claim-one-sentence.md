@@ -5,6 +5,7 @@ description: >-
   no block of prose runs past five sentences. Covers the words to search for
   and when a list replaces a paragraph.
 metadata:
+  type: prose
   applies-to: [pr, commit, comment, docs]
   tags: prose, brevity, sentences
 ---

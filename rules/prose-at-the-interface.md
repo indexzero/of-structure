@@ -5,6 +5,7 @@ description: >-
   rely on and must guarantee. Covers the buried precondition, the call test,
   and the comment that overspends on how the body works.
 metadata:
+  type: content
   applies-to: [comment, docs]
   tags: comments, interfaces, contracts, api
   book: Rule 17

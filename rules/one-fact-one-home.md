@@ -5,6 +5,7 @@ description: >-
   point at it. Covers the count of homes, the Orphaned Why, and the rules that
   apply this one at the size of a file and of another repository.
 metadata:
+  type: placement
   applies-to: [docs, comment, pr, commit, tests]
   tags: duplication, drift, links, documentation
   book: Rule 15, Sin 14

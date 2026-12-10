@@ -5,6 +5,7 @@ description: >-
   act that the commit performs on the tree, not a report of that act. Covers
   the forms to search for, and the test of the missing words.
 metadata:
+  type: prose
   applies-to: [commit, pr]
   tags: commits, subjects, titles, grammar
   book: Rule 2

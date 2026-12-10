@@ -5,6 +5,7 @@ description: >-
   section name as prose, and never hang a source in a trailing parenthesis.
   Covers the test for where the link goes and the check that keeps it true.
 metadata:
+  type: placement
   applies-to: [docs, pr]
   tags: citations, links, documentation, prose
 ---

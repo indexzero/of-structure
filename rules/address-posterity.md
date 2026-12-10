@@ -5,6 +5,7 @@ description: >-
   the reviewer, and let no link carry the why. Covers the request to the
   approver, the load-bearing link, and what a link may carry.
 metadata:
+  type: content
   applies-to: [commit, pr, comment]
   tags: commits, bodies, links, review
   book: Rule 8, Sin 10

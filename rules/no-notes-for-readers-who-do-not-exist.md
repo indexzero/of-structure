@@ -5,6 +5,7 @@ description: >-
   follow-up work. Covers how to tell whether the reader exists, and the words
   that address one who does not.
 metadata:
+  type: content
   applies-to: [pr, commit, docs]
   tags: pre-release, compatibility, migration, brevity
 ---

@@ -5,6 +5,7 @@ description: >-
   they must do. Its unit is the change between two releases, never the PR.
   Covers the merge, the cut, the table of renames, and the action.
 metadata:
+  type: structure
   applies-to: [changelog, pr, commit, docs]
   tags: changelog, releases, upgrades, operators
   book: the boundary dispute on the changelog
@@ -62,6 +63,14 @@ Right, the same release:
 The commit log serves the maintainer, a change to the tree at a time. The
 changelog serves the operator: the user who meets the difference between two
 releases, never the PRs. Before the first release, nobody upgrades.
+
+## Which changes owe an entry
+
+| Entry, against the last release | The motivations that owe it |
+|---|---|
+| Owed | [feature-need-then-usage](feature-need-then-usage.md), [fix-before-and-after](fix-before-and-after.md), [shift-describe-the-new-system](shift-describe-the-new-system.md), [break-old-beside-new](break-old-beside-new.md) |
+| Owed when a user sees it | [follow-upstream](follow-upstream.md), [foundation-consequence-first](foundation-consequence-first.md), [harden-name-the-failure-class](harden-name-the-failure-class.md), [measure-with-numbers](measure-with-numbers.md), [remove-with-evidence](remove-with-evidence.md), [revert-what-and-why](revert-what-and-why.md) |
+| Not owed | [refactor-no-behavior-change](refactor-no-behavior-change.md), [tooling-for-the-contributor](tooling-for-the-contributor.md) |
 
 ## The test
 

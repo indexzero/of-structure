@@ -5,6 +5,7 @@ description: >-
   blunt about code, and silent about character. Covers blame, the writer's own
   moods, and when the fault of a vendor is named.
 metadata:
+  type: prose
   applies-to: [commit, pr, comment, docs, changelog]
   tags: tone, blame, commits, review
   book: Rule 20, de Raadt's confession

@@ -5,6 +5,7 @@ description: >-
   diff shows. Covers the mechanism that is the news, the landmine that earns a
   warning, and where else the rule reaches.
 metadata:
+  type: content
   applies-to: [commit, pr, changelog]
   tags: commits, subjects, titles, behavior
   book: Rule 4, Pike's confession

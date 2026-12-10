@@ -5,6 +5,7 @@ description: >-
   fails. Covers the Hostage Note, the Apology Tour, the deletion test and its
   converse, and the four kinds of comment that earn their debt.
 metadata:
+  type: content
   applies-to: [comment, tests]
   tags: comments, deletion, code-review, tests
   book: Rule 16, Sins 1 and 5, Ritchie's confession

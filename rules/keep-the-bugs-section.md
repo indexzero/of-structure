@@ -5,6 +5,7 @@ description: >-
   those its author would bet on. Covers the flattering limitation, where the
   plan to fix a fault goes, and silence in security documentation.
 metadata:
+  type: structure
   applies-to: [docs, pr, comment]
   tags: documentation, reference, limitations, honesty
   book: Rule 14, Bernstein's confession

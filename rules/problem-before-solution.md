@@ -6,6 +6,7 @@ description: >-
   order of a body, the repository that squashes a PR, and the commit that owes
   no problem.
 metadata:
+  type: structure
   applies-to: [commit]
   tags: commits, bodies, order, why
   book: Rule 6

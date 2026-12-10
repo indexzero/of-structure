@@ -5,6 +5,7 @@ description: >-
   asks them. A README answers them on its first screen. Covers the Badge Wall,
   the map from question to section, and where the example goes.
 metadata:
+  type: structure
   applies-to: [docs]
   tags: documentation, reference, readme, structure
   book: Rule 13, Sin 13

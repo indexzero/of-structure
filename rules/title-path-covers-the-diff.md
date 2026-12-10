@@ -5,6 +5,7 @@ description: >-
   is under it. Name a path only when the change stays inside it. Covers how to
   choose the path, and the test with git show --stat.
 metadata:
+  type: structure
   applies-to: [commit, pr]
   tags: commits, pull-requests, titles, scope
 ---

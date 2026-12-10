@@ -5,6 +5,7 @@ description: >-
   dialect that each machine parses. Covers the forge's closing line, the git
   trailer paragraph, and the trailer for a model that helped.
 metadata:
+  type: structure
   applies-to: [commit, pr]
   tags: commits, pull-requests, trailers, automation
   book: Rule 9
