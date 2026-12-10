@@ -12,7 +12,7 @@ metadata:
     record-what-evaporates, conclusion-not-afternoon, address-posterity,
     nothing-the-diff-holds, one-fact-one-home, usage-not-implementation,
     trailers-exactly-spelled, author-in-the-background, earn-the-aphorism,
-    no-hedge, no-false-inversion, one-claim-one-sentence, say-what-it-does]
+    no-hedge, no-false-inversion, one-claim-one-sentence, say-what-it-does, one-motivation-per-change, state-the-delta]
 ---
 
 # Stylist: the PR
@@ -30,9 +30,9 @@ engineer who bisects to it, years later, reads it with no one to ask.
 
 <lede: the topic sentence, then all else the change does, as sentences, by its effect>
 
-<problem: why it was needed, stated so a stranger believes it>
+<before: the problem, why it was needed, stated so a stranger believes it>
 
-<invariant: what holds that did not, and what it costs>
+<after: the invariant, what holds that did not, and what it costs>
 
 <suspect: if this regresses, where to look first>
 
@@ -46,21 +46,22 @@ Fixes: #<n>
 Assisted-By: <model> <address>
 ```
 
-The title and the lede are always there. Every other part stays only if cutting
-it would cost a reader more than it saves the writer. Usage comes when a caller
-gains a call, in [the house `<details>` block](../terse/pr.md#the-form), linked
+The title and the lede are always there. Every other part stays only if cutting it would cost a reader
+more than it saves the writer. The before and the after are the delta, owed as the motivation decides.
+Usage comes when a caller gains a call, in [the house `<details>` block](../terse/pr.md#the-form), linked
 here and not copied. The closer is the house's too. The Stylist's Rule 9 makes trailers `the one part of the message where style is forbidden`.
 
 ## The rules it applies
 
 | Rule | What it asks of this artifact |
 |---|---|
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation. Everything the lede names serves it, and a second motivation is a second PR |
 | [topic-sentence](../../rules/topic-sentence.md) | The lede opens with who acts, what it does, and why. It names the actor, never the PR |
 | [lede-first](../../rules/lede-first.md) | The first paragraph names everything the change does, as sentences |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The problem, the invariant and the suspect each have a paragraph, opened by its point |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The before, the after and the suspect each have a paragraph, opened by its point |
 | [falsifiable-subject](../../rules/falsifiable-subject.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | A title the diff can confirm, naming what a reader can rely on |
 | [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | Where the forge squashes, `path:` and the claim, if one path covers the diff |
-| [problem-before-solution](../../rules/problem-before-solution.md) | A paragraph of problem, believed by a stranger, before the mechanism |
+| [problem-before-solution](../../rules/problem-before-solution.md), [state-the-delta](../../rules/state-the-delta.md) | A paragraph of problem, believed by a stranger, is the before. The invariant is the after, in sentences, when [the motivation owes a delta](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [record-what-evaporates](../../rules/record-what-evaporates.md), [address-posterity](../../rules/address-posterity.md) | The why, the price and the suspect. Nothing to the reviewer, and no why left on the forge |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | Complete sentences in order of importance. A derivation stays when the fix looks wrong without it |
 | [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md), [one-fact-one-home](../../rules/one-fact-one-home.md) | No limit, count or file list from the diff. A fact with a home gets a link |
@@ -75,27 +76,23 @@ here and not copied. The closer is the house's too. The Stylist's Rule 9 makes t
 From [`terse`](../terse/pr.md), the house style. Each quote is from
 [the Stylist's draft](../../skills/elements-of-documentation/bundle/drafts/the-stylist.md).
 
-- **Sentences, not a list.** `terse` follows its topic sentence with a fragment
-  for each thing. Here the complete sentences of `conclusion-not-afternoon` win.
+- **Sentences, not labels.** `terse` follows its topic sentence with a fragment for each thing, and labels
+  its delta. Here the complete sentences of `conclusion-not-afternoon` win, the before and the after too.
   Rule 7: `A fragment gestures at a claim without making one.`
-- **A paragraph of problem.** `terse` gives the fault a sentence or two, after the
-  list. Here `problem-before-solution` holds, for the commit body this becomes.
-  Rule 6: `A body that opens with the fix is a proof with no theorem.`
-- **A ledger, not a cap.** `terse` caps a sentence at 25 words and one claim.
-  Here `one-claim-one-sentence` gives way when a cut moves the cost to the
-  reader. A semicolon may join a claim to its reason. The dash stays out.
-  Rule 11: `Verbosity is cost-shifting too`. Rule 22: `Default to the plain long sentence.`
+- **A paragraph of problem.** `terse` gives the before a sentence or two, after the list. Here
+  `problem-before-solution` holds, for the commit body this becomes. Rule 6: `A body that opens with the fix is a proof with no theorem.`
+- **A ledger, not a cap.** `terse` caps a sentence at 25 words and one claim. Here `one-claim-one-sentence`
+  gives way when a cut moves the cost to the reader. A semicolon may join a claim to its reason. The dash
+  stays out. Rule 11: `Verbosity is cost-shifting too`. Rule 22: `Default to the plain long sentence.`
 - **One earned line.** `terse` writes none. This style allows one, last, under
   `earn-the-aphorism`. Rule 22: `placed where nothing load-bearing stands`.
-- **A path in a squashed title.** `terse` drops the path from every PR title.
-  Where the title is the subject on the main branch, it takes the subject's
-  form. Rule 1: `Uniformity, at that scale, is elegance.`
+- **A path in a squashed title.** `terse` drops the path from every PR title. Where the title is the
+  subject on the main branch, it takes the subject's form. Rule 1: `Uniformity, at that scale, is elegance.`
 
-From [the book](../../skills/elements-of-documentation/bundle/the-elements-of-documentation.md),
-it promotes the optional paragraph of Rule 6 on what to look at if the change
-proves wrong. It is the suspect, as in the Stylist's Rule 8:
-`If this regresses, the suspect is ...`. The risk of this style is length, and
-Sin 15 is its guard: `style does not save you; verification saves you.`
+From [the book](../../skills/elements-of-documentation/bundle/the-elements-of-documentation.md), it promotes the optional
+paragraph of Rule 6 on what to look at if the change proves wrong. It is the suspect, as in the Stylist's Rule 8:
+`If this regresses, the suspect is ...`. The risk of this style is length, and Sin 15 is its guard:
+`style does not save you; verification saves you.`
 
 ## Worked example
 
@@ -119,13 +116,13 @@ The parser reads a file that begins with a byte-order mark as it
 reads any other file, and a lookup of its first key succeeds.
 
 Editors that save with a byte-order mark write it as the first
-character of the file. The parser took that character for part of the
-first key, and every lookup of that key missed without an error,
-because the key it held was not the key the file showed.
+character of the file. Before this change, the parser took it for
+part of the first key, and every lookup of that key missed without an
+error, because the key it held was not the key the file showed.
 
-The parser drops one mark at the start of its input and treats a mark
-anywhere else as a character, as it always has. A file without a mark
-pays one comparison.
+After it, the parser drops one mark at the start of its input and
+treats a mark anywhere else as a character, as it always has. A file
+without a mark pays one comparison.
 
 If a file that parsed before this change fails after it, suspect the
 check at the start; it is the one new branch every file passes.
@@ -138,14 +135,14 @@ everywhere else.
 Assisted-By: Example Model 4 <noreply@example.com>
 ```
 
-The rewrite states the problem, the invariant, its price and the suspect, in
+The rewrite states the before, the after, its price and the suspect, in
 sentences that still read true in the log.
 
 ## The test
 
 - The title is a claim that a reviewer can check against the diff in a minute.
-- The first sentence names the actor. With the title, it tells a reader what changed and why.
-- A reader who stops after the first paragraph knows everything the change does.
+- The first sentence names the actor, and with the title says what changed and why. The first paragraph names all it does.
+- The message names one motivation, and gives the delta that its rule owes.
 - Every sentence has a subject and a verb. None speaks to the reviewer, and none
   turns false or sends its why to the forge once it sits in the log.
 - For each paragraph, name who pays if it goes. If only the writer pays, it goes.

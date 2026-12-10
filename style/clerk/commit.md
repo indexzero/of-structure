@@ -7,8 +7,8 @@ description: >-
 metadata:
   style: clerk
   artifact: commit
-  rules: [subject-address-claim, title-path-covers-the-diff, imperative-subject,
-    falsifiable-subject, effect-not-mechanism, topic-sentence, record-what-evaporates,
+  rules: [one-motivation-per-change, subject-address-claim, title-path-covers-the-diff, imperative-subject,
+    falsifiable-subject, effect-not-mechanism, topic-sentence, state-the-delta, record-what-evaporates,
     problem-before-solution, paragraph-is-the-unit, conclusion-not-afternoon, earn-the-aphorism,
     nothing-the-diff-holds, one-claim-one-sentence, address-posterity,
     trailers-exactly-spelled, author-in-the-background, no-hedge]
@@ -29,10 +29,8 @@ layer below cannot tell her.
 
 <Topic sentence: the why that the subject does not say. The fault or the need.>
 
-<The fault: the fewest further sentences that make a stranger believe it.>
-
-<The invariant: what holds after the change.>
-
+Before: <the cause, in the fewest words that make a stranger believe it>
+After: <the invariant: what holds after the change>
 Rejected: <the alternative a reader would ask about, and why>
 Cost: <the price accepted knowingly>
 If wrong: <where to look first>
@@ -58,15 +56,17 @@ Assisted-By: <model> <address>
 
 | Rule | What it asks of this artifact |
 |---|---|
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation. A subject that needs "and" to cover the diff covers two, and the commit splits |
 | [subject-address-claim](../../rules/subject-address-claim.md) | An address, a colon, one lowercase claim, no period. Every subject has the same shape |
 | [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | The address covers every file in `git show --stat` |
 | [imperative-subject](../../rules/imperative-subject.md) | The claim names the act: "keep", not "kept" |
 | [falsifiable-subject](../../rules/falsifiable-subject.md) | A subject that omits part of the diff lies by omission |
 | [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The subject states the behavior, unless the mechanism is the news |
 | [topic-sentence](../../rules/topic-sentence.md) | The first line of the body is the why the subject lacks. It never repeats the subject |
+| [state-the-delta](../../rules/state-the-delta.md) | `Before:` and `After:` open the record lines, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [record-what-evaporates](../../rules/record-what-evaporates.md) | The why, the way rejected, the cost. Not the file list |
-| [problem-before-solution](../../rules/problem-before-solution.md) | After the topic sentence, the fault, then the invariant, then the record lines |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The topic, the fault and the invariant each have a paragraph. The record lines are one block |
+| [problem-before-solution](../../rules/problem-before-solution.md) | After the topic sentence, `Before:` gives the fault and `After:` the invariant. The other record lines follow |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The topic sentence has a paragraph. The delta and the other record lines are one block |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | The finding only. What the trap teaches goes on the "If wrong" line |
 | [earn-the-aphorism](../../rules/earn-the-aphorism.md) | No short version. The body is the explanation, and nothing compresses it |
 | [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No line the diff could rebuild |
@@ -78,9 +78,10 @@ Assisted-By: <model> <address>
 
 ## Where it departs
 
-- **The record lines.** The book's Rule 6 gives a third paragraph to the ways
-  rejected, in prose. The Clerk's Rule 6 also lists "costs accepted knowingly".
-  This style gives each a labelled line, in a fixed order, as minutes do.
+- **The record lines.** The book's Rule 6 gives the problem, the fix and the
+  ways rejected a paragraph each, in prose. The Clerk's Rule 6 also lists "costs
+  accepted knowingly". This style gives each a labelled line, `Before:` and
+  `After:` first, in a fixed order, as minutes do.
 - **The trap.** The book's Rule 7 spends one sentence on the shape of a trap,
   and `terse` permits it. The Clerk's Rule 6 admits it only as a grace note, and its
   Rule 7 calls the journey "scaffolding". This style records where to look
@@ -119,12 +120,9 @@ lib/schedule.js: keep daily jobs at their set local time
 Twice a year, a daily job ran an hour off its set time until the
 process restarted.
 
-Its next run was the last run plus 24 hours. The day of a clock change
-is 23 or 25 hours long.
-
-The next run is the set local time on the next calendar day. A time that
-the clock change skips runs at the first minute after it.
-
+Before: the next run was the last run plus 24 hours. The day of a clock
+change is 23 or 25 hours long.
+After: the next run is the set local time on the next calendar day.
 Rejected: running every job in UTC. A user sets a job in local time.
 Cost: a job set inside the skipped hour runs late once a year.
 If wrong: run the tests in a zone with a clock change. The suite runs in UTC.
@@ -134,13 +132,14 @@ Assisted-By: <model> <address>
 ~~~
 
 The pass struck the line that repeats the subject, the lines the diff holds,
-the thanks and the short version. The trap became an instruction.
+the thanks and the short version. The delta became two record lines, and the
+trap an instruction.
 
 ## The test
 
 - The subject has an address that covers the diff, and a claim the diff confirms.
-- The topic sentence says the why that the subject lacks.
-- No line of the body repeats the subject, or says what the diff says.
+- The topic sentence says the why that the subject lacks. No line repeats the subject, or says what the diff says.
+- The message names one motivation, and gives the delta that its rule owes.
 - Is the subject true? Does the body say why? Does any line contradict the
   diff? Does the diff hold a change the message hides?
 - Each record line is there because it is owed.

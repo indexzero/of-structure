@@ -46,7 +46,8 @@ one question: what must I do?
   same entry.
 - **Renames.** Three or more are a table, one row for each old name and its
   new one.
-- **Out.** Refactors, tests, CI and moves inside the code. No reader sees them.
+- **Out.** Refactors, tests, CI and moves inside the code. No reader sees them. The motivation
+  of a change decides, as [Which changes owe an entry](../../rules/changelog-for-the-operator.md#which-changes-owe-an-entry) lists.
 - **Links.** A link to the docs or to the PRs is evidence. It sits on the words
   it supports, and never stands for an entry.
 

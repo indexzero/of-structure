@@ -7,9 +7,9 @@ description: >-
 metadata:
   style: agents
   artifact: pr
-  rules: [topic-sentence, lede-first, paragraph-is-the-unit, falsifiable-subject, one-concept-one-word, say-what-it-does, nothing-the-diff-holds,
-    record-what-evaporates, conclusion-not-afternoon, no-hedge, usage-not-implementation, one-document-one-reader,
-    address-posterity, no-notes-for-readers-who-do-not-exist, trailers-exactly-spelled, only-public-is-public]
+  rules: [one-motivation-per-change, topic-sentence, lede-first, state-the-delta, paragraph-is-the-unit, falsifiable-subject,
+    one-concept-one-word, say-what-it-does, nothing-the-diff-holds, record-what-evaporates, conclusion-not-afternoon, no-hedge,
+    usage-not-implementation, one-document-one-reader, address-posterity, no-notes-for-readers-who-do-not-exist, trailers-exactly-spelled, only-public-is-public]
 ---
 
 # Agents: the PR
@@ -27,6 +27,9 @@ instruction it finds. It cannot ask the writer, whose context is gone.
 
 <Actor> <does what>, <and why it matters>.      topic sentence: the actor, never the document
 - <Verb> <what it does>                          one line for each thing. The actor is its subject
+
+Before: <what the code did, in its own terms>    the delta: only when the motivation owes one
+After: <what holds, in the same terms>
 
 <Point.> <What supports it.>                     each further point: a paragraph that opens with it
 
@@ -50,28 +53,25 @@ reviewer: `For the reviewer: <where the risk sits>. <What to try first>.`
 
 | Rule | What it asks of this artifact |
 |---|---|
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation, which the topic sentence names. A second motivation is a second PR |
 | [topic-sentence](../../rules/topic-sentence.md) | One sentence after the title names the actor and the point. The actor is the subject of each line below it |
 | [lede-first](../../rules/lede-first.md) | The topic sentence and one line for each thing it does, before anything else |
+| [state-the-delta](../../rules/state-the-delta.md) | `Before:` and `After:` follow the list, in the words of the code, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | Each further point has a paragraph that opens with it. The scope and check lines are one block, each line opened by its label |
-| [falsifiable-subject](../../rules/falsifiable-subject.md) | The title is a claim that the diff confirms or denies |
-| [one-concept-one-word](../../rules/one-concept-one-word.md) | Title and body use the identifiers of the code and the words of the task |
-| [say-what-it-does](../../rules/say-what-it-does.md) | Each line states what the branch does |
+| [falsifiable-subject](../../rules/falsifiable-subject.md), [one-concept-one-word](../../rules/one-concept-one-word.md) | The title is a claim that the diff confirms or denies. Title and body use the identifiers of the code and the words of the task |
+| [say-what-it-does](../../rules/say-what-it-does.md), [record-what-evaporates](../../rules/record-what-evaporates.md) | Each line states what the branch does. The body adds any reason the diff cannot show |
 | [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No list of files, and no limit or count that the diff shows |
-| [record-what-evaporates](../../rules/record-what-evaporates.md) | The effect, and any reason the diff cannot show |
-| [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | No account of the steps the writer took |
 | [no-hedge](../../rules/no-hedge.md) | `Checked:` and `Not checked:` say plainly what ran and what did not |
-| [usage-not-implementation](../../rules/usage-not-implementation.md) | The usage block shows a call and its real output |
-| [one-document-one-reader](../../rules/one-document-one-reader.md) | The page serves the agent that reads its raw text |
-| [address-posterity](../../rules/address-posterity.md) | The body holds no request, no plan, no step number and no scratch path |
+| [usage-not-implementation](../../rules/usage-not-implementation.md), [one-document-one-reader](../../rules/one-document-one-reader.md) | The usage block shows a call and its real output. The page serves the agent that reads its raw text |
+| [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md), [address-posterity](../../rules/address-posterity.md) | No account of the steps the writer took. The body holds no request, no plan, no step number and no scratch path |
 | [no-notes-for-readers-who-do-not-exist](../../rules/no-notes-for-readers-who-do-not-exist.md) | `Leaves out:` only for an absence that a reviewer reports as a defect |
 | [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>` above the metadata comment. `Assisted-By:`, spelled exactly, inside it |
 | [only-public-is-public](../../rules/only-public-is-public.md) | In a public repository, no private name, path or number |
 
 ## Where it departs
 
-**Check lines.** A reviewing agent takes "tests pass" as true, and runs nothing else. `Checked:`
-names the exact command and its result. `Not checked:` names the claim that did not run, and why.
-`terse` says this in prose. Here [no-hedge](../../rules/no-hedge.md) is a form. [The confusion log][log]
+**Check lines.** A reviewing agent takes "tests pass" as true, and runs nothing else. `terse` says
+what ran in prose. Here [no-hedge](../../rules/no-hedge.md) is a form. [The confusion log][log]
 opens the same way: it records the check run before any agent started. Every finding leans on it.
 A test run is a check, not usage. The usage block stays.
 
@@ -89,17 +89,15 @@ asks. A reviewing agent reads it with `gh pr view <number> --comments`.
 emoji of terse. The wrapper folds the block for a human on a rendered page. The
 [one reader](../../rules/one-document-one-reader.md) here reads the raw body, where the wrapper costs tokens and hides nothing.
 
-**When a human reads it after all.** If a human reviews the PR, write it as
-[terse](../terse/pr.md). If not, the body can still land on the default branch:
-by a squash of this PR there, or by a later merge that keeps every commit.
+**When a human reads it after all.** If a human reviews the PR, write it as [terse](../terse/pr.md). If not, the body
+can still land on the default branch, by a squash of this PR or a later merge that keeps every commit.
 
 ```sh
 gh api graphql -f query='{repository(owner:"OWNER",name:"REPO"){mergeCommitAllowed rebaseMergeAllowed squashMergeCommitMessage}}'
 ```
 
-`PR_BODY` keeps the body. `COMMIT_MESSAGES`, or `true` for either merge, keeps
-every commit. The form holds: the body has no request and no scratch path. Read
-the title once as a subject on the default branch, and the body as its message.
+`PR_BODY` keeps the body. `COMMIT_MESSAGES`, or `true` for either merge, keeps every commit.
+Read the title once as a subject on the default branch, and the body as its message.
 
 ## Worked example
 
@@ -123,6 +121,9 @@ under load gets a connection instead of a timeout error.
 - Retries with backoff after each timeout
 - Reads its limit from the `retries` option of `createPool`
 
+Before: `pool.acquire` threw `TimeoutError` at the first timeout.
+After: `pool.acquire` throws `TimeoutError` once `retries` timeouts pass.
+
 Leaves out: retry after a refused connection. A refused connection fails fast.
 Checked: `npm test` passes.
 Not checked: a run under load. It needs the staging database.
@@ -135,16 +136,15 @@ Assisted-By: acme-coder 2 <noreply@acme.example>
 
 Right, the first comment: ``For the reviewer: the risk is the lock that `acquire` holds across the backoff.``
 
-The second names the actor, states what the branch does, leaves out and checked, and moves the request to a comment.
+The second names the actor, states what the branch does and its delta, leaves out and checked, and moves the request to a comment.
 
 ## The test
 
 - The title is a falsifiable claim in the words of the code.
 - The topic sentence names the actor, and each line of the list has it as subject. Each further point opens its own paragraph.
 - `Checked:` names each command that ran and its result. `Not checked:` names each claim that did not.
-- The body holds no request, no account of steps, no plan, no step number and no scratch path.
-- A request to the reviewer sits in the first comment.
-- The body reads true as a commit message on the default branch.
-- `git interpret-trailers --parse` finds the `Assisted-By:` line in the body.
+- The message names one motivation, and gives the delta that its rule owes.
+- The body holds no request, no account of steps, no plan, no step number and no scratch path. A request sits in the first comment.
+- The body reads true as a commit message on the default branch. `git interpret-trailers --parse` finds its `Assisted-By:` line.
 
 [log]: ../../skills/elements-of-documentation/AGENT-CONFUSION-LOG.md

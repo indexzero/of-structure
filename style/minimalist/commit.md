@@ -6,7 +6,7 @@ description: >-
 metadata:
   style: minimalist
   artifact: commit
-  rules: [subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism,
+  rules: [one-motivation-per-change, state-the-delta, subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism,
     title-path-covers-the-diff, topic-sentence, record-what-evaporates, problem-before-solution,
     paragraph-is-the-unit, trailers-exactly-spelled]
 ---
@@ -22,8 +22,8 @@ The engineer who bisects to this commit has the diff, and nothing else.
 ```text
 <path>: <imperative claim>
 <topic sentence: the why, in one line>
-<problem: one paragraph>
-<invariant: one paragraph, and the path tried and rejected, if any>
+<Before: the problem, one paragraph. The delta, if the motivation owes one>
+<After: what holds, one paragraph, and the path tried and rejected, if any>
 Fixes: #<n>
 Assisted-By: <model> <address>
 ```
@@ -34,6 +34,7 @@ question. A release is the bare version. After a squash, the [minimalist PR](pr.
 
 | Rule | What it asks of this artifact |
 |---|---|
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [state-the-delta](../../rules/state-the-delta.md) | One motivation. Its two paragraphs are [the delta it owes](../../rules/state-the-delta.md#when-a-delta-is-owed), or the body has none |
 | [subject-address-claim](../../rules/subject-address-claim.md), [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | A path, an act, and a claim the diff confirms |
 | [topic-sentence](../../rules/topic-sentence.md), [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | One sentence of why opens the body. Each paragraph after it opens with its point |
 | [record-what-evaporates](../../rules/record-what-evaporates.md), [problem-before-solution](../../rules/problem-before-solution.md), [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | Two paragraphs after the topic sentence at most, or no body. Trailers last |
@@ -54,10 +55,11 @@ queue: delay a failed job before its retry
 
 Against a down host, one failed job starved every job behind it.
 
-It ran again at once, from the head of the queue, and failed in a loop.
+Before: it ran again at once, from the head of the queue, and failed
+in a loop.
 
-A failed job waits at the tail for its delay. A sleep in the worker
-was tried first. It blocked every other job.
+After: a failed job waits at the tail for its delay. A sleep in the
+worker was tried first. It blocked every other job.
 
 Assisted-By: <model> <address>
 ```
@@ -66,5 +68,6 @@ The two untried alternatives and the test report are gone.
 ## The test
 
 - The subject alone is a claim the diff can confirm.
+- The message names one motivation, and gives the delta that its rule owes.
 - A body exists only if the diff leaves a question. It opens with one sentence of why, and stops two paragraphs after it.
 - The trailers are last, one to a line.

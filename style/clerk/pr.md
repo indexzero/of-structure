@@ -7,8 +7,8 @@ description: >-
 metadata:
   style: clerk
   artifact: pr
-  rules: [subject-address-claim, title-path-covers-the-diff, imperative-subject,
-    falsifiable-subject, topic-sentence, record-what-evaporates, problem-before-solution, lede-first,
+  rules: [one-motivation-per-change, subject-address-claim, title-path-covers-the-diff, imperative-subject,
+    falsifiable-subject, topic-sentence, state-the-delta, record-what-evaporates, problem-before-solution, lede-first,
     paragraph-is-the-unit, nothing-the-diff-holds, usage-not-implementation, one-claim-one-sentence,
     docs-in-the-same-change, address-posterity, trailers-exactly-spelled, only-public-is-public]
 ---
@@ -28,12 +28,12 @@ main branch. Both readers hold the diff, and want only what it cannot say.
 
 <Topic sentence: the why that the title does not say. The fault or the need.>
 
-<The fault: the fewest further sentences that make a stranger believe it.>
-
 <The actor that each line below shares, and what it does:>
 
 - <each further change in behavior, one checkable claim to a line>
 
+Before: <the cause, in the fewest words that make a stranger believe it>
+After: <the invariant that holds instead>
 Rejected: <the alternative a reviewer would ask about, and why>
 Cost: <the price accepted knowingly>
 
@@ -65,17 +65,16 @@ Assisted-By: <model> <address>
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [subject-address-claim](../../rules/subject-address-claim.md) | The title is an address, a colon and one claim, as on a commit |
-| [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | The address covers `git show --stat`. If none does, the PR splits |
-| [imperative-subject](../../rules/imperative-subject.md) | The claim names the act: "store", not "stored" |
-| [falsifiable-subject](../../rules/falsifiable-subject.md) | A reviewer checks the title against the diff in under a minute |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation. The list holds only changes that serve it, and a second motivation is a second PR |
+| [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | An address, a colon and one claim, as on a commit. The address covers `git show --stat`, or the PR splits |
+| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | The claim names the act: "store", not "stored". A reviewer checks it against the diff in under a minute |
 | [topic-sentence](../../rules/topic-sentence.md) | The first line of the body is the why the title lacks. It never names the PR |
+| [state-the-delta](../../rules/state-the-delta.md) | `Before:` and `After:` open the record lines, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed). Neither repeats the title |
 | [record-what-evaporates](../../rules/record-what-evaporates.md) | The why, the way rejected and the cost. Nothing the reader holds |
-| [problem-before-solution](../../rules/problem-before-solution.md) | The topic sentence and the fault come first. The title gave the fix. A squash keeps both orders |
+| [problem-before-solution](../../rules/problem-before-solution.md) | The topic sentence gives the fault or the need first. The title gave the fix. A squash keeps both orders |
 | [lede-first](../../rules/lede-first.md) | The title is the lede. The list holds only what the title does not |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The topic, the fault and the list each stand apart. The record lines are one block |
-| [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No file list, no test count, no limit copied from the code |
-| [usage-not-implementation](../../rules/usage-not-implementation.md) | A usage block stays only when its output is a fact no line states |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The topic and the list each stand apart. The delta and the record lines are one block |
+| [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md), [usage-not-implementation](../../rules/usage-not-implementation.md) | No file list, no test count, no limit copied from the code. A usage block stays only when its output is a fact no line states |
 | [one-claim-one-sentence](../../rules/one-claim-one-sentence.md) | One claim to a sentence, 25 words at most |
 | [docs-in-the-same-change](../../rules/docs-in-the-same-change.md) | The diff carries the docs of each behavior the body names |
 | [address-posterity](../../rules/address-posterity.md) | No note to the reviewer. The why stands without the linked issue |
@@ -93,8 +92,8 @@ Assisted-By: <model> <address>
 - **The usage block.** [usage-not-implementation](../../rules/usage-not-implementation.md) gives a snippet to each
   thing a caller can newly do. This style keeps one only when its output says what no line above says.
 - **The record lines.** `terse` writes the way not taken in a paragraph. This
-  style gives the rejected way and the cost a line each, as minutes record a
-  failed motion. The Clerk's Rule 5: "the costs accepted knowingly".
+  style gives the delta, the rejected way and the cost a line each, as minutes
+  record a failed motion. The Clerk's Rule 5: "the costs accepted knowingly".
 - **The writer's passes.** The book adopts the reviewer's four checks, not the writer's passes.
   This style keeps them, from the Clerk's Note for the Record: "the message is a spec, the diff is the implementation."
 
@@ -109,7 +108,7 @@ This PR:
 - stores nothing when ttl is 0
 - changes `||` to `??` in lib/cache.js
 - adds two tests to test/cache.js
-- throws a RangeError for a ttl below 0
+- drops a value already cached under the key
 
 Please review the default handling carefully.
 
@@ -123,12 +122,12 @@ lib/cache.js: store nothing when ttl is 0
 
 A value meant to skip the cache stayed in it for the default ttl.
 
-A ttl of 0 read as a missing ttl.
+`set()` with a ttl of 0 also:
 
-`set()` checks each ttl it takes:
+- drops a value already cached under the key
 
-- throws a RangeError for a ttl below 0
-
+Before: a ttl of 0 read as a missing ttl.
+After: only a missing ttl takes the default.
 Rejected: a `noCache` option. It would be a second spelling of a ttl of 0.
 
 Fixes: #87
@@ -143,6 +142,7 @@ The pass struck what the title, the diff or another line held, and the note to t
 
 - The title's address covers `git show --stat`, and the diff can confirm its claim.
 - The topic sentence says the why that the title lacks. No body line says what the title or the diff says.
+- The message names one motivation, and gives the delta that its rule owes.
 - Is the title true? Does the body say why? Does any line contradict the diff?
   Does the diff hold a change the body hides?
 - Each part is there because it is owed. No part fills out the form.

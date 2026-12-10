@@ -7,8 +7,8 @@ description: >-
 metadata:
   style: terse
   artifact: commit
-  rules: [subject-address-claim, title-path-covers-the-diff, imperative-subject,
-    falsifiable-subject, effect-not-mechanism, topic-sentence, record-what-evaporates,
+  rules: [one-motivation-per-change, subject-address-claim, title-path-covers-the-diff, imperative-subject,
+    falsifiable-subject, effect-not-mechanism, topic-sentence, state-the-delta, record-what-evaporates,
     problem-before-solution, paragraph-is-the-unit, say-what-it-does, conclusion-not-afternoon,
     address-posterity, trailers-exactly-spelled, nothing-the-diff-holds,
     usage-not-implementation, author-in-the-background, one-claim-one-sentence,
@@ -30,9 +30,8 @@ cannot ask the author anything.
 
 <Topic sentence: who acts, what it does, and why that matters.>
 
-<The fault or the need: one or two sentences of fact.>
-
-<The change, stated as what holds after it.>
+<The delta, as the motivation owes it. Before: the fault or the need, in
+one or two sentences of fact. After: what holds after the change.>
 
 <The shape of the trap, or the way not taken, if it teaches.>
 
@@ -69,16 +68,18 @@ Their why lives in the PR.
 
 | Rule | What it asks of this artifact |
 |---|---|
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation to a commit. Its rule gives the topic sentence, the delta and the evidence |
 | [subject-address-claim](../../rules/subject-address-claim.md) | `path:`, then the claim, lowercase, with no period |
 | [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | Every changed file sits under the path, or is a test of the file it names |
 | [imperative-subject](../../rules/imperative-subject.md) | "free", not "freed" or "frees" |
 | [falsifiable-subject](../../rules/falsifiable-subject.md) | The diff can confirm the claim. "cleanup" and "various fixes" never can |
 | [effect-not-mechanism](../../rules/effect-not-mechanism.md) | What a caller can rely on. A revert or a rename names itself |
 | [topic-sentence](../../rules/topic-sentence.md) | The first line of the body sets up the change, and says why it matters |
+| [state-the-delta](../../rules/state-the-delta.md) | After the topic sentence, one before beside one after, as [the motivation owes it](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [record-what-evaporates](../../rules/record-what-evaporates.md) | The body holds only what the diff cannot: the fault, the reason, the trap |
-| [problem-before-solution](../../rules/problem-before-solution.md) | After the topic sentence, the fault or the need. Then the change |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The fault, the change and the trap each have a paragraph, which opens with its point |
-| [say-what-it-does](../../rules/say-what-it-does.md) | The fault is a fact in the past tense. The change is in the present, without "now" |
+| [problem-before-solution](../../rules/problem-before-solution.md) | The fault or the need is the before of the delta. What holds after the change is its after |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The delta and the trap each have a paragraph, which opens with its point |
+| [say-what-it-does](../../rules/say-what-it-does.md) | The before is a fact in the past tense. The after is in the present, without "now" |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | No "first I looked at". A derivation stays when the fix looks wrong without it |
 | [address-posterity](../../rules/address-posterity.md) | No "please review". The why stands without the link it cites |
 | [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>` and `Assisted-By:`, never `Co-Authored-By`, in the last paragraph |
@@ -93,7 +94,7 @@ Their why lives in the PR.
 ## Where it departs from the book
 
 - **One or two sentences of fault.** Rule 6 gives the problem a paragraph.
-  terse gives it one or two sentences of fact, and the change follows at once.
+  terse gives it one or two sentences of fact, and the after follows at once.
   A fix that looks wrong without its derivation still earns one.
 - **No "so", no "now", no semicolon.** The book's own bodies join two claims
   with "so" or a semicolon, and mark the present with "now". terse writes two
@@ -124,11 +125,9 @@ lib/pool.js: free the slot of a connection that idles out
 A pool stays usable through any number of idle timeouts, because each
 timeout returns its slot.
 
-A connection that hit the idle timeout closed and kept its slot. After
-`max` timeouts, the pool counted itself full. Each `get()` then waited.
-
-The timeout path releases the slot through `put()`, as a normal release
-does. The count of taken slots equals the count of live connections.
+Before: a connection that idled out closed and kept its slot. Once
+`max` connections had idled out, each `get()` waited on a full pool.
+After: the count of taken slots equals the count of live connections.
 
 The leak hid in tests: the test pool's timeout outlasted every test.
 
@@ -137,14 +136,14 @@ Assisted-By: Example Model 4 <noreply@example.com>
 ```
 
 The right one trades the afternoon and the file list for the point, the
-fault, the invariant and the trap.
+delta and the trap.
 
 ## The test
 
-- `git show --stat` lists only files under the subject's path, or its tests.
-- The diff confirms the claim of the subject.
+- `git show --stat` lists only files under the subject's path, or its tests. The diff confirms the subject.
 - From the subject and the topic sentence, a reader says what changed and why.
-- The fault or the need follows the topic sentence. Nothing in the body is in the diff.
+- The message names one motivation, and gives the delta that its rule owes.
+- The delta follows the topic sentence. Nothing in the body is in the diff.
 - `git interpret-trailers --parse` prints `Fixes:`, if any, and every `Assisted-By:` line.
 - A release commit is the bare version, alone.
 - Each sentence: one claim, 25 words at most, no semicolon, dash, `should` or contraction.

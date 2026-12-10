@@ -78,6 +78,8 @@ list. The style guides for `pr` and `commit` give the form for that case.
 
 ## What it does not forbid
 
+- The problem and the invariant as one pair, `Before:` beside `After:`, by
+  [state-the-delta](state-the-delta.md). The pair is one paragraph.
 - A commit with no body. A change whose why is plain from its diff owes no
   problem.
 - A change that fixes nothing, such as a move of code. Its body is the claim "No

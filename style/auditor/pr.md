@@ -7,7 +7,7 @@ description: >-
 metadata:
   style: auditor
   artifact: pr
-  rules: [falsifiable-subject, topic-sentence, lede-first, paragraph-is-the-unit, record-what-evaporates, say-what-it-does, nothing-the-diff-holds, no-hedge, keep-the-bugs-section, usage-not-implementation, address-posterity, docs-in-the-same-change, trailers-exactly-spelled, only-public-is-public]
+  rules: [one-motivation-per-change, falsifiable-subject, topic-sentence, lede-first, state-the-delta, paragraph-is-the-unit, record-what-evaporates, say-what-it-does, nothing-the-diff-holds, no-hedge, keep-the-bugs-section, usage-not-implementation, address-posterity, docs-in-the-same-change, trailers-exactly-spelled, only-public-is-public]
 ---
 
 # Auditor: the pull request
@@ -28,7 +28,9 @@ engineer who bisects to it. Neither can ask the author which claims were checked
 - <A capitalized verb, with the topic sentence's subject: a claim a test holds>. Held by CI.
 - <A claim that only a reader holds>. Held by review: <the one-line check>.
 
-<One paragraph to each further point, opened by that point: the fault, the cost.>
+Before: <the fault or the need>. After: <what holds>. Held by <its instrument>.
+
+<One paragraph to each further point, opened by that point: the cost, the way not taken.>
 
 Not verified: <what the author did not run, stated as a fact. A sentence for each.>
 
@@ -53,18 +55,16 @@ Assisted-By: <model> <address>
 
 | Rule | What it asks of this artifact | Held by |
 |---|---|---|
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation. Each line of the list serves it, and a second motivation is a second PR | review: name the motivation in one word |
 | [falsifiable-subject](../../rules/falsifiable-subject.md) | The title is a claim that the diff confirms or refutes within a minute | review, with a clock. lint for the blocklist |
-| [topic-sentence](../../rules/topic-sentence.md) | One sentence after the title names the actor and the point. The diff can refute it | lint for an opener that names the PR. review: cover all below it |
-| [lede-first](../../rules/lede-first.md) | The topic sentence and its list fill the first eight lines | review: cover all below the list |
+| [topic-sentence](../../rules/topic-sentence.md), [lede-first](../../rules/lede-first.md) | One sentence after the title names the actor and the point. With its list, it fills the first eight lines | lint for an opener that names the PR. review: cover all below the list |
+| [state-the-delta](../../rules/state-the-delta.md) | The delta follows the list, when [the motivation owes it](../../rules/state-the-delta.md#when-a-delta-is-owed). Its after names an instrument | review: strike the before, and judge the change |
 | [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | Each point after the list has a paragraph, and opens with it | review: read the first sentences alone |
-| [record-what-evaporates](../../rules/record-what-evaporates.md) | The paragraphs after the list hold what the diff cannot | review: does the body say why? |
-| [say-what-it-does](../../rules/say-what-it-does.md) | Each line states the new behavior in positive form | lint for `now`, `no longer`, `previously` |
-| [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No line that a reader rebuilds from the diff | review |
-| [no-hedge](../../rules/no-hedge.md) | A claim was verified, or it sits in the `Not verified:` paragraph | lint for the hedge words. review for the honesty |
-| [keep-the-bugs-section](../../rules/keep-the-bugs-section.md) | `Not verified:` is the BUGS section of the PR. Each entry is true | review |
+| [record-what-evaporates](../../rules/record-what-evaporates.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | The paragraphs after the list hold what the diff cannot. No line that a reader rebuilds from the diff | review: does the body say why? |
+| [say-what-it-does](../../rules/say-what-it-does.md) | Each line outside the before of the delta states the new behavior in positive form | lint for `now`, `no longer`, `previously` |
+| [no-hedge](../../rules/no-hedge.md), [keep-the-bugs-section](../../rules/keep-the-bugs-section.md) | A claim was verified, or it sits in `Not verified:`, the BUGS section of the PR. Each entry is true | lint for the hedge words. review for the honesty |
 | [usage-not-implementation](../../rules/usage-not-implementation.md) | The sample is a call, and the output its run printed | CI where samples run. review elsewhere |
-| [address-posterity](../../rules/address-posterity.md) | No line for the reviewer alone. The why survives the tracker | lint for `please`. review |
-| [docs-in-the-same-change](../../rules/docs-in-the-same-change.md) | The docs hunk is in this diff | lint for `docs to follow` |
+| [address-posterity](../../rules/address-posterity.md), [docs-in-the-same-change](../../rules/docs-in-the-same-change.md) | No line for the reviewer alone, and the docs hunk is in this diff. The why survives the tracker | lint for `please` and `docs to follow`. review |
 | [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>` above the open comment. `Assisted-By:` inside it, one line for each model | lint: `git interpret-trailers --parse` |
 | [only-public-is-public](../../rules/only-public-is-public.md) | Every name is public or invented | lint, a grep for each private name |
 
@@ -72,10 +72,9 @@ Assisted-By: <model> <address>
 
 From `terse`:
 
-- **Each claim carries its instrument.** The Auditor puts under each rule "a
-  Check line naming the cheapest instrument that can hold it". This style puts
-  one on each claim, and weighs `nothing-the-diff-holds` lower: the diff holds
-  the test, not which claim it holds.
+- **Each claim carries its instrument.** The Auditor puts under each rule "a Check line naming the cheapest
+  instrument that can hold it". This style puts one on each claim, the after of the delta too. It weighs
+  `nothing-the-diff-holds` lower: the diff holds the test, not which claim it holds.
 - **What was not run gets a label.** `terse` states it by `no-hedge`, in a sentence. Of every hedge
   the Auditor asks "verified or not?" A grep finds the label. Its Rule 14: "The confession is the credential."
 - **The title runs against a clock.** The Auditor times `falsifiable-subject`:
@@ -115,7 +114,8 @@ with a deadline can stop waiting on a full pool.
 - Removes a timed-out waiter from the queue. Held by CI.
 - Keeps waiters first in, first out. Held by review: `release()` takes the head of the queue.
 
-A pending `acquire()` on a full pool waited for a slot with no bound.
+Before: a pending `acquire()` on a full pool waited for a slot with no
+bound. After: it waits no longer than its `timeout`. Held by CI.
 
 Not verified: a queue of more than 1,000 waiters. No test builds one.
 
@@ -137,12 +137,12 @@ Fixes: #144
 Assisted-By: acme-model <model@acme.example>
 ```
 
-In the second, the topic sentence makes a claim, and each claim names what would catch it.
+In the second, the topic sentence makes a claim, and each claim, the after of the delta too, names what would catch it.
 
 ## The test
 
-- [lint] The title: lowercase, under 70 characters, no period, no `cleanup`.
-- [lint] The body holds no `should`, `seems`, `please` or `docs to follow`, and its first line names no document.
+- [lint] Title: lowercase, under 70 characters, no period, no `cleanup`. Body: no `should`, `seems`, `please`, `docs to follow`, or first line that names a document.
+- [review] The message names one motivation, and gives the delta that its rule owes.
 - [review] Confirm the title against the diff with a clock. Over a minute, or impossible, returns the PR.
 - [review] Cover all below the topic sentence. From it and the title, say what changed and why.
 - [review] Could a maintainer break a claim in the list without noticing? Then its instrument reads `review`.

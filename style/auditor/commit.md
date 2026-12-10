@@ -7,7 +7,7 @@ description: >-
 metadata:
   style: auditor
   artifact: commit
-  rules: [subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism, title-path-covers-the-diff, topic-sentence, record-what-evaporates, nothing-the-diff-holds, problem-before-solution, paragraph-is-the-unit, conclusion-not-afternoon, address-posterity, no-hedge, trailers-exactly-spelled, one-claim-one-sentence, author-in-the-background, only-public-is-public]
+  rules: [one-motivation-per-change, subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism, title-path-covers-the-diff, topic-sentence, state-the-delta, record-what-evaporates, nothing-the-diff-holds, problem-before-solution, paragraph-is-the-unit, conclusion-not-afternoon, address-posterity, no-hedge, trailers-exactly-spelled, one-claim-one-sentence, author-in-the-background, only-public-is-public]
 ---
 
 # Auditor: the commit
@@ -25,10 +25,10 @@ The subject is the only line most readers ever audit.
 
 <Topic sentence: who acts, what it does, and why that matters. The diff can refute it.>
 
-<The problem: a symptom that a reader with no context believes.>
+<Before: the problem, a symptom that a reader with no context believes.>
 
-<The fix, as intent: the invariant now true. Each consequential change in
-the diff is named here, with its reason.>
+<After: the fix, as intent: the invariant now true. Each consequential
+change in the diff is named here, with its reason.>
 
 <Only when earned: the alternative rejected, the cost accepted, where to
 look first if this is wrong.>
@@ -53,16 +53,16 @@ Assisted-By: <model> <address>
 
 | Rule | What it asks of this artifact | Held by |
 |---|---|---|
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation. A diff that holds a second, such as a rename beside a new bound, splits | review: name the motivation in one word |
 | [subject-address-claim](../../rules/subject-address-claim.md) | Address, colon, claim. Lowercase, no period, under 70 characters | lint, in a commit-msg hook |
-| [imperative-subject](../../rules/imperative-subject.md) | The first word after the colon is an imperative verb | lint for the form. review for verb against noun |
-| [falsifiable-subject](../../rules/falsifiable-subject.md) | The diff confirms or refutes the subject within a minute | review, with a clock. lint for the blocklist |
+| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | An imperative verb follows the colon. The diff confirms or refutes the subject within a minute | lint for the form and the blocklist. review, with a clock |
 | [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The subject says what a ten-second skim of the diff does not | review |
 | [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | Every file in `git show --stat` sits under the address | lint |
 | [topic-sentence](../../rules/topic-sentence.md) | The first line of the body names the actor and the point | lint for an opener that names the commit. review: cover the rest |
-| [record-what-evaporates](../../rules/record-what-evaporates.md) | Each sentence states something absent from the diff | review, sentence by sentence |
-| [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No file list, no count, no recited hunk | review |
-| [problem-before-solution](../../rules/problem-before-solution.md) | After the topic sentence, a paragraph names a symptom, not a technique | review: read it alone |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The problem, the fix and the cost each have a paragraph, opened by its point | review: read the first sentences alone |
+| [state-the-delta](../../rules/state-the-delta.md) | `Before:` and `After:` follow the topic sentence, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed). A refactor claims "No behavior change." | review: strike the before, and judge the change |
+| [record-what-evaporates](../../rules/record-what-evaporates.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | Each sentence states something absent from the diff. No file list, no count, no recited hunk | review, sentence by sentence |
+| [problem-before-solution](../../rules/problem-before-solution.md) | After the topic sentence, the before names a symptom, not a technique | review: read it alone |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The before, the after and the cost each have a paragraph, opened by its point | review: read the first sentences alone |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | Every sentence has a verb. None narrates the search | lint for `first I`, `then I`. review |
 | [address-posterity](../../rules/address-posterity.md) | Delete every tracker and chat log, and the why survives | review |
 | [no-hedge](../../rules/no-hedge.md) | Each claim was verified, or the body says it was not | lint for the hedge words. review |
@@ -120,11 +120,11 @@ parser: reject input nested deeper than 64 levels
 parse() rejects a document nested past 64 levels, which keeps one
 request from stopping a service that parses untrusted input.
 
-A document nested a few thousand levels deep overflowed the stack in
-parse() and killed the process.
+Before: a document nested a few thousand levels deep overflowed the
+stack in parse() and killed the process.
 
-parse() counts depth and throws DepthError past 64 levels. The deepest
-document in the test corpus nests 12 levels.
+After: parse() counts depth and throws DepthError past 64 levels. The
+deepest document in the test corpus nests 12 levels.
 
 Not verified: output of the streaming writer. No test parses it.
 
@@ -133,8 +133,8 @@ Assisted-By: acme-model <model@acme.example>
 ```
 
 The second is `parser: rename the tokenizer helpers`, and its body is
-`No behavior change.` The cure split the diff and named the bound that
-`cleanup` hid.
+`No behavior change.` The cure split the diff by motivation. It gave the
+fix its delta, and named the bound that `cleanup` hid.
 
 ## The test
 
@@ -144,7 +144,7 @@ The second is `parser: rename the tokenizer helpers`, and its body is
 - [review] Cover all below the topic sentence. From it and the subject, say what changed and why.
 - [review] Confirm the subject against the diff with a clock. Over a minute, or
   impossible, returns the commit.
-- [review] Could a reader rebuild any body sentence from the diff? Strike it.
+- [review] The message names one motivation, and gives the delta that its rule owes.
+- [review] Could a reader rebuild any body sentence from the diff? Strike it. Without the tracker and chat log, the why survives.
 - [review] Does anything in the diff surprise a reader of the message? Name it
   in the body, or split the commit.
-- [review] Delete every tracker and chat log in your head. The why survives.

@@ -6,7 +6,7 @@ description: >-
 metadata:
   style: minimalist
   artifact: pr
-  rules: [lede-first, subject-address-claim, title-path-covers-the-diff, topic-sentence, paragraph-is-the-unit,
+  rules: [one-motivation-per-change, state-the-delta, lede-first, subject-address-claim, title-path-covers-the-diff, topic-sentence, paragraph-is-the-unit,
     record-what-evaporates, problem-before-solution, nothing-the-diff-holds, usage-not-implementation,
     trailers-exactly-spelled]
 ---
@@ -22,7 +22,7 @@ The reviewer reads it with the diff open. After a squash, so does the reader of 
 ```md
 <path>: <imperative claim>
 <topic sentence, if the diff leaves a question: the why, in one line>
-<the problem, then what holds, if one line is not enough>
+<Before: the problem. After: what holds. The delta, if the motivation owes one>
 <one snippet, if a caller gains a call: the call and its output>
 Fixes: #<n>
 Assisted-By: <model> <address>
@@ -33,6 +33,7 @@ A blank line between parts, and none between the trailers. `Fixes:` only if an i
 
 | Rule | What it asks of this artifact |
 |---|---|
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [state-the-delta](../../rules/state-the-delta.md) | One motivation, and [the delta it owes](../../rules/state-the-delta.md#when-a-delta-is-owed) in a line or two |
 | [lede-first](../../rules/lede-first.md), [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | The title is the lede, and the commit subject word for word |
 | [topic-sentence](../../rules/topic-sentence.md), [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | One sentence of why opens the body. Each paragraph after it opens with its point |
 | [record-what-evaporates](../../rules/record-what-evaporates.md), [problem-before-solution](../../rules/problem-before-solution.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | A why in two paragraphs at most, or nothing |
@@ -56,6 +57,8 @@ widget: time out a fetch after `timeout` ms
 
 A host that never answers held a fetch open for minutes.
 
+Before: `fetch()` set no deadline. After: it rejects with `TimeoutError`.
+
 Fixes: #9
 Assisted-By: <model> <address>
 ```
@@ -65,4 +68,5 @@ The three frames are gone, and nothing a reader used went with them.
 
 - Read as a commit subject, the title tells a reviewer what to read.
 - The body opens with one sentence of why. Each sentence answers a question the diff leaves open.
+- The message names one motivation, and gives the delta that its rule owes.
 - One snippet at most, bare. `Fixes:`, if any, sits above the trailer, and the trailer is the last line.

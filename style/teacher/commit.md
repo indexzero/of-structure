@@ -7,8 +7,8 @@ description: >-
 metadata:
   style: teacher
   artifact: commit
-  rules: [subject-address-claim, title-path-covers-the-diff, imperative-subject,
-    falsifiable-subject, effect-not-mechanism, topic-sentence, record-what-evaporates,
+  rules: [one-motivation-per-change, subject-address-claim, title-path-covers-the-diff, imperative-subject,
+    falsifiable-subject, effect-not-mechanism, topic-sentence, state-the-delta, record-what-evaporates,
     problem-before-solution, paragraph-is-the-unit, say-what-it-does, conclusion-not-afternoon,
     earn-the-aphorism, one-claim-one-sentence, nothing-the-diff-holds,
     address-posterity, trailers-exactly-spelled, author-in-the-background,
@@ -30,10 +30,10 @@ experience to see the trap that the fix avoids.
 
 <Lead: the topic sentence. What the commit does, and why that matters.>
 
-<The fault: from cause to symptom, stated so a reader with no context
-believes it. As many sentences as she needs, and no more.>
+<Before: the fault, from cause to symptom, stated so a reader with no
+context believes it. As many sentences as she needs, and no more.>
 
-<The fix: the invariant that holds after the change.>
+<After: the fix, as the invariant that holds after the change.>
 
 <The trap: one sentence on why the fault hid. Its shape, never the search.>
 
@@ -59,25 +59,24 @@ Assisted-By: <model> <address>
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [subject-address-claim](../../rules/subject-address-claim.md) | An address, a colon, one lowercase claim, no period |
-| [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | The path covers every file in `git show --stat` |
-| [imperative-subject](../../rules/imperative-subject.md) | The claim names the act: "keep", not "kept" |
-| [falsifiable-subject](../../rules/falsifiable-subject.md) | A reader checks the subject against the diff in thirty seconds |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | One motivation, one lesson. A second motivation is a second commit |
+| [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | An address, a colon, one lowercase claim, no period. The path covers every file in `git show --stat` |
+| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | The claim names the act: "keep", not "kept". A reader checks it against the diff in thirty seconds |
 | [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The subject states the behavior, unless the mechanism is a landmine |
 | [topic-sentence](../../rules/topic-sentence.md) | The lead sets up the lesson: who acts, what it does, and why |
+| [state-the-delta](../../rules/state-the-delta.md) | The Before and After paragraphs, side by side, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed). A refactor writes "No behavior change." |
 | [record-what-evaporates](../../rules/record-what-evaporates.md) | The body holds the why. Nothing the diff holds |
-| [problem-before-solution](../../rules/problem-before-solution.md) | After the lead, the fault paragraph, then the invariant |
-| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The fault, the fix and the trap each have a paragraph, opened by its point |
-| [say-what-it-does](../../rules/say-what-it-does.md) | The fix paragraph states what holds, in the present tense |
+| [problem-before-solution](../../rules/problem-before-solution.md) | After the lead, the Before paragraph gives the fault, then the After paragraph the invariant |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The before, the after and the trap each have a paragraph, opened by its point |
+| [say-what-it-does](../../rules/say-what-it-does.md) | The After paragraph states what holds, in the present tense |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | The trap sentence names a shape. A derivation is allowed, the afternoon never |
-| [earn-the-aphorism](../../rules/earn-the-aphorism.md) | The short version comes after the why it compresses |
+| [earn-the-aphorism](../../rules/earn-the-aphorism.md), [no-false-inversion](../../rules/no-false-inversion.md) | The short version comes after the why it compresses. It is a plain claim, not a koan |
 | [one-claim-one-sentence](../../rules/one-claim-one-sentence.md) | One claim and its cause to a sentence, 25 words at most |
 | [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No file list, no changed line in prose |
 | [address-posterity](../../rules/address-posterity.md) | No note to the reviewer. The why stands without the linked issue |
 | [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>`, then `Assisted-By:` lines, together in the last paragraph |
 | [author-in-the-background](../../rules/author-in-the-background.md) | Blunt about the code, silent about its author |
 | [no-hedge](../../rules/no-hedge.md) | No "seems to fix". Say what was run, and what was not |
-| [no-false-inversion](../../rules/no-false-inversion.md) | The short version is a plain claim, not a koan |
 
 ## Where it departs
 
@@ -119,12 +118,13 @@ lib/schedule.js: keep daily jobs at their set local time
 A daily job runs at its set local time on the day the clocks move, as
 it does on every other day.
 
-A daily job set for 02:30 ran at 03:30 after the clocks moved forward.
-It stayed an hour late until the process restarted. The scheduler added
-24 hours to the last run, and the day the clocks move is 23 hours long.
+Before: a daily job set for 02:30 ran at 03:30 after the clocks moved
+forward. It stayed an hour late until the process restarted. The
+scheduler added 24 hours to the last run, and the day the clocks move
+is 23 hours long.
 
-The next run is the set local time on the next calendar day. A time that
-the clock change skips runs at the first minute after it.
+After: the next run is the set local time on the next calendar day. A
+time that the clock change skips runs at the first minute after it.
 
 It hid because the tests run in UTC, a zone whose clocks never move.
 
@@ -135,15 +135,15 @@ Assisted-By: <model> <address>
 ~~~
 
 The right one leads with the point and drops the search. It makes a stranger
-believe the fault, states the invariant, names why it hid, and ends on the lesson.
+believe the before, states the after, names why it hid, and ends on the lesson.
 
 ## The test
 
 - The subject is an imperative claim, under a path that covers the diff.
 - With the subject, the lead tells a reader what changed and why it matters.
-- A stranger who reads the paragraph after the lead believes the fault, and can
-  say what it was. No sentence narrates the search.
-- The paragraph after the fault states an invariant she could test.
+- A stranger who reads the Before paragraph believes the fault. The After paragraph
+  states an invariant she could test. No sentence narrates the search.
+- The message names one motivation, and gives the delta that its rule owes.
 - The trap sentence names a shape another bug can share.
 - The short version sits last before the trailers, and claims nothing the body
   does not derive.

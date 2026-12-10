@@ -7,7 +7,8 @@ description: >-
 metadata:
   style: engineer
   artifact: pr
-  rules: [subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism, title-path-covers-the-diff, topic-sentence, lede-first, problem-before-solution, paragraph-is-the-unit, record-what-evaporates, nothing-the-diff-holds, conclusion-not-afternoon, address-posterity, docs-in-the-same-change, one-fact-one-home, no-notes-for-readers-who-do-not-exist, trailers-exactly-spelled, author-in-the-background, only-public-is-public]
+  rules: [subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism, title-path-covers-the-diff, topic-sentence, lede-first, problem-before-solution, paragraph-is-the-unit, record-what-evaporates, nothing-the-diff-holds, conclusion-not-afternoon, address-posterity, docs-in-the-same-change, one-fact-one-home, no-notes-for-readers-who-do-not-exist, trailers-exactly-spelled, author-in-the-background, only-public-is-public,
+    one-motivation-per-change, state-the-delta]
 ---
 
 # Engineer: the pull request
@@ -27,9 +28,9 @@ The mechanical form first. Write the PR as the commit that main will keep.
 
 <The topic sentence. The symptom, in one line.>
 
-<1. The problem. Sentences that make a reader with no context believe it.>
+<1. Before: the problem. Sentences that make a reader with no context believe it.>
 
-<2. The fix, as intent. The invariant that holds now and did not before.>
+<2. After: the fix, as intent. The invariant that holds now and did not before.>
 
 <3. Only if needed. The alternative rejected, and why. The cost accepted.
 Where to look first if this is wrong. One sentence on the shape of the trap.>
@@ -42,14 +43,15 @@ Assisted-By: <model> <address>
 ```
 
 - **Address.** The territory: a package, a subsystem, a directory.
-- **Claim.** Lowercase, imperative, no period. Aim under 50 characters. Past
-  70, every tool cuts the end.
+- **Claim.** Lowercase, imperative, no period. Aim under 50 characters. Past 70, every tool cuts the end.
 - **Symptom and problem.** The one place in the PR where the past tense belongs.
 
 ## The rules it applies
 
 | Rule | What it asks of this artifact |
 |---|---|
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md) | Name the one motivation before you write. Send a second motivation to its own PR |
+| [state-the-delta](../../rules/state-the-delta.md) | Write the problem as the before and the fix as the after, once, when [the motivation owes a delta](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [subject-address-claim](../../rules/subject-address-claim.md) | Put the address on the title. Keep it there after the squash |
 | [imperative-subject](../../rules/imperative-subject.md) | Name the act: `fix`, never `fixed` or `fixes` |
 | [falsifiable-subject](../../rules/falsifiable-subject.md) | Make the title checkable against the diff. Never `cleanup` |
@@ -84,8 +86,8 @@ the title is the subject on main, and the log reads `address: claim` on every li
 Engineer builds every body "in this order", and the title is the lede. A body that opens with the
 fix is "a proof with no theorem". Obedience: a topic sentence that names the symptom. Sin: `- Adds a timeout`.
 
-**One change to a PR.** `falsifiable-subject` cannot hold a title over a mixed diff: "the refactor
-rides separately". Obedience: one title over the diff. Sin: a list of three.
+**One change to a PR.** `one-motivation-per-change` allows a list of things that serve one motivation.
+The Engineer allows one thing: "the refactor rides separately". Obedience: one title over the diff. Sin: a list of three.
 
 **Leave usage to the docs hunk.** The Engineer ships "one commit: the flag, its man page entry,
 and the changelog line, reviewed together". A copy of the example in the body is a second home:
@@ -120,12 +122,12 @@ pool: time out acquire() on a full pool
 
 One stuck holder of a slot hung every acquire() queued behind it.
 
-acquire() on a full pool waited until a slot freed. A caller with a
-deadline could not give up.
+Before: acquire() on a full pool waited until a slot freed. A caller
+with a deadline could not give up.
 
-acquire() takes a timeout. Past it, the waiter leaves the queue and the
-promise rejects with AcquireTimeout. The queue holds only callers that
-still wait.
+After: acquire() takes a timeout. Past it, the waiter leaves the queue
+and the promise rejects with AcquireTimeout. The queue holds only
+callers that still wait.
 
 Fixes: #204
 <!-- metadata.txt
@@ -140,8 +142,9 @@ docs moved into the diff.
 
 - Read the title alone. It names a territory, an act and a checkable claim.
 - Read the topic sentence alone. It names the symptom, and the title names the cure.
+- Name the motivation in one word. The body gives the delta that its rule owes.
 - Cover all below line eight. The reader still knows what changed and why.
 - Strike each sentence the diff could rebuild. Nothing of the why is lost.
-- Search for `TODO`, `follow-up`, `next steps`, `docs to follow`. None appears.
-- Search for `first I`, `then I`, `previously`. The afternoon goes. The past stays only in the symptom and the problem.
+- Search for `TODO`, `follow-up`, `next steps`, `docs to follow`, `first I`, `then I`. None appears.
+  Search for `previously`. The past stays only in the symptom and the before.
 - Read the trailers. Each sits on its own line, at the bottom, spelled as the forge parses it.
