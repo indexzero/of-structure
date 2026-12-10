@@ -28,26 +28,26 @@ The mechanical form first, because you need it before the philosophy.
 
 <The marks the motivation owes: Depends on OWNER/REPO#NN, This reverts commit <sha>.>
 
-<The change, in the imperative, in one line.>
+<The change, in one line: an order, a verb that completes the subject, or the system with "now".>
 
-<The list: the parts of that one change, in the imperative, only when one line cannot hold them.>
+<Optional. The list: the parts of that one change, in the imperative, only when one line cannot hold them.>
 
-<1. Before: the problem, opened by the symptom.>
+<1. Optional. Before: the problem, opened by the symptom.>
 
-<2. After: the fix, as intent.>
+<2. Optional. After: the fix, as intent.>
 
-<3. Only if needed: the alternative rejected, the cost accepted, where to
+<3. Optional, only if needed: the alternative rejected, the cost accepted, where to
 look first, the shape of the trap.>
 
 <Usage: none here. The docs hunk of this commit holds the example.>
 
-<4. The trailers.>
+<4. The trailers. `Fixes:` only when an issue closes.>
 ```
 
 - **Address.** The package, subsystem or directory. Then a colon and a space.
 - **Claim.** Lowercase imperative, no period. Aim under 50 characters. Past
   70, every tool cuts the end. Put the news in the front half.
-- **Change.** The act on the code, in the mood of the subject. The subject names the cure.
+- **Change.** The act on the code: an order, a verb that completes the subject, or the system with "now". The subject names the cure.
 - **Problem.** Open with the symptom a reader saw. Make a reader with no context believe it. A problem you cannot state is one you may not have.
 - **Fix, as intent.** The invariant that holds now and did not before.
 - **Only if needed.** One sentence on the shape of the trap, when the bug was interesting. Never the story of finding it.
@@ -64,8 +64,8 @@ look first, the shape of the trap.>
 | [state-the-delta](../../rules/state-the-delta.md) | Write the problem as the before and the fix as the after, once, when [the motivation owes a delta](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | Write `address: claim`. Lowercase after the colon, no period. Use a path only when every changed file is under it |
 | [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | Name the act: `fix`, never `fixed` or `fixes`. Make the subject checkable against the diff in a minute |
-| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | Name the operation of the diff: rename, move, bump, revert. When none fits, name the effect. Name a landmine always |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | Open the body with the change, in the imperative, in one line. Never name the commit |
+| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | Name the operation of the diff: rename, move, bump, support, update, revert. When none fits, name the effect. Name a landmine always |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | Open the body with the change, in one line: an order, a verb that completes the subject, or the system with "now". Never name the commit |
 | [problem-before-solution](../../rules/problem-before-solution.md) | Follow the change with the problem, opened by the symptom. The fix follows as an invariant |
 | [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | Give each part of the skeleton its own paragraph. Open each with its point |
 | [record-what-evaporates](../../rules/record-what-evaporates.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | Write the why, the alternatives, the costs. Nothing the reader holds. No file list. No recited hunks |
@@ -142,9 +142,9 @@ the present, and the rename left for its own commit.
 
 - Read the subject in `git log --oneline`. It is `address: claim`, imperative,
   and its news sits in the first 50 characters. A rename, a move or a bump names its operation.
-- Read the first line after the marks alone. It states the change in the imperative, and could not have been true before it.
+- Read the first line after the marks alone. It states the change in one of its three forms, and could not have been true before it.
 - Read the paragraph after it, the before. It opens with the symptom, and you believe a problem exists.
-- Name the motivation in one word. The body shows its mark, and gives the delta that its rule owes.
+- Name the motivation in one word. The body shows its mark, and gives the delta that its rule owes. Strike each slot after the opening. It stays only if a reader of the diff is left a question that nothing else answers.
 - Search for `TODO`, `follow-up`, `later`, `next`, `first I`, `then I`, `spent`. None appears.
 - Strike each sentence the diff could rebuild. Nothing of the why is lost.
 - Read the last paragraph. It holds only trailers, one per line.

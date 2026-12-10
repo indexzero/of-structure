@@ -27,18 +27,18 @@ of the work, takes each line as true, and searches the log by exact term.
 <path>: <operation or effect, imperative, falsifiable>  subject: as terse, in the words of the code
 
 Depends on OWNER/REPO#NN                     marks: only those the motivation owes, first
-<Verb> <what changed>.                       the change, in the imperative, in the words of the code
-- <Verb> <each further thing>                one line for each, only when it does several
+<The change, in the code's words.>           the change: an order, a verb that completes the subject, or the system with "now"
+- <Verb> <each further thing>                optional: one line for each, only when it does several
 
-Before: <the problem, in one or two sentences>   the delta, one block: only when the motivation owes one
+Before: <the problem, in one or two sentences>   optional: the delta, one block, only when the motivation owes one
 After: <what holds after this commit>            the invariant, in the words of the code
 
-Checked: `<exact command>` <result>          one line for each check that ran
-Not checked: <claim>. <Why>.                 one line for each claim that did not
+Checked: `<exact command>` <result>          optional: one line for each check that ran
+Not checked: <claim>. <Why>.                 optional: one line for each claim that did not
 
-    <the call, and the output it printed>    usage, indented: only when a caller gains a call
+    <the call, and the output it printed>    optional: usage, indented, only when a caller gains a call
 
-Fixes: #<n>                                  trailers: alone in the last paragraph
+Fixes: #<n>                                  optional. The trailers sit alone in the last paragraph
 Assisted-By: <model> <address>
 ```
 
@@ -49,9 +49,9 @@ Assisted-By: <model> <address>
 | [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation to a commit, shown as its mark. A second motivation is a second commit, even on a branch that no human reads |
 | [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | `path: claim`, lowercase, with no period. The path covers every file the commit changes |
 | [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | The verb names the act: `keep`, not `kept`. A checkpoint still names what it holds. Never `wip` |
-| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The verb is the operation of the diff: rename, move, bump, revert. When none fits, the subject states the behavior the next agent can rely on |
+| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The verb is the operation of the diff: rename, move, bump, support, update, revert. When none fits, the subject states the behavior the next agent can rely on |
 | [one-concept-one-word](../../rules/one-concept-one-word.md) | The subject uses the identifiers of the code, the terms a search of the log finds |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first sentence states the change in the imperative, in the words of the code |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first sentence states the change in the words of the code: an order, a verb that completes the subject, or the system with "now" |
 | [state-the-delta](../../rules/state-the-delta.md) | `Before:` and `After:` follow the change, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [problem-before-solution](../../rules/problem-before-solution.md), [record-what-evaporates](../../rules/record-what-evaporates.md) | `Before:` holds the problem, then `After:` what holds. The why is gone when the context is |
 | [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | The change has a paragraph. The delta and the check lines are each one block, each line opened by its label |
@@ -136,8 +136,8 @@ the delta, says what ran, and points at no plan.
 ## The test
 
 - The subject is `path: claim`, imperative and falsifiable, and the path covers the diff. Its verb names the operation, where one fits.
-- After the marks, the first sentence states the change in the imperative. It could not have been true before the change.
-- The message names one motivation, shows its mark, and gives the delta that its rule owes.
+- After the marks, the first sentence states the change: an order, a verb that completes the subject, or the system with "now". It could not have been true before the change.
+- The message names one motivation, shows its mark, and gives the delta that its rule owes. Each slot after the opening stays only if, struck, it leaves a reader of the diff a question that nothing else answers.
 - `Checked:` names each command that ran and its result. `Not checked:` names each claim that did not.
 - No plan, step number, scratch path or "as discussed" appears.
 - `git interpret-trailers --parse` prints `Fixes:`, if any, and the `Assisted-By:` line.

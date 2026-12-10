@@ -27,15 +27,16 @@ A writer makes three choices, in this order.
 1. **The motivation gives the content.** Name the one motivation of the change,
    by [one-motivation-per-change](../rules/one-motivation-per-change.md). Its
    rule is one of [the rules of type motivation](../rules/README.md#motivation).
-   It says what the message holds: its mark, the delta, the evidence, who must
-   act, and whether a changelog entry is owed. The motivation shows as its mark,
-   by [mark-the-motivation](../rules/mark-the-motivation.md), and never enters a title.
+   It says what the message may hold: its mark, the delta, the evidence, who
+   must act, and whether a changelog entry is owed. Each slot is optional, and
+   the rule gives its budget. The motivation shows as its mark, by
+   [mark-the-motivation](../rules/mark-the-motivation.md), and no prose about it enters a title.
 2. **The style gives the voice.** It decides how that content reads: a list or
    sentences, labels or blocks of code, one line or a paragraph.
 3. **The artifact gives the container.** The file `<style>/<artifact>.md` gives
    the form. The content fills its slots. In a PR or a commit, the marks lead,
-   the change follows in the imperative, by [body-opens-with-the-change](../rules/body-opens-with-the-change.md),
-   and the delta sits where [state-the-delta](../rules/state-the-delta.md) puts it.
+   and the change follows in one of the three forms of [body-opens-with-the-change](../rules/body-opens-with-the-change.md).
+   The delta sits where [state-the-delta](../rules/state-the-delta.md) puts it.
    The title names the operation of the diff, by [name-the-operation](../rules/name-the-operation.md).
 
 A change with two motivations is two changes. Each makes the three choices on
@@ -53,7 +54,7 @@ motivation asks.
 | [break-old-beside-new](../rules/break-old-beside-new.md) | teacher | It [shows the old call beside the new, each as run](teacher/pr.md#where-it-departs). A user matches the pair against her own code |
 | [feature-need-then-usage](../rules/feature-need-then-usage.md) | terse | Its [usage block](terse/pr.md#the-form) is the mark of a feature: the call, with the output that a run printed. Its list names the rest of what the change adds |
 | [fix-before-and-after](../rules/fix-before-and-after.md) | teacher | Sin beside obedience: its [Before block](teacher/pr.md#the-form) holds "the wrong result it gave, as run", and its fix "the invariant that holds after it" |
-| [follow-upstream](../rules/follow-upstream.md) | minimalist | It writes [only what the diff cannot hold](minimalist/commit.md#the-form). A bump owes its mark, `Depends on`, then the response, and what a caller sees, often nothing |
+| [follow-upstream](../rules/follow-upstream.md) | minimalist | It writes [only what the diff cannot hold](minimalist/commit.md#the-form). When the pin is the whole change, the mark, `Depends on`, is the whole body. Else the opening names `package@version`, and what this repository takes from it |
 | [foundation-consequence-first](../rules/foundation-consequence-first.md) | auditor | It weighs a body ["by the consequence of the diff, never by its size"](auditor/commit.md#the-form), and gives a one-character change to a bound its sentence |
 | [harden-name-the-failure-class](../rules/harden-name-the-failure-class.md) | auditor | `Held by CI` names the test that holds the invariant. `Not verified:` lists what was not run, ["never a guess at what is weak"](auditor/pr.md#where-it-departs) |
 | [measure-with-numbers](../rules/measure-with-numbers.md) | auditor | [Each claim names its instrument](auditor/pr.md#the-form), and the method is the instrument of a number. `Not verified:` names the load that did not run |
@@ -70,7 +71,8 @@ Each file has the same sections, in this order:
 1. **The reader.** Who reads the artifact, and what they hold already.
 2. **The form.** The skeleton that a writer fills in. A PR or a commit form
    keeps the order of [lede-first](../rules/lede-first.md): the marks, the
-   change, the list, the delta, the further points, usage, the trailers.
+   change, the list, the delta, the further points, usage, the trailers. Each
+   part after the change is marked optional.
 3. **The rules it applies.** A link to each rule, and what it asks of this
    artifact.
 4. **Where it departs.** Where the style weighs a rule differently, and why.
@@ -88,4 +90,4 @@ and the style gives its default.
 
 | Setting | Default | What it sets |
 |---|---|---|
-| `wrap` | [72 columns](https://chris.beams.io/git-commit#wrap-72) | The width of a PR body and of a commit body. A body that lands as a commit on the main branch reads at that width in `git log` |
+| `wrap` | [72 columns](https://chris.beams.io/git-commit#wrap-72) | The width of a PR body and of a commit body. The forge puts a PR body into its commit as written, and wraps nothing, by [squash-joins-the-targets](../rules/squash-joins-the-targets.md). A PR body wraps at this width for that reason, and reads at it in `git log` |

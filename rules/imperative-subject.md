@@ -18,7 +18,7 @@ metadata:
 | Target | Applies | Note |
 |---|---|---|
 | commit.subject | yes | The home of this rule |
-| commit.body | no | Its first sentence takes the mood of the subject, by [body-opens-with-the-change](body-opens-with-the-change.md) |
+| commit.body | no | Its first sentence states the change in one of three forms, by [body-opens-with-the-change](body-opens-with-the-change.md) |
 | pr.title | yes | |
 | pr.body | no | As for a commit body |
 | changelog.entry | no | An entry states the user's world after the upgrade: [changelog-for-the-operator](changelog-for-the-operator.md) |
@@ -65,7 +65,7 @@ change for it to read, change that word in the subject.
 
 - A body in the tense that its facts need. A problem is in the past, such as
   "A job stayed leased to a worker that had exited". The subject is
-  imperative, and so is the first sentence of the body, by
+  imperative. The first sentence of the body takes a form of
   [body-opens-with-the-change](body-opens-with-the-change.md).
 - A negative imperative. `signal: do not allocate in the handler` is an order.
   [effect-not-mechanism](effect-not-mechanism.md) keeps it for a landmine.

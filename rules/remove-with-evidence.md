@@ -48,12 +48,10 @@ Right:
 ```md
 cli: remove --legacy-format, deprecated in 2.3
 
-Remove `--legacy-format` from `widget export`, and the code that only
-it reached.
+Remove `--legacy-format` from `widget export`.
 
 - `--legacy-format`. Replaced by `--format v1`, the same 1.x layout.
 - The warning that 2.3 prints for it. No replacement.
-- `LEGACY_HEADER`, which only the flag read.
 
 Nothing outside this repository passes the flag. A search of public
 code finds no use, a year after 2.3 began to warn.
@@ -72,17 +70,19 @@ The list of what goes, and `Replaced by` when something replaces it, by
 
 | Part | For a removal |
 |---|---|
-| Opening sentence | The removal, in the imperative: what goes, by name |
+| Opening sentence | The removal: what goes, by name |
 | Delta | Owed, by [state-the-delta](state-the-delta.md): what goes beside what replaces it, or a plain "no replacement" |
 | Evidence | That nothing needs it: a search of callers, the release that warned, the time since |
 | Who must act | Each user of what goes, and what she writes instead. Nobody, for internal code |
 | Changelog | Owed when a user sees it, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
 
+Each slot is optional. Strike it, and restore it only if a reader of the diff is
+left a question that nothing else answers. **Budget:** the opening, what a user loses, and one line of evidence.
+
 ## The test
 
 Ask who used what goes. If the message cannot answer with evidence, the removal
-ships as a deprecation first, in the form of
-[deprecation-notice](deprecation-notice.md).
+ships as a deprecation first, in the form of [deprecation-notice](deprecation-notice.md).
 
 ## What it does not forbid
 

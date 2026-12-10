@@ -55,8 +55,6 @@ it, whatever the sender writes.
 
 Before: a length prefix could name more bytes than its frame carries,
 and the decoder allocated them. After: `decode()` throws `RangeError`.
-
-A test feeds `decode()` a prefix of 4 GiB over a frame of eight bytes.
 ```
 
 A fault that a user met makes a [fix](fix-before-and-after.md). A hardening
@@ -73,11 +71,14 @@ sentence and the delta carry it.
 
 | Part | For a hardening |
 |---|---|
-| Opening sentence | The check, in the imperative. The invariant follows, as what holds whatever the input |
+| Opening sentence | The check. The invariant follows, as what holds whatever the input |
 | Delta | Owed, by [state-the-delta](state-the-delta.md). Before: what the code allowed, never an event. After: the refusal |
 | Evidence | A test that feeds an input of the class, and sees the refusal |
 | Who must act | Nobody whose input is valid. A caller whose input breaks the invariant meets the refusal |
 | Changelog | Owed when a user sees it, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
+
+Each slot is optional. Strike it, and restore it only if a reader of the diff is
+left a question that nothing else answers. **Budget:** the check, the invariant, and the refusal.
 
 ## The test
 
@@ -86,5 +87,4 @@ happened, strike it. From the invariant alone, a tester writes a test.
 
 ## What it does not forbid
 
-- Silence on a class still open, in security-sensitive code, by
-  [keep-the-bugs-section](keep-the-bugs-section.md).
+- Silence on a class still open, in security-sensitive code, by [keep-the-bugs-section](keep-the-bugs-section.md).

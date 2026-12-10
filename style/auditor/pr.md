@@ -25,21 +25,21 @@ engineer who bisects to it. Neither can ask the author which claims were checked
 
 <Marks, only those the motivation owes: `Depends on OWNER/REPO#NN`, `This reverts commit <sha>.`>
 
-<The change, in the imperative. Its verb is the operation, and the diff can refute it. Held by CI.>
+<The change: an order, a verb that completes the title, or the system with "now". The diff can refute it. Held by CI.>
 
-- <A verb in the imperative: a claim a test holds>. Held by CI.
-- <A claim that only a reader holds>. Held by review: <the one-line check>.
+- <Optional. A verb in the imperative: a claim a test holds>. Held by CI.
+- <Optional. A claim that only a reader holds>. Held by review: <the one-line check>.
 
-Before: <the fault or the need>. After: <what holds>. Held by <its instrument>.
+<Optional. Before: the fault or the need. After: what holds. Held by its instrument.>
 
-<One paragraph to each further point, opened by that point: the cost, the way not taken.>
+<Optional. One paragraph to each further point, opened by that point: the cost, the way not taken.>
 
-Not verified: <what the author did not run, stated as a fact. A sentence for each.>
+<Optional. Not verified: what the author did not run, where, at what load, as a fact. A sentence for each.>
 
 <details>
 <summary> 💻 usage: <code>scenario</code> </summary>
 
-<a fenced block: the call, and the output that the run printed>
+<Optional. A fenced block: the call, and the output that the run printed>
 
 </details>
 
@@ -51,19 +51,19 @@ Assisted-By: <model> <address>
 
 - **Instrument.** `Held by CI`: a test fails if the claim is false. `Held by
   lint`: a linter does. `Held by review`: a reader runs the named check.
-- **`Not verified:`** What was not run, where, at what load. Omit it if empty.
+- **Optional.** Each part after the change, `Fixes:` too. It stays only if, struck, it leaves a reader of the diff a question that nothing else answers.
 
 ## The rules it applies
 
 | Rule | What it asks of this artifact | Held by |
 |---|---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, shown as its mark. Each line of the list serves it, and a second motivation is a second PR | review: name the motivation in one word. lint for `follows`, `to match` |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, shown as its mark. Each line of the list serves it, and a second motivation is a second PR. A rider takes one `nit:` line | review: name the motivation in one word. lint for `follows`, `to match` |
 | [name-the-operation](../../rules/name-the-operation.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | The title names the operation of the diff, or else a claim that the diff confirms or refutes within a minute | review, with a clock. lint for the blocklist |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md), [lede-first](../../rules/lede-first.md) | After the marks, one sentence states the change in the imperative. With the list, it fills the first eight lines | lint for an opener that names the PR. review: cover all below the list |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md), [lede-first](../../rules/lede-first.md) | After the marks, one sentence states the change: an order, a verb that completes the title, or the system with "now". With the list, it fills the first eight lines | lint for an opener that names the PR. review: cover all below the list |
 | [state-the-delta](../../rules/state-the-delta.md) | The delta follows the list, when [the motivation owes it](../../rules/state-the-delta.md#when-a-delta-is-owed). Its after names an instrument | review: strike the before, and judge the change |
 | [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | Each point after the list has a paragraph, and opens with it | review: read the first sentences alone |
 | [record-what-evaporates](../../rules/record-what-evaporates.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | The paragraphs after the list hold what the diff cannot. No line that a reader rebuilds from the diff | review: does the body say why? |
-| [say-what-it-does](../../rules/say-what-it-does.md) | Each line outside the before of the delta states the new behavior in positive form | lint for `now`, `no longer`, `previously` |
+| [say-what-it-does](../../rules/say-what-it-does.md) | Each line outside the before of the delta states the new behavior in positive form | lint for `no longer`, `previously`, and `now` past the opening |
 | [no-hedge](../../rules/no-hedge.md), [keep-the-bugs-section](../../rules/keep-the-bugs-section.md) | A claim was verified, or it sits in `Not verified:`, the BUGS section of the PR. Each entry is true | lint for the hedge words. review for the honesty |
 | [usage-not-implementation](../../rules/usage-not-implementation.md) | The sample is a call, and the output its run printed | CI where samples run. review elsewhere |
 | [address-posterity](../../rules/address-posterity.md), [docs-in-the-same-change](../../rules/docs-in-the-same-change.md) | No line for the reviewer alone, and the docs hunk is in this diff. The why survives the tracker | lint for `please` and `docs to follow`. review |
@@ -142,7 +142,7 @@ In the second, the body opens with the change, and each claim, the after of the 
 ## The test
 
 - [lint] Title: lowercase, under 70 characters, no period, no `cleanup`. Body: no `should`, `seems`, `please`, `docs to follow`, or first line that names a document.
-- [review] The message names one motivation, shows its mark, and gives the delta that its rule owes.
+- [review] The message names one motivation, shows its mark, and gives the delta that its rule owes. Each slot after the opening stays only if, struck, it leaves a reader of the diff a question that nothing else answers.
 - [review] Confirm the title against the diff with a clock. Over a minute, or impossible, returns the PR.
 - [review] Read the first sentence after the marks. Could it have been true before the change? Then it is a preamble.
 - [review] Could a maintainer break a claim in the list without noticing? Then its instrument reads `review`.

@@ -29,17 +29,17 @@ engineer who bisects to it, years later, reads it with no one to ask.
 
 <marks: only those the motivation owes, such as Depends on OWNER/REPO#NN>
 
-<lede: the change, in the imperative. Then each further thing it does, one imperative sentence each>
+<lede: the change, as an order, a verb that completes the title, or the system with "now". Then, optional, each further thing it does, one sentence each>
 
-<before: the problem, why it was needed, stated so a stranger believes it>
+<before, optional: the problem, why it was needed, stated so a stranger believes it>
 
-<after: the invariant, what holds that did not, and what it costs>
+<after, optional: the invariant, what holds that did not, and what it costs>
 
-<suspect: if this regresses, where to look first>
+<suspect, optional: if this regresses, where to look first>
 
-<earned line: one sentence that compresses the paragraphs above>
+<earned line, optional: one sentence that compresses the paragraphs above>
 
-<usage: the house details block, a call and the output it printed>
+<usage, optional: the house details block, a call and the output it printed>
 
 Fixes: #<n>
 <!-- metadata.txt
@@ -47,9 +47,9 @@ Fixes: #<n>
 Assisted-By: <model> <address>
 ```
 
-The title and the lede are always there. Every other part stays only if cutting it would cost a reader
-more than it saves the writer. The before and the after are the delta, owed as the motivation decides.
-Usage comes when a caller gains a call, in [the house `<details>` block](../terse/pr.md#the-form), linked
+The title and the lede are always there. Every other part is optional. It stays only if cutting it would
+cost a reader more than it saves the writer: a question that nothing else answers. The before and the
+after are the delta, owed as the motivation decides. Usage comes when a caller gains a call, in [the house `<details>` block](../terse/pr.md#the-form), linked
 here and not copied. The closer is the house's too. The Stylist's Rule 9 makes trailers `the one part of the message where style is forbidden`.
 
 ## The rules it applies
@@ -57,8 +57,8 @@ here and not copied. The closer is the house's too. The Stylist's Rule 9 makes t
 | Rule | What it asks of this artifact |
 |---|---|
 | [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, shown as its mark. Everything the lede names serves it, and a second motivation is a second PR |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | The lede opens with the change, in the imperative. It names the act on the code, never the PR |
-| [lede-first](../../rules/lede-first.md) | The first paragraph names everything the change does, as imperative sentences |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | The lede opens with the change: an order, a verb that completes the title, or the system with "now". It never names the PR |
+| [lede-first](../../rules/lede-first.md) | The first paragraph names everything the change does, one sentence each |
 | [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | The before, the after and the suspect each have a paragraph, opened by its point |
 | [name-the-operation](../../rules/name-the-operation.md), [falsifiable-subject](../../rules/falsifiable-subject.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | A title the diff can confirm. It names the operation of the diff, or else what a reader can rely on |
 | [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md), [squash-joins-the-targets](../../rules/squash-joins-the-targets.md) | Where the forge squashes, `path:` and the claim, if one path covers the diff |
@@ -141,7 +141,7 @@ price and the suspect, in sentences true in the log.
 ## The test
 
 - The title names the operation of the diff, or else a claim that a reviewer can check against the diff in a minute.
-- After the marks, the first sentence states the change in the imperative. It could not have been true before the change.
+- After the marks, the first sentence states the change: an order, a verb that completes the title, or the system with "now". It could not have been true before the change.
 - The message names one motivation, shows its mark, and gives the delta that its rule owes.
 - Every sentence has a subject and a verb. None speaks to the reviewer, and none
   turns false or sends its why to the forge once it sits in the log.

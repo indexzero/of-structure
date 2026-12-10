@@ -29,16 +29,16 @@ cannot ask the author anything.
 
 <The marks that lead, if the motivation has one: Depends on OWNER/REPO#NN, or This reverts commit <sha>.>
 
-<The change, in the imperative. Its verb is the operation, and its object is what changed.>
+<The change, in one of three forms: an order, a verb that completes the subject, or the system with "now".>
 
-- <One line for each further thing, in the imperative, if it does several>
+- <Optional. One line for each further thing, in the imperative, if it does several>
 
-<The delta, as the motivation owes it. Before: the fault or the need, in
+<Optional. The delta, as the motivation owes it. Before: the fault or the need, in
 one or two sentences of fact. After: what holds. Or: No behavior change.>
 
-<The shape of the trap, or the way not taken, if it teaches.>
+<Optional. The shape of the trap, or the way not taken, if it teaches.>
 
-    <the call a caller writes, and its output, indented, if a caller gains one>
+    <Optional. The call a caller writes, and its output, indented, if a caller gains one>
 
 Fixes: #<n>
 Assisted-By: <model> <address>
@@ -47,7 +47,8 @@ Assisted-By: <model> <address>
 - **Subject.** The path covers every file that the commit changes. With no
   such path, the subject has none. Aim for 50 characters. Never pass 72.
 - **Body.** Owed when a reader of the diff still has a question. A typo fix
-  owes none. Each point after the change is a paragraph that opens with it.
+  owes none. Each slot after the change is optional by the same test. Each
+  point after the change is a paragraph that opens with it.
   Wrap it at the [`wrap` setting](../README.md#settings), 72 columns.
 - **Trailers.** The last paragraph: `Fixes: #<n>`, with its colon, for an issue it
   closes, then one `Assisted-By:` line for each model, as it names itself. No HTML comment.
@@ -73,16 +74,16 @@ this form, for the reviewer who reads them one at a time. Their why lives in the
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation to a commit. Its rule gives the mark, the delta and the evidence. The mark is never prose about itself |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation to a commit. Its rule gives the mark, the delta and the evidence. The mark is never prose about itself. A rider takes one `nit:` line |
 | [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | `path:`, then the claim, lowercase, with no period. Every changed file sits under the path, or is a test of the file it names |
-| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The verb names the operation of the diff: rename, move, bump, revert. When none fits, the subject states what a caller can rely on |
-| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | "free", not "freed" or "frees". The diff can confirm the claim. "cleanup" and "various fixes" never can |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first sentence states the change in the imperative, the mood of the subject |
+| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The verb names the operation of the diff: rename, move, bump, support, update, revert. When none fits, the subject states what a caller can rely on |
+| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | "free", not "freed" or "frees". The diff can confirm the claim. "cleanup" and "various fixes" never can. Two acts of one cause join by a comma |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first sentence states the change: an order, a verb that completes the subject, or the system with "now" |
 | [state-the-delta](../../rules/state-the-delta.md) | After the change, one before beside one after, as [the motivation owes it](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [record-what-evaporates](../../rules/record-what-evaporates.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | Past the change, the body holds only what the diff cannot: the fault, the reason, the trap. No file list, no renamed symbols, no counts |
 | [problem-before-solution](../../rules/problem-before-solution.md) | The fault or the need is the before of the delta. What holds after the change is its after |
 | [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | The delta and the trap each have a paragraph, which opens with its point |
-| [say-what-it-does](../../rules/say-what-it-does.md) | The before is a fact in the past tense. The after is in the present, without "now" |
+| [say-what-it-does](../../rules/say-what-it-does.md) | The before is a fact in the past tense. The after is in the present. Only the opening may say "now" |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | No "first I looked at". A derivation stays when the fix looks wrong without it |
 | [address-posterity](../../rules/address-posterity.md), [author-in-the-background](../../rules/author-in-the-background.md) | No "please review". The why stands without the link it cites. Blunt about code, silent about people. Name the vendor whose fault caused the bug |
 | [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>` and `Assisted-By:`, never `Co-Authored-By`, in the last paragraph |
@@ -95,11 +96,11 @@ this form, for the reviewer who reads them one at a time. Their why lives in the
 - **One or two sentences of fault.** Rule 6 gives the problem a paragraph.
   terse gives it one or two sentences of fact, and the after follows at once.
   A fix that looks wrong without its derivation still earns one.
-- **No "so", no "now", no semicolon.** The book's own bodies join two claims
+- **No "so", no semicolon, one "now".** The book's own bodies join two claims
   with "so" or a semicolon, and mark the present with "now". terse writes two
-  sentences, and states the present plainly.
+  sentences. Only the sentence that states the change may say "now".
 - **The change first.** The book opens a body with the problem. terse opens it
-  with the change, in the imperative, and the problem follows as its before.
+  with the change, and the problem follows as its before.
 
 ## Worked example
 
@@ -140,8 +141,8 @@ delta and the trap.
 ## The test
 
 - `git show --stat` lists only files under the subject's path, or its tests. The subject names the operation, or else the effect, and the diff confirms it.
-- After the marks, the first sentence states the change in the imperative. It could not have been true before the change.
-- The message names one motivation, shows its mark, and gives the delta that its rule owes.
+- After the marks, the first sentence states the change: an order, a verb that completes the subject, or the system with "now". It could not have been true before the change.
+- The message names one motivation, shows its mark, and gives the delta that its rule owes. Each slot after the opening stays only if, struck, it leaves a reader of the diff a question that nothing else answers.
 - Past the change, nothing in the body is in the diff.
 - `git interpret-trailers --parse` prints `Fixes:`, if any, and every `Assisted-By:` line.
 - A release commit is the bare version, alone.

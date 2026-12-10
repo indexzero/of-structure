@@ -60,9 +60,7 @@ them changes in this diff.
 
 A reviewer who reads "small change" reviews a small change. Measure the message
 by the consequence, never the size, by [record-what-evaporates](record-what-evaporates.md).
-The diff cannot show the reach, because the code it reaches did not change. The
-title states the consequence as an effect, by
-[effect-not-mechanism](effect-not-mechanism.md).
+The diff cannot show the reach, because the code it reaches did not change.
 
 ## The mark
 
@@ -73,11 +71,14 @@ sentence and the delta carry it.
 
 | Part | For a foundation |
 |---|---|
-| Opening sentence | The consequence, in the imperative, in the terms of the code it reaches |
+| Opening sentence | The consequence, in the terms of the code it reaches |
 | Delta | Owed for the consequence, when a reader relies on it, by [state-the-delta](state-the-delta.md). Never for the line |
 | Evidence | The reach: the callers that the consequence touches, which the diff does not show |
 | Who must act | Whoever the consequence reaches, in the shape of the motivation they meet |
 | Changelog | Owed when a user sees the consequence, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
+
+Each slot is optional. Strike it, and restore it only if a reader of the diff is
+left a question that nothing else answers. **Budget:** the consequence in the opening, and the reach in a line.
 
 ## The test
 
@@ -86,5 +87,4 @@ caller that the change affects, it names the line, not the consequence.
 
 ## What it does not forbid
 
-- A landmine named in the subject, by Pike's confession in
-  [effect-not-mechanism](effect-not-mechanism.md).
+- A landmine named in the subject, by Pike's confession in [effect-not-mechanism](effect-not-mechanism.md).

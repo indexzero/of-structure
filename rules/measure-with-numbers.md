@@ -56,28 +56,28 @@ fits on a host with 512 MB.
 | Peak resident memory | 1.1 GB | 41 MB |
 | Time                 | 9.8 s  | 9.6 s |
 
-Measured by `bench/read.js` on a log of 4 million lines, the median
-of five runs, on one idle machine.
+Measured by `bench/read.js`, 4 million lines, 5 runs on one idle host.
 ```
 
 A measure is a number that no diff holds. It evaporates with its run unless the
 message records it, by [record-what-evaporates](record-what-evaporates.md).
-Measurements have numbers, and the rest is weather.
 
 ## The mark
 
-A table of numbers, and one line on how they were measured, by
-[mark-the-motivation](mark-the-motivation.md). The table is the delta.
+A table of numbers, and one line of method, by [mark-the-motivation](mark-the-motivation.md). The table is the delta.
 
 ## The shape
 
 | Part | For a measure |
 |---|---|
-| Opening sentence | The change to the code, in the imperative. The gain follows, in the unit the reader meets: time, memory, bytes |
+| Opening sentence | The change to the code. The gain follows, in the unit the reader meets: time, memory, bytes |
 | Delta | Owed, by [state-the-delta](state-the-delta.md): each number before beside its number after, from one method. [nothing-the-diff-holds](nothing-the-diff-holds.md) strikes none of them, since no diff holds them |
 | Evidence | The method: the input, the machine, the runs, the command. Enough to run it again |
 | Who must act | Nobody, unless a limit or a setting moves with the change |
 | Changelog | Owed when a user sees it, in a path she runs, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
+
+Each slot is optional. Strike it, and restore it only if a reader of the diff is
+left a question that nothing else answers. **Budget:** the opening, the table, and one line of method.
 
 ## The test
 

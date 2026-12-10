@@ -51,9 +51,8 @@ queue: let a caller wait for every pending job to finish
 
 Add `queue.drain()`, which resolves once no job is pending or running.
 
-Before: a caller could not tell when the last job ended, and a process
-that exited lost each job still running. After: a process awaits
-`queue.drain()`, and exits with no job lost.
+Before: a caller could not wait for the last job. A process that
+exited lost each job still running.
 
     queue.push(sendMail, { to: "ops@example.com" })
     await queue.drain()   // resolves after sendMail returns
@@ -72,11 +71,14 @@ its result, run against the change.
 
 | Part | For a feature |
 |---|---|
-| Opening sentence | The new call, in the imperative: what the change adds |
+| Opening sentence | The new call: what the change adds |
 | Delta | The need is the before, and the usage is the after, by [state-the-delta](state-the-delta.md) |
 | Evidence | The snippet, run, with its result. The docs and the tests in the same change, by [docs-in-the-same-change](docs-in-the-same-change.md) |
 | Who must act | Nobody. A caller opts in |
 | Changelog | Owed: one line, in the user's terms, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
+
+Each slot is optional. Strike it, and restore it only if a reader of the diff is
+left a question that nothing else answers. **Budget:** the opening, one sentence of need, and one snippet.
 
 ## The test
 

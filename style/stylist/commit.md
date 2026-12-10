@@ -29,17 +29,17 @@ The why, the price and the suspect exist only here.
 
 <marks: only those the motivation owes, such as Depends on OWNER/REPO#NN>
 
-<lede: the change, in the imperative. Then each further thing, one imperative sentence each>
+<lede: the change, as an order, a verb that completes the subject, or the system with "now". Then, optional, each further thing, one sentence each>
 
-<before: the problem, what was wrong, stated so a stranger believes it>
+<before, optional: the problem, what was wrong, stated so a stranger believes it>
 
-<after: the invariant, what holds that did not, and the price accepted>
+<after, optional: the invariant, what holds that did not, and the price accepted>
 
-<suspect: if this regresses, where to look first>
+<suspect, optional: if this regresses, where to look first>
 
-<earned line: the short version for the log>
+<earned line, optional: the short version for the log>
 
-<usage: an indented call and the output a run printed, when a caller gains a call>
+<usage, optional: an indented call and the output a run printed, when a caller gains a call>
 
 Fixes: #<n>
 Assisted-By: <model> <address>
@@ -48,8 +48,8 @@ Assisted-By: <model> <address>
 - **Subject.** It carries no voice. It greps beside five hundred others.
 - **Body.** Owed when a reader of the diff would still have a question. A typo
   fix owes none, and its empty body is the standard, applied.
-- **Each paragraph after the before.** It stays only if cutting it moves the
-  cost from the writer to her.
+- **Each part after the lede.** Optional. It stays only if cutting it moves the
+  cost from the writer to her: a question that nothing else answers.
 - **Trailers.** `Fixes: #<n>` and `Assisted-By:`, together in the last paragraph,
   as the house spells them. A release commit is the bare version, alone.
 - **Squash.** Where the forge squashes, the PR lands as this message. The
@@ -62,7 +62,7 @@ Assisted-By: <model> <address>
 | [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation to a commit, shown as its mark. A second motivation is a second commit, with a ledger of its own |
 | [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | `path:`, then the claim. The path covers every changed file |
 | [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md), [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The act, named in terms the diff can confirm: its operation where one fits, such as a rename. Else what she can rely on, unless the mechanism is the warning |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | The lede opens with the change, in the imperative. It never names the commit |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | The lede opens with the change: an order, a verb that completes the subject, or the system with "now". It never names the commit |
 | [record-what-evaporates](../../rules/record-what-evaporates.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | The why, the price accepted and the suspect. Never the diff in prose. No file list, renamed symbol or count of tests |
 | [problem-before-solution](../../rules/problem-before-solution.md), [state-the-delta](../../rules/state-the-delta.md) | After the lede, the before makes a stranger believe the problem. The after states the invariant, when [the motivation owes a delta](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | The before, the after and the suspect each have a paragraph, opened by its point |
@@ -142,7 +142,7 @@ the suspect, and a line the log can quote.
 ## The test
 
 - `git show --stat` lists only files under the subject's path, or their tests. The trailers are last, spelled exactly.
-- After the marks, the first sentence states the change in the imperative. It could not have been true before the change.
+- After the marks, the first sentence states the change: an order, a verb that completes the subject, or the system with "now". It could not have been true before the change.
 - The message names one motivation, shows its mark, and gives the delta that its rule owes.
 - The before makes a stranger believe the problem, with no afternoon in it.
 - No sentence recites the diff, speaks to the reviewer, or leaves its why on the forge.

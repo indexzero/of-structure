@@ -24,25 +24,25 @@ instruction it finds. It cannot ask the writer, whose context is gone.
 ## The form
 
 ```md
-<verb of the operation> <what it acts on>        title: rename, move, bump, revert, or else a claim
+<verb of the operation> <what it acts on>        title: rename, move, bump, support, update, revert, or a claim
 
 Depends on OWNER/REPO#NN                         marks: only those the motivation owes, first
-<Verb> <what changed>, <in the code's words>.    the change, in the imperative. Never the document
-- <Verb> <each further thing>                    one line for each, in the imperative
+<The change, in the code's words.>               the change: an order, a verb that completes the title, or the system with "now"
+- <Verb> <each further thing>                    optional: one line for each, in the imperative
 
-Before: <what the code did, in its own terms>    the delta: only when the motivation owes one
+Before: <what the code did, in its own terms>    optional: the delta, only when the motivation owes one
 After: <what holds, in the same terms>
 
-<Point.> <What supports it.>                     each further point: a paragraph that opens with it
+<Point.> <What supports it.>                     optional: each further point, a paragraph that opens with it
 
-Leaves out: <what a reviewer expects>. <Why>.    scope: only when an absence looks like a bug
-Checked: `<exact command>` <result>              one line for each check that ran
-Not checked: <claim>. <Why>.                     one line for each claim that did not
+Leaves out: <what a reviewer expects>. <Why>.    optional: scope, only when an absence looks like a bug
+Checked: `<exact command>` <result>              optional: one line for each check that ran
+Not checked: <claim>. <Why>.                     optional: one line for each claim that did not
 
-Usage: <scenario>                                only when a caller gains a call
+Usage: <scenario>                                optional: only when a caller gains a call
 <fenced block: the call, and the output it printed>
 
-Fixes: #<n>                                      the forge's line, above the comment, outside it
+Fixes: #<n>                                      optional: the forge's line, above the comment, outside it
 <!-- metadata.txt                                open comment, never closed
 
 Assisted-By: <model> <address>
@@ -55,8 +55,8 @@ reviewer: `For the reviewer: <where the risk sits>. <What to try first>.`
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, shown as its mark and never as prose. A second motivation is a second PR |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, one sentence states the change in the imperative, in the words of the code |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, shown as its mark and never as prose. A second motivation is a second PR. A rider takes one `nit:` line |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, one sentence states the change in the words of the code: an order, a verb that completes the title, or the system with "now" |
 | [lede-first](../../rules/lede-first.md) | The marks, the change and one line for each further thing, before anything else |
 | [state-the-delta](../../rules/state-the-delta.md) | `Before:` and `After:` follow the list, in the words of the code, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | Each further point has a paragraph that opens with it. The scope and check lines are one block, each line opened by its label |
@@ -141,9 +141,9 @@ The second opens with the change, gives its delta, leaves out and checked, and m
 ## The test
 
 - The title names the operation of the diff, or else a falsifiable claim, in the words of the code.
-- After the marks, the first sentence states the change in the imperative. Each line of the list is imperative too.
+- After the marks, the first sentence states the change: an order, a verb that completes the title, or the system with "now". Each line of the list is imperative.
 - `Checked:` names each command that ran and its result. `Not checked:` names each claim that did not.
-- The message names one motivation, shows its mark, and gives the delta that its rule owes.
+- The message names one motivation, shows its mark, and gives the delta that its rule owes. Each slot after the opening stays only if, struck, it leaves a reader of the diff a question that nothing else answers.
 - The body holds no request, no account of steps, no plan, no step number and no scratch path. A request sits in the first comment.
 - The body reads true as a commit message on the default branch. `git interpret-trailers --parse` finds its `Assisted-By:` line.
 

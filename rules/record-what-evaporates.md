@@ -71,6 +71,9 @@ answers it. If none does, the commit owes no body. Measure by the consequence of
 the diff, never by its size. A change from `if (a = b)` to `if (a == b)` is one
 character, and it owes a paragraph.
 
+In a message body, [the rule of its motivation](README.md#motivation) names the
+slots and their budget. This test keeps each slot, or strikes it.
+
 ## What it does not forbid
 
 The empty body. `spell: fix a typo in an error message` owes none. Its why is

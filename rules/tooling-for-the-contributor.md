@@ -29,7 +29,7 @@ The title states what the diff does to this repository, by
 - The diff touches only CI, build, release or lint config. No source changes.
 - "update CI", "fix build", "chore": a claim that no diff can check.
 - A changelog entry, or a note to users, for a change only contributors meet.
-- A list of the keys that changed in a config.
+- A list of the keys that changed in a config, or of what a shared standard holds.
 
 ## The rule
 
@@ -55,34 +55,34 @@ One push of a tag cuts a release, and the token never leaves CI.
 
 Before: the releaser ran `scripts/release.sh` on her own machine,
 with the token in her shell. After: `git push origin v1.4.0` publishes.
-
-A user of widget sees nothing. The package builds the same way.
 ```
 
-A change to the tools has one reader, and she is not the user. Told to the user,
-it claims a gain that nobody downstream can see. The delta is a workflow, which
-[state-the-delta](state-the-delta.md) owes to whoever relies on it.
+A change to the tools has one reader, and she is not the user. The delta is a
+workflow, which [state-the-delta](state-the-delta.md) owes to whoever relies on
+it. A change that adopts a shared standard names the standard, and stops. Its
+mechanics have a home already, by [one-fact-one-home](one-fact-one-home.md).
 
 ## The mark
 
-None of its own, by [mark-the-motivation](mark-the-motivation.md). The opening
-sentence and the delta carry it.
+None of its own, by [mark-the-motivation](mark-the-motivation.md). The opening and the delta carry it.
 
 ## The shape
 
 | Part | For tooling |
 |---|---|
-| Opening sentence | The change to the workflow, in the imperative. What a contributor or a releaser gains follows |
+| Opening sentence | The change to the workflow. What a contributor or a releaser gains follows |
 | Delta | For the contributor, when her workflow changes: the old command beside the new. For a user, none |
 | Evidence | A run of the new workflow: a CI run, a dry release |
 | Who must act | Each contributor whose command changes. A user, never |
 | Changelog | Not owed, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
 
+Each slot is optional. Strike it, and restore it only if a reader of the diff is
+left a question that nothing else answers. **Budget:** the opening, and the old command beside the new.
+
 ## The test
 
-Name the reader who notices the change. If it is a user, the change is not
-tooling. It takes the motivation that the user meets. If it is a contributor,
-the message tells her what she runs.
+Name the reader who notices the change. If it is a user, the change takes the
+motivation that she meets. If it is a contributor, the message tells her what she runs.
 
 ## What it does not forbid
 

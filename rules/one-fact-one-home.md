@@ -18,7 +18,7 @@ metadata:
 | Target | Applies | Note |
 |---|---|---|
 | commit.body | yes | As for a PR body |
-| pr.body | yes | A limit copied into a description is a second home. [nothing-the-diff-holds](nothing-the-diff-holds.md) strikes it |
+| pr.body | yes | A limit copied into a description is a second home. [nothing-the-diff-holds](nothing-the-diff-holds.md) strikes it. So is the before and after of an upstream change |
 | docs | yes | The home of this rule. At the size of a file it is [no-document-for-what-the-code-records](no-document-for-what-the-code-records.md) |
 | comment | yes | A comment that restates a value is a second home. [comment-what-code-cannot-say](comment-what-code-cannot-say.md) strikes it |
 | test | yes | A test is part of the home. It pins the value that the code sets, and a machine checks the two |
@@ -29,6 +29,7 @@ metadata:
 - A README sentence that states a value that the code sets.
 - A wiki page, a pinned chat message or a design document that holds a constraint of the code.
 - "per X", "as in X", "mirrors X", "the source of truth".
+- A message that restates the before and after of a change in a dependency.
 - A constraint stated far from the line it constrains. That is the Orphaned Why, Sin 14.
 
 ## The rule
@@ -64,6 +65,9 @@ The rule holds at every size:
   nothing. That is [no-document-for-what-the-code-records](no-document-for-what-the-code-records.md).
 - How another repository's code works: explained once, in the note about that
   code, as [update-stale-code-refs](update-stale-code-refs.md) says.
+- A change in another repository: a change that follows it links the upstream
+  change through its mark, and never restates its before and after. That is
+  [follow-upstream](follow-upstream.md).
 - A constraint: at the line it governs, as [sign-the-cliffs](sign-the-cliffs.md) says.
 
 ## The test

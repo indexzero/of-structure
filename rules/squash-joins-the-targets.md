@@ -27,6 +27,7 @@ metadata:
 - A PR title that would fail as a commit subject, in such a repository.
 - A PR body that would fail as a commit body: no opening change, or trailers
   that git cannot read.
+- A PR body of long lines, in such a repository. The commit keeps them long.
 
 ## The rule
 
@@ -66,6 +67,9 @@ The PR page is read during the review. The main branch keeps the title and the
 body as a commit, and the log is read for years. A title that passes as a PR
 title and fails as a subject fails where it lasts. This rule is the one home of
 that fact, and every other rule that meets a squash links here.
+
+The forge puts the PR body into its commit as written, and wraps nothing. A PR
+body wraps at the [`wrap` setting](../style/README.md#settings) for that reason.
 
 ## The test
 

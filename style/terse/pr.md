@@ -29,19 +29,19 @@ maintainer reads it years later, with only the diff beside it.
 
 <The marks that lead, if the motivation has one: `Depends on OWNER/REPO#NN`, or `This reverts commit <sha>.`>
 
-<The change, in the imperative. Its verb is the operation, and its object is what changed.>
+<The change, in one of three forms: an order, a verb that completes the title, or the system with "now".>
 
-- <One line for each further thing, in the imperative>
+- <Optional. One line for each further thing, in the imperative>
 
-<The delta, if the motivation owes one. Before: the fault or the need. After: what holds. A refactor writes `No behavior change.`>
+<Optional. The delta, if the motivation owes one. Before: the fault or the need. After: what holds. A refactor writes `No behavior change.`>
 
-<One paragraph to each further point, opened by that point: the way not taken, the cost.>
+<Optional. One paragraph to each further point, opened by that point: the way not taken, the cost.>
 
 <details>
 <summary> 💻 usage: <code>scenario</code> </summary>
 
 ```js
-<the call a caller writes, with the output that a run printed>
+<Optional. The call a caller writes, with the output that a run printed>
 ```
 
 </details>
@@ -52,11 +52,11 @@ Fixes: #<n>
 Assisted-By: <model> <address>
 ~~~
 
-- **Title.** Aim for 50 characters. Never pass 72 with GitHub's ` (#123)`.
+- **Title.** Aim for 50 characters. Never pass 72 with GitHub's ` (#123)`. A release is the bare version, such as `1.4.0`, with an empty body.
+- **Optional.** Every slot after the change, the usage block and `Fixes:` too. It stays only if, struck, it leaves a reader of the diff a question that nothing else answers.
 - **Trailer.** One `Assisted-By:` line for each model, named as it reports itself. No footer, no
   🤖. Leave the comment open: GitHub hides it, and a closing `-->` hides the trailer from git too.
-- **Release.** The title is the bare version, such as `1.4.0`. The body is empty.
-- **Wrap.** At the [`wrap` setting](../README.md#settings), 72 columns by default.
+- **Wrap.** At the [`wrap` setting](../README.md#settings), 72 columns by default. A squash wraps nothing.
 
 ## When the repository squashes
 
@@ -70,14 +70,14 @@ follows it. If the repository merges or rebases, write each commit from [commit.
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, named before a word is written, and shown as its mark. A second motivation is a second PR |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first sentence states the change in the imperative. It never names the PR |
-| [lede-first](../../rules/lede-first.md) | The marks, the change and the list come first. The delta, the further points and usage follow |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, named before a word is written, and shown as its mark. A second motivation is a second PR. A rider takes one `nit:` line |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first sentence states the change: an order, a verb that completes the title, or the system with "now". It never names the PR |
+| [lede-first](../../rules/lede-first.md) | The marks, the change and the list come first. The delta, the further points and usage follow, each only if owed |
 | [state-the-delta](../../rules/state-the-delta.md) | The delta follows the list: one before beside one after, as [the motivation owes it](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | Each point after the list has a paragraph of its own, opened by the sentence that states it |
-| [say-what-it-does](../../rules/say-what-it-does.md) | Each sentence of the system states what the code does. Only the before of the delta speaks of the past. No "now" |
-| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The title names the operation of the diff: rename, move, bump, revert. When none fits, it states what a caller can rely on |
-| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | The title names the act, "cap", and the diff can confirm it. No "cleanup". A PR spans directories, and names no path |
+| [say-what-it-does](../../rules/say-what-it-does.md) | Each sentence of the system states what the code does. Only the before of the delta speaks of the past. No "now" past the opening |
+| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The title names the operation of the diff: rename, move, bump, support, update, revert. When none fits, it states what a caller can rely on |
+| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | The title names the act, "cap", and the diff can confirm it. No "cleanup". Two acts of one cause join by a comma. A PR spans directories, and names no path |
 | [squash-joins-the-targets](../../rules/squash-joins-the-targets.md) | Where the repository squashes, the title and the body land as one commit, in this form |
 | [record-what-evaporates](../../rules/record-what-evaporates.md), [problem-before-solution](../../rules/problem-before-solution.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | After the list, the fault as the before of the delta. Then the way not taken and the cost. No file list, no test count, no limit copied from the code |
 | [usage-not-implementation](../../rules/usage-not-implementation.md) | A call and its printed output, run as pasted from outside the repository |
@@ -142,8 +142,8 @@ The right one opens with the change, lists the rest in the imperative, and keeps
 ## The test
 
 - The title names the operation of the diff, or else its effect: a lowercase imperative claim, with no path, that the diff confirms.
-- After the marks, the first sentence states the change in the imperative. It could not have been true before the change.
-- The message names one motivation, shows its mark, and gives the delta that its rule owes.
+- After the marks, the first sentence states the change: an order, a verb that completes the title, or the system with "now". It could not have been true before the change.
+- The message names one motivation, shows its mark, and gives the delta that its rule owes. Each slot after the opening stays only if, struck, it leaves a reader of the diff a question that nothing else answers.
 - Each line of the list is in the imperative. Each further point opens its own paragraph.
 - No sentence restates the diff, tells the history, or speaks to the reviewer.
 - `Fixes: #<n>` sits above the comment. `git interpret-trailers --parse` finds each `Assisted-By:` line.

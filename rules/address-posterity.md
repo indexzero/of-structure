@@ -73,3 +73,5 @@ speaks to the person who approves the change.
   what its reader can open, by [only-public-is-public](only-public-is-public.md).
 - A request to the reviewer in the review itself. A review comment ends when the
   review ends, and that is its place.
+- A mark that links a change upstream. That change is the home of its own
+  before and after, by [follow-upstream](follow-upstream.md).

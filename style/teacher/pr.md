@@ -28,27 +28,27 @@ writes for whichever of them knows least, who learns the trap here or nowhere.
 
 <Marks, only those the motivation owes: `Depends on OWNER/REPO#NN`, `This reverts commit <sha>.`>
 
-<Lead: the change, in the imperative.>
+<Lead: the change, as an order, a verb that completes the title, or the system with "now".>
 
-- <one line for each further thing, in the imperative, when it does several>
+- <optional: one line for each further thing, in the imperative, when it does several>
 
 Before, on main:
 ```js
-<the call a user makes, and the wrong result it gave, as run>
+<optional: the call a user makes, and the wrong result it gave, as run>
 ```
 
 After, on this branch:
 ```js
-<the same call, and the result it gives, as run>
+<optional: the same call, and the result it gives, as run>
 ```
 
-<Why: the fault, from cause to symptom.>
+<Why, optional: the fault, from cause to symptom.>
 
-<Fix: the invariant that holds after it.>
+<Fix, optional: the invariant that holds after it.>
 
-<Trap: one sentence on why the fault hid. Its shape, never the search.>
+<Trap, optional: one sentence on why the fault hid. Its shape, never the search.>
 
-Short version: <the lesson in one plain line, after the why>
+Short version: <optional: the lesson in one plain line, after the why>
 
 Fixes: #<n>
 <!-- metadata.txt
@@ -65,7 +65,7 @@ the title is the subject on the main branch and the body its commit body, with t
 | Rule | What it asks of this artifact |
 |---|---|
 | [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, one lesson, shown as its mark. A second motivation is a second PR, with its own pair |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the lead states the change in the imperative. It never names the PR |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the lead states the change: an order, a verb that completes the title, or the system with "now". It never names the PR |
 | [lede-first](../../rules/lede-first.md), [no-foil-first](../../rules/no-foil-first.md) | The lead and the list come first, and state the change. A reader who stops at the pair knows what changed |
 | [state-the-delta](../../rules/state-the-delta.md), [say-what-it-does](../../rules/say-what-it-does.md) | The pair is the delta, when [the motivation owes one](../../rules/state-the-delta.md#when-a-delta-is-owed). Only the Before block holds the old behavior |
 | [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | The why, the fix, the trap and the short version each have a paragraph, opened by its point |
@@ -141,10 +141,10 @@ The right one opens with the change, shows both calls, gives the cause and why i
 
 ## The test
 
-- After the marks, the lead states the change in the imperative. It could not have been true before the change.
+- After the marks, the lead states the change: an order, a verb that completes the title, or the system with "now". It could not have been true before the change.
 - The title names the operation of the diff, or else the effect, and the diff confirms it.
 - The message names one motivation, shows its mark, and its pair gives the delta that the motivation's rule owes.
 - Both blocks run as pasted, and their outputs came from a run.
 - The why gives the cause before the fix, and a stranger believes it. The trap names a shape another bug can share.
 - The short version comes last, and claims nothing the why does not derive.
-- Each sentence is one a stranger needs. A why that fails this is the Confident Essay, Sin 15.
+- Each part after the lead stays only if, struck, it leaves a reader of the diff a question that nothing else answers. Each sentence is one a stranger needs. Past that is the Confident Essay, Sin 15.

@@ -16,15 +16,17 @@ metadata:
 
 | Target | Applies | Note |
 |---|---|---|
-| commit.body | in part | Each sentence that describes the system, such as the after of a delta. [problem-before-solution](problem-before-solution.md) keeps the problem as one sentence of fact. The sentence that states the change follows [body-opens-with-the-change](body-opens-with-the-change.md) |
-| pr.body | in part | Each sentence that describes the system, such as the after of a delta. The sentence that states the change follows [body-opens-with-the-change](body-opens-with-the-change.md) |
+| commit.body | in part | Each sentence that describes the system, such as the after of a delta. [problem-before-solution](problem-before-solution.md) keeps the problem as one sentence of fact. The sentence that states the change follows [body-opens-with-the-change](body-opens-with-the-change.md), and may hold "now" |
+| pr.body | in part | Each sentence that describes the system, such as the after of a delta. The sentence that states the change follows [body-opens-with-the-change](body-opens-with-the-change.md), and may hold "now" |
 | docs | yes | The home of this rule. Describe the system as it is |
 | comment | yes | A comment on what the code used to do is the Tombstone, Sin 4 |
 
 ## High-signal triggers
 
 - "dropped", "lacked", "failed to", "did not", "was missing".
-- "no longer", "used to", "previously", "now".
+- "no longer", "used to", "previously".
+- "now", in docs, in a comment, and in each sentence of a body but the one
+  that states the change.
 - A sentence whose subject is the old behavior.
 - A paragraph that a reader must invert to learn what the code does.
 
@@ -62,3 +64,5 @@ no longer judge the change, the clause was a delta. Keep it, in the form of
   today, and a reader needs it.
 - The delta: one before beside one after, when the reader relies on what
   changed, by [state-the-delta](state-the-delta.md).
+- "now" in the sentence that states the change of a commit or a PR body. There
+  it marks the change, by [body-opens-with-the-change](body-opens-with-the-change.md).

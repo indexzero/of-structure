@@ -28,20 +28,20 @@ main branch. Both readers hold the diff, and want only what it cannot say.
 
 <Marks, only those the motivation owes: `Depends on OWNER/REPO#NN`, `This reverts commit <sha>.`>
 
-<The change, in the imperative: the act on the code, never the words of the title.>
+<The change, never in the words of the title: an order, a verb that completes it, or the system with "now".>
 
-- <each further change in behavior, in the imperative, one checkable claim to a line>
+- <optional: each further change in behavior, in the imperative, one checkable claim to a line>
 
-Before: <the cause, in the fewest words that make a stranger believe it>
-After: <the invariant that holds instead>
-Rejected: <the alternative a reviewer would ask about, and why>
-Cost: <the price accepted knowingly>
+Before: <optional: the cause, in the fewest words that make a stranger believe it>
+After: <optional: the invariant that holds instead>
+Rejected: <optional: the alternative a reviewer would ask about, and why>
+Cost: <optional: the price accepted knowingly>
 
 <details>
 <summary> 💻 usage: <code>scenario</code> </summary>
 
 ```js
-<a call and its printed output, kept only if no line above states it>
+<optional: a call and its printed output, kept only if no line above states it>
 ```
 
 </details>
@@ -55,8 +55,9 @@ Assisted-By: <model> <address>
 - **The address.** The path that every changed file sits under, as
   [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md)
   chooses it. When no path covers the diff, split the PR.
-- **Each part only if owed.** An empty part is cut, never filled. The change is
-  always owed. In a squash this form is already the commit.
+- **Each part only if owed.** Every part after the change is optional, `Fixes:` too. It
+  stays only if, struck, it leaves a reader of the diff a question that nothing
+  else answers. An empty part is cut, never filled. In a squash this form is already the commit.
 - **The writer's passes.** Write the body before your last read of the diff.
   Then read the diff against it as a stranger would. Last, run the deletion
   pass on each sentence, then on each paragraph.
@@ -65,10 +66,10 @@ Assisted-By: <model> <address>
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, shown as its mark. The list holds only changes that serve it, and a second motivation is a second PR |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, shown as its mark. The list holds only changes that serve it, and a second motivation is a second PR. A rider takes one `nit:` line |
 | [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md), [squash-joins-the-targets](../../rules/squash-joins-the-targets.md) | An address, a colon and one claim, as on the commit that a squash lands. The address covers `git show --stat`, or the PR splits |
-| [name-the-operation](../../rules/name-the-operation.md), [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | The claim names the act: "store", not "stored". Where the diff renames, moves or bumps, it names that operation. A reviewer checks it against the diff in under a minute |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first line states the change in the imperative, as an act on the code. It never repeats the title, and never names the PR |
+| [name-the-operation](../../rules/name-the-operation.md), [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | The claim names the act: "store", not "stored". Where the diff renames, moves, bumps, supports or updates, it names that operation. A reviewer checks it against the diff in under a minute |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first line states the change as an act on the code: an order, a verb that completes the title, or the system with "now". It never repeats the title, and never names the PR |
 | [state-the-delta](../../rules/state-the-delta.md) | `Before:` and `After:` open the record lines, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed). Neither repeats the title |
 | [record-what-evaporates](../../rules/record-what-evaporates.md) | The why, the way rejected and the cost. Nothing the reader holds |
 | [problem-before-solution](../../rules/problem-before-solution.md) | `Before:` gives the fault or the need. The title and the change gave the fix. A squash keeps the order of a commit body |
@@ -140,7 +141,7 @@ The opener became the act on the code.
 ## The test
 
 - The title's address covers `git show --stat`, and the diff can confirm its claim.
-- After the marks, the first line states the change in the imperative. Past it, no line says what the title or the diff says.
+- After the marks, the first line states the change: an order, a verb that completes the title, or the system with "now". Past it, no line says what the title or the diff says.
 - The message names one motivation, shows its mark, and gives the delta that its rule owes.
 - Is the title true? Does the body say why? Does any line contradict the diff?
   Does the diff hold a change the body hides?

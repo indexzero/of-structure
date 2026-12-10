@@ -17,7 +17,7 @@ metadata:
 
 | Target | Applies | Note |
 |---|---|---|
-| commit.subject | yes | A subject that needs "and" to cover the diff names two changes |
+| commit.subject | yes | A subject that joins two causes with "and" names two changes. Two acts of one cause share it, joined by a comma |
 | commit.body | yes | The home of this rule |
 | pr.title | yes | As for a commit subject |
 | pr.body | yes | A squash makes the PR one commit, by [squash-joins-the-targets](squash-joins-the-targets.md) |
@@ -30,7 +30,7 @@ metadata:
 - "Also", "while here", "various other small fixes".
 - A list whose lines answer different questions: one fixes, one renames, one
   bumps a tool.
-- A title that needs "and" to cover the diff.
+- "and" between two causes in a title.
 - A refactor that claims "No behavior change." beside a line that changes one.
 
 ## The rule
@@ -76,3 +76,7 @@ names no motivation of its own. It rides with the motivation it serves.
   is the motivation, and the fix is its consequence.
 - A feature with its tests and its docs, by
   [docs-in-the-same-change](docs-in-the-same-change.md).
+- Two acts of one cause in one title, joined by a comma:
+  `csv: bump acme-csv to 4.1.0, trim each field`.
+- One line that starts `nit:`, for a rider that needs no attention in review:
+  `nit: fix a typo in the help text`.

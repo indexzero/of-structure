@@ -1,10 +1,10 @@
 ---
 name: state-the-delta
 description: >-
-  When a change alters what a reader relies on, state the before and the after
-  once, as a contrast. The delta is a fact about the change, and history is a
-  story about the code. Covers which motivations owe a delta, its form, and how
-  it differs from history.
+  When a change alters what a reader of this repository relies on, state the
+  before and the after once. The delta is a fact about the change, and history
+  is a story about the code. Covers which motivations owe a delta, the delta
+  that lives upstream, its form, and how it differs from history.
 metadata:
   type: structure
   targets: [commit.body, pr.body, changelog.entry]
@@ -30,6 +30,7 @@ metadata:
 - "otherwise", "without it", "in the absence of", standing in for a before.
 - A change of a contract, a default or a measure with no old value beside the new.
 - A before told as a sequence of events: "first", "then", "after that".
+- The before and after of a dependency, restated in a change that follows it.
 
 ## The rule
 
@@ -57,7 +58,9 @@ before and one after. A story has a first, a then and a finally.
 ## When a delta is owed
 
 The motivation of the change decides. The rules of type `motivation` give each
-its shape.
+its shape. A delta is owed only for a change in the behavior of this
+repository. The delta of a change upstream lives upstream, and the mark links
+it, by [one-fact-one-home](one-fact-one-home.md).
 
 | Motivation | Delta |
 |---|---|
@@ -65,7 +68,7 @@ its shape.
 | [feature](feature-need-then-usage.md) | The need is the before, and the usage is the after |
 | [foundation](foundation-consequence-first.md) | The consequence, before and after. The diff stays small |
 | [harden](harden-name-the-failure-class.md) | The failure that could happen before, and cannot after. No incident |
-| [follow-upstream](follow-upstream.md) | Owed when a caller of this repository sees it |
+| [follow-upstream](follow-upstream.md) | Owed only for a change in the behavior of this repository. Never the upstream before and after |
 | [tooling](tooling-for-the-contributor.md) | Owed to the contributor: their workflow before and after. None to a user |
 | [refactor](refactor-no-behavior-change.md) | None. It claims "No behavior change." |
 | [revert](revert-what-and-why.md) | What is undone, by name |

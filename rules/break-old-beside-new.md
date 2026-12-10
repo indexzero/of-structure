@@ -55,8 +55,7 @@ After:   {"name":"a"}
          {"name":"b"}
 
 A script reads each entry as the walk reaches it. A script that parses
-one array reads each line as one object instead. `--array` prints the
-old form until 3.0.
+one array reads each line instead, or passes `--array` until 3.0.
 ```
 
 A user holds the old form in her own code. Shown beside the new, she matches it
@@ -65,18 +64,20 @@ before she can act.
 
 ## The mark
 
-Old beside new, in one block, by [mark-the-motivation](mark-the-motivation.md).
-The block is the delta, and it carries the break.
+Old beside new, in one block, by [mark-the-motivation](mark-the-motivation.md). It is the delta.
 
 ## The shape
 
 | Part | For a break |
 |---|---|
-| Opening sentence | The change to the contract, in the imperative |
+| Opening sentence | The change to the contract |
 | Delta | Owed, by [state-the-delta](state-the-delta.md): two snippets, or a table of names when there are three or more |
 | Evidence | The tests that pin the contract, changed in the same diff |
 | Who must act | Each user of the old form, and what she writes instead. Before the first release, nobody |
 | Changelog | Owed, with the action, after the first release, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
+
+Each slot is optional. Strike it, and restore it only if a reader of the diff is
+left a question that nothing else answers. **Budget:** the opening, the two forms, and the action.
 
 ## The test
 

@@ -70,11 +70,14 @@ its revert needs the fault before she tries the change again.
 
 | Part | For a revert |
 |---|---|
-| Opening sentence | What the revert restores, in the imperative |
+| Opening sentence | What the revert restores |
 | Delta | None of its own, by [state-the-delta](state-the-delta.md). The reverted change, read backward, is the delta |
 | Evidence | The reverted commit, by subject and hash. The fault, as a fact that a stranger believes |
 | Who must act | Nobody, when no release shipped the change. Otherwise each user of it, told what she loses |
 | Changelog | Owed when a user sees it: a release shipped the change. Not owed when the change and its revert fall between two releases, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
+
+Each slot is optional. Strike it, and restore it only if a reader of the diff is
+left a question that nothing else answers. **Budget:** the mark, the opening, and the fault in a sentence or two.
 
 ## The test
 

@@ -29,9 +29,9 @@ metadata:
 - "fix bug", "fix tests", "address review comments", "WIP".
 - "better", "cleaner", "more robust": a comparison with no measure.
 - A file name and no act: "update config.yml".
-- "and" between two acts. Two claims are two commits.
-- A title verb that names the motivation: "follow", "update for", "adapt to",
-  "match". Its mark goes in the body, by [mark-the-motivation](mark-the-motivation.md).
+- "and" between two causes. Two acts of one cause share a subject, joined by a comma.
+- A title verb that narrates the motivation: "follow", "adapt to", "match". Its
+  mark goes in the body, by [mark-the-motivation](mark-the-motivation.md).
 
 ## The rule
 
@@ -76,3 +76,6 @@ Take the subject to the diff, and answer three questions in turn.
 - A small claim for a small change: `spell: fix a typo in an error message`.
 - An operation as the claim: `parser: rename record internals`, by
   [name-the-operation](name-the-operation.md).
+- "latest", as in `bump acme-csv to latest`. Prefer a version or a ref, such as
+  `bump acme-csv to 4.1.0`. A reader must date "latest" to read it. This is a
+  preference, not a fault.

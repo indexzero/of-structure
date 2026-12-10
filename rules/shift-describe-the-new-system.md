@@ -52,8 +52,7 @@ Make `ack: "on-return"` the default, and acknowledge each job once its
 handler returns.
 
 Each job runs to completion at least once, even when its worker dies.
-The job of a worker that dies goes to the next worker. One job can
-run twice.
+One job can run twice.
 
 Before: the queue acknowledged a job when a worker took it.
 
@@ -66,18 +65,20 @@ history of the decision belongs to git and to the review.
 
 ## The mark
 
-None of its own, by [mark-the-motivation](mark-the-motivation.md). The opening
-sentence and the delta carry it.
+None of its own, by [mark-the-motivation](mark-the-motivation.md). The opening and the delta carry it.
 
 ## The shape
 
 | Part | For a shift |
 |---|---|
-| Opening sentence | The new behavior, in the imperative. What the system does after it, and what a user gains, follow |
+| Opening sentence | The new behavior. What the system does after it, and what a user gains, follow |
 | Delta | Owed, by [state-the-delta](state-the-delta.md). Mostly the after. The before in one line |
 | Evidence | The reason for the new behavior, and the cost it accepts |
 | Who must act | Each user who relied on the old behavior, and the setting that keeps it |
 | Changelog | Owed, with who must act, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
+
+Each slot is optional. Strike it, and restore it only if a reader of the diff is
+left a question that nothing else answers. **Budget:** the opening, the new system, the old in a line, and who must act.
 
 ## The test
 
@@ -86,5 +87,4 @@ each user whose result differs, and find the line that tells her what to do.
 
 ## What it does not forbid
 
-- No action before the first release, by
-  [no-notes-for-readers-who-do-not-exist](no-notes-for-readers-who-do-not-exist.md).
+- No action before the first release, by [no-notes-for-readers-who-do-not-exist](no-notes-for-readers-who-do-not-exist.md).

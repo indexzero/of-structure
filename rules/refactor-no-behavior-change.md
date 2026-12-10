@@ -54,8 +54,7 @@ Split `tokenize()` into one scanner for each token kind.
 
 No behavior change.
 
-A new token kind takes one scanner and one row of the dispatch
-table. The parser tests pass, and no test changed.
+A new token kind takes one scanner and one row of the dispatch table.
 ```
 
 "No behavior change." is the strongest claim a refactor can make, and any reader
@@ -64,24 +63,25 @@ Each moved name stays in the diff, by [nothing-the-diff-holds](nothing-the-diff-
 
 ## The mark
 
-`No behavior change.`, a line of its own, by
-[mark-the-motivation](mark-the-motivation.md). It stands where a delta would.
+`No behavior change.`, a line of its own, by [mark-the-motivation](mark-the-motivation.md). It stands where a delta would.
 
 ## The shape
 
 | Part | For a refactor |
 |---|---|
-| Opening sentence | The operation, in the imperative: the rename, the move or the split. What the new shape makes possible follows |
+| Opening sentence | The operation: the rename, the move or the split. What the new shape makes possible follows |
 | Delta | None, by [state-the-delta](state-the-delta.md). "No behavior change." stands in its place |
 | Evidence | The tests pass with no test edited. A test that changed marks a behavior that changed |
 | Who must act | Nobody |
 | Changelog | Not owed, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
 
+Each slot is optional. Strike it, and restore it only if a reader of the diff is
+left a question that nothing else answers. **Budget:** the opening, the mark, and a line on what the new shape allows.
+
 ## The test
 
 Run the tests from before the change against the code after it. If one fails,
-the claim is false, and the change carries a second motivation. Split it, by
-[one-motivation-per-change](one-motivation-per-change.md).
+the claim is false, and the change carries a second motivation. Split it, by [one-motivation-per-change](one-motivation-per-change.md).
 
 ## What it does not forbid
 

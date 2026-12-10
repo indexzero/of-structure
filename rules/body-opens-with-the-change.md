@@ -1,9 +1,9 @@
 ---
 name: body-opens-with-the-change
 description: >-
-  The first sentence of a message body states the change, in the imperative,
-  the mood of the subject. Its verb is the operation, and its object is what
-  changed. Covers the preamble, its test, and the sentences that follow.
+  A message body opens with the change: an order, a verb that completes the
+  title, or the system with "now". None of the three could have been true
+  before the change. Covers the three forms, their test, and what follows.
 metadata:
   type: structure
   targets: [commit.body, pr.body]
@@ -24,16 +24,20 @@ metadata:
 
 ## High-signal triggers
 
-- A first sentence whose subject is the system, the repository or the package,
-  in the present tense: "The parser reads", "widget keeps".
+- A first sentence about the system, with no "now": "The parser reads".
 - "This PR", "This commit" or "This change" as the first subject.
 - A first sentence that its writer could have written before the change.
 
 ## The rule
 
-**State the change in the first sentence, in the imperative. Its verb is the
-operation of [name-the-operation](name-the-operation.md), and its object is
-what changed.**
+**State the change in the first sentence: as an order, as a verb that
+completes the title, or as the system with "now".**
+
+| Form | The first sentence, under `pool: free the slot of an idle connection` |
+|---|---|
+| The imperative | Release the slot of a connection that idles out. |
+| A verb that completes the title | Releases the slot of a connection that idles out. |
+| The system, with "now" | The pool now releases the slot of a connection that idles out. |
 
 Wrong:
 
@@ -67,24 +71,20 @@ fail(), clear(n) and exceptions() are just never called. Delete
 them.
 ```
 
-Both sentences of the Wrong were true before the change, and neither one is the
-change. The Right opens with the act on the code. Then it alternates. Each
-sentence of the change says "Remove", "Get rid of" or "Delete". Each sentence of
-the system gives the why: "all it did was immediately raise an exception".
+Both sentences of the Wrong were true before the change. The Right opens with
+the act on the code, in the first form, and each sentence of the system after
+it gives the why. In the third form, "now" is what marks the change. Without
+it, a reader cannot tell the change from a fact that held all along.
 
 ## The test
 
 1. Read the first sentence after the marks. Could this sentence have been true
    before the change? If so, it is a preamble, not the change.
-2. Find its verb. It is in the imperative, and it names the operation. Its
-   object is what changed.
+2. Name its form. In the first two, the verb is the operation of
+   [name-the-operation](name-the-operation.md), and its object is what changed.
 3. Each later sentence of the system gives the why, by [say-what-it-does](say-what-it-does.md).
 
 ## What it does not forbid
 
-- A mark before the first sentence, such as `Depends on`, by
-  [mark-the-motivation](mark-the-motivation.md).
-- A body of marks alone, when the subject states the whole change:
-  `No behavior change.` under `pool: move the dial retry out of get()`.
-- No body. A release commit or a typo fix owes none, by
-  [record-what-evaporates](record-what-evaporates.md).
+- A mark before the first sentence, such as `Depends on`, by [mark-the-motivation](mark-the-motivation.md).
+- A body of marks alone, or no body, when nothing else is owed, by [record-what-evaporates](record-what-evaporates.md).

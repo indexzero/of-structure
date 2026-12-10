@@ -16,7 +16,7 @@ metadata:
 
 | Target | Applies | Note |
 |---|---|---|
-| commit.subject | no | The motivation never enters a title. [name-the-operation](name-the-operation.md) names what the diff does |
+| commit.subject | no | No prose about the motivation enters a title. It may name a dependency as its scope, by [name-the-operation](name-the-operation.md) |
 | commit.body | yes | The home of this rule |
 | pr.title | no | As for a commit subject |
 | pr.body | yes | A mark that leads comes first, in the order of [lede-first](lede-first.md) |
@@ -42,6 +42,7 @@ metadata:
 | [measure](measure-with-numbers.md) | a table of numbers, and one line on how they were measured |
 | [remove](remove-with-evidence.md) | the list of what goes, and `Replaced by` when something replaces it |
 | [feature](feature-need-then-usage.md) | the usage block |
+| a rider, by [one-motivation-per-change](one-motivation-per-change.md#what-it-does-not-forbid) | `nit:` at the start of one line, for a rider that needs no attention in review |
 
 Shift, foundation, harden and tooling have no mark of their own. The delta and
 the opening sentence carry them.
@@ -58,7 +59,7 @@ Right:
 ```md
 Depends on acme/csv#88
 
-Trim each field in `readRows()`, which acme-csv 4 leaves as it is.
+Trim each field that `readRows()` reads from `acme-csv@4.0.0`.
 ```
 
 A sentence about the motivation names a kind of change, and says nothing of
@@ -79,3 +80,5 @@ each mark against its row: its words, and its place in the body.
 - A reason that is not the motivation. Why the upstream change matters to this
   repository is a sentence of the system, by
   [say-what-it-does](say-what-it-does.md).
+- A dependency named in a title, as its scope: `update limits to acme-csv`, by
+  [name-the-operation](name-the-operation.md).

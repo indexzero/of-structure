@@ -53,9 +53,6 @@ Strip the trailing slash from each source path of `widget sync`.
 Before: `widget sync src/ dest` exited 0 and copied nothing.
 After: a trailing slash names the same directory as the path without it.
 
-A path that a shell completes copies like one typed by hand. A test
-copies one tree through both forms, and compares the copies.
-
 Fixes: #41
 ```
 
@@ -72,11 +69,14 @@ Afternoon, by [conclusion-not-afternoon](conclusion-not-afternoon.md).
 
 | Part | For a fix |
 |---|---|
-| Opening sentence | The change that ends the fault, in the imperative |
+| Opening sentence | The change that ends the fault |
 | Delta | Owed, by [state-the-delta](state-the-delta.md). Before: the symptom, in one sentence. After: the invariant |
 | Evidence | A test that fails before the change and passes after it |
 | Who must act | Nobody, unless a user worked around the bug. Then the message says the workaround can go |
 | Changelog | Owed for a bug that a release shipped, by [changelog-for-the-operator](changelog-for-the-operator.md#which-changes-owe-an-entry) |
+
+Each slot is optional. Strike it, and restore it only if a reader of the diff is
+left a question that nothing else answers. **Budget:** the opening, a line of before, a line of after, and `Fixes:`.
 
 ## The test
 

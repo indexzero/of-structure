@@ -22,15 +22,16 @@ The reviewer reads it with the diff open. After a squash, so does the reader of 
 ```md
 <path>: <the operation of the diff, or else the imperative claim>
 <marks, only those the motivation owes: Depends on OWNER/REPO#NN>
-<the change, in the imperative, in one line>
-<a list, in the imperative, only of what the diff hides>
-<Before: the problem. After: what holds. The delta, if the motivation owes one>
-<a paragraph, only for a point the diff leaves open>
-<one snippet, if a caller gains a call: the call and its output>
+<the change, in one line: an order, a verb that completes the title, or the system with "now">
+<optional: a list, in the imperative, only of what the diff hides>
+<optional: Before: the problem. After: what holds. The delta, if the motivation owes one>
+<optional: a paragraph, only for a point the diff leaves open>
+<optional: one snippet, if a caller gains a call: the call and its output>
 Fixes: #<n>
 Assisted-By: <model> <address>
 ```
 A blank line between parts, and none between the trailers. `Fixes:` only if an issue closes.
+A pin that is the whole change has the mark alone as its body.
 
 ## The rules it applies
 
@@ -39,7 +40,7 @@ A blank line between parts, and none between the trailers. `Fixes:` only if an i
 | [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md), [state-the-delta](../../rules/state-the-delta.md) | One motivation, shown as its mark, and [the delta it owes](../../rules/state-the-delta.md#when-a-delta-is-owed) in a line or two |
 | [lede-first](../../rules/lede-first.md), [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md), [squash-joins-the-targets](../../rules/squash-joins-the-targets.md) | The title is the lede, and the commit subject word for word |
 | [name-the-operation](../../rules/name-the-operation.md) | The verb of the title is the operation of the diff, where one fits |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md), [topic-sentence](../../rules/topic-sentence.md), [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The change, in the imperative, opens the body. Each paragraph after it opens with its point |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md), [topic-sentence](../../rules/topic-sentence.md), [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The change opens the body: an order, a verb that completes the title, or the system with "now". Each paragraph after it opens with its point |
 | [record-what-evaporates](../../rules/record-what-evaporates.md), [problem-before-solution](../../rules/problem-before-solution.md), [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | A why in two paragraphs at most, or nothing |
 | [usage-not-implementation](../../rules/usage-not-implementation.md), [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | One bare snippet. `Fixes:` and the trailer last, in plain sight |
 
@@ -72,6 +73,6 @@ The three frames are gone, and nothing a reader used went with them.
 ## The test
 
 - Read as a commit subject, the title tells a reviewer what to read. Its verb names the operation, where one fits.
-- The body opens with the change, in the imperative. Each sentence answers a question the diff leaves open.
+- The body opens with the change: an order, a verb that completes the title, or the system with "now". Each sentence answers a question the diff leaves open.
 - The message names one motivation, shows its mark, and gives the delta that its rule owes.
 - One snippet at most, bare. `Fixes:`, if any, sits above the trailer, and the trailer is the last line.

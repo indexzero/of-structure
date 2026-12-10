@@ -17,7 +17,7 @@ metadata:
 | Target | Applies | Note |
 |---|---|---|
 | commit.subject | yes | The home of this rule |
-| commit.body | in part | Only the opening sentence. Its verb is the operation, by [body-opens-with-the-change](body-opens-with-the-change.md) |
+| commit.body | in part | Only the opening sentence, in the first two forms of [body-opens-with-the-change](body-opens-with-the-change.md). Its verb is the operation |
 | pr.title | yes | |
 | pr.body | in part | Only the opening sentence, as for a commit body |
 | changelog.entry | no | An entry states what a user meets: [changelog-for-the-operator](changelog-for-the-operator.md) |
@@ -26,7 +26,7 @@ metadata:
 
 - A title that describes behavior, on a diff that only renames, moves or deletes.
 - A title in names that its writer coined, and that the diff does not hold.
-- A verb that fits every diff: "update", "change", "rework", "refactor".
+- A verb that fits every diff: "change", "rework", "refactor", or "update" with no dependency.
 - A verb that names the motivation: "follow", "match", "adapt to". Its mark
   goes in the body, by [mark-the-motivation](mark-the-motivation.md).
 
@@ -45,6 +45,8 @@ at the altitude of `git log --oneline`.**
 | One thing becomes two | split |
 | Two things become one | merge, fold |
 | A part becomes its own unit | extract |
+| It takes on a capability that a dependency added | support |
+| It adjusts to a dependency | update |
 
 Wrong, for a diff that renames the fields of an internal struct:
 
@@ -73,8 +75,8 @@ When no shape fits, the change has an effect, and
 2. Read the title among its neighbours in `git log --oneline`. Its scope names
    one part of the code, at the size that the log shows.
 3. A diff that fits no row has an effect. Name the effect instead.
-4. A diff that fits a row and also has an effect carries two motivations. Split
-   it, by [one-motivation-per-change](one-motivation-per-change.md).
+4. A diff that fits a row and also has an effect of another cause carries two
+   motivations. Split it, by [one-motivation-per-change](one-motivation-per-change.md).
 
 ## What it does not forbid
 
@@ -84,3 +86,5 @@ When no shape fits, the change has an effect, and
   `inline` or `vendor`.
 - The name of what goes, when a reader will search the log for it:
   `cli: remove --legacy-format`.
+- The dependency as the scope of a title: `update limits to acme-csv`. It names
+  what the diff adjusts to, and narrates no motivation.

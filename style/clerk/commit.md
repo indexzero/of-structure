@@ -29,17 +29,17 @@ layer below cannot tell her.
 
 <Marks, only those the motivation owes: Depends on OWNER/REPO#NN, This reverts commit <sha>.>
 
-<The change, in the imperative: the act on the code, never the words of the subject.>
+<The change, never in the words of the subject: an order, a verb that completes it, or the system with "now".>
 
-- <each further change, in the imperative, only when the change does several>
+- <optional: each further change, in the imperative, only when the change does several>
 
-Before: <the cause, in the fewest words that make a stranger believe it>
-After: <the invariant: what holds after the change>
-Rejected: <the alternative a reader would ask about, and why>
-Cost: <the price accepted knowingly>
-If wrong: <where to look first>
+Before: <optional: the cause, in the fewest words that make a stranger believe it>
+After: <optional: the invariant, what holds after the change>
+Rejected: <optional: the alternative a reader would ask about, and why>
+Cost: <optional: the price accepted knowingly>
+If wrong: <optional: where to look first>
 
-    <an indented call and its output, only when no line above states it>
+    <optional: an indented call and its output, only when no line above states it>
 
 Fixes: #<n>
 Assisted-By: <model> <address>
@@ -49,8 +49,9 @@ Assisted-By: <model> <address>
   covers the diff, split the commit before you drop the address.
 - **The body owed.** Only when a competent reader of the diff would still have a
   question. An empty body under a typo fix is the standard, applied.
-- **The record lines.** Each appears only when owed, in this order. A change of
-  structure alone gives its mark instead: "No behavior change."
+- **The record lines.** Each part after the change is optional, in this order. It
+  stays only if, struck, it leaves a question that nothing else answers. A change
+  of structure alone gives its mark instead: "No behavior change."
 - **The writer's passes.** Write the message before your last read of the diff.
   Read the diff against it as a stranger would. Read the message aloud, or wait
   a day. Then run the deletion pass on each sentence, then on each paragraph.
@@ -62,11 +63,11 @@ Assisted-By: <model> <address>
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, shown as its mark. A subject that needs "and" to cover the diff covers two, and the commit splits |
+| [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md) | One motivation, shown as its mark. A subject that joins two causes with "and" covers two, and the commit splits. Two acts of one cause join by a comma |
 | [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | An address, a colon, one lowercase claim, no period. Every subject has the same shape. The address covers every file in `git show --stat` |
 | [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | The claim names the act: "keep", not "kept". A subject that omits part of the diff lies by omission |
-| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The verb is the operation of the diff: rename, move, bump, revert. When none fits, the subject states the behavior |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first line states the change in the imperative, as an act on the code. It never repeats the subject |
+| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The verb is the operation of the diff: rename, move, bump, support, update, revert. When none fits, the subject states the behavior |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | After the marks, the first line states the change as an act on the code: an order, a verb that completes the subject, or the system with "now". It never repeats the subject |
 | [state-the-delta](../../rules/state-the-delta.md) | `Before:` and `After:` open the record lines, when [the motivation owes them](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [record-what-evaporates](../../rules/record-what-evaporates.md) | The why, the way rejected, the cost. Not the file list |
 | [problem-before-solution](../../rules/problem-before-solution.md) | After the change, `Before:` gives the fault and `After:` the invariant. The other record lines follow |
@@ -139,7 +140,7 @@ two record lines, and the trap an instruction.
 ## The test
 
 - The subject has an address that covers the diff, and a claim the diff confirms. Its verb names the operation, where one fits.
-- After the marks, the first line states the change in the imperative. Past it, no line repeats the subject, or says what the diff says.
+- After the marks, the first line states the change: an order, a verb that completes the subject, or the system with "now". Past it, no line repeats the subject, or says what the diff says.
 - The message names one motivation, shows its mark, and gives the delta that its rule owes.
 - Is the subject true? Does the body say why? Does any line contradict the
   diff? Does the diff hold a change the message hides?

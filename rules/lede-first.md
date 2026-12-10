@@ -1,9 +1,9 @@
 ---
 name: lede-first
 description: >-
-  Put the change first: the marks, the change in the imperative, then a list
+  Put the change first: the marks, the sentence of the change, then a list
   when it does several things. Illustration comes after. Covers the test for a
-  buried lede and the order of a PR body.
+  buried lede, the order of a PR body, and the parts it may leave out.
 metadata:
   type: structure
   targets: [pr.body, docs]
@@ -38,7 +38,7 @@ Order a PR body like this:
 
 1. The marks that lead, such as `Depends on`, by
    [mark-the-motivation](mark-the-motivation.md).
-2. The change, in the imperative, by
+2. The sentence that states the change, in a form of
    [body-opens-with-the-change](body-opens-with-the-change.md).
 3. The list, one line for each thing, each in the imperative, when the change
    does more than one thing.
@@ -49,7 +49,8 @@ Order a PR body like this:
    [usage-not-implementation](usage-not-implementation.md).
 7. The trailers, by [trailers-exactly-spelled](trailers-exactly-spelled.md).
 
-A paragraph that holds three changes hides two of them.
+Each part after the second is optional. [The rule of the motivation](README.md#motivation)
+gives its budget. A paragraph that holds three changes hides two of them.
 
 ## The test
 

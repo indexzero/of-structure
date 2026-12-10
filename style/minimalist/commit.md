@@ -22,16 +22,17 @@ The engineer who bisects to this commit has the diff, and nothing else.
 ```text
 <path>: <the operation of the diff, or else the imperative claim>
 <marks, only those the motivation owes: Depends on OWNER/REPO#NN>
-<the change, in the imperative, in one line>
-<a list, in the imperative, only of what the diff hides>
-<Before: the problem, one paragraph. The delta, if the motivation owes one>
-<After: what holds, one paragraph, and the path tried and rejected, if any>
-<one indented snippet, if a caller gains a call>
+<the change, in one line: an order, a verb that completes the subject, or the system with "now">
+<optional: a list, in the imperative, only of what the diff hides>
+<optional: Before: the problem, one paragraph. The delta, if the motivation owes one>
+<optional: After: what holds, one paragraph, and the path tried and rejected, if any>
+<optional: one indented snippet, if a caller gains a call>
 Fixes: #<n>
 Assisted-By: <model> <address>
 ```
 A blank line between parts, and none between the trailers. No body when the diff leaves no
-question. A release is the bare version. After a squash, the [minimalist PR](pr.md) is this, unedited.
+question. A pin that is the whole change has the mark alone. `Fixes:` only if an issue closes.
+A release is the bare version. After a squash, the [minimalist PR](pr.md) is this, unedited.
 
 ## The rules it applies
 
@@ -40,7 +41,7 @@ question. A release is the bare version. After a squash, the [minimalist PR](pr.
 | [one-motivation-per-change](../../rules/one-motivation-per-change.md), [mark-the-motivation](../../rules/mark-the-motivation.md), [state-the-delta](../../rules/state-the-delta.md) | One motivation, shown as its mark. Its two paragraphs are [the delta it owes](../../rules/state-the-delta.md#when-a-delta-is-owed), or the body has none |
 | [subject-address-claim](../../rules/subject-address-claim.md), [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | A path, an act, and a claim the diff confirms |
 | [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The operation of the diff, where one fits. Else the effect |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md), [topic-sentence](../../rules/topic-sentence.md) | The change, in the imperative, opens the body. Each paragraph after it opens with its point |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md), [topic-sentence](../../rules/topic-sentence.md) | The change opens the body: an order, a verb that completes the subject, or the system with "now". Each paragraph after it opens with its point |
 | [record-what-evaporates](../../rules/record-what-evaporates.md), [problem-before-solution](../../rules/problem-before-solution.md), [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | Two paragraphs after the change at most, or no body |
 | [usage-not-implementation](../../rules/usage-not-implementation.md), [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | One bare snippet. Trailers last |
 
@@ -74,5 +75,5 @@ The two untried alternatives and the test report are gone.
 
 - The subject alone is a claim the diff can confirm. Its verb names the operation, where one fits.
 - The message names one motivation, shows its mark, and gives the delta that its rule owes.
-- A body exists only if the diff leaves a question. It opens with the change, in the imperative, and stops two paragraphs after it.
+- A body exists only if the diff leaves a question. It opens with the change: an order, a verb that completes the subject, or the system with "now". It stops two paragraphs after it.
 - The trailers are last, one to a line.

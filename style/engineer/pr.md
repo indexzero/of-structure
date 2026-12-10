@@ -28,20 +28,20 @@ The mechanical form first. Write the PR as the commit that main will keep.
 
 <The marks the motivation owes: Depends on OWNER/REPO#NN, This reverts commit <sha>.>
 
-<The change, in the imperative, in one line. Never the PR.>
+<The change, in one line: an order, a verb that completes the title, or the system with "now". Never the PR.>
 
-<The list: the parts of that one change, in the imperative, only when one line cannot hold them.>
+<Optional. The list: the parts of that one change, in the imperative, only when one line cannot hold them.>
 
-<1. Before: the problem. Open with the symptom. Sentences that make a reader with no context believe it.>
+<1. Optional. Before: the problem. Open with the symptom. Sentences that make a reader with no context believe it.>
 
-<2. After: the fix, as intent. The invariant that holds now and did not before.>
+<2. Optional. After: the fix, as intent. The invariant that holds now and did not before.>
 
-<3. Only if needed. The alternative rejected, and why. The cost accepted.
+<3. Optional, only if needed. The alternative rejected, and why. The cost accepted.
 Where to look first if this is wrong. One sentence on the shape of the trap.>
 
 <Usage: none here. The docs hunk of this diff holds the example.>
 
-<4. The trailers.>
+<4. The trailers. `Fixes:` only when an issue closes.>
 Fixes: #<n>
 <!-- metadata.txt
 
@@ -60,8 +60,8 @@ Assisted-By: <model> <address>
 | [state-the-delta](../../rules/state-the-delta.md) | Write the problem as the before and the fix as the after, once, when [the motivation owes a delta](../../rules/state-the-delta.md#when-a-delta-is-owed) |
 | [subject-address-claim](../../rules/subject-address-claim.md), [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md), [squash-joins-the-targets](../../rules/squash-joins-the-targets.md) | Put the address on the title, and keep it after the squash, where the title is the subject. Use a path only when it covers `git show --stat`. Else name the package |
 | [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | Name the act: `fix`, never `fixed` or `fixes`. Make the title checkable against the diff. Never `cleanup` |
-| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | Name the operation of the diff: rename, move, bump, revert. When none fits, name the behavior a reader may now rely on |
-| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | Open the body with the change, in the imperative, in one line. Never name the PR |
+| [name-the-operation](../../rules/name-the-operation.md), [effect-not-mechanism](../../rules/effect-not-mechanism.md) | Name the operation of the diff: rename, move, bump, support, update, revert. When none fits, name the behavior a reader may now rely on |
+| [body-opens-with-the-change](../../rules/body-opens-with-the-change.md) | Open the body with the change, in one line: an order, a verb that completes the title, or the system with "now". Never name the PR |
 | [lede-first](../../rules/lede-first.md) | Let the title and the change be the lede. Fit them, the problem and the fix in eight lines |
 | [problem-before-solution](../../rules/problem-before-solution.md) | Follow the change with the problem, and open the problem with the symptom |
 | [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md), [topic-sentence](../../rules/topic-sentence.md) | Give each part of the skeleton its own paragraph. Open each with its point |
@@ -141,8 +141,8 @@ docs moved into the diff. The body opens with the change, then the symptom.
 ## The test
 
 - Read the title alone. It names a territory and an act: the operation of the diff, or a checkable claim.
-- Read the first line after the marks alone. It states the change in the imperative, and could not have been true before it.
-- Name the motivation in one word. The body shows its mark, and gives the delta that its rule owes.
+- Read the first line after the marks alone. It states the change in one of its three forms, and could not have been true before it.
+- Name the motivation in one word. The body shows its mark, and gives the delta that its rule owes. Strike each slot after the opening. It stays only if a reader of the diff is left a question that nothing else answers.
 - Cover all below line eight. The reader still knows what changed and why.
 - Strike each sentence the diff could rebuild. Nothing of the why is lost.
 - Search for `TODO`, `follow-up`, `next steps`, `docs to follow`, `first I`, `then I`. None appears.
