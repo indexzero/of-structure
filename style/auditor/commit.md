@@ -7,7 +7,7 @@ description: >-
 metadata:
   style: auditor
   artifact: commit
-  rules: [subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism, title-path-covers-the-diff, record-what-evaporates, nothing-the-diff-holds, problem-before-solution, conclusion-not-afternoon, address-posterity, no-hedge, trailers-exactly-spelled, one-claim-one-sentence, author-in-the-background, only-public-is-public]
+  rules: [subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism, title-path-covers-the-diff, topic-sentence, record-what-evaporates, nothing-the-diff-holds, problem-before-solution, paragraph-is-the-unit, conclusion-not-afternoon, address-posterity, no-hedge, trailers-exactly-spelled, one-claim-one-sentence, author-in-the-background, only-public-is-public]
 ---
 
 # Auditor: the commit
@@ -23,6 +23,8 @@ The subject is the only line most readers ever audit.
 ```md
 <address>: <imperative claim that the diff confirms in one minute>
 
+<Topic sentence: who acts, what it does, and why that matters. The diff can refute it.>
+
 <The problem: a symptom that a reader with no context believes.>
 
 <The fix, as intent: the invariant now true. Each consequential change in
@@ -33,8 +35,7 @@ look first if this is wrong.>
 
 Not verified: <what was not run, stated as a fact>
 
-Fixes #<n>
-
+Fixes: #<n>
 Assisted-By: <model> <address>
 ```
 
@@ -57,13 +58,15 @@ Assisted-By: <model> <address>
 | [falsifiable-subject](../../rules/falsifiable-subject.md) | The diff confirms or refutes the subject within a minute | review, with a clock. lint for the blocklist |
 | [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The subject says what a ten-second skim of the diff does not | review |
 | [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | Every file in `git show --stat` sits under the address | lint |
+| [topic-sentence](../../rules/topic-sentence.md) | The first line of the body names the actor and the point | lint for an opener that names the commit. review: cover the rest |
 | [record-what-evaporates](../../rules/record-what-evaporates.md) | Each sentence states something absent from the diff | review, sentence by sentence |
 | [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No file list, no count, no recited hunk | review |
-| [problem-before-solution](../../rules/problem-before-solution.md) | Paragraph one names a symptom, not a technique | review: read it alone |
+| [problem-before-solution](../../rules/problem-before-solution.md) | After the topic sentence, a paragraph names a symptom, not a technique | review: read it alone |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The problem, the fix and the cost each have a paragraph, opened by its point | review: read the first sentences alone |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | Every sentence has a verb. None narrates the search | lint for `first I`, `then I`. review |
 | [address-posterity](../../rules/address-posterity.md) | Delete every tracker and chat log, and the why survives | review |
 | [no-hedge](../../rules/no-hedge.md) | Each claim was verified, or the body says it was not | lint for the hedge words. review |
-| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | Trailers last, one per line, spelled as the forge parses them | lint, in a commit-msg hook |
+| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>` and `Assisted-By:` last, one per line, spelled as each machine parses them | lint, in a commit-msg hook |
 | [one-claim-one-sentence](../../rules/one-claim-one-sentence.md) | One claim to a sentence, 25 words at most | lint |
 | [author-in-the-background](../../rules/author-in-the-background.md) | Each judgment names code, never a person | review |
 | [only-public-is-public](../../rules/only-public-is-public.md) | No private name | lint, a grep for each private name |
@@ -95,9 +98,9 @@ From the book:
 - The book counts five machine-held rules. This style holds the subject form,
   the address, the trailers and the prose rules by lint. Review keeps the
   claim, the why and the disclosure.
-- The Auditor's Rule 9 puts `Fixes #4127` in one block with `Co-authored-by:`.
-  On that block, `git interpret-trailers --parse` prints nothing. Here
-  `Fixes #<n>` stands alone, and `Assisted-By:` lines close the message.
+- The Auditor's Rule 9 puts `Fixes #4127`, with no colon, in one block with
+  `Co-authored-by:`. On that block, `git interpret-trailers --parse` prints
+  nothing. Here `Fixes: #<n>` takes its colon, beside the `Assisted-By:` lines.
 
 ## Worked example
 
@@ -114,17 +117,18 @@ Right, the first of two commits:
 ```md
 parser: reject input nested deeper than 64 levels
 
+parse() rejects a document nested past 64 levels, which keeps one
+request from stopping a service that parses untrusted input.
+
 A document nested a few thousand levels deep overflowed the stack in
-parse() and killed the process. One request could stop any service that
-parsed untrusted input.
+parse() and killed the process.
 
 parse() counts depth and throws DepthError past 64 levels. The deepest
 document in the test corpus nests 12 levels.
 
 Not verified: output of the streaming writer. No test parses it.
 
-Fixes #318
-
+Fixes: #318
 Assisted-By: acme-model <model@acme.example>
 ```
 
@@ -134,11 +138,10 @@ The second is `parser: rename the tokenizer helpers`, and its body is
 
 ## The test
 
-- [lint] The subject is `address: claim` or a bare version. It is lowercase
-  after the colon, under 70 characters, with no period and no blocklist word.
-- [lint] Every file in `git show --stat` sits under the address.
-- [lint] `Fixes #<n>` stands alone in its paragraph.
-  `git interpret-trailers --parse` prints each `Assisted-By:` line.
+- [lint] The subject is `address: claim` or a bare version: lowercase after the colon, under 70
+  characters, no period, no blocklist word. Every file in `git show --stat` sits under the address.
+- [lint] `git interpret-trailers --parse` prints `Fixes:`, if any, and each `Assisted-By:` line.
+- [review] Cover all below the topic sentence. From it and the subject, say what changed and why.
 - [review] Confirm the subject against the diff with a clock. Over a minute, or
   impossible, returns the commit.
 - [review] Could a reader rebuild any body sentence from the diff? Strike it.

@@ -7,7 +7,7 @@ description: >-
 metadata:
   style: engineer
   artifact: docs
-  rules: [first-sentence-identity, one-document-one-reader, five-questions, complete-example, keep-the-bugs-section, say-what-it-does, one-fact-one-home, docs-in-the-same-change, changelog-for-the-operator, deprecation-notice, no-notes-for-readers-who-do-not-exist, one-concept-one-word, only-public-is-public]
+  rules: [first-sentence-identity, topic-sentence, paragraph-is-the-unit, one-document-one-reader, five-questions, complete-example, keep-the-bugs-section, say-what-it-does, one-fact-one-home, docs-in-the-same-change, changelog-for-the-operator, deprecation-notice, no-notes-for-readers-who-do-not-exist, one-concept-one-word, only-public-is-public]
 ---
 
 # Engineer: the docs
@@ -54,6 +54,8 @@ This page is the <reference>. For the <tutorial>, see [<the tutorial>](<link>).
 | Rule | What it asks of this artifact |
 |---|---|
 | [first-sentence-identity](../../rules/first-sentence-identity.md) | Open with what it is. Never with what it is not |
+| [topic-sentence](../../rules/topic-sentence.md) | Open each section with the sentence that answers its question |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | Give each point a paragraph. Open it with the point |
 | [one-document-one-reader](../../rules/one-document-one-reader.md) | Name the reader in the first screen. Link the other away |
 | [five-questions](../../rules/five-questions.md) | Answer the five questions in order: name, synopsis, description, examples, bugs |
 | [complete-example](../../rules/complete-example.md) | Make the example complete. Select, paste, run |
@@ -78,16 +80,14 @@ also strikes version markers. Where `terse` gives a bug its version, the
 Engineer gives it a date or a measure. Obedience:
 `--limit n stops after n matches.` Sin: `New in 2.1: --limit.`
 
-**Strike every plan.** `first-sentence-identity` keeps the roadmap off the
-first screen. The Engineer keeps it off the page, with every `coming soon`,
-`planned` and `TODO`. A TODO is "a tracked item that escaped tracking". In its
-place stands "what it refuses to do, checkable today". Obedience:
-`For many files at once, use a parallel runner.` Sin: `Parallel mode soon!`
+**Strike every plan.** `first-sentence-identity` keeps the roadmap off the first screen. The
+Engineer keeps it off the page, with every `coming soon`, `planned` and `TODO`. A TODO is "a
+tracked item that escaped tracking". In its place stands "what it refuses to do, checkable today".
+Obedience: `For many files at once, use a parallel runner.` Sin: `Parallel mode soon!`
 
-**Remove what you deprecate.** `deprecation-notice` asks for a date. The
-Engineer also asks for the removal on that date: "announce, date, remove". It
-holds that "A deprecation that lives five years is a lie about your
-intentions." Obedience: the removal lands in the version the notice named.
+**Remove what you deprecate.** `deprecation-notice` asks for a date. The Engineer also asks for the
+removal on that date: "announce, date, remove". It holds that "A deprecation that lives five years
+is a lie about your intentions." Obedience: the removal lands in the version the notice named.
 Sin: a notice three majors old.
 
 From the book: its Rule 18 bars history and aspirations from comments. The

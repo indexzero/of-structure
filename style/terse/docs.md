@@ -7,7 +7,7 @@ description: >-
 metadata:
   style: terse
   artifact: docs
-  rules: [first-sentence-identity, one-document-one-reader, complete-example,
+  rules: [first-sentence-identity, topic-sentence, paragraph-is-the-unit, one-document-one-reader, complete-example,
     five-questions, keep-the-bugs-section, deprecation-notice, one-fact-one-home,
     docs-in-the-same-change, link-the-phrase, usage-not-implementation,
     no-document-for-what-the-code-records, no-unnecessary-labels, no-foil-first,
@@ -66,6 +66,8 @@ npm install <name>
 | Rule | What it asks of this artifact |
 |---|---|
 | [first-sentence-identity](../../rules/first-sentence-identity.md) | The first sentence says what the thing does and what sets it apart |
+| [topic-sentence](../../rules/topic-sentence.md) | Each section opens with a sentence that states its point, such as the first line of Bugs |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | One point to a paragraph. Its first sentence states the point, and a skim of them is the page |
 | [one-document-one-reader](../../rules/one-document-one-reader.md) | A tutorial teaches and a reference page answers. Each links to the other |
 | [complete-example](../../rules/complete-example.md) | The example runs as pasted, in an empty directory |
 | [five-questions](../../rules/five-questions.md) | The first screen answers the five questions in order |

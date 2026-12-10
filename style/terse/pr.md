@@ -2,16 +2,16 @@
 name: terse-pr
 description: >-
   A pull request in the house style. Its readers are the reviewer this week,
-  and the main branch after a squash. Covers the title, the body, usage, the
-  trailer and the squash case.
+  and the main branch after a squash. Covers the title, the topic sentence, the
+  body, usage, the trailer and the squash case.
 metadata:
   style: terse
   artifact: pr
-  rules: [lede-first, say-what-it-does, imperative-subject, falsifiable-subject,
-    effect-not-mechanism, title-path-covers-the-diff, record-what-evaporates,
-    problem-before-solution, nothing-the-diff-holds, usage-not-implementation,
-    address-posterity, trailers-exactly-spelled, link-the-phrase, no-hedge,
-    one-claim-one-sentence, no-notes-for-readers-who-do-not-exist, only-public-is-public]
+  rules: [topic-sentence, lede-first, paragraph-is-the-unit, say-what-it-does, imperative-subject,
+    falsifiable-subject, effect-not-mechanism, title-path-covers-the-diff, record-what-evaporates,
+    problem-before-solution, nothing-the-diff-holds, usage-not-implementation, address-posterity,
+    trailers-exactly-spelled, link-the-phrase, no-hedge, one-claim-one-sentence,
+    no-notes-for-readers-who-do-not-exist, only-public-is-public]
 ---
 
 # Terse: the pull request
@@ -27,13 +27,11 @@ maintainer reads it years later, with only the diff beside it.
 ~~~md
 <title: what the PR does, a lowercase imperative claim, no path, no period>
 
-This PR:
+<Topic sentence: who acts, what it does, and why that matters.>
 
-- <One line for each thing it does. A capitalized verb completes "This PR">
+- <One line for each thing. A capitalized verb, whose subject is the topic sentence's>
 
-<What that allows: one sentence.>
-
-<Why this way, if the diff leaves a question: the fault, the way not taken.>
+<One paragraph to each further point, opened by that point: the fault, the way not taken.>
 
 <details>
 <summary> 💻 usage: <code>scenario</code> </summary>
@@ -44,17 +42,16 @@ This PR:
 
 </details>
 
-Fixes #<n>
-
+Fixes: #<n>
 <!-- metadata.txt
 
 Assisted-By: <model> <address>
 ~~~
 
 - **Title.** Aim for 50 characters. Never pass 72 with GitHub's ` (#123)`.
-- **Trailer.** One `Assisted-By:` line for each model, named as it reports
-  itself. No footer and no 🤖. Leave the comment open: GitHub hides it, and a
-  closing `-->` hides the trailer from git too.
+- **Fixes.** `Fixes: #<n>`, if the PR closes an issue, above the comment and in sight.
+- **Trailer.** One `Assisted-By:` line for each model, named as it reports itself. No footer, no
+  🤖. Leave the comment open: GitHub hides it, and a closing `-->` hides the trailer from git too.
 - **Release.** The title is the bare version, such as `1.4.0`. The body is empty.
 - **Wrap.** At the [`wrap` setting](../README.md#settings), 72 columns by default.
 
@@ -62,27 +59,27 @@ Assisted-By: <model> <address>
 
 Ask GitHub, with the query in [commit.md](commit.md#which-form-lands). If it
 prints `PR_BODY`, this title and body become the commit on the main branch.
-Keep this form there. Only the list names all that a squashed PR does. The
-fault follows the list, inside the first eight lines. The ` (#123)` that GitHub
-appends gives `This PR` its referent. If the repository merges or rebases
-instead, write each commit from [commit.md](commit.md).
+Keep this form there, as [problem-before-solution](../../rules/problem-before-solution.md#when-a-pr-becomes-the-commit)
+asks. Only the list names all that a squashed PR does, and the fault follows it.
+If the repository merges or rebases instead, write each commit from [commit.md](commit.md).
 
 ## The rules it applies
 
 | Rule | What it asks of this artifact |
 |---|---|
-| [lede-first](../../rules/lede-first.md) | `This PR:` and its list come first. The value, the why and usage follow |
+| [topic-sentence](../../rules/topic-sentence.md) | The first line of the body sets up the change. Its subject acts in each line of the list |
+| [lede-first](../../rules/lede-first.md) | The topic sentence and the list come first. The further points and usage follow |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | Each point after the list has a paragraph of its own, which opens with it |
 | [say-what-it-does](../../rules/say-what-it-does.md) | Each line states what the code does. No "previously", "now" or "no longer" |
-| [imperative-subject](../../rules/imperative-subject.md) | The title names the act: "cap", not "capped" or "caps" |
-| [falsifiable-subject](../../rules/falsifiable-subject.md) | The diff can confirm the title. No "cleanup" or "improvements" |
+| [imperative-subject](../../rules/imperative-subject.md), [falsifiable-subject](../../rules/falsifiable-subject.md) | The title names the act, "cap", and the diff can confirm it. No "cleanup" or "improvements" |
 | [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The title states what a caller can rely on, unless the mechanism is the news |
 | [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | A PR spans directories, and the rule then names no path |
-| [record-what-evaporates](../../rules/record-what-evaporates.md) | The why paragraph holds the fault, the way not taken and the cost |
-| [problem-before-solution](../../rules/problem-before-solution.md) | The fault is a sentence of fact, after the list |
+| [record-what-evaporates](../../rules/record-what-evaporates.md) | The paragraphs after the list hold the fault, the way not taken and the cost |
+| [problem-before-solution](../../rules/problem-before-solution.md) | The fault is a paragraph of fact, after the list |
 | [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No file list, no test count, no limit copied from the code |
 | [usage-not-implementation](../../rules/usage-not-implementation.md) | A call and its printed output, run as pasted from outside the repository |
 | [address-posterity](../../rules/address-posterity.md) | No note to the reviewer, no review rounds, no CI logs |
-| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes #<n>` alone in its paragraph. `Assisted-By:`, never `Co-Authored-By`, in the last |
+| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>` above the comment. `Assisted-By:`, never `Co-Authored-By`, inside it |
 | [link-the-phrase](../../rules/link-the-phrase.md) | A citation is a link on the words it supports |
 | [no-hedge](../../rules/no-hedge.md) | If a thing was not run, the body says that plainly |
 | [one-claim-one-sentence](../../rules/one-claim-one-sentence.md) | One claim to a sentence, 25 words at most |
@@ -95,8 +92,7 @@ instead, write each commit from [commit.md](commit.md).
   [subject-address-claim](../../rules/subject-address-claim.md) asks. A PR
   spans code, tests and docs, and terse drops the path from every PR title.
 - **What it does, then the fault.** Rule 6 opens a body with the problem. A PR
-  can do several things, and the reader who stops after eight lines must know
-  them all.
+  can do several things, and its topic sentence and list come first.
 
 ## Worked example
 
@@ -105,9 +101,9 @@ Wrong:
 ```md
 Pool improvements
 
-Previously one slow host could take every slot. I first tried a semaphore,
-then reused the queue. Changed `lib/pool.js`, added 6 tests. Please review!
-
+This PR does the following:
+- Previously one slow host could take every slot, so I tried a semaphore
+- Changed `lib/pool.js`, added 6 tests. Please review!
 Co-Authored-By: <model> <noreply@example.com>
 ```
 
@@ -116,13 +112,14 @@ Right:
 ~~~md
 cap the connections a pool opens to one host
 
-This PR:
+A pool caps the connections it opens to one host, and keeps serving
+the other hosts while that host is slow.
 
-- Adds the `maxPerHost` option to `createPool()`
+- Reads the cap from the `maxPerHost` option of `createPool()`
 - Queues a `get()` over the cap until a connection to that host returns
 - Counts the queued calls in `pool.stats().waiting`
 
-A pool that serves many hosts stays open to all of them when one is slow.
+One slow host took every slot of an uncapped pool, and stalled the rest.
 
 <details>
 <summary> 💻 usage: <code>two slots for one host</code> </summary>
@@ -135,17 +132,19 @@ console.log(pool.stats()) // { live: 2, idle: 0, waiting: 1 }
 
 </details>
 
+Fixes: #31
 <!-- metadata.txt
 
 Assisted-By: Example Model 4 <noreply@example.com>
 ~~~
 
-The right one keeps only what the diff cannot hold, in the order of the form.
+The right one opens on the actor, and keeps only what the diff cannot hold.
 
 ## The test
 
 - The title is a lowercase imperative claim with no path, and the diff confirms it.
-- A reader who stops after eight lines knows each thing the PR does.
+- From the title and the topic sentence, a reader says what changed and why. Eight lines name each thing.
+- Each line of the list shares the topic sentence's subject. Each further point opens its own paragraph.
 - No sentence restates the diff, tells the history, or speaks to the reviewer.
-- `git interpret-trailers --parse` finds each `Assisted-By:` line in the body.
+- `Fixes: #<n>` sits above the comment. `git interpret-trailers --parse` finds each `Assisted-By:` line.
 - Each sentence: one claim, 25 words at most, no semicolon, dash, `should` or contraction.

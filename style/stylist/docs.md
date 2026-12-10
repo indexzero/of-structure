@@ -7,7 +7,7 @@ description: >-
 metadata:
   style: stylist
   artifact: docs
-  rules: [first-sentence-identity, one-document-one-reader, five-questions,
+  rules: [first-sentence-identity, topic-sentence, paragraph-is-the-unit, one-document-one-reader, five-questions,
     complete-example, keep-the-bugs-section, one-fact-one-home, link-the-phrase,
     docs-in-the-same-change, deprecation-notice, no-foil-first,
     no-false-inversion, no-flogged-metaphor, one-concept-one-word,
@@ -55,6 +55,8 @@ This page is the <reference | tutorial>. For the <other>, see <link>.
 | Rule | What it asks of this artifact |
 |---|---|
 | [first-sentence-identity](../../rules/first-sentence-identity.md) | What it does, and the bound that sets it apart, in the first sentence |
+| [topic-sentence](../../rules/topic-sentence.md) | Each section opens with the sentence a reader would keep if she read no other |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | One point to a paragraph, stated first. The skim of first sentences is the page |
 | [one-document-one-reader](../../rules/one-document-one-reader.md) | One reader to a page. The opening routes the other by link |
 | [five-questions](../../rules/five-questions.md) | Synopsis, description, example and bugs, in order, on the first screen |
 | [complete-example](../../rules/complete-example.md) | It runs as pasted, from an empty directory. For a sharp tool, preconditions first |

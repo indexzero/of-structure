@@ -8,8 +8,8 @@ metadata:
   style: terse
   artifact: commit
   rules: [subject-address-claim, title-path-covers-the-diff, imperative-subject,
-    falsifiable-subject, effect-not-mechanism, record-what-evaporates,
-    problem-before-solution, say-what-it-does, conclusion-not-afternoon,
+    falsifiable-subject, effect-not-mechanism, topic-sentence, record-what-evaporates,
+    problem-before-solution, paragraph-is-the-unit, say-what-it-does, conclusion-not-afternoon,
     address-posterity, trailers-exactly-spelled, nothing-the-diff-holds,
     usage-not-implementation, author-in-the-background, one-claim-one-sentence,
     no-notes-for-readers-who-do-not-exist, no-hedge, only-public-is-public]
@@ -28,28 +28,25 @@ cannot ask the author anything.
 ```text
 <path>: <what the commit does, a lowercase imperative claim, no period>
 
+<Topic sentence: who acts, what it does, and why that matters.>
+
 <The fault or the need: one or two sentences of fact.>
 
 <The change, stated as what holds after it.>
 
-<What that allows, if the subject does not say it.>
-
 <The shape of the trap, or the way not taken, if it teaches.>
 
-Fixes #<n>
-
+Fixes: #<n>
 Assisted-By: <model> <address>
 ```
 
 - **Subject.** The path covers every file that the commit changes. With no
   such path, the subject has none. Aim for 50 characters. Never pass 72.
 - **Body.** Owed when a reader of the diff still has a question. A typo fix
-  owes none. Wrap it at the [`wrap` setting](../README.md#settings), 72
-  columns by default.
-- **Fixes.** Its own paragraph. In the trailer paragraph, it stops git from
-  reading the trailer.
-- **Trailer.** The last paragraph, one `Assisted-By:` line for each model,
-  named as it reports itself. A commit is plain text, with no HTML comment.
+  owes none. Each point after the topic sentence is a paragraph that opens
+  with it. Wrap it at the [`wrap` setting](../README.md#settings), 72 columns.
+- **Trailers.** The last paragraph: `Fixes: #<n>`, with its colon, for an issue it
+  closes, then one `Assisted-By:` line for each model, as it names itself. No HTML comment.
 - **Release.** The bare version, such as `1.4.0`, with no body and no trailer.
 
 ## Which form lands
@@ -77,12 +74,14 @@ Their why lives in the PR.
 | [imperative-subject](../../rules/imperative-subject.md) | "free", not "freed" or "frees" |
 | [falsifiable-subject](../../rules/falsifiable-subject.md) | The diff can confirm the claim. "cleanup" and "various fixes" never can |
 | [effect-not-mechanism](../../rules/effect-not-mechanism.md) | What a caller can rely on. A revert or a rename names itself |
+| [topic-sentence](../../rules/topic-sentence.md) | The first line of the body sets up the change, and says why it matters |
 | [record-what-evaporates](../../rules/record-what-evaporates.md) | The body holds only what the diff cannot: the fault, the reason, the trap |
-| [problem-before-solution](../../rules/problem-before-solution.md) | The fault or the need comes first, then the change, then the value |
+| [problem-before-solution](../../rules/problem-before-solution.md) | After the topic sentence, the fault or the need. Then the change |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The fault, the change and the trap each have a paragraph, which opens with its point |
 | [say-what-it-does](../../rules/say-what-it-does.md) | The fault is a fact in the past tense. The change is in the present, without "now" |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | No "first I looked at". A derivation stays when the fix looks wrong without it |
 | [address-posterity](../../rules/address-posterity.md) | No "please review". The why stands without the link it cites |
-| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes #<n>` alone in its paragraph. `Assisted-By:`, never `Co-Authored-By`, last |
+| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>` and `Assisted-By:`, never `Co-Authored-By`, in the last paragraph |
 | [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No file list, no renamed symbols, no counts |
 | [usage-not-implementation](../../rules/usage-not-implementation.md) | Code in a body is a call and its output, never a line of the diff |
 | [author-in-the-background](../../rules/author-in-the-background.md) | Blunt about code, silent about people. Name the vendor whose fault caused the bug |
@@ -99,8 +98,8 @@ Their why lives in the PR.
 - **No "so", no "now", no semicolon.** The book's own bodies join two claims
   with "so" or a semicolon, and mark the present with "now". terse writes two
   sentences, and states the present plainly.
-- **The value line.** The book ends a body on the invariant. terse adds what
-  that allows, when the subject does not already say it.
+- **The topic sentence.** The book opens a body with the problem. terse opens
+  it with one sentence on what the change does and why that matters.
 
 ## Worked example
 
@@ -122,6 +121,9 @@ Right:
 ```text
 lib/pool.js: free the slot of a connection that idles out
 
+A pool stays usable through any number of idle timeouts, because each
+timeout returns its slot.
+
 A connection that hit the idle timeout closed and kept its slot. After
 `max` timeouts, the pool counted itself full. Each `get()` then waited.
 
@@ -130,19 +132,19 @@ does. The count of taken slots equals the count of live connections.
 
 The leak hid in tests: the test pool's timeout outlasted every test.
 
-Fixes #12
-
+Fixes: #12
 Assisted-By: Example Model 4 <noreply@example.com>
 ```
 
-The right one trades the afternoon and the file list for the fault, the
-invariant and the trap.
+The right one trades the afternoon and the file list for the point, the
+fault, the invariant and the trap.
 
 ## The test
 
 - `git show --stat` lists only files under the subject's path, or its tests.
 - The diff confirms the claim of the subject.
-- The body opens with the fault or the need, and holds nothing the diff holds.
-- `git interpret-trailers --parse` prints every `Assisted-By:` line.
+- From the subject and the topic sentence, a reader says what changed and why.
+- The fault or the need follows the topic sentence. Nothing in the body is in the diff.
+- `git interpret-trailers --parse` prints `Fixes:`, if any, and every `Assisted-By:` line.
 - A release commit is the bare version, alone.
 - Each sentence: one claim, 25 words at most, no semicolon, dash, `should` or contraction.

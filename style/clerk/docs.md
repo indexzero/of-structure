@@ -7,7 +7,7 @@ description: >-
 metadata:
   style: clerk
   artifact: docs
-  rules: [first-sentence-identity, one-document-one-reader, five-questions,
+  rules: [first-sentence-identity, topic-sentence, paragraph-is-the-unit, one-document-one-reader, five-questions,
     complete-example, keep-the-bugs-section, one-fact-one-home,
     no-document-for-what-the-code-records, docs-in-the-same-change,
     deprecation-notice, link-the-phrase, one-concept-one-word, no-foil-first]
@@ -58,6 +58,8 @@ This page is the reference for <name>. New to it? Start with the [tutorial](<lin
 | Rule | What it asks of this artifact |
 |---|---|
 | [first-sentence-identity](../../rules/first-sentence-identity.md) | Name holds what it is and what sets it apart. No adjective, no roadmap |
+| [topic-sentence](../../rules/topic-sentence.md) | Each section opens with the sentence that holds its fact. An expert who reads one line finds it |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | One fact to a paragraph, stated in its first sentence. The pass strikes the rest if it adds nothing |
 | [one-document-one-reader](../../rules/one-document-one-reader.md) | The first line names this page's reader and routes the other one |
 | [five-questions](../../rules/five-questions.md) | Name, Synopsis, Description, Examples, Bugs, in that order, on every page |
 | [complete-example](../../rules/complete-example.md) | Each run works as pasted on a clean machine |
@@ -72,9 +74,8 @@ This page is the reference for <name>. New to it? Start with the [tutorial](<lin
 
 ## Where it departs
 
-- **The same headings on every page.** [five-questions](../../rules/five-questions.md)
-  asks for five answers. This style gives each page the five headings, the README
-  included. The Clerk's Rule 13: "sections are routing".
+- **The same headings on every page.** [five-questions](../../rules/five-questions.md) asks for five answers. This
+  style gives each page the five headings, the README included. The Clerk's Rule 13: "sections are routing".
 - **The example waits.** The book scopes Rule 12 to teaching and to any document
   with examples. The Clerk's Rule 12 scopes it to teaching alone. Here the example
   comes fourth: "SYNOPSIS for the expert, EXAMPLES for everyone else".
@@ -82,8 +83,7 @@ This page is the reference for <name>. New to it? Start with the [tutorial](<lin
   right for reference and commit messages and wrong for pedagogy". This style
   writes reference only, and runs the test on every paragraph. A second telling
   is struck.
-- **Terms as contracts.** The book's Rule 21 asks for one word to a concept. The
-  Clerk's Rule 21 adds "A technical term is a contract", and bars the idiom.
+- **Terms as contracts.** The book's Rule 21 asks for one word to a concept. The Clerk's Rule 21 adds "A technical term is a contract", and bars the idiom.
 - **The page that adds nothing.** [no-document-for-what-the-code-records](../../rules/no-document-for-what-the-code-records.md)
   is the filter principle at the size of a file. The Clerk's Chapter I: "Each
   layer must add information, or be deleted."

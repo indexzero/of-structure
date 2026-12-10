@@ -8,8 +8,8 @@ metadata:
   style: clerk
   artifact: commit
   rules: [subject-address-claim, title-path-covers-the-diff, imperative-subject,
-    falsifiable-subject, effect-not-mechanism, record-what-evaporates,
-    problem-before-solution, conclusion-not-afternoon, earn-the-aphorism,
+    falsifiable-subject, effect-not-mechanism, topic-sentence, record-what-evaporates,
+    problem-before-solution, paragraph-is-the-unit, conclusion-not-afternoon, earn-the-aphorism,
     nothing-the-diff-holds, one-claim-one-sentence, address-posterity,
     trailers-exactly-spelled, author-in-the-background, no-hedge]
 ---
@@ -27,7 +27,9 @@ layer below cannot tell her.
 ~~~md
 <address>: <imperative claim>
 
-<The fault: the fewest sentences that make a stranger believe it.>
+<Topic sentence: the why that the subject does not say. The fault or the need.>
+
+<The fault: the fewest further sentences that make a stranger believe it.>
 
 <The invariant: what holds after the change.>
 
@@ -35,8 +37,7 @@ Rejected: <the alternative a reader would ask about, and why>
 Cost: <the price accepted knowingly>
 If wrong: <where to look first>
 
-Fixes #<n>
-
+Fixes: #<n>
 Assisted-By: <model> <address>
 ~~~
 
@@ -62,14 +63,16 @@ Assisted-By: <model> <address>
 | [imperative-subject](../../rules/imperative-subject.md) | The claim names the act: "keep", not "kept" |
 | [falsifiable-subject](../../rules/falsifiable-subject.md) | A subject that omits part of the diff lies by omission |
 | [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The subject states the behavior, unless the mechanism is the news |
+| [topic-sentence](../../rules/topic-sentence.md) | The first line of the body is the why the subject lacks. It never repeats the subject |
 | [record-what-evaporates](../../rules/record-what-evaporates.md) | The why, the way rejected, the cost. Not the file list |
-| [problem-before-solution](../../rules/problem-before-solution.md) | The fault, then the invariant, then the record lines |
+| [problem-before-solution](../../rules/problem-before-solution.md) | After the topic sentence, the fault, then the invariant, then the record lines |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The topic, the fault and the invariant each have a paragraph. The record lines are one block |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | The finding only. What the trap teaches goes on the "If wrong" line |
 | [earn-the-aphorism](../../rules/earn-the-aphorism.md) | No short version. The body is the explanation, and nothing compresses it |
 | [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No line the diff could rebuild |
 | [one-claim-one-sentence](../../rules/one-claim-one-sentence.md) | One claim to a sentence, 25 words at most |
 | [address-posterity](../../rules/address-posterity.md) | No thanks, no note to the reviewer. The why stands without the issue |
-| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes #<n>` alone in its paragraph, then `Assisted-By:` lines |
+| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>`, then `Assisted-By:` lines, together in the last paragraph |
 | [author-in-the-background](../../rules/author-in-the-background.md) | The record names the code, not the person |
 | [no-hedge](../../rules/no-hedge.md) | What was not run is stated as not run |
 
@@ -113,8 +116,11 @@ Right:
 ~~~md
 lib/schedule.js: keep daily jobs at their set local time
 
-After a clock change, a daily job ran an hour off its set time until the
-process restarted. Its next run was the last run plus 24 hours.
+Twice a year, a daily job ran an hour off its set time until the
+process restarted.
+
+Its next run was the last run plus 24 hours. The day of a clock change
+is 23 or 25 hours long.
 
 The next run is the set local time on the next calendar day. A time that
 the clock change skips runs at the first minute after it.
@@ -123,8 +129,7 @@ Rejected: running every job in UTC. A user sets a job in local time.
 Cost: a job set inside the skipped hour runs late once a year.
 If wrong: run the tests in a zone with a clock change. The suite runs in UTC.
 
-Fixes #142
-
+Fixes: #142
 Assisted-By: <model> <address>
 ~~~
 
@@ -134,6 +139,7 @@ the thanks and the short version. The trap became an instruction.
 ## The test
 
 - The subject has an address that covers the diff, and a claim the diff confirms.
+- The topic sentence says the why that the subject lacks.
 - No line of the body repeats the subject, or says what the diff says.
 - Is the subject true? Does the body say why? Does any line contradict the
   diff? Does the diff hold a change the message hides?

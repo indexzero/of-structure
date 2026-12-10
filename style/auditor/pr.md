@@ -3,11 +3,11 @@ name: auditor-pr
 description: >-
   A pull request whose every claim the diff can refute, tagged with what would
   catch it. Read by the reviewer, and after a squash by whoever bisects to it.
-  Covers the title clock, the instrument on each claim, and what was not run.
+  Covers the title clock, the topic sentence, each claim's instrument, and what was not run.
 metadata:
   style: auditor
   artifact: pr
-  rules: [falsifiable-subject, lede-first, record-what-evaporates, say-what-it-does, nothing-the-diff-holds, no-hedge, keep-the-bugs-section, usage-not-implementation, address-posterity, docs-in-the-same-change, trailers-exactly-spelled, only-public-is-public]
+  rules: [falsifiable-subject, topic-sentence, lede-first, paragraph-is-the-unit, record-what-evaporates, say-what-it-does, nothing-the-diff-holds, no-hedge, keep-the-bugs-section, usage-not-implementation, address-posterity, docs-in-the-same-change, trailers-exactly-spelled, only-public-is-public]
 ---
 
 # Auditor: the pull request
@@ -23,14 +23,14 @@ engineer who bisects to it. Neither can ask the author which claims were checked
 ```md
 <title: a lowercase claim that a reviewer confirms against the diff in one minute>
 
-This PR:
-- <A claim that a test in the build holds>. Held by CI.
+<Topic sentence: who acts, what it does, and why that matters. The diff can refute it.>
+
+- <A capitalized verb, with the topic sentence's subject: a claim a test holds>. Held by CI.
 - <A claim that only a reader holds>. Held by review: <the one-line check>.
 
-<The why, when a reader of the diff would still ask: the fault, the cost.>
+<One paragraph to each further point, opened by that point: the fault, the cost.>
 
-Not verified:
-- <what the author did not run, stated as a fact>
+Not verified: <what the author did not run, stated as a fact. A sentence for each.>
 
 <details>
 <summary> 💻 usage: <code>scenario</code> </summary>
@@ -39,6 +39,7 @@ Not verified:
 
 </details>
 
+Fixes: #<n>
 <!-- metadata.txt
 
 Assisted-By: <model> <address>
@@ -53,16 +54,18 @@ Assisted-By: <model> <address>
 | Rule | What it asks of this artifact | Held by |
 |---|---|---|
 | [falsifiable-subject](../../rules/falsifiable-subject.md) | The title is a claim that the diff confirms or refutes within a minute | review, with a clock. lint for the blocklist |
-| [lede-first](../../rules/lede-first.md) | `This PR:` and its list fill the first eight lines | review: cover all below the list |
-| [record-what-evaporates](../../rules/record-what-evaporates.md) | The why paragraph holds what the diff cannot | review: does the body say why? |
+| [topic-sentence](../../rules/topic-sentence.md) | One sentence after the title names the actor and the point. The diff can refute it | lint for an opener that names the PR. review: cover all below it |
+| [lede-first](../../rules/lede-first.md) | The topic sentence and its list fill the first eight lines | review: cover all below the list |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | Each point after the list has a paragraph, and opens with it | review: read the first sentences alone |
+| [record-what-evaporates](../../rules/record-what-evaporates.md) | The paragraphs after the list hold what the diff cannot | review: does the body say why? |
 | [say-what-it-does](../../rules/say-what-it-does.md) | Each line states the new behavior in positive form | lint for `now`, `no longer`, `previously` |
 | [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No line that a reader rebuilds from the diff | review |
-| [no-hedge](../../rules/no-hedge.md) | A claim was verified, or it sits under `Not verified:` | lint for the hedge words. review for the honesty |
+| [no-hedge](../../rules/no-hedge.md) | A claim was verified, or it sits in the `Not verified:` paragraph | lint for the hedge words. review for the honesty |
 | [keep-the-bugs-section](../../rules/keep-the-bugs-section.md) | `Not verified:` is the BUGS section of the PR. Each entry is true | review |
 | [usage-not-implementation](../../rules/usage-not-implementation.md) | The sample is a call, and the output its run printed | CI where samples run. review elsewhere |
 | [address-posterity](../../rules/address-posterity.md) | No line for the reviewer alone. The why survives the tracker | lint for `please`. review |
 | [docs-in-the-same-change](../../rules/docs-in-the-same-change.md) | The docs hunk is in this diff | lint for `docs to follow` |
-| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Assisted-By:` in the open comment, one line for each model | lint: `git interpret-trailers --parse` |
+| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>` above the open comment. `Assisted-By:` inside it, one line for each model | lint: `git interpret-trailers --parse` |
 | [only-public-is-public](../../rules/only-public-is-public.md) | Every name is public or invented | lint, a grep for each private name |
 
 ## Where it departs
@@ -73,9 +76,8 @@ From `terse`:
   Check line naming the cheapest instrument that can hold it". This style puts
   one on each claim, and weighs `nothing-the-diff-holds` lower: the diff holds
   the test, not which claim it holds.
-- **What was not run gets a heading.** `terse` states it by `no-hedge`, in a
-  sentence. Of every hedge the Auditor asks "verified or not?" A grep finds a
-  heading. Its Rule 14 adds: "The confession is the credential."
+- **What was not run gets a label.** `terse` states it by `no-hedge`, in a sentence. Of every hedge
+  the Auditor asks "verified or not?" A grep finds the label. Its Rule 14: "The confession is the credential."
 - **The title runs against a clock.** The Auditor times `falsifiable-subject`:
   "Over a minute, or impossible: reject." An unfalsifiable title over a diff
   that quietly widens a buffer is, in its words, "a lie by omission".
@@ -84,9 +86,8 @@ From `terse`:
 
 From the book:
 
-- The book scopes `keep-the-bugs-section` to reference pages. Here it holds the
-  PR. Bernstein's narrowing comes with it: list what was not run, never a guess
-  at what is weak.
+- The book scopes `keep-the-bugs-section` to reference pages. Here it holds the PR. Bernstein's
+  narrowing comes with it: list what was not run, never a guess at what is weak.
 - `address-posterity` forbids sentences to the reviewer. `Held by review:`
   names a check, not a person. After a squash, the bisecting engineer runs it.
 - Sin 15, the Confident Essay, is the risk. The cure: "falsifiable sentences".
@@ -107,15 +108,16 @@ Right:
 ```md
 reject a pending acquire() once its timeout passes
 
-This PR:
-- Adds a `timeout` option to `acquire()`. Past it, the promise rejects with `AcquireTimeout`. Held by CI.
+`acquire()` gives up at a timeout that its caller sets, and a caller
+with a deadline can stop waiting on a full pool.
+
+- Takes a `timeout` option. Past it, the promise rejects with `AcquireTimeout`. Held by CI.
 - Removes a timed-out waiter from the queue. Held by CI.
 - Keeps waiters first in, first out. Held by review: `release()` takes the head of the queue.
 
-A caller with a deadline had no way to stop waiting on a full pool.
+A pending `acquire()` on a full pool waited for a slot with no bound.
 
-Not verified:
-- a queue of more than 1,000 waiters. No test builds one.
+Not verified: a queue of more than 1,000 waiters. No test builds one.
 
 <details>
 <summary> 💻 usage: <code>acquire() gives up after 50 ms</code> </summary>
@@ -129,22 +131,20 @@ await pool.acquire({ timeout: 50 }).catch((err) => console.log(err.name))
 
 </details>
 
+Fixes: #144
 <!-- metadata.txt
 
 Assisted-By: acme-model <model@acme.example>
 ```
 
-In the second, each claim names what would catch it, or where to look.
+In the second, the topic sentence makes a claim, and each claim names what would catch it.
 
 ## The test
 
 - [lint] The title: lowercase, under 70 characters, no period, no `cleanup`.
-- [lint] The body holds no `should`, `seems`, `please` or `docs to follow`.
-- [review] Confirm the title against the diff with a clock. Over a minute, or
-  impossible, returns the PR.
-- [review] Could a maintainer break a claim under `This PR:` without noticing?
-  Then its instrument reads `review`.
-- [review] Does the body say why? Does anything in the diff surprise a reader
-  of the body? Each gap is a missing line.
-- [CI] The usage sample runs in the build. Where it cannot, a reviewer runs it
-  once and compares the output.
+- [lint] The body holds no `should`, `seems`, `please` or `docs to follow`, and its first line names no document.
+- [review] Confirm the title against the diff with a clock. Over a minute, or impossible, returns the PR.
+- [review] Cover all below the topic sentence. From it and the title, say what changed and why.
+- [review] Could a maintainer break a claim in the list without noticing? Then its instrument reads `review`.
+- [review] Does the body say why? Does anything in the diff surprise a reader of the body? Each gap is a missing line.
+- [CI] The usage sample runs in the build. Where it cannot, a reviewer runs it once and compares the output.

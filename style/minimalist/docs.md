@@ -6,7 +6,7 @@ description: >-
 metadata:
   style: minimalist
   artifact: docs
-  rules: [first-sentence-identity, no-foil-first, five-questions, one-document-one-reader,
+  rules: [first-sentence-identity, no-foil-first, topic-sentence, paragraph-is-the-unit, five-questions, one-document-one-reader,
     one-fact-one-home, complete-example, keep-the-bugs-section]
 ---
 
@@ -31,6 +31,7 @@ document, linked. The example and the Bugs line are never cut.
 | Rule | What it asks of this artifact |
 |---|---|
 | [first-sentence-identity](../../rules/first-sentence-identity.md), [no-foil-first](../../rules/no-foil-first.md) | The first sentence says what it is |
+| [topic-sentence](../../rules/topic-sentence.md), [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | Each part opens with its point. Bugs opens with its label |
 | [five-questions](../../rules/five-questions.md), [one-document-one-reader](../../rules/one-document-one-reader.md), [one-fact-one-home](../../rules/one-fact-one-home.md) | Five answers on one screen. Every other fact is linked |
 | [complete-example](../../rules/complete-example.md), [keep-the-bugs-section](../../rules/keep-the-bugs-section.md) | The two things it never cuts |
 

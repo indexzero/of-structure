@@ -7,7 +7,7 @@ description: >-
 metadata:
   style: engineer
   artifact: commit
-  rules: [subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism, title-path-covers-the-diff, problem-before-solution, record-what-evaporates, nothing-the-diff-holds, conclusion-not-afternoon, address-posterity, trailers-exactly-spelled, say-what-it-does, no-notes-for-readers-who-do-not-exist, docs-in-the-same-change, changelog-for-the-operator, one-claim-one-sentence, author-in-the-background, only-public-is-public]
+  rules: [subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism, title-path-covers-the-diff, topic-sentence, problem-before-solution, paragraph-is-the-unit, record-what-evaporates, nothing-the-diff-holds, conclusion-not-afternoon, address-posterity, trailers-exactly-spelled, say-what-it-does, no-notes-for-readers-who-do-not-exist, docs-in-the-same-change, changelog-for-the-operator, one-claim-one-sentence, author-in-the-background, only-public-is-public]
 ---
 
 # Engineer: the commit
@@ -25,6 +25,8 @@ The mechanical form first, because you need it before the philosophy.
 ```md
 <address>: <claim>
 
+<The topic sentence: the symptom, in one line.>
+
 <1. The problem.>
 
 <2. The fix, as intent.>
@@ -38,18 +40,14 @@ look first, the shape of the trap.>
 - **Address.** The package, subsystem or directory. Then a colon and a space.
 - **Claim.** Lowercase imperative, no period. Aim under 50 characters. Past
   70, every tool cuts the end. Put the news in the front half.
-- **Problem.** Make a reader with no context believe it. A problem you cannot
-  state is one you may not have.
+- **Topic sentence.** The symptom a reader saw. The subject names the cure.
+- **Problem.** Make a reader with no context believe it. A problem you cannot state is one you may not have.
 - **Fix, as intent.** The invariant that holds now and did not before.
-- **Only if needed.** One sentence on the shape of the trap, when the bug was
-  interesting. Never the story of finding it.
-- **Trailers.** After a blank line, one per line, in the forge's dialect.
-  Check its verbs once and use them forever.
-- **No body owed.** A competent reader of the diff has no question. Write the
-  subject and stop.
+- **Only if needed.** One sentence on the shape of the trap, when the bug was interesting. Never the story of finding it.
+- **Trailers.** After a blank line, one per line: `Fixes: #<n>` with its colon, then `Assisted-By:`.
+- **No body owed.** A competent reader of the diff has no question. Write the subject and stop.
 - **Release.** The bare version, `1.4.0`. No body, no trailer.
-- **Squash.** Where the repository squashes, the PR title and body are this
-  message. Write the PR in this form.
+- **Squash.** Where the repository squashes, the PR title and body are this message. Write the PR in this form.
 
 ## The rules it applies
 
@@ -60,7 +58,9 @@ look first, the shape of the trap.>
 | [falsifiable-subject](../../rules/falsifiable-subject.md) | Make the subject checkable against the diff in a minute |
 | [effect-not-mechanism](../../rules/effect-not-mechanism.md) | Name the effect. Name the mechanism when it is the news, or a landmine |
 | [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | Use a path only when every changed file is under it |
-| [problem-before-solution](../../rules/problem-before-solution.md) | Open with the problem. The fix follows as an invariant |
+| [topic-sentence](../../rules/topic-sentence.md) | Open the body with one sentence that names the symptom. Never name the commit |
+| [problem-before-solution](../../rules/problem-before-solution.md) | Follow the topic sentence with the problem. The fix follows as an invariant |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | Give each part of the skeleton its own paragraph. Open each with its point |
 | [record-what-evaporates](../../rules/record-what-evaporates.md) | Write the why, the alternatives, the costs. Nothing the reader holds |
 | [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No file list. No recited hunks |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | Order by importance. A derivation may lead, an afternoon never |
@@ -69,7 +69,7 @@ look first, the shape of the trap.>
 | [no-notes-for-readers-who-do-not-exist](../../rules/no-notes-for-readers-who-do-not-exist.md) | Write no TODO and no follow-up, before release or after |
 | [docs-in-the-same-change](../../rules/docs-in-the-same-change.md) | Put the docs hunk in this commit |
 | [changelog-for-the-operator](../../rules/changelog-for-the-operator.md) | Keep the changelog line out of the body. It has its own reader |
-| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | End with the trailers, exactly spelled |
+| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | End with `Fixes: #<n>` and `Assisted-By:`, together, exactly spelled |
 | [one-claim-one-sentence](../../rules/one-claim-one-sentence.md) | One claim to a sentence |
 | [author-in-the-background](../../rules/author-in-the-background.md) | Be blunt about code. Name a vendor when the vendor caused the bug |
 | [only-public-is-public](../../rules/only-public-is-public.md) | Name nothing private |
@@ -78,29 +78,25 @@ look first, the shape of the trap.>
 
 Each departure is a command, its reason, then obedience and sin.
 
-**Make the commit the home of the past.** The Engineer strikes history from
-comments and docs, and sends it here: "the commit message is where the past
-lives". `terse` gives the fault one or two sentences, by `say-what-it-does`.
-The Engineer gives it the first paragraph, and takes in the history that the
-diff deletes from comments. Obedience: `The cache evicted the oldest insert.`
-in the body. Sin: `// previously evicted by insertion order` left in the code.
+**Make the commit the home of the past.** The Engineer strikes history from comments and docs, and
+sends it here: "the commit message is where the past lives". `terse` gives the fault one or two
+sentences, by `say-what-it-does`. The Engineer gives it the first paragraph after the symptom, and
+takes in the history that the diff deletes from comments.
+Obedience: `The cache evicted the oldest insert.` in the body. Sin: `// previously evicted by insertion order` left in the code.
 
-**Write no aspiration.** No `TODO`, no `a later commit will`, no
-`docs to follow`. The Engineer: "the follow-up commit has a documented
-survival rate of nil". File undone work in the tracker, or delete it. A limit
-that stays is a cost, in the present tense. `terse` bans follow-up notes by
-`no-notes-for-readers-who-do-not-exist`, before release. The Engineer bans
-them always. Obedience: `Clock skew between hosts is not handled.` Sin:
-`TODO: handle skew.`
+**Write no aspiration.** No `TODO`, no `a later commit will`, no `docs to follow`. The Engineer:
+"the follow-up commit has a documented survival rate of nil". File undone work in the tracker, or
+delete it. A limit that stays is a cost, in the present tense. `terse` bans follow-up notes by
+`no-notes-for-readers-who-do-not-exist`, before release. The Engineer bans them always. Obedience:
+`Clock skew between hosts is not handled.` Sin: `TODO: handle skew.`
 
-**Stop at the invariant.** `terse` adds a line on what the change allows. The
-Engineer's skeleton has no such part: "The fix, as intent", then only what a
-reader would ask. `record-what-evaporates` keeps the why, and the value is the
-subject's job. Obedience: a body that ends on the invariant. Sin:
-`This lets callers trust the hit rate.`
+**Name the symptom, not the value.** `terse` opens the body with what the change allows. The
+Engineer opens it with what broke, and ends on the invariant: "The fix, as intent", then only what
+a reader would ask. The value is the subject's job.
+Obedience: `The hit rate fell as the cache filled.` Sin: `Callers can trust the hit rate.`
 
-From the book: it states `problem-before-solution` as prose. The Engineer
-makes it a four-part skeleton, "in this order", trailers last.
+From the book: it states `problem-before-solution` as prose. The Engineer makes it a four-part
+skeleton under the topic sentence, "in this order", trailers last.
 
 ## Worked example
 
@@ -122,9 +118,10 @@ Right:
 ```md
 cache: evict the entry closest to expiry
 
+The hit rate fell as the cache filled.
+
 When full, the cache evicted the oldest insert. A long-lived entry
-written early went before entries that had already expired, and the
-hit rate fell as the cache filled.
+written early went before entries that had already expired.
 
 Eviction takes the entry with the earliest expiry. Expired entries
 always leave first. The tests missed it because every test entry had
@@ -133,7 +130,8 @@ the same TTL.
 Clock skew between hosts is not handled. Each host evicts by its own
 clock.
 
-Fixes #212
+Fixes: #212
+Assisted-By: acme-model <model@acme.example>
 ```
 
 The afternoon became the shape of the trap, the TODO became a cost stated in
@@ -143,7 +141,8 @@ the present, and the rename left for its own commit.
 
 - Read the subject in `git log --oneline`. It is `address: claim`, imperative,
   and its news sits in the first 50 characters.
-- Read paragraph one alone. You believe a problem exists.
+- Read the topic sentence alone. It names the symptom, and the subject names the cure.
+- Read the paragraph after it. You believe a problem exists.
 - Search for `TODO`, `follow-up`, `later`, `next`. None appears.
 - Search for `first I`, `then I`, `spent`. None appears.
 - Strike each sentence the diff could rebuild. Nothing of the why is lost.

@@ -8,7 +8,8 @@ metadata:
   style: agents
   artifact: commit
   rules: [subject-address-claim, imperative-subject, falsifiable-subject, effect-not-mechanism,
-    title-path-covers-the-diff, one-concept-one-word, problem-before-solution, record-what-evaporates,
+    title-path-covers-the-diff, one-concept-one-word, topic-sentence, problem-before-solution,
+    paragraph-is-the-unit, record-what-evaporates,
     conclusion-not-afternoon, nothing-the-diff-holds, no-hedge, address-posterity,
     trailers-exactly-spelled, only-public-is-public]
 ---
@@ -26,13 +27,17 @@ of the work, takes each line as true, and searches the log by exact term.
 ```text
 <path>: <imperative, falsifiable claim>      subject: as terse, in the words of the code
 
-<The problem, in one or two sentences.>      body: what the diff cannot say
-<What holds after this commit.>
+<Actor> <does what>, <and why it matters>.  topic sentence: the actor, in the words of the code
+
+<The problem, in one or two sentences.>      a paragraph: what the diff cannot say
+
+<What holds after this commit.>              a paragraph: the invariant
 
 Checked: `<exact command>` <result>          one line for each check that ran
 Not checked: <claim>. <Why>.                 one line for each claim that did not
 
-Assisted-By: <model> <address>               trailer: alone in the last paragraph
+Fixes: #<n>                                  trailers: alone in the last paragraph
+Assisted-By: <model> <address>
 ```
 
 ## The rules it applies
@@ -45,12 +50,14 @@ Assisted-By: <model> <address>               trailer: alone in the last paragrap
 | [effect-not-mechanism](../../rules/effect-not-mechanism.md) | The subject states the behavior the next agent can rely on |
 | [title-path-covers-the-diff](../../rules/title-path-covers-the-diff.md) | The path covers every file the commit changes |
 | [one-concept-one-word](../../rules/one-concept-one-word.md) | The subject uses the identifiers of the code, the terms a search of the log finds |
-| [problem-before-solution](../../rules/problem-before-solution.md), [record-what-evaporates](../../rules/record-what-evaporates.md) | The body states the problem, then what holds. The why is gone when the context is |
+| [topic-sentence](../../rules/topic-sentence.md) | The first line of the body names the actor and the point, in the words of the code |
+| [problem-before-solution](../../rules/problem-before-solution.md), [record-what-evaporates](../../rules/record-what-evaporates.md) | After the topic sentence, the problem, then what holds. The why is gone when the context is |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | The problem and what holds each have a paragraph. The check lines are one block |
 | [conclusion-not-afternoon](../../rules/conclusion-not-afternoon.md) | No account of the order in which the writer worked |
 | [nothing-the-diff-holds](../../rules/nothing-the-diff-holds.md) | No list of files, and no paraphrase of a line of the diff |
 | [no-hedge](../../rules/no-hedge.md) | The check lines say plainly what ran and what did not |
 | [address-posterity](../../rules/address-posterity.md) | No plan, step number, scratch path or "as discussed" |
-| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Assisted-By:`, never `Co-Authored-By:`, alone in the last paragraph |
+| [trailers-exactly-spelled](../../rules/trailers-exactly-spelled.md) | `Fixes: #<n>` and `Assisted-By:`, never `Co-Authored-By:`, alone in the last paragraph |
 | [only-public-is-public](../../rules/only-public-is-public.md) | In a public repository, no private name, path or number |
 
 ## Where it departs
@@ -110,25 +117,32 @@ Right:
 ```text
 csv: keep a quoted newline inside one field
 
-A quoted field that held a newline split into two rows. The parser tracks an
-open quote across lines, and ends a row only outside quotes.
+The parser returns one row for each record, even where a quoted field
+holds a newline.
+
+A quoted field that held a newline split into two rows.
+
+The parser tracks an open quote across lines, and ends a row only
+outside quotes.
 
 Checked: `npm test` passes.
 Not checked: files over 1 GB. The streaming path has no test of its own.
 
+Fixes: #88
 Assisted-By: acme-coder 2 <noreply@acme.example>
 ```
 
-The second makes a claim the diff can confirm, states the problem, says what
-ran, and points at no plan.
+The second makes a claim the diff can confirm, names the actor, states the
+problem, says what ran, and points at no plan.
 
 ## The test
 
 - The subject is `path: claim`, imperative and falsifiable, and the path covers the diff.
-- The body states the problem, then what holds after the commit.
+- The topic sentence names the actor and the point. The problem, then what holds, follow it.
+- Each point has a paragraph of its own, opened by that point.
 - `Checked:` names each command that ran and its result. `Not checked:` names each claim that did not.
 - No plan, step number, scratch path or "as discussed" appears.
-- `git interpret-trailers --parse` prints the `Assisted-By:` line.
+- `git interpret-trailers --parse` prints `Fixes:`, if any, and the `Assisted-By:` line.
 - No merge can bring the commit to the default branch, or the commit is in the form of terse.
 
 [book]: ../../skills/elements-of-documentation/bundle/the-elements-of-documentation.md#appendix-b--the-confessions

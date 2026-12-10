@@ -7,7 +7,7 @@ description: >-
 metadata:
   style: agents
   artifact: docs
-  rules: [first-sentence-identity, five-questions, one-document-one-reader, complete-example, keep-the-bugs-section,
+  rules: [first-sentence-identity, topic-sentence, paragraph-is-the-unit, five-questions, one-document-one-reader, complete-example, keep-the-bugs-section,
     sign-the-cliffs, one-fact-one-home, no-document-for-what-the-code-records, docs-in-the-same-change,
     one-concept-one-word, no-hedge, one-claim-one-sentence, say-what-it-does, no-notes-for-readers-who-do-not-exist,
     earn-the-aphorism, no-false-inversion, no-foil-first, no-flogged-metaphor, only-public-is-public]
@@ -44,6 +44,7 @@ There is no <thing>. <Do this.>       what the agent expects and will not find
 | Rule | What it asks of this artifact |
 |---|---|
 | [first-sentence-identity](../../rules/first-sentence-identity.md), [five-questions](../../rules/five-questions.md) | The first sentence names the subject and its task. A file for a tool then answers how to run it, an example, and what bites |
+| [topic-sentence](../../rules/topic-sentence.md), [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | Each section opens with the sentence an agent needs if it reads no further. One instruction and its reason to a paragraph |
 | [one-document-one-reader](../../rules/one-document-one-reader.md) | One task to a file. The near task is routed away by exact path |
 | [complete-example](../../rules/complete-example.md) | Each command runs as pasted, from a directory the file names |
 | [keep-the-bugs-section](../../rules/keep-the-bugs-section.md) | `Limits` holds what fails and what is absent |
@@ -60,10 +61,9 @@ There is no <thing>. <Do this.>       what the agent expects and will not find
 
 The evidence is [the confusion log][log], in which six agents learned a tool from its docs alone.
 
-**One word, and the noun again.** Repeat the noun where a human page rests on
-a pronoun. An agent often reads one search hit without the sentence before it.
-This withdraws White's confession in [one-concept-one-word](../../rules/one-concept-one-word.md).
-In the log, [an agent found a limit by searching for its exact name][log].
+**One word, and the noun again.** Repeat the noun where a human page rests on a pronoun. An agent
+often reads one search hit without the sentence before it. This withdraws White's confession in
+[one-concept-one-word](../../rules/one-concept-one-word.md). In the log, [an agent found a limit by searching for its exact name][log].
 
 **Three modals.** `must` marks a requirement, `can` a permission or a chance,
 and `will` a prediction. No other modal appears: not `should`, `may`, `might`,
@@ -118,7 +118,7 @@ Right:
 ```md
 # flowlite: run the tests
 
-This file is the procedure for the flowlite tests. For stages, read `docs/stages.md`.
+`npm test` checks each flowlite stage against its fixture. For stages, read `docs/stages.md`.
 
 If `git status` lists a change under `src/stages/`, rebuild the fixtures:
 

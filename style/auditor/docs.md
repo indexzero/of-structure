@@ -7,7 +7,7 @@ description: >-
 metadata:
   style: auditor
   artifact: docs
-  rules: [first-sentence-identity, one-document-one-reader, five-questions, complete-example, keep-the-bugs-section, one-fact-one-home, docs-in-the-same-change, deprecation-notice, one-concept-one-word, no-hedge, link-the-phrase, only-public-is-public]
+  rules: [first-sentence-identity, topic-sentence, paragraph-is-the-unit, one-document-one-reader, five-questions, complete-example, keep-the-bugs-section, one-fact-one-home, docs-in-the-same-change, deprecation-notice, one-concept-one-word, no-hedge, link-the-phrase, only-public-is-public]
 ---
 
 # Auditor: the docs
@@ -52,6 +52,8 @@ The build runs every example on this page.
 | Rule | What it asks of this artifact | Held by |
 |---|---|---|
 | [first-sentence-identity](../../rules/first-sentence-identity.md) | Sentence one fills three slots: name, category, a checkable property | review: parse the slots |
+| [topic-sentence](../../rules/topic-sentence.md) | Each section opens with the sentence that states its point | review: read each first sentence alone |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | One point to a paragraph, five sentences at most | lint for the length. review for the point |
 | [one-document-one-reader](../../rules/one-document-one-reader.md) | The first screen names its reader and links the other away | review |
 | [five-questions](../../rules/five-questions.md) | The first screen answers the five questions, in order | review: tick each in the margin |
 | [complete-example](../../rules/complete-example.md) | The first example runs on paste, from its imports to its output | CI. review by paste in a clean shell |

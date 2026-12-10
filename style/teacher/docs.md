@@ -7,7 +7,7 @@ description: >-
 metadata:
   style: teacher
   artifact: docs
-  rules: [first-sentence-identity, one-document-one-reader, complete-example,
+  rules: [first-sentence-identity, topic-sentence, paragraph-is-the-unit, one-document-one-reader, complete-example,
     five-questions, keep-the-bugs-section, one-fact-one-home, docs-in-the-same-change,
     deprecation-notice, one-concept-one-word, earn-the-aphorism,
     comment-what-code-cannot-say, no-foil-first]
@@ -60,6 +60,8 @@ home, and the page links to it.
 | Rule | What it asks of this artifact |
 |---|---|
 | [first-sentence-identity](../../rules/first-sentence-identity.md) | What it is and what sets it apart, before any adjective or history |
+| [topic-sentence](../../rules/topic-sentence.md) | Each section opens with the sentence that tells the newcomer what it teaches |
+| [paragraph-is-the-unit](../../rules/paragraph-is-the-unit.md) | One step of the lesson to a paragraph, which opens with that step |
 | [one-document-one-reader](../../rules/one-document-one-reader.md) | This page teaches. The reference is another page, one link away |
 | [complete-example](../../rules/complete-example.md) | The first run works as pasted on a clean machine. A sharp tool states its danger first |
 | [five-questions](../../rules/five-questions.md) | The page answers all five. The example comes second, not fourth |
@@ -77,13 +79,11 @@ home, and the page links to it.
 - **The order.** [five-questions](../../rules/five-questions.md) puts the
   example fourth, and `terse` follows it. This style puts it second, after the
   identity. The Teacher's Rule 12: "That is why the example leads".
-- **The mistake beside the fix.** `terse` describes the system as it is, by
-  [say-what-it-does](../../rules/say-what-it-does.md). This style also shows a
-  wrong call and its error. The Teacher's preface: "shown a good example and a
-  bad one side by side, you will know which is which."
-- **The second telling.** `terse` says a thing once. A teaching page here says
-  its core idea twice, and marks the second. The Teacher's preface: "let the
-  second telling know it is a second telling."
+- **The mistake beside the fix.** `terse` describes the system as it is, by [say-what-it-does](../../rules/say-what-it-does.md).
+  This style also shows a wrong call and its error. The Teacher's preface: "shown a good example and
+  a bad one side by side, you will know which is which."
+- **The second telling.** `terse` says a thing once. A teaching page here says its core idea twice,
+  and marks the second. The Teacher's preface: "let the second telling know it is a second telling."
 - **The README.** The book's Rule 13 calls a README complete when its first
   screen answers the five questions in order. This style writes every README as
   a teaching page, and links to the reference for the rest.
