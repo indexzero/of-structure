@@ -43,4 +43,4 @@ and the style gives its default.
 
 | Setting | Default | What it sets |
 |---|---|---|
-| `wrap` | 72 columns | The width of a PR body and of a commit body. A body that lands as a commit on the main branch reads at that width in `git log` |
+| `wrap` | [72 columns](https://chris.beams.io/git-commit#wrap-72) | The width of a PR body and of a commit body. A body that lands as a commit on the main branch reads at that width in `git log` |

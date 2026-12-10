@@ -51,6 +51,16 @@ her skip a whole territory at a stride. The claim lets her decide in a second
 whether the commit concerns her. The claim is lowercase, because the address
 began the line. It takes no period, because a subject is a heading.
 
+## The form
+
+- [A blank line follows the subject](https://chris.beams.io/git-commit#separate). Without it, git and its tools read the body
+  as part of the subject.
+- [Aim for 50 characters](https://chris.beams.io/git-commit#limit-50). Never pass 72, where a forge cuts the line.
+- No period at the end.
+- The claim is lowercase. This departs from
+  [the advice to capitalize a subject](https://chris.beams.io/git-commit#capitalize).
+  The address began the line, and did the work of the capital.
+
 ## The address
 
 The address is the path that every changed file sits under. It obeys

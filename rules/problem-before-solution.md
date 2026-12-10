@@ -1,9 +1,10 @@
 ---
 name: problem-before-solution
 description: >-
-  A commit body opens with the problem, as a fact that a stranger believes.
-  Then it states what holds after the change. Covers the order of a body, the
-  repository that squashes a PR, and the commit that owes no problem.
+  After its topic sentence, a commit body states the problem, as a fact that a
+  stranger believes. Then it states what holds after the change. Covers the
+  order of a body, the repository that squashes a PR, and the commit that owes
+  no problem.
 metadata:
   applies-to: [commit]
   tags: commits, bodies, order, why
@@ -17,7 +18,7 @@ metadata:
 | Context | Applies | Note |
 |---|---|---|
 | commit | yes | The home of this rule: the body |
-| pr | no | [lede-first](lede-first.md) and [say-what-it-does](say-what-it-does.md) govern a PR. It opens with what it does |
+| pr | no | [lede-first](lede-first.md) and [say-what-it-does](say-what-it-does.md) govern a PR. Its problem follows its list |
 | comment | no | |
 | docs | no | |
 
@@ -30,8 +31,8 @@ metadata:
 
 ## The rule
 
-**Open the body with the problem, as a fact. Then state what holds after the
-change.**
+**After the topic sentence, state the problem as a fact. Then state what holds
+after the change.**
 
 Wrong:
 
@@ -43,6 +44,8 @@ in its exit handler.
 Right:
 
 ```md
+A job leased to a worker that exits goes back to the queue at once.
+
 A job leased to a worker that exits waits out its full hour of lease
 before another worker can take it.
 
@@ -50,25 +53,27 @@ The exit handler releases every lease its worker holds. A job stays
 leased only while a live worker holds it.
 ```
 
-A body that opens with the fix is a proof with no theorem. The first paragraph
-earns the reader's belief that a problem exists. One sentence of fact is the
-usual size, as [say-what-it-does](say-what-it-does.md) asks of a commit. The
-second paragraph states the fix as intent: the invariant that holds after it. A
-third, only when needed, gives the alternatives refused, by
-[record-what-evaporates](record-what-evaporates.md).
+A body that opens with the fix is a proof with no theorem. The
+[topic sentence](topic-sentence.md) sets up the change. The next paragraph earns
+the reader's belief that a problem exists. One sentence of fact is the usual
+size, as [say-what-it-does](say-what-it-does.md) asks of a commit. The paragraph
+after it states the fix as intent: the invariant that holds after it. One more,
+only when needed, gives the alternatives refused, by
+[record-what-evaporates](record-what-evaporates.md). Each is a paragraph of its
+own, by [paragraph-is-the-unit](paragraph-is-the-unit.md).
 
 ## The test
 
-Read the first paragraph to a stranger. If they believe that something was
-wrong, and can say what, the problem comes first. Then read the second. If it
-names an invariant they could test, the body is in order.
+Read the paragraph after the topic sentence to a stranger. If they believe that
+something was wrong, and can say what, the problem is in its place. Then read
+the next. If it names an invariant they could test, the body is in order.
 
 ## When a PR becomes the commit
 
-Some repositories squash a PR into one commit, whose body is the PR body. That
-body opens with what the change does, by [lede-first](lede-first.md). This rule
-and that one then ask two orders of one text. The style guides for `pr` and
-`commit` choose the form for that case.
+Some repositories squash a PR into one commit, whose body is the PR body. Both
+open with the topic sentence. A PR then lists what it does, by
+[lede-first](lede-first.md), and states the problem in a paragraph after the
+list. The style guides for `pr` and `commit` give the form for that case.
 
 ## What it does not forbid
 

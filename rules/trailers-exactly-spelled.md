@@ -25,6 +25,7 @@ metadata:
 ## High-signal triggers
 
 - "fixes issue 41", "closes 41", "this fixes #41 btw", inside a paragraph.
+- `Fixes #41` with no colon, beside the trailers.
 - A variant spelling: `Assisted-by`, `Assisted by`, `AssistedBy`.
 - A line that is not `Token: value` in the last paragraph, beside the trailers.
 - A trailer with no blank line above it.
@@ -47,20 +48,20 @@ Right:
 ```md
 ...and the count matches the live set.
 
-Fixes #41
-
+Fixes: #41
 Assisted-By: Model Name <noreply@example.com>
 ```
 
 A machine reads the bottom of a message, and it does not read "btw". The forge
-closes issue 41 on `Fixes #41`. It closes nothing on "fixes issue 41". git reads
+closes issue 41 on `Fixes: #41`. It closes nothing on "fixes issue 41". git reads
 trailers only in the last paragraph, each as `Token: value`. One line of another
 form in that paragraph can hide every trailer in it from git.
 
 ## The lines
 
-- `Fixes #N` is the forge's line. It closes issue N when the change reaches the
-  default branch. It sits in its own paragraph, above the trailers.
+- `Fixes: #N` is the forge's line and a git trailer at once. The forge closes
+  issue N when the change reaches the default branch. With its colon, it sits
+  among the other trailers. `Closes:` and `Resolves:` work the same way.
 - `Assisted-By: <model> <address>` names a model that helped, one line for each
   model. A model is not `Co-Authored-By:`, which the forge credits as an author.
 - Each trailer has one spelling in the whole history, by
@@ -69,8 +70,7 @@ form in that paragraph can hide every trailer in it from git.
 ## The test
 
 Run `git interpret-trailers --parse` on the message. It prints every trailer
-that you meant, and nothing else. Then find each issue that the change closes,
-in a line of the form `Fixes #N`.
+that you meant, `Fixes:` among them, and nothing else.
 
 ## What it does not forbid
 

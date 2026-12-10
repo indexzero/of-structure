@@ -51,8 +51,14 @@ because it delays every daytime retry as well.
 
 The diff keeps the what for as long as the repository exists. The why lives in
 its author's head, for a month at best. The body is where the why outlives the
-author: the reason, the alternatives refused, the costs accepted. Nothing that
-the reader already holds belongs there.
+author: [the what and the why, not the how](https://chris.beams.io/git-commit#why-not-how).
+That is the reason, the alternatives refused, and the costs accepted, with any
+side effect a reader would not expect. Nothing that the reader already holds
+belongs there.
+
+Each of those is a paragraph of its own, which opens with its point, by
+[paragraph-is-the-unit](paragraph-is-the-unit.md). A body of why with no such
+structure becomes a wall.
 
 ## The test
 

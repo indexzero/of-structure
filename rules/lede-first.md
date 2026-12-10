@@ -29,16 +29,20 @@ metadata:
 
 ## The rule
 
-**The reader who stops after eight lines must know everything the change does.**
+**The reader who stops after the title and one sentence knows what the change
+does, and why. The reader who stops after eight lines knows everything it does.**
 
 Order a description like this:
 
-1. What it does. A list, one line for each thing.
-2. What that allows. One sentence.
-3. Illustration: a snippet under one plain sentence each.
+1. The topic sentence, by [topic-sentence](topic-sentence.md).
+2. What it does. A list, one line for each thing, when there is more than one.
+   The topic sentence leads into it, and its subject is the actor that each line
+   shares.
+3. Each further point in a paragraph of its own: what it allows, the fault it
+   ends, its cost. By [paragraph-is-the-unit](paragraph-is-the-unit.md).
+4. Illustration: a snippet under one plain sentence each.
 
-Use a list when there is more than one thing. A paragraph that holds three
-changes hides two of them.
+A paragraph that holds three changes hides two of them.
 
 ## The test
 
@@ -50,5 +54,6 @@ year. If either needs the covered part, the lede is buried.
 
 A description opened with a paragraph on what was missing, then a snippet, then
 a second snippet, and closed with the rename that half the diff consisted of.
-Moved to the top as five one-line bullets, the same facts took a third of the
-words, and the snippets became illustration instead of the argument.
+Moved to the top as one topic sentence and five one-line bullets, the same facts
+took a third of the words. The snippets became illustration instead of the
+argument.

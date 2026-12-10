@@ -53,9 +53,10 @@ and the intent is the one thing its author knows.
 
 ## The test
 
-Read the claim after the words "This commit will". If the sentence reads as
-plain English, the claim is imperative. If a word must change for it to read,
-change that word in the subject.
+Read the claim after the words
+["If applied, this commit will"](https://chris.beams.io/git-commit#imperative).
+If the sentence reads as plain English, the claim is imperative. If a word must
+change for it to read, change that word in the subject.
 
 ## What it does not forbid
 

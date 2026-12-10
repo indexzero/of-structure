@@ -40,7 +40,7 @@ A retry dropped the error that started it, so nothing recorded why it ran.
 Right:
 
 ```md
-This PR adds `retry.cause`, the error that starts a retry.
+`retry.cause` holds the error that starts a retry.
 ```
 
 The first makes the reader build the new behavior out of the old one. The
