@@ -5,7 +5,8 @@ description: >-
   is under it. Name a path only when the change stays inside it. Covers how to
   choose the path, and the test with git show --stat.
 metadata:
-  applies-to: [commit, pr]
+  type: structure
+  targets: [commit.subject, pr.title]
   tags: commits, pull-requests, titles, scope
 ---
 
@@ -13,10 +14,10 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| commit | yes | The home of this rule |
-| pr | yes | A title with a path prefix |
+| commit.subject | yes | The home of this rule |
+| pr.title | yes | A title with a path prefix |
 | docs | no | |
 | comment | no | |
 

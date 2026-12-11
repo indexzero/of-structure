@@ -1,11 +1,12 @@
 ---
 name: say-what-it-does
 description: >-
-  State the behaviour in positive form with an active verb. Give no account of
-  what used to be wrong. Covers the words that signal negative framing and the
-  rewrite.
+  State the behavior in positive form with an active verb. Do not make a reader
+  build the new behavior out of an account of the old. Covers the words that
+  signal negative framing, the rewrite, and the delta that it leaves alone.
 metadata:
-  applies-to: [pr, comment, docs]
+  type: prose
+  targets: [commit.body, pr.body, docs, comment]
   tags: prose, positive-form, pull-requests, comments
 ---
 
@@ -13,18 +14,20 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule |
+| commit.body | in part | Each sentence that describes the system, such as the after of a delta. [problem-before-solution](problem-before-solution.md) keeps the problem as one sentence of fact. The sentence that states the change follows [body-opens-with-the-change](body-opens-with-the-change.md), and may hold "now" |
+| pr.body | in part | Each sentence that describes the system, such as the after of a delta. The sentence that states the change follows [body-opens-with-the-change](body-opens-with-the-change.md), and may hold "now" |
+| docs | yes | The home of this rule. Describe the system as it is |
 | comment | yes | A comment on what the code used to do is the Tombstone, Sin 4 |
-| docs | yes | Describe the system as it is |
-| commit | in part | Rule 6 keeps the problem in a commit body. Give it one sentence of fact, then the change |
 
 ## High-signal triggers
 
 - "dropped", "lacked", "failed to", "did not", "was missing".
-- "no longer", "used to", "previously", "now".
-- A sentence whose subject is the old behaviour.
+- "no longer", "used to", "previously".
+- "now", in docs, in a comment, and in each sentence of a body but the one
+  that states the change.
+- A sentence whose subject is the old behavior.
 - A paragraph that a reader must invert to learn what the code does.
 
 ## The rule
@@ -34,26 +37,32 @@ metadata:
 Wrong:
 
 ```md
-A report dropped the request that it answered, so nothing recorded who asked.
+A retry dropped the error that started it, so nothing recorded why it ran.
 ```
 
 Right:
 
 ```md
-This PR adds `report.request`, the request that a report answers.
+`retry.cause` holds the error that starts a retry.
 ```
 
-The first makes the reader build the new behaviour out of the old one. The
+The first makes the reader build the new behavior out of the old one. The
 second hands it over. "Now" is the tell: a sentence that needs it is still
 talking about the past.
 
 ## The test
 
-Strike every clause about the old behaviour. If the reader loses a fact about
-the new behaviour, write that fact as its own positive sentence. If the reader
-loses nothing, the clause was history, and history has git.
+Strike every clause about the old behavior. If the reader loses a fact about
+the new behavior, write that fact as its own positive sentence. If the reader
+loses nothing, the clause was history, and history has git. If the reader can
+no longer judge the change, the clause was a delta. Keep it, in the form of
+[state-the-delta](state-the-delta.md).
 
 ## What it does not forbid
 
-A limit. "It does not reach an offline verifier" states what the thing does
-not do today, and a reader needs it.
+- A limit. "It does not retry a write" states what the thing does not do
+  today, and a reader needs it.
+- The delta: one before beside one after, when the reader relies on what
+  changed, by [state-the-delta](state-the-delta.md).
+- "now" in the sentence that states the change of a commit or a PR body. There
+  it marks the change, by [body-opens-with-the-change](body-opens-with-the-change.md).

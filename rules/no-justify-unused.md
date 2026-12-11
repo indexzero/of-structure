@@ -6,10 +6,19 @@ description: >-
   consumer search, the information-not-the-file search, and the test that
   turns a claimed human-sync dependency into evidence.
 metadata:
+  type: content
+  targets: [docs, comment]
   tags: dead-code, deletion, comments, documentation, refactor
 ---
 
 # No justifying the unused
+
+## Applies to
+
+| Target | Applies | Note |
+|---|---|---|
+| docs | yes | A paragraph that defends the shape of an unused file |
+| comment | yes | The home of this rule |
 
 ## High-signal triggers
 
@@ -96,21 +105,21 @@ comment must name the consumer you found, not argue from shape.
 
 ## Worked case
 
-Four flat data modules, `data/{0,1,2,3}/slugs.mjs`, 148 lines in all. Each
-exported one array of slugs and nothing imported any of them. An agent added
-seven comment lines to each, plus a doc paragraph, defending their flat shape
-inside an argument that stated "no code loads them".
+Three flat data modules, `data/{a,b,c}/codes.mjs`, 120 lines in all. Each
+exported one array of country codes and nothing imported any of them. An agent
+added six comment lines to each, plus a doc paragraph, defending their flat
+shape inside an argument that stated "no code loads them".
 
 The three-way search found no reader, no writer, no scan. Step 2 found the one
-consumer: a comment on a `KNOWN_SLUGS` set in the importer, calling
-`data/1/slugs.mjs` "the source of truth". Step 3 measured it:
+consumer: a comment on a `KNOWN_CODES` set in the importer, calling
+`data/b/codes.mjs` "the source of truth". Step 3 measured it:
 
 ```
-KNOWN_SLUGS: 61   data/1/slugs.mjs: 46
-in the Set but NOT the file: 15
+KNOWN_CODES: 52   data/b/codes.mjs: 40
+in the Set but NOT the file: 12
 in the file but NOT the Set:  0
 ```
 
-The named source of truth was a stale subset of its own mirror, drifted 15
-entries in one direction. Documenting it preserved 148 dead lines and a false
+The named source of truth was a stale subset of its own mirror, drifted 12
+entries in one direction. Documenting it preserved 120 dead lines and a false
 claim. The correct output was a delete and a derivation.

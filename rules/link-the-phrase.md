@@ -5,7 +5,8 @@ description: >-
   section name as prose, and never hang a source in a trailing parenthesis.
   Covers the test for where the link goes and the check that keeps it true.
 metadata:
-  applies-to: [docs, pr]
+  type: placement
+  targets: [pr.body, pr.comment, docs]
   tags: citations, links, documentation, prose
 ---
 
@@ -13,11 +14,12 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| commit.body | no | A commit body is plain text. Name the path once, or leave the source out |
+| pr.body | yes | GitHub renders the link |
+| pr.comment | yes | As for the body |
 | docs | yes | The home of this rule |
-| pr | yes | GitHub renders the link |
-| commit | no | A commit body is plain text. Name the path once, or leave the source out |
 | comment | no | A comment sits beside its source already |
 
 ## High-signal triggers
@@ -34,13 +36,13 @@ metadata:
 Wrong:
 
 ```md
-A device signs for the identity with a proof (the README of `widget`, "Proof").
+A failed job runs again after a delay (the README of `widget`, "Backoff").
 ```
 
 Right:
 
 ```md
-A device signs for the identity [with a proof](https://github.com/acme/widget/blob/main/README.md#proof).
+A failed job runs again [after a delay](https://github.com/acme/widget/blob/main/README.md#backoff).
 ```
 
 The second is shorter. It takes the reader to the definition in one step. A
