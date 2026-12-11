@@ -5,7 +5,8 @@ description: >-
   counts, which files or tests changed. Covers the reconstruction test and
   where each such fact belongs instead.
 metadata:
-  applies-to: [pr, commit, comment]
+  type: content
+  targets: [commit.body, pr.body, comment]
   tags: pull-requests, commits, echo, brevity
 ---
 
@@ -13,12 +14,12 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule |
-| commit | yes | This is the Echo, Sin 8 |
-| comment | yes | As Rule 16: comment what the code cannot say |
+| commit.body | yes | This is the Echo, Sin 8. The opening sentence names the change once, by [body-opens-with-the-change](body-opens-with-the-change.md) |
+| pr.body | yes | The home of this rule |
 | docs | no | A document is the home of its facts. Rule 15 governs it: one home each |
+| comment | yes | As Rule 16: comment what the code cannot say |
 
 ## High-signal triggers
 

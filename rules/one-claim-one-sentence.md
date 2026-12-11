@@ -5,7 +5,8 @@ description: >-
   no block of prose runs past five sentences. Covers the words to search for
   and when a list replaces a paragraph.
 metadata:
-  applies-to: [pr, commit, comment, docs]
+  type: prose
+  targets: [commit.body, pr.body, pr.comment, docs, comment]
   tags: prose, brevity, sentences
 ---
 
@@ -13,12 +14,13 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | |
-| commit | yes | Rule 7 asks for complete sentences. This asks that each hold one claim |
-| comment | yes | A comment that needs two claims is two comments, or none |
+| commit.body | yes | Rule 7 asks for complete sentences. This asks that each hold one claim |
+| pr.body | yes | |
+| pr.comment | yes | |
 | docs | yes | |
+| comment | yes | A comment that needs two claims is two comments, or none |
 
 ## High-signal triggers
 

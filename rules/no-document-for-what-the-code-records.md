@@ -5,7 +5,8 @@ description: >-
   lives. Fewer documents is the goal. Covers the urge to complete a set, and
   what to write instead.
 metadata:
-  applies-to: [docs]
+  type: placement
+  targets: [docs]
   tags: documentation, deletion, rfc, design-docs
 ---
 
@@ -13,11 +14,11 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| commit.body | no | |
+| pr.body | no | |
 | docs | yes | Design documents, RFCs, plans and overviews |
-| pr | no | |
-| commit | no | |
 | comment | no | Rule 16 is the same idea for a comment |
 
 ## High-signal triggers
@@ -52,4 +53,4 @@ that must be kept true.
 ## The test
 
 Delete the document. If every link that pointed to it can point to the code's
-own documentation instead, it should not exist.
+own documentation instead, it stays deleted.

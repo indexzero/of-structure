@@ -5,7 +5,8 @@ description: >-
   when prose cites it from elsewhere and nothing can be linked. Covers the count
   that decides, and what replaces a label.
 metadata:
-  applies-to: [docs]
+  type: content
+  targets: [docs]
   tags: labels, links, cross-references, documentation
 ---
 
@@ -13,11 +14,11 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
+| commit.body | no | |
+| pr.body | no | A description is too short to need one |
 | docs | yes | Design documents, RFCs, plans |
-| pr | no | A description is too short to need one |
-| commit | no | |
 | comment | no | |
 
 ## High-signal triggers

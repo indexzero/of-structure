@@ -5,7 +5,8 @@ description: >-
   those files, and does not open a file named for itself. Covers why such a file
   grows without limit, how to find each test's home, and when a new file is right.
 metadata:
-  applies-to: [tests]
+  type: placement
+  targets: [test]
   tags: tests, structure, duplication, placement
 ---
 
@@ -13,13 +14,13 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| tests | yes | Unit, integration and end-to-end test files |
+| commit.body | no | |
+| pr.body | no | |
 | docs | no | |
-| pr | no | |
-| commit | no | |
 | comment | no | |
+| test | yes | Unit, integration and end-to-end test files |
 
 ## High-signal triggers
 
@@ -33,11 +34,11 @@ metadata:
 **A test lives in the file of the thing it tests. A change adds its tests to
 those files. It does not open a file named for itself.**
 
-A file named for a change has no subject, so it takes every test that the
-change touches: the new behavior, the old behavior under the new rule, the caps,
-the vectors and the primitives below them. It grows until it repeats the files
-that do have a subject, and the two copies drift. Once the change merges, it is
-history. Nobody looks for the caps under its name.
+A file named for a change has no subject. It takes every test that the change
+touches: the new behavior, the old behavior under the new rule, and the caps.
+The vectors and the primitives below them go there too. It grows until it
+repeats the files that do have a subject, and the two copies drift. Once the
+change merges, it is history. Nobody looks for the caps under its name.
 
 ## Find the home of each test
 
@@ -46,9 +47,10 @@ When there is one, the test belongs there, beside the tests it would otherwise
 repeat. When a doc table is pinned row by row, a new row goes to the test of
 that table.
 
-`repeated-tests` lists pairs of tests in different files that assert the same
-subjects. At a low threshold, such as `--min-shared 0.25`, each pair across the
-new file and an older one is a test that may have a home already.
+A tool can list the pairs of tests in different files that assert the same
+subjects. Set its threshold low, such as a quarter of the subjects shared. Each
+pair across the new file and an older one is then a test that may have a home
+already.
 
 ## The test
 
@@ -58,5 +60,5 @@ file holds more than one subject. Split it into the files of those subjects.
 ## What it does not forbid
 
 A new file for a new subject: a new module, a new struct or a new command. A
-scenario that runs across modules can have a file named for the scenario, when
-that name will still describe the file after the change is forgotten.
+scenario that runs across modules can have a file named for the scenario. Its
+name must still describe the file after the change is forgotten.

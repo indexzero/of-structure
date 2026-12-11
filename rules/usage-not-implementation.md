@@ -5,7 +5,8 @@ description: >-
   never shows how the change is built. Covers what qualifies, how to prove the
   output, and how much to show.
 metadata:
-  applies-to: [pr, commit, docs]
+  type: content
+  targets: [commit.body, pr.body, docs]
   tags: examples, snippets, pull-requests, documentation
 ---
 
@@ -13,10 +14,10 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule |
-| commit | yes | When the body carries a code block |
+| commit.body | yes | When the body carries a code block |
+| pr.body | yes | The home of this rule |
 | docs | yes | With Rule 12: lead with a worked example, and make it complete |
 | comment | no | A comment does not hold an example of its own code |
 
@@ -34,16 +35,17 @@ metadata:
 Wrong, the body of the change:
 
 ```js
-function reportHash(report) {
-  return hash(concat([report.payload, report.signature]))
+function retryDelay(attempt) {
+  return Math.min(base * 2 ** attempt, cap)
 }
 ```
 
 Right, what a caller gains:
 
 ```js
-const { report } = lib.verifyReport(bytes, { issuers })
-// report.request.signature.byteLength: 0
+const queue = createQueue({ retry: { base: 100, cap: 2000 } })
+queue.retryDelay(5)
+// 2000
 ```
 
 ## Make it real

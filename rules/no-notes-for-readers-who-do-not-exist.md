@@ -5,7 +5,8 @@ description: >-
   follow-up work. Covers how to tell whether the reader exists, and the words
   that address one who does not.
 metadata:
-  applies-to: [pr, commit, docs]
+  type: content
+  targets: [commit.body, pr.body, docs]
   tags: pre-release, compatibility, migration, brevity
 ---
 
@@ -13,10 +14,10 @@ metadata:
 
 ## Applies to
 
-| Context | Applies | Note |
+| Target | Applies | Note |
 |---|---|---|
-| pr | yes | The home of this rule |
-| commit | yes | |
+| commit.body | yes | |
+| pr.body | yes | The home of this rule |
 | docs | yes | No "migrating from" section for a version nobody ran |
 | comment | no | A comment on a real compatibility shim is a cliff sign. Keep it |
 
@@ -24,17 +25,17 @@ metadata:
 
 - "still", "breaking", "no longer decodes", "made before".
 - "must follow", "needs a follow-up", "callers must".
-- A sentence that reassures a reader about old behaviour.
+- A sentence that reassures a reader about old behavior.
 - A paragraph on what other repositories must change.
 
 ## The rule
 
 **Write for the reader who exists. Before release, nobody depends on the old
-behaviour, so nobody needs to be told that it changed.**
+behavior, so nobody needs to be told that it changed.**
 
 A compatibility note costs words and claims a duty. Before release the duty is
-empty. The words teach the next reader that the project has users to protect,
-and they will write the next note with more care than the code.
+empty. The words teach the next reader that the project has users to protect.
+That reader writes the next note with more care than the code.
 
 ## The test
 
