@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+// Print every prose line of the selected documents as file:line:column:text,
+// the format that repeated-facts reads. Fenced code, indented code and
+// frontmatter are not prose.
+import { cli, finish, listFiles, loadConfig, mergeBase, report, untrackedAmong } from '../lib/common.mjs';
+import { readLines } from '../lib/markdown.mjs';
+
+const USAGE = `usage: doc-extract [--base <rev>] [--config <file>] [--untracked] [path...]
+
+Reads the documents that the "docs" key of comments.json selects, from the
+working tree. With --base, prints only the lines added since the merge base
+of <rev> and HEAD. Headings are prose.
+
+To find a fact that a document and a comment both state, feed both:
+  (doc-extract; comment-extract) | repeated-facts
+
+Exits 0, or 2 when it cannot run.`;
+
+const opts = cli({ base: { type: 'string' }, config: { type: 'string' }, untracked: { type: 'boolean' } }, USAGE);
+const config = loadConfig(opts.config);
+const base = opts.base && mergeBase(opts.base);
+const files = listFiles(config, opts.paths, { base, set: 'docs', untracked: opts.untracked });
+
+let rows = files.flatMap(file =>
+  readLines(file).lines.filter(l => l.kind === 'prose' || l.kind === 'heading').map(l => ({ file, line: l.n, column: 1, message: l.text.trimEnd() }))
+);
+if (base && rows.length) rows = report(rows, { base, name: 'doc-extract', allAdded: opts.untracked ? untrackedAmong(files) : undefined }).kept;
+finish(rows.map(r => `${r.file}:${r.line}:${r.column}:${r.message}\n`).join(''), 0);
