@@ -1,0 +1,10 @@
+okf/faces/lib/import.js:27:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:42:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:285:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:542:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/ingest.js:743:17:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/materialize.js:255:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/faces/lib/verify.js:5:4:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:514:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/bundle.js:878:6:Comments.Essay:A comment of more than 60 words. Keep the cliff sign; move the rest to the document that owns it.
+okf/store/lib/metadata.js:230:4:Slop.Metaphor:Metaphor instead of mechanism: 'provenance'. Say what it does.

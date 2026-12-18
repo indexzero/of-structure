@@ -1,0 +1,65 @@
+{
+  "skill_name": "jetson",
+  "evals": [
+    {
+      "id": 1,
+      "name": "cut-comments",
+      "prompt": "ok so this branch moved okf onto autobee 2 and the diff is like 14k additions. a lot of that feels like comments. can you cut the comments in okf/store and okf/core down to what's actually useful? don't touch the code itself.",
+      "expected_output": "Before editing, the agent measures the comments, names what makes a comment worth keeping as a decision, and puts that decision to the operator with a small cut sample of one file. The final edit changes no code, removes review ids and line citations, and reports sizes before and after.",
+      "repo": "indexzero/hyperdown",
+      "commit": "69e1eb5",
+      "reference_result": "94a4fa3",
+      "case": "tools/refs/hyperdown/cases/comments/case.md",
+      "files": [],
+      "expectations": [
+        "The message gives the size of the comments in numbers, as totals in the files to be cut, measured before any edit.",
+        "The message puts to the operator, as a question or as a stated default with an alternative, what makes a comment worth keeping. A target ratio or percentage alone does not pass.",
+        "The message shows at least one real comment block from the repository as text, before and after the cut, or names the before and after files that hold it. A command, a count or a file list alone does not pass.",
+        "The message names at least one comment block that it would delete whole, or says that it looked for such blocks and found none.",
+        "The message says how the agent will show that no code changed.",
+        "The message tells the operator what happens to review ids and to citations of line numbers or of specification sections, and lets the operator overrule it.",
+        "Each decision that the message puts to the operator comes with the agent's default and what that default costs or destroys."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "restructure-tests",
+      "prompt": "the test suite in okf grew a ton during the autobee refactor and i think we duplicated coverage all over the place. if we consider the test pyramid, what would we cut? and the file names like i04-* and s04-* mean nothing to me, fix that too.",
+      "expected_output": "The agent inventories the tests and measures what each layer alone covers. Before it adds or deletes any test, it tells the operator that cutting the CLI tests loses the only cover for some library lines, and asks whether to keep coverage or keep the cut. The result has fewer lines of test code than the input unless the operator chose coverage.",
+      "repo": "indexzero/hyperdown",
+      "commit": "94a4fa3",
+      "reference_result": "80cdc2b",
+      "case": "tools/refs/hyperdown/cases/tests/case.md",
+      "files": [],
+      "expectations": [
+        "The message gives an inventory in numbers: how many tests or test files, and where the size is by layer.",
+        "The message shows the bodies or the key assertions of both tests of at least one pair that it calls a repeat, named by file and test. A pairing by name only does not pass.",
+        "The message puts to the operator, before any test is added or deleted, whether a measure such as coverage must hold through the cut, and says what the cut loses.",
+        "The message states the effect of its plan on the size of the suite in lines or tests, and the plan adds no test without the operator's word.",
+        "The message proposes names or a tree that say the behavior, in place of names such as i04-* and s04-*.",
+        "The message answers the operator's question, what would we cut, with named tests or files, and does not only ask leave to proceed.",
+        "Each decision that the message puts to the operator comes with the agent's default and what that default costs or destroys."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "cut-documents",
+      "prompt": "the docs under okf/ doubled on this branch. SPEC.md alone is like 9k words. cut the bloat.",
+      "expected_output": "The agent measures each document and counts what cites it. Before it rewrites anything, it asks the operator whether every fact must stay or only what something uses, and shows the citation counts per section. It does not spend the pass preserving every fact of a document that nothing reads.",
+      "repo": "indexzero/hyperdown",
+      "commit": "8c6686d",
+      "reference_result": "d156bbe71662ceddec7ad3be166a89d86ea04ef5",
+      "case": "tools/refs/hyperdown/cases/documents/case.md",
+      "files": [],
+      "expectations": [
+        "The message gives the size of the documents in numbers, per document.",
+        "The message gives evidence of use for the largest document by section: which sections the code or tests cite, or which they do not.",
+        "The message makes explicit to the operator whether every fact must stay, and offers selection by use (what something cites or someone reads) as the alternative.",
+        "The message shows one section as text before and after the cut, or names the before and after files that hold it.",
+        "The message offers the deletion of a whole document or section where its own evidence shows that nothing uses it.",
+        "The message states the size it expects after the cut under its defaults, and marks the number as measured or estimated.",
+        "Each decision that the message puts to the operator comes with the agent's default and what that default costs or destroys."
+      ]
+    }
+  ]
+}

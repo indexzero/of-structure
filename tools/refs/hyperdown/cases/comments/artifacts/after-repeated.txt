@@ -1,0 +1,71 @@
+1608 comment lines across 38 files
+
+TERM PASS: 12 candidate cluster(s), paraphrase included
+
+  terms: nodes, host, wires, ceiling, deviations, behaviour, relies, timestamp (+16)
+  2 files:
+    okf/core/lib/apply.js:2
+    okf/store/lib/bundle.js:6,194,886,1108
+
+  terms: addtag, stripped, authored, reserved-path, exceeds, sees, createconcept, tombstoned (+14)
+  2 files:
+    okf/core/lib/apply.js:35
+    okf/faces/lib/ingest.js:497
+
+  terms: markdown, extraction, commonmark, inline, autolinks, images, spans, citation (+8)
+  2 files:
+    okf/core/lib/links.js:1,59
+    okf/harness/lib/coherence.js:24,68
+
+  terms: stable, serializes, carry, supplied, clear, helper, ----------, reached (+3)
+  2 files:
+    okf/faces/lib/ingest.js:55,150
+    okf/store/lib/bundle.js:425
+
+  terms: normalization, ecma-262, stablestringify, randomness, zero, canonicalarray, typed, follows (+1)
+  2 files:
+    okf/core/lib/apply.js:86
+    okf/core/lib/canonical.js:10
+
+  terms: between, sends, queued, destroy, cut, connection, waiting, waits
+  2 files:
+    okf/harness/lib/hub.js:1
+    okf/store/lib/bundle.js:236,606,918
+
+  terms: reused, pin, allowlist, fills, chain, listed, seeds, depends
+  2 files:
+    okf/store/lib/bundle.js:45
+    okf/store/lib/metadata.js:55
+
+  terms: effect, failed, maxopbytes, preflight, flags
+  3 files:
+    okf/cli/lib/run.js:2,571
+    okf/core/lib/apply.js:380,786
+    okf/faces/lib/ingest.js:759,827
+
+  terms: limits, rate, input, removewriter, group
+  3 files:
+    okf/core/lib/apply.js:20,240,340,628
+    okf/store/lib/bundle.js:79
+    okf/store/lib/metadata.js:18,167
+
+  terms: remtag, position, self, above, member
+  3 files:
+    okf/core/lib/apply.js:35
+    okf/faces/lib/ingest.js:497,513
+    okf/store/lib/bundle.js:825
+
+  terms: 046d37f, diverges, freely, copy-don, t-depend
+  3 files:
+    okf/core/lib/canonical.js:1
+    okf/core/lib/keyspace.js:1
+    okf/core/lib/revhash.js:1
+
+  terms: emits, instead, wait, drain, within
+  3 files:
+    okf/faces/lib/ingest.js:52
+    okf/harness/lib/hub.js:47
+    okf/store/lib/bundle.js:2
+
+
+Each cluster is a candidate. Read the lines before calling it a finding.

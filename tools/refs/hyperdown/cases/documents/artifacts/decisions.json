@@ -1,0 +1,420 @@
+[
+ {
+  "id": 1,
+  "decision": "cut",
+  "reason": "The store README, \"Replication\", is the home of the allowlist. SECURITY_MODEL point (b) now points at it.",
+  "home": "okf/store/README.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md"
+  ],
+  "remaining": "record: okf/DELIVERY.md still states the fact."
+ },
+ {
+  "id": 25,
+  "decision": "keep",
+  "reason": "not the same fact: \"The apply contract\" states the rule that only a node that breaks the transport contract throws. The paragraph after it cites two tests by their exact names, and one name holds the same words.",
+  "home": "okf/DEVIATIONS.md",
+  "edited": []
+ },
+ {
+  "id": 27,
+  "decision": "cut",
+  "reason": "SPEC §8, \"Revocation\", is the home. Cut from SECURITY_MODEL \"The trust model\" and from the residual \"The revoked autobee writer\", which now points at SPEC §8. Cut the repeat in SPEC §1.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md",
+   "okf/SPEC.md"
+  ],
+  "remaining": "the pointer itself: DEVIATIONS, \"optimistic: false\", keeps one clause that points at its entry \"host.removeWriter is never called\"."
+ },
+ {
+  "id": 33,
+  "decision": "keep",
+  "reason": "not the same fact: DEVIATIONS points at SECURITY_MODEL for the residual of a forged approval. SPEC §8, \"Order\", points at it for the chosen timestamp. record: okf/DELIVERY.md.",
+  "home": "okf/DEVIATIONS.md",
+  "edited": []
+ },
+ {
+  "id": 34,
+  "decision": "cut",
+  "reason": "SPEC §8, \"The grant, and admission before effect\", is the home. Cut from the glossary entries \"writer\" and \"member\", from two list items of the core README and from the limits list of SECURITY_MODEL \"Defenses, all in apply\".",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/GLOSSARY.md",
+   "okf/core/README.md",
+   "okf/SECURITY_MODEL.md"
+  ],
+  "remaining": "not the same fact: the six paragraphs that the check still lists share the words \"gov/writer record\" and state other facts (the clock entries, the short-key rules, the reopen wakeup, db.writable, the allowlist). record: okf/DELIVERY.md."
+ },
+ {
+  "id": 49,
+  "decision": "cut",
+  "reason": "DEVIATIONS, \"db.writable is the substrate admission signal\", is the home. The limits list of SECURITY_MODEL \"Defenses, all in apply\" keeps only that db.writable is not membership.",
+  "home": "okf/DEVIATIONS.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md"
+  ]
+ },
+ {
+  "id": 57,
+  "decision": "cut",
+  "reason": "SPEC §3, \"The tag and the seq\", is the home. The glossary entry \"seq\" keeps \"can have gaps (SPEC §3)\".",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/GLOSSARY.md"
+  ]
+ },
+ {
+  "id": 64,
+  "decision": "keep",
+  "reason": "definition: the glossary entry \"flag / flag-family\" names families as part of the meaning. The cli README states the values that the argument [family] of the command flags takes.",
+  "home": "okf/GLOSSARY.md",
+  "edited": []
+ },
+ {
+  "id": 67,
+  "decision": "cut",
+  "reason": "SPEC §10, \"Rules of import\", is the home. Cut from the faces README, the cli README and the store README. The eviction ladder step 2 is cut to a pointer.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md",
+   "okf/faces/README.md",
+   "okf/cli/README.md",
+   "okf/store/README.md"
+  ],
+  "remaining": "the pointer itself: the eviction ladder keeps \"it carries no swarm allowlist (SPEC §10, \"Rules of import\"). An indexer admits each writer again, and leaves the evicted key out\", which is the step an operator takes."
+ },
+ {
+  "id": 68,
+  "decision": "cut",
+  "reason": "SPEC §10, \"What the bundle cannot hold\", is the home. Cut from the glossary entry \"generation / import\", from I11 in SPEC §11 and from SECURITY_MODEL \"The generation chain is provenance, not proof\". The last two now point at the section.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/GLOSSARY.md",
+   "okf/SPEC.md",
+   "okf/SECURITY_MODEL.md"
+  ]
+ },
+ {
+  "id": 73,
+  "decision": "keep",
+  "reason": "owner text: the row is in okf/README.md, \"What will bite you\". SPEC §8, \"Rate limit and encryption\", is the home.",
+  "home": "okf/SPEC.md",
+  "edited": []
+ },
+ {
+  "id": 75,
+  "decision": "keep",
+  "reason": "owner text: the row is in okf/README.md, \"What will bite you\". The store README, \"Appends and close\", is the home.",
+  "home": "okf/store/README.md",
+  "edited": []
+ },
+ {
+  "id": 87,
+  "decision": "cut",
+  "reason": "The bold revocation sentence stays in SPEC §8 and in SECURITY_MODEL \"The trust model\". The third copy in the cli README is cut to one sentence and a pointer.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/cli/README.md"
+  ],
+  "remaining": "owner text: the two bold copies."
+ },
+ {
+  "id": 89,
+  "decision": "cut",
+  "reason": "SECURITY_MODEL \"The trust model\" is the home, with its test. The store README states the error code. SPEC §8 now points at \"The trust model\" for how a cooperating client stops.",
+  "home": "okf/SECURITY_MODEL.md",
+  "edited": [
+   "okf/SPEC.md"
+  ]
+ },
+ {
+  "id": 93,
+  "decision": "cut",
+  "reason": "Cut the copy in the revocation list of \"The trust model\". The list item now says that apply cannot reject such an op, and points at point (e).",
+  "home": "okf/SECURITY_MODEL.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md"
+  ],
+  "remaining": "not the same fact: the opening of \"The trust model\" states it of the three powers of a member, and point (e) states it of every mechanism of point (d). record: okf/DELIVERY.md."
+ },
+ {
+  "id": 96,
+  "decision": "cut",
+  "reason": "The residual \"The revoked autobee writer\" is the home inside SECURITY_MODEL. The list under \"Step 1 retracts nothing\" now points at it.",
+  "home": "okf/SECURITY_MODEL.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md"
+  ]
+ },
+ {
+  "id": 150,
+  "decision": "keep",
+  "reason": "not the same fact: the residual \"The revoked autobee writer\" states that the later ops of a revoked member reach apply and are rejected with a flag. The SPEC §8 list item states how seqAtRemoval is read when the clock has no entry for the target.",
+  "home": "okf/SECURITY_MODEL.md",
+  "edited": []
+ },
+ {
+  "id": 158,
+  "decision": "cut",
+  "reason": "The store README, \"A bounded ban table\", is the home. Item 4 of the outsider cost list in SECURITY_MODEL keeps the bound of 64, a pointer and the test.",
+  "home": "okf/store/README.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md"
+  ]
+ },
+ {
+  "id": 172,
+  "decision": "cut",
+  "reason": "Same cut as 68: SPEC §10, \"What the bundle cannot hold\", is the home.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md",
+   "okf/SPEC.md"
+  ]
+ },
+ {
+  "id": 176,
+  "decision": "cut",
+  "reason": "SPEC §8, \"Revocation\", is the home. The list item of the core README is deleted.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/core/README.md"
+  ]
+ },
+ {
+  "id": 181,
+  "decision": "cut",
+  "reason": "Same cut as 57: SPEC §3 is the home.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/GLOSSARY.md"
+  ]
+ },
+ {
+  "id": 182,
+  "decision": "cut",
+  "reason": "SPEC §8, \"The grant, and admission before effect\", is the home. Point (f) of SECURITY_MODEL keeps its title and the pointer.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md"
+  ]
+ },
+ {
+  "id": 250,
+  "decision": "cut",
+  "reason": "Same cut as 87.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/cli/README.md"
+  ],
+  "remaining": "owner text: the two bold copies."
+ },
+ {
+  "id": 260,
+  "decision": "cut",
+  "reason": "Same cut as 182.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md"
+  ]
+ },
+ {
+  "id": 263,
+  "decision": "cut",
+  "reason": "Same cut as 34: the glossary entry \"writer\" no longer restates the rule.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/GLOSSARY.md"
+  ]
+ },
+ {
+  "id": 280,
+  "decision": "keep",
+  "reason": "owner text: the other home is the row of okf/README.md, \"What will bite you\".",
+  "home": "okf/SPEC.md",
+  "edited": []
+ },
+ {
+  "id": 309,
+  "decision": "keep",
+  "reason": "record: okf/docs/decisions/ADR-001-path-scoped-ingest.md. not the same fact for the cli README: its list item states the exit code of the command and adds the case of a path that is not a .md file, which SPEC §9 does not state.",
+  "home": "okf/SPEC.md",
+  "edited": []
+ },
+ {
+  "id": 320,
+  "decision": "keep",
+  "reason": "the pointer itself: SPEC §6 says in one clause that writer keypairs MUST NOT recur across generations, and points at §10. The clause holds an RFC 2119 keyword, which stays where it stands.",
+  "home": "okf/SPEC.md",
+  "edited": []
+ },
+ {
+  "id": 323,
+  "decision": "cut",
+  "reason": "Same cut as 67.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md",
+   "okf/faces/README.md",
+   "okf/cli/README.md",
+   "okf/store/README.md"
+  ]
+ },
+ {
+  "id": 347,
+  "decision": "cut",
+  "reason": "The store README, \"API\", is the home of the error and of the repair. The cli README keeps the exit code and a pointer, and loses the list item that gave the reason. The store README loses the sentence on auto-okf join, which the cli README states.",
+  "home": "okf/store/README.md",
+  "edited": [
+   "okf/cli/README.md",
+   "okf/store/README.md"
+  ]
+ },
+ {
+  "id": 354,
+  "decision": "cut",
+  "reason": "Same cut as 87.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/cli/README.md"
+  ],
+  "remaining": "owner text: the two bold copies."
+ },
+ {
+  "id": 379,
+  "decision": "cut",
+  "reason": "The store README, \"Replication\", is the home. The cli README, \"A late joiner\", keeps one sentence.",
+  "home": "okf/store/README.md",
+  "edited": [
+   "okf/cli/README.md",
+   "okf/store/README.md"
+  ]
+ },
+ {
+  "id": 387,
+  "decision": "cut",
+  "reason": "The cli README, \"What import refuses\", states exit 1 and \"before it writes anything\" once for every code. \"Encryption and plaintext\" no longer repeats it.",
+  "home": "okf/cli/README.md",
+  "edited": [
+   "okf/cli/README.md"
+  ]
+ },
+ {
+  "id": 389,
+  "decision": "keep",
+  "reason": "not the same fact: one list item states the exit code of import for a bad --encryption-key or --predecessor key. The other states the exit code of init for a bad --swarm-allow key.",
+  "home": "okf/cli/README.md",
+  "edited": []
+ },
+ {
+  "id": 420,
+  "decision": "keep",
+  "reason": "record: the fact is from ADR-001. SPEC §9 is the home. The cli README list item is not the same fact, as for 309.",
+  "home": "okf/SPEC.md",
+  "edited": []
+ },
+ {
+  "id": 421,
+  "decision": "keep",
+  "reason": "record: both other paragraphs are in ADR-001. SPEC §9 is the home.",
+  "home": "okf/SPEC.md",
+  "edited": []
+ },
+ {
+  "id": 464,
+  "decision": "cut",
+  "reason": "SPEC §9, \"The emission manifest\", is the home. The faces README keeps the file name, what the file holds and the pointer.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/faces/README.md"
+  ]
+ },
+ {
+  "id": 469,
+  "decision": "cut",
+  "reason": "SPEC §9, \"Ingest: preflight, pending files and scope\", is the home. The faces README keeps one sentence on scan() and the pointer.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/faces/README.md"
+  ]
+ },
+ {
+  "id": 519,
+  "decision": "cut",
+  "reason": "Same cut as 67.",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md",
+   "okf/faces/README.md",
+   "okf/cli/README.md",
+   "okf/store/README.md"
+  ]
+ },
+ {
+  "id": 521,
+  "decision": "cut",
+  "reason": "The glossary entry \"indexer\" keeps the meaning. The store README, \"Bundle\", now points at it.",
+  "home": "okf/GLOSSARY.md",
+  "edited": [
+   "okf/store/README.md"
+  ]
+ },
+ {
+  "id": 536,
+  "decision": "keep",
+  "reason": "owner text: the other home is the row of okf/README.md, \"What will bite you\".",
+  "home": "okf/store/README.md",
+  "edited": []
+ },
+ {
+  "id": 544,
+  "decision": "cut",
+  "reason": "Same cut as 158.",
+  "home": "okf/store/README.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md"
+  ]
+ },
+ {
+  "id": 546,
+  "decision": "cut",
+  "reason": "Same cut as 158.",
+  "home": "okf/store/README.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md"
+  ]
+ },
+ {
+  "id": 551,
+  "decision": "cut",
+  "reason": "SPEC §8, \"Governance ops\", is the home. Cut from the eviction ladder step 1 and from point (b) of SECURITY_MODEL, from \"A pre-provisioned fleet\" in the cli README and the store README, and from \"What the store pins\".",
+  "home": "okf/SPEC.md",
+  "edited": [
+   "okf/SECURITY_MODEL.md",
+   "okf/cli/README.md",
+   "okf/store/README.md"
+  ],
+  "remaining": "not the same fact: the cli README states which keys count as bound for --swarm-key. SECURITY_MODEL quotes a test by its exact name, and the name holds the words."
+ },
+ {
+  "id": 553,
+  "decision": "cut",
+  "reason": "The store README, \"What the store pins\", is the home. Cut the repeat in \"A late joiner\" of the store README and of the cli README.",
+  "home": "okf/store/README.md",
+  "edited": [
+   "okf/store/README.md",
+   "okf/cli/README.md"
+  ],
+  "remaining": "not the same fact: the two other list items of \"Replication\" share the words \"swarm key\" and state the revocation of a bound key and the fleet invite."
+ },
+ {
+  "id": 554,
+  "decision": "cut",
+  "reason": "Same cut as 379.",
+  "home": "okf/store/README.md",
+  "edited": [
+   "okf/cli/README.md"
+  ]
+ }
+]

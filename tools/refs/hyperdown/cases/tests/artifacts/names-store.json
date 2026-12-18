@@ -1,0 +1,584 @@
+[
+  {
+    "old": "G11 (s9): a close during an append returns no tag for a node that is missing after a reopen, and an append that it rejects wrote nothing, in 50 of 50 runs",
+    "from": "okf/store/test/append.test.js",
+    "new": "a close during an append returns no tag for a node that is missing after a reopen, and an append that it rejects wrote nothing, in 50 of 50 runs",
+    "to": "okf/store/test/append.test.js"
+  },
+  {
+    "old": "close() cuts each append that waits in the append chain VAULT_CLOSED_BEFORE_DURABLE, and each append that returned is in the core after a reopen",
+    "from": "okf/store/test/append.test.js",
+    "new": "close() cuts each append that waits in the append chain VAULT_CLOSED_BEFORE_DURABLE, and each append that returned is in the core after a reopen",
+    "to": "okf/store/test/append.test.js"
+  },
+  {
+    "old": "close() during an append that waits in the ack gate, before db.append, fails it VAULT_CLOSED_BEFORE_DURABLE, and no node of it reaches the core",
+    "from": "okf/store/test/append.test.js",
+    "new": "close() during an append that waits in the ack gate, before db.append, fails it VAULT_CLOSED_BEFORE_DURABLE, and no node of it reaches the core",
+    "to": "okf/store/test/append.test.js"
+  },
+  {
+    "old": "an append that starts after close() begins fails with VAULT_CLOSED, and nothing reaches the local core",
+    "from": "okf/store/test/append.test.js",
+    "new": "an append that starts after close() begins fails with VAULT_CLOSED, and nothing reaches the local core",
+    "to": "okf/store/test/append.test.js"
+  },
+  {
+    "old": "an append that waits behind a missing link fails VAULT_CLOSED_BEFORE_DURABLE when close() runs, and after a reopen its op is not in the view",
+    "from": "okf/store/test/append.test.js",
+    "new": "an append that waits behind a missing link fails VAULT_CLOSED_BEFORE_DURABLE when close() runs, and after a reopen its op is not in the view",
+    "to": "okf/store/test/append.test.js"
+  },
+  {
+    "old": "close() resolves only after every in-flight append has settled: each append whose node waits for the local core fails VAULT_CLOSED_BEFORE_DURABLE before close() resolves, and none is in the core after a reopen (D-047 F10)",
+    "from": "okf/store/test/append.test.js",
+    "new": "close() resolves only after every in-flight append has settled: each append whose node waits for the local core fails VAULT_CLOSED_BEFORE_DURABLE before close() resolves, and none is in the core after a reopen",
+    "to": "okf/store/test/append.test.js"
+  },
+  {
+    "old": "close() returns while an append waits for a drain that reads an absent block, and the append fails VAULT_CLOSED_BEFORE_DURABLE (G3-P3 F01)",
+    "from": "okf/store/test/append.test.js",
+    "new": "close() returns while an append waits for a drain that reads an absent block, and the append fails VAULT_CLOSED_BEFORE_DURABLE",
+    "to": "okf/store/test/append.test.js"
+  },
+  {
+    "old": "two writers converge to bit-identical views (hash equality)",
+    "from": "okf/store/test/convergence.test.js",
+    "new": "two writers converge to bit-identical views (hash equality)",
+    "to": "okf/store/test/convergence.test.js"
+  },
+  {
+    "old": "a refused append does not burn a seq (§8 forged-clock)",
+    "from": "okf/store/test/convergence.test.js",
+    "new": "a refused append does not burn a seq (§8 forged-clock)",
+    "to": "okf/store/test/convergence.test.js"
+  },
+  {
+    "old": "a joiner folds every op through its own apply, never a stamped view (I2/I3)",
+    "from": "okf/store/test/convergence.test.js",
+    "new": "a joiner folds every op through its own apply, never a stamped view (I2/I3)",
+    "to": "okf/store/test/convergence.test.js"
+  },
+  {
+    "old": "opt-in append backpressure throttles without deadlocking",
+    "from": "okf/store/test/convergence.test.js",
+    "new": "opt-in append backpressure throttles without deadlocking",
+    "to": "okf/store/test/convergence.test.js"
+  },
+  {
+    "old": "at rest: no stored block of the system, writer or view core holds plaintext, and the same scan finds it in an unencrypted vault",
+    "from": "okf/store/test/encryption.test.js",
+    "new": "at rest: no stored block of the system, writer or view core holds plaintext, and the same scan finds it in an unencrypted vault",
+    "to": "okf/store/test/encryption.test.js"
+  },
+  {
+    "old": "encrypted vault: reopen from disk without the key, invited peer reads",
+    "from": "okf/store/test/encryption.test.js",
+    "new": "an encrypted vault reopens from disk without the key, and a peer that joins with the key reads it",
+    "to": "okf/store/test/encryption.test.js"
+  },
+  {
+    "old": "G9b: the governance race converges, and every op of the race writer leaves a flag (I2, I3, I4)",
+    "from": "okf/store/test/governance-race.test.js",
+    "new": "the governance race converges, and every op of the race writer leaves a flag (I2, I3, I4)",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "writers.add, writers.remove and writers.setPolicy refuse a key that is not 32 bytes or 64 hex characters, VAULT_BAD_WRITER_KEY, and append nothing (D-047 F18)",
+    "from": "okf/store/test/governance.test.js",
+    "new": "writers.add, writers.remove and writers.setPolicy refuse a key that is not 32 bytes or 64 hex characters, VAULT_BAD_WRITER_KEY, and append nothing",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "writers.setPolicy before open waits for open, and takes the default ceiling from the pinned metadata (D-047 N13)",
+    "from": "okf/store/test/governance.test.js",
+    "new": "writers.setPolicy before open waits for open, and takes the default ceiling from the pinned metadata",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "an AddWriter grant leaves no pending promotion on any peer: HostAdapter grants at weight 0, not at autobee\\'s default (D-047 F08)",
+    "from": "okf/store/test/governance.test.js",
+    "new": "an AddWriter grant leaves no pending promotion on any peer: HostAdapter grants at weight 0, not at autobee\\'s default",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "vault metadata is deterministic and identical across peers",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "vault metadata is deterministic and identical across peers",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "appendOnly is immutable: unrepresentable off, refused when tampered",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "appendOnly is immutable: createMetadata refuses false, and Bundle.open refuses a metadata file that sets it false",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "a vault of this release writes rate with defaultCeiling as its only key",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "a vault of this release writes rate with defaultCeiling as its only key",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "validateMetadata accepts a version 2 document whose rate holds only defaultCeiling",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "validateMetadata accepts a version 2 document whose rate holds only defaultCeiling",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "the swarm group is closed: allow is a sorted list of distinct 64-hex keys, and it is in the hash (T25)",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "the swarm group is closed: allow is a sorted list of distinct 64-hex keys, and it is in the hash",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "swarm.genesis binds one key of the allowlist to genesisKey: null or a listed 64-hex key, and it is in the hash (D-060 F01)",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "swarm.genesis binds one key of the allowlist to genesisKey: null or a listed 64-hex key, and it is in the hash",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "Bundle.init refuses a malformed metadata.swarm.allow by name, before it adds the creator key (G3-P9 F04)",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "Bundle.init refuses a malformed metadata.swarm.allow by name, before it adds the creator key",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "limits and rate are closed: a key that metadata version 2 does not define is refused",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "limits and rate are closed: a key that metadata version 2 does not define is refused",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "version 2 metadata is a closed document: an unknown top-level key, the deleted predecessorCheckpoint too, is refused by name (D-060 F22)",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "version 2 metadata is a closed document: an unknown top-level key, the deleted predecessorCheckpoint too, is refused by name",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "a mismatched invite is refused (metadata is convergence-relevant)",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "a mismatched invite is refused (metadata is convergence-relevant)",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "a directory that joined with the vault key alone refuses the invite later, by name, with the fix; any other difference stays VAULT_METADATA_MISMATCH (D-060 F11)",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "a directory that joined with the vault key alone refuses the invite later, by name, with the fix; any other difference stays VAULT_METADATA_MISMATCH",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "generation chain: predecessorKey alone pins a deterministic writer namespace (§10)",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "generation chain: predecessorKey alone pins a deterministic writer namespace (§10)",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "same corestore directory, different generations → fresh writer keypairs (§10)",
+    "from": "okf/store/test/metadata.test.js",
+    "new": "a second generation in the same corestore directory gets a fresh writer key pair (§10)",
+    "to": "okf/store/test/metadata.test.js"
+  },
+  {
+    "old": "core: the actual seq of an op is node.length - 1, also after a gap in its writer\\'s positions",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "core: the actual seq of an op is node.length - 1, also after a gap in its writer\\'s positions",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "core: flag/rejected keys a rejected op by its position",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "core: flag/rejected keys a rejected op by its position",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "core: an op whose handling throws is rejected apply-error at its position",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "core: an op whose handling throws is rejected apply-error at its position",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "core: a node without a positive integer length breaks the transport contract, so apply throws",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "core: a node without a positive integer length breaks the transport contract, so apply throws",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "core: mint-collision-risk compares an adopted suffix with the last position plus one",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "core: mint-collision-risk compares an adopted suffix with the last position plus one",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "core: a revoked writer stays in the clock, because the §8 window compares every entry (I10)",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "core: a revoked writer stays in the clock, because the §8 window compares every entry (I10)",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "store: the seq of an op is its node\\'s position in the local core, also after an empty block and a restart",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "store: the seq of an op is its node\\'s position in the local core, also after an empty block and a restart",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "G8 (s5): an empty block does not inflate seqAtRemoval, so an op made after the revocation is rejected (I10)",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "an empty block does not inflate seqAtRemoval, so an op made after the revocation is rejected (I10)",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "G10 (s6): after a crash that loses the boot record, each next op takes its own position, never a used seq",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "after a crash that loses the boot record, each next op takes its own position, never a used seq",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "G9a (s4): after the governance race, the race writer\\'s next op claims its position, and every peer flags it not-a-writer",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "after the governance race, the race writer\\'s next op claims its position, and every peer flags it not-a-writer",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "T12: the clock carries self and each writer with a gov/writer record, a revoked one too, and no other key",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "the clock carries self and each writer with a gov/writer record, a revoked one too, and no other key",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "G33 (s7): with 1,000 keys that a member approves, of one op each, an honest op stays under maxOpBytes",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "with 1,000 keys that a member approves, of one op each, an honest op stays under maxOpBytes",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "G13: with autobee\\'s default ackThreshold, a writer that falls 40 flushes behind appends no empty block",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "with autobee\\'s default ackThreshold, a writer that falls 40 flushes behind appends no empty block",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "the store, core, faces and cli read no undocumented autobee property (RAILS 22a)",
+    "from": "okf/store/test/ordinal.test.js",
+    "new": "the store, core, faces and cli read no undocumented autobee property",
+    "to": "okf/store/test/ordinal.test.js"
+  },
+  {
+    "old": "autobee resolves hypercore-crypto from its own directory",
+    "from": "okf/store/test/pins.test.js",
+    "new": "autobee resolves hypercore-crypto from its own directory",
+    "to": "okf/store/test/pins.test.js"
+  },
+  {
+    "old": "the store loads",
+    "from": "okf/store/test/pins.test.js",
+    "new": "the store loads",
+    "to": "okf/store/test/pins.test.js"
+  },
+  {
+    "old": "the workspace hoists ${name} publicly",
+    "from": "okf/store/test/pins.test.js",
+    "new": "the workspace hoists ${name} publicly",
+    "to": "okf/store/test/pins.test.js"
+  },
+  {
+    "old": "the store pins ${name} at exactly ${version}",
+    "from": "okf/store/test/pins.test.js",
+    "new": "the store pins ${name} at exactly ${version}",
+    "to": "okf/store/test/pins.test.js"
+  },
+  {
+    "old": "the store resolves ${name} ${version}",
+    "from": "okf/store/test/pins.test.js",
+    "new": "the store resolves ${name} ${version}",
+    "to": "okf/store/test/pins.test.js"
+  },
+  {
+    "old": "restart from disk: reopened view equals the pre-close view (I3)",
+    "from": "okf/store/test/restart.test.js",
+    "new": "a vault that reopens from disk holds the view that it held before the close (I3)",
+    "to": "okf/store/test/restart.test.js"
+  },
+  {
+    "old": "an empty block at the tail of the local core takes a position, so the seq after restart skips it (§3, §8 forged-clock)",
+    "from": "okf/store/test/restart.test.js",
+    "new": "an empty block at the tail of the local core takes a position, so the seq after restart skips it (§3, §8 forged-clock)",
+    "to": "okf/store/test/restart.test.js"
+  },
+  {
+    "old": "a reopen folds every node that the local core holds before open resolves",
+    "from": "okf/store/test/restart.test.js",
+    "new": "a reopen folds every node that the local core holds before open resolves",
+    "to": "okf/store/test/restart.test.js"
+  },
+  {
+    "old": "fresh peer rebuild from the log equals the restarted view (I3)",
+    "from": "okf/store/test/restart.test.js",
+    "new": "a fresh peer that rebuilds from the log reaches the view hash of the restarted vault (I3)",
+    "to": "okf/store/test/restart.test.js"
+  },
+  {
+    "old": "a peer that closes during a heal, and reopens in a quiet vault, converges: open wakes each writer with a gov/writer record (D-047 F02)",
+    "from": "okf/store/test/restart.test.js",
+    "new": "a peer that closes during a heal, and reopens in a quiet vault, converges: open wakes each writer with a gov/writer record",
+    "to": "okf/store/test/restart.test.js"
+  },
+  {
+    "old": "open wakes each key with a gov/writer record, and never a key that only seen/ holds (D-047 F02, G32)",
+    "from": "okf/store/test/restart.test.js",
+    "new": "open wakes each key with a gov/writer record, and never a key that only seen/ holds",
+    "to": "okf/store/test/restart.test.js"
+  },
+  {
+    "old": "A1 G3: a stranger cannot admit itself with a forged approval (s1)",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "a stranger cannot admit itself with a forged approval",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "A2 G4: a key that a member names in a forged approval stays at weight 0",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "a key that a member names in a forged approval stays at weight 0",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "A3 G1: no livelock driven by a member (s4)",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "a member drives no livelock",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "A4 G1: strangers put no node into apply, so they drive no livelock (s5)",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "strangers put no node into apply, so they drive no livelock",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "A5 G2: an outsider approval at weight 1e9 reaches no apply (child process)",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "an outsider approval at weight 1e9 reaches no apply (child process)",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "A6 G43: an outsider forged witness reaches no apply",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "an outsider forged witness reaches no apply",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "A7 G5: an outsider backdated node flips no winner",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "an outsider backdated node flips no winner",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "G35: no peer collects an approval, with more than 32 promotions pending",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "no peer collects an approval, with more than 32 promotions pending",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "G50: no writer climbs, also when a member forges a higher-tier approval",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "no writer climbs, also when a member forges a higher-tier approval",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "A5b G2: a member approval at weight 1e9 kills the sender that folds it first (residual, child process)",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "a member approval at weight 1e9 kills the sender that folds it first (residual, child process)",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "A5c G2: a member client that folds nothing delivers the weight 1e9 approval, and the victim dies (residual, child process)",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "a member client that folds nothing delivers the weight 1e9 approval, and the victim dies (residual, child process)",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "A7b G5: a member backdated node flips the winner on every peer (residual)",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "a member backdated node flips the winner on every peer (residual)",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "A8 G44: an outsider wakeup flood opens one writer core per announced key (residual)",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "an outsider wakeup flood opens one writer core per announced key (residual)",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "G32: a key that a member approves costs one flag per op, no rate token and no c/ change (residual)",
+    "from": "okf/store/test/substrate-attacks.test.js",
+    "new": "a key that a member approves costs one flag per op, no rate token and no c/ change (residual)",
+    "to": "okf/store/test/substrate-attacks.test.js"
+  },
+  {
+    "old": "two vaults replicate over hyperswarm on the auto-okf/2 topic",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "two vaults replicate over hyperswarm on the auto-okf/2 topic",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "leaveSwarm() leaves the auto-okf/2 topic and the listed peers, and destroys the swarm",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "leaveSwarm() leaves the auto-okf/2 topic and the listed peers, and destroys the swarm",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "swarm() refuses to run without a DHT choice: bootstrap for a private DHT, or publicDht for the commons (T25)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "swarm() refuses to run without a DHT choice: bootstrap for a private DHT, or publicDht for the commons",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "a stand-in peer on the bare discovery key never replicates with a namespaced peer",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "a stand-in peer on the bare discovery key never replicates with a namespaced peer",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "a peer with the vault key and the invite, and a swarm key outside the allowlist, never connects (T25, G44)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "a peer with the vault key and the invite, and a swarm key outside the allowlist, never connects",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "a removed writer's connection is destroyed when the removal folds, though the invite lists its key (T25)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "a removed writer's connection is destroyed when the removal folds, though the invite lists its key",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "a removed writer's swarm key leaves the allowlist though a live record carries the same key, also after a reopen (G3-P9 F01)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "a removed writer's swarm key leaves the allowlist though a live record carries the same key, also after a reopen",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "a folded RemoveWriter of the creator cuts the creator's swarm key, which the invite binds to genesisKey, also after a reopen and on a fresh joiner (D-060 F01, D-061 R01)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "a folded RemoveWriter of the creator cuts the creator's swarm key, which the invite binds to genesisKey, also after a reopen and on a fresh joiner",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "a flood of fresh swarm keys leaves at most 64 ban records, and the firewall still rejects every key (G3-P9 F02)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "a flood of fresh swarm keys leaves at most 64 ban records, and the firewall still rejects every key",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "revokePeer cuts a live connection, leaves the peer, and keeps the key out across later folds (T25)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "revokePeer cuts a live connection, leaves the peer, and keeps the key out across later folds",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "a pre-provisioned pair connects through joinPeer, with no topic (T25)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "a pre-provisioned pair connects through joinPeer, with no topic",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "a joiner that a firewall rejected before its admission connects once the admission folds (T25)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "a joiner that a firewall rejected before its admission connects once the admission folds",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "a late joiner whose creator is offline connects to the admitting indexer through a local allow, and becomes writable (G3-P9 F03)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "a late joiner whose creator is offline connects to the admitting indexer through a local allow, and becomes writable",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "swarm({ allow }) refuses a malformed local list by name, before it makes a swarm (G3-P9 F03)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "swarm({ allow }) refuses a malformed local list by name, before it makes a swarm",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "loadLocalAllow refuses a file that is not JSON by name, with its path; saveLocalAllow replaces the file whole, through a rename (D-060 F20)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "loadLocalAllow refuses a file that is not JSON by name, with its path; saveLocalAllow replaces the file whole, through a rename",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "a vault derives its swarm key from its own store, so the key is stable across a reopen (T25)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "a vault derives its swarm key from its own store, so the key is stable across a reopen",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "a new vault lists its creator's swarm key in metadata.swarm.allow, and the invite carries it (T25)",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "a new vault lists its creator's swarm key in metadata.swarm.allow, and the invite carries it",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "a vault of this release records metadata version 2, and loadMetadata refuses every other version",
+    "from": "okf/store/test/swarm.test.js",
+    "new": "a vault of this release records metadata version 2, and loadMetadata refuses every other version",
+    "to": "okf/store/test/swarm.test.js"
+  },
+  {
+    "old": "writer add/remove round trip: causal revocation, uniform on every peer",
+    "from": "okf/store/test/writers.test.js",
+    "new": "writers.add and writers.remove round trip: the removal records the position that the store observed, every peer flags the later op revoked, and the next append of the removed writer fails VAULT_REVOKED",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "addWriter carries the swarm key onto gov/writer, and refuses a bad one before it appends (T25)",
+    "from": "okf/store/test/writers.test.js",
+    "new": "addWriter carries the swarm key onto gov/writer, and refuses a bad one before it appends",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "an append from a writer that is not writable fails fast: VAULT_NOT_WRITABLE, autobee stays open, no seq used (G12)",
+    "from": "okf/store/test/writers.test.js",
+    "new": "an append from a writer that is not writable fails fast: VAULT_NOT_WRITABLE, autobee stays open, no seq used",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "remove-writer that would leave zero indexers is rejected (§8)",
+    "from": "okf/store/test/writers.test.js",
+    "new": "writers.remove of the only indexer returns a seq, leaves a policy-governance flag at that seq, and the vault stays writable (§8)",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "setWriterPolicy round trip: namespace prefixes enforced at apply",
+    "from": "okf/store/test/writers.test.js",
+    "new": "writers.setPolicy round trip: the writer folds its namespace prefixes, and every peer flags its create outside them policy-namespace",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "isIndexer answers from gov/: a live gov/writer record with indexer true",
+    "from": "okf/store/test/writers.test.js",
+    "new": "isIndexer answers from gov/: a live gov/writer record with indexer true",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "every writer stands at weight 0 on every peer, and no honest node carries approvals or a witness",
+    "from": "okf/store/test/writers.test.js",
+    "new": "every writer stands at weight 0 on every peer, and no honest node carries approvals or a witness",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "a forged approval from genesis adds an autobee writer apply never granted, at weight 0; its ops change no c/ key",
+    "from": "okf/store/test/writers.test.js",
+    "new": "a forged approval from genesis adds an autobee writer apply never granted, at weight 0; its ops change no c/ key",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "a forged approval from a member at weight 0 also adds the key, at weight 0",
+    "from": "okf/store/test/writers.test.js",
+    "new": "a forged approval from a member at weight 0 also adds the key, at weight 0",
+    "to": "okf/store/test/writers.test.js"
+  },
+  {
+    "old": "HostAdapter returns the autobee grant, so core resumes only once the system records it, on every peer (G40)",
+    "from": "okf/store/test/writers.test.js",
+    "new": "HostAdapter returns the autobee grant, so core resumes only once the system records it, on every peer",
+    "to": "okf/store/test/writers.test.js"
+  }
+]

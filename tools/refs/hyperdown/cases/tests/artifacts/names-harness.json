@@ -1,0 +1,200 @@
+[
+  {
+    "old": "agent-session regenerates the committed out/ byte-identically (I9) and is OKF-conformant",
+    "from": "okf/examples/test/agent-session.test.js",
+    "new": "agent-session regenerates the committed out/ byte-identically (I9), prints its claims, and is OKF-conformant",
+    "to": "okf/examples/test/regenerate.test.js"
+  },
+  {
+    "old": "slop-archive regenerates the committed out/ byte-identically (I9) and is OKF-conformant",
+    "from": "okf/examples/test/slop-archive.test.js",
+    "new": "slop-archive regenerates the committed out/ byte-identically (I9), prints its claims, and is OKF-conformant",
+    "to": "okf/examples/test/regenerate.test.js"
+  },
+  {
+    "old": "vlurp-library regenerates the committed out/ byte-identically (I9), offline, OKF-conformant",
+    "from": "okf/examples/test/vlurp-library.test.js",
+    "new": "vlurp-library regenerates the committed out/ byte-identically (I9), prints its claims, and is OKF-conformant",
+    "to": "okf/examples/test/regenerate.test.js"
+  },
+  {
+    "old": "S10: seeded fuzz x${ITERS} (convergence + independent I8 after every heal)",
+    "from": "okf/harness/scenarios/fuzz.test.js",
+    "new": "seeded fuzz x${ITERS}: the peers converge and pass an independent I8 check after every heal",
+    "to": "okf/harness/scenarios/fuzz.test.js"
+  },
+  {
+    "old": "S9: a generation (materialize, then import) preserves _id/type/path/tags/head + new peers converge identically",
+    "from": "okf/harness/scenarios/generation.test.js",
+    "new": "a generation (materialize, then import) preserves _id, type, path, tags and head, and new peers converge identically",
+    "to": "okf/harness/scenarios/generation.test.js"
+  },
+  {
+    "old": "S8: revocation race — every peer agrees which of C’s partitioned ops landed; converge",
+    "from": "okf/harness/scenarios/revocation.test.js",
+    "new": "revocation race: every peer agrees which of C’s partitioned ops landed, and the peers converge",
+    "to": "okf/harness/scenarios/revocation.test.js"
+  },
+  {
+    "old": "S1: concurrent same-key SetField converges to one linearization winner + flag/clobber",
+    "from": "okf/harness/scenarios/s01-lww.test.js",
+    "new": "concurrent SetFields of one key converge to one linearization winner and one flag/clobber",
+    "to": "okf/harness/scenarios/merge-across-peers.test.js"
+  },
+  {
+    "old": "S2: concurrent add wins over remove-of-unobserved; tag present on every peer",
+    "from": "okf/harness/scenarios/s02-orset.test.js",
+    "new": "a concurrent add wins over a remove that did not observe it, and the tag is present on every peer",
+    "to": "okf/harness/scenarios/merge-across-peers.test.js"
+  },
+  {
+    "old": "S3: link + late create → wanted/ clears deterministically, both heal orders",
+    "from": "okf/harness/scenarios/s03-wanted.test.js",
+    "new": "a link and a late create clear wanted/ deterministically, in both heal orders",
+    "to": "okf/harness/scenarios/merge-across-peers.test.js"
+  },
+  {
+    "old": "S4: same-base siblings both survive under one conflict flag; resolve drains it",
+    "from": "okf/harness/scenarios/s04-body-conflict.test.js",
+    "new": "two revisions on the same base both survive under one conflict flag, and a resolve drains it",
+    "to": "okf/harness/scenarios/merge-across-peers.test.js"
+  },
+  {
+    "old": "S5: rename + concurrent edit merge — the edit follows the concept, no ghost",
+    "from": "okf/harness/scenarios/s05-rename-edit.test.js",
+    "new": "a rename and a concurrent edit merge: the edit follows the concept, and no ghost stays at the old path",
+    "to": "okf/harness/scenarios/merge-across-peers.test.js"
+  },
+  {
+    "old": "S6: concurrent rename → linearization winner holds path, loser flag/clobber",
+    "from": "okf/harness/scenarios/s06-rename-rename.test.js",
+    "new": "concurrent renames of one concept: the linearization winner holds the path, and the loser gets one flag/clobber",
+    "to": "okf/harness/scenarios/merge-across-peers.test.js"
+  },
+  {
+    "old": "S7: two concepts, one path → deterministic conflict copy + byte-identical faces",
+    "from": "okf/harness/scenarios/s07-path-collision.test.js",
+    "new": "two concepts on one path give a deterministic conflicted copy and byte-identical bundles on every peer",
+    "to": "okf/harness/scenarios/merge-across-peers.test.js"
+  },
+  {
+    "old": "smoke: two writers converge through the fault proxy + coherence holds",
+    "from": "okf/harness/scenarios/smoke.test.js",
+    "new": "two writers converge through the fault proxy, and coherence holds",
+    "to": "okf/harness/scenarios/smoke.test.js"
+  },
+  {
+    "old": "fuzz shrinker reduces a schedule to the minimal failing core",
+    "from": "okf/harness/test/fuzz-shrink.test.js",
+    "new": "fuzz shrinker reduces a schedule to the minimal failing core",
+    "to": "okf/harness/test/fuzz-shrink.test.js"
+  },
+  {
+    "old": "side 0 first: the hub keeps the bytes it sends before its partner pairs",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "side 0 first: the hub keeps the bytes it sends before its partner pairs",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "side 1 first: the hub keeps the bytes it sends before its partner pairs",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "side 1 first: the hub keeps the bytes it sends before its partner pairs",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "a FIN before pairing: the pending socket leaves pending and closes",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "a FIN before pairing: the pending socket leaves pending and closes",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "pending limit: a pending socket that buffers more than the limit is destroyed and logged, and leaves pending",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "pending limit: a pending socket that buffers more than the limit is destroyed and logged, and leaves pending",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "pending deadline: a pending socket with no partner in time is destroyed and logged, and leaves pending",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "pending deadline: a pending socket with no partner in time is destroyed and logged, and leaves pending",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "pending deadline: a socket that pairs in time outlives the deadline",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "pending deadline: a socket that pairs in time outlives the deadline",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "bad headers: each destroys only its own socket, and the hub and its other links keep running",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "bad headers: each destroys only its own socket, and the hub and its other links keep running",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "header deadline: a client that sends no header line in time is destroyed and logged",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "header deadline: a client that sends no header line in time is destroyed and logged",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "header limit: a header over the limit is destroyed and logged, and a header at the limit registers",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "header limit: a header over the limit is destroyed and logged, and a header at the limit registers",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "hub.close() returns while a connection has not sent its header line",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "hub.close() returns while a connection has not sent its header line",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "a FIN before the header line: the hub closes the socket at once",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "a FIN before the header line: the hub closes the socket at once",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "re-registration: a link id that registers again destroys its old pair first",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "re-registration: a link id that registers again destroys its old pair first",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "same side: two sockets that claim one side never pair, and the newer one wins",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "same side: two sockets that claim one side never pair, and the newer one wins",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "graceful close: a latency-only link delivers its final payload after end()",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "graceful close: a latency-only link delivers its final payload after end()",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "graceful close: when both sides end with a payload in each fault queue, both payloads arrive",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "graceful close: when both sides end with a payload in each fault queue, both payloads arrive",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "after end(), a hard cut and a kill-mid-frame still drop the queued bytes at once",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "after end(), a hard cut and a kill-mid-frame still drop the queued bytes at once",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "graceful close: a source paused for backpressure still closes after its destination closes",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "graceful close: a source paused for backpressure still closes after its destination closes",
+    "to": "okf/harness/test/hub.test.js"
+  },
+  {
+    "old": "backpressure: the hub waits for one drain per pause, not one per write",
+    "from": "okf/harness/test/hub.test.js",
+    "new": "backpressure: the hub waits for one drain per pause, not one per write",
+    "to": "okf/harness/test/hub.test.js"
+  }
+]

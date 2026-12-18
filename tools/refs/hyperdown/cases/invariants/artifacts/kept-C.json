@@ -1,0 +1,488 @@
+[
+  {
+    "section": 9,
+    "rule": "`materialize(dir)` writes an OKF v0.1 bundle. Every byte is a function of the view (I9).",
+    "refs": 5,
+    "example": "okf/faces/lib/materialize.js:3"
+  },
+  {
+    "section": 9,
+    "rule": "Each live concept gives `<path>.md`: the frontmatter in the §6 order, then the head text and no other revision.",
+    "refs": 4,
+    "example": "okf/faces/lib/yaml.js:103"
+  },
+  {
+    "section": 9,
+    "rule": "Each directory gets a derived `index.md`, and the root a derived `log.md`, whose entries come from `log/`.",
+    "refs": 4,
+    "example": "okf/core/lib/keyspace.js:82"
+  },
+  {
+    "section": 9,
+    "rule": "A YAML scalar is double-quoted only if YAML otherwise reinterprets it. Lists are flow-style. Lines end in LF.",
+    "refs": 2,
+    "example": "okf/faces/lib/yaml.js:12"
+  },
+  {
+    "section": 9,
+    "rule": "Each write is atomic, with a containment check and a lock per path that ingest shares.",
+    "refs": 2,
+    "example": "okf/faces/lib/fsatomic.js:3"
+  },
+  {
+    "section": 9,
+    "rule": "The manifest is peer-local: the path and content hash of each file that materialize last wrote.",
+    "refs": 3,
+    "example": "okf/faces/README.md:104"
+  },
+  {
+    "section": 9,
+    "rule": "materialize removes a file only if this run did not write it and its bytes match its entry.",
+    "refs": 1,
+    "example": "okf/faces/lib/fsatomic.js:3"
+  },
+  {
+    "section": 9,
+    "rule": "materialize never deletes or overwrites a `.md` file whose bytes differ from its entry, or that has no entry. It reports the file as pending-ingest.",
+    "refs": 3,
+    "example": "okf/faces/test/preservation.test.js:2"
+  },
+  {
+    "section": 9,
+    "rule": "Ingest skips a file whose bytes match its entry.",
+    "refs": 1,
+    "example": "okf/cli/README.md:56"
+  },
+  {
+    "section": 9,
+    "rule": "`materialize --force-mirror` restores unconditional mirroring.",
+    "refs": 1,
+    "example": "okf/cli/README.md:203"
+  },
+  {
+    "section": 9,
+    "rule": "Exit codes: `0` for a clean run, `3` when only pending-ingest files remain, `1` for a failure, which includes an unsafe path. A stale file, a generated file that a person edited, is a notice.",
+    "refs": 2,
+    "example": "okf/cli/lib/run.js:674"
+  },
+  {
+    "section": 9,
+    "rule": "Ingest turns the edits of a file into the smallest set of ops, never an op for a whole file. It compares each frontmatter key except `_id` and `_rev` with the view. The watcher reads a file only after its writes settle.",
+    "refs": 6,
+    "example": "okf/faces/lib/ingest.js:2"
+  },
+  {
+    "section": 9,
+    "rule": "| a changed key | `SetField`, `AddTag` or `RemTag` |",
+    "refs": 1,
+    "example": "okf/faces/README.md:139"
+  },
+  {
+    "section": 9,
+    "rule": "| a removed key | `SetField` with an empty array |",
+    "refs": 1,
+    "example": "okf/faces/README.md:140"
+  },
+  {
+    "section": 9,
+    "rule": "| a removed `tags` key | `RemTag` for every observed token |",
+    "refs": 1,
+    "example": "okf/faces/README.md:141"
+  },
+  {
+    "section": 9,
+    "rule": "| a changed body | one `SetBody` that cites the `_rev` of the file |",
+    "refs": 1,
+    "example": "okf/faces/README.md:142"
+  },
+  {
+    "section": 9,
+    "rule": "| a known `_id` at a new path | `SetPath` |",
+    "refs": 2,
+    "example": "okf/faces/README.md:143"
+  },
+  {
+    "section": 9,
+    "rule": "| no `_id` | a mint |",
+    "refs": 1,
+    "example": "okf/faces/README.md:144"
+  },
+  {
+    "section": 9,
+    "rule": "| an unknown `_id` | an adoption, under §6 |",
+    "refs": 2,
+    "example": "okf/SECURITY_MODEL.md:179"
+  },
+  {
+    "section": 9,
+    "rule": "| a deleted file | `DeleteConcept`, behind a confirmation guard |",
+    "refs": 3,
+    "example": "okf/faces/lib/ingest.js:660"
+  },
+  {
+    "section": 9,
+    "rule": "| `index.md` or `log.md` | none |",
+    "refs": 1,
+    "example": "okf/faces/README.md:147"
+  },
+  {
+    "section": 9,
+    "rule": "If two files hold one `_id`, the file at the view path of that `_id` is the original. Each other file is a copy: it gets a new concept, and the watcher emits `'copy'`.",
+    "refs": 1,
+    "example": "okf/faces/lib/ingest.js:407"
+  },
+  {
+    "section": 9,
+    "rule": "A vanished path MUST NOT emit `DeleteConcept` from the event that noticed it. The watcher deletes only when no ingest is pending or in flight. `scan()` ingests each file, and then deletes.",
+    "refs": 2,
+    "example": "okf/faces/lib/ingest.js:174"
+  },
+  {
+    "section": 9,
+    "rule": "apply, not ingest, extracts the links of each head text into `link/`, `bl/` and `wanted/`.",
+    "refs": 6,
+    "example": "okf/core/lib/links.js:1"
+  },
+  {
+    "section": 9,
+    "rule": "A link whose target path holds no concept goes to `wanted/`, never to `flag/`. `wantedrank/` ranks `wanted/` by referrer count. The entry clears when a concept lands on the path.",
+    "refs": 8,
+    "example": "okf/core/lib/apply.js:1100"
+  },
+  {
+    "section": 9,
+    "rule": "On every op that changes the path or liveness of a concept, apply resolves the affected edges again (I8). An edge to a vacated path moves from `bl/` to `wanted/`, and back when a concept occupies the path.",
+    "refs": 2,
+    "example": "okf/core/lib/apply.js:1030"
+  },
+  {
+    "section": 9,
+    "rule": "Only CommonMark inline and reference links count. Autolinks and images do not.",
+    "refs": 8,
+    "example": "okf/core/test/links.test.js:30"
+  },
+  {
+    "section": 9,
+    "rule": "Extraction skips fenced code, indented code and inline code spans.",
+    "refs": 3,
+    "example": "okf/core/test/links.test.js:71"
+  },
+  {
+    "section": 9,
+    "rule": "A target with a URI scheme, or in protocol-relative form, is a citation, not a link.",
+    "refs": 2,
+    "example": "okf/core/test/links.test.js:98"
+  },
+  {
+    "section": 9,
+    "rule": "A target with a `/` prefix resolves from the bundle root. Any other target resolves from the directory of the source concept, with `.` and `..` normalized.",
+    "refs": 4,
+    "example": "okf/core/test/links.test.js:110"
+  },
+  {
+    "section": 9,
+    "rule": "A target that escapes the bundle root gives no link.",
+    "refs": 2,
+    "example": "okf/core/lib/links.js:18"
+  },
+  {
+    "section": 9,
+    "rule": "Extraction strips the fragment and one trailing `.md`, and NFC-normalizes. The result keys `link/`.",
+    "refs": 5,
+    "example": "okf/core/test/links.test.js:151"
+  },
+  {
+    "section": 9,
+    "rule": "A `SetPath` resolves the relative links of its concept again.",
+    "refs": 1,
+    "example": "okf/core/lib/apply.js:931"
+  },
+  {
+    "section": 9,
+    "rule": "Ingest refuses a file whose encoded `set-body` op exceeds `maxOpBytes` (§3), before it appends any op for that file.",
+    "refs": 1,
+    "example": "okf/cli/README.md:247"
+  },
+  {
+    "section": 9,
+    "rule": "A pending file has no `_id` of its own: a note without `_id`, or a copy. Its ingest makes its concept, and the next materialize stamps its `_id`.",
+    "refs": 2,
+    "example": "okf/faces/lib/ingest.js:743"
+  },
+  {
+    "section": 9,
+    "rule": "`<bundle>/.okf-pending.json` records each pending file: its path, the sha256 of its bytes, and the view path of its concept (`at`).",
+    "refs": 2,
+    "example": "okf/faces/README.md:159"
+  },
+  {
+    "section": 9,
+    "rule": "A later ingest takes the recorded concept only if the file is at the recorded path, or if the same bytes are at another path and the recorded path is gone. The second case moves the concept.",
+    "refs": 2,
+    "example": "okf/faces/README.md:183"
+  },
+  {
+    "section": 9,
+    "rule": "`scan()` tries the delete of each path that the manifest or the record lists and the disk no longer holds. The delete of a pending path deletes the recorded concept, behind the guard.",
+    "refs": 2,
+    "example": "okf/cli/README.md:247"
+  },
+  {
+    "section": 9,
+    "rule": "`status` reports one state per file and changes nothing. The names are a contract.",
+    "refs": 4,
+    "example": "okf/cli/README.md:299"
+  },
+  {
+    "section": 9,
+    "rule": "| `in-log` | the bytes match the projection of the log |",
+    "refs": 4,
+    "example": "okf/faces/lib/status.js:3"
+  },
+  {
+    "section": 9,
+    "rule": "| `pending-ingest` | not in the log, and ingest can make a concept |",
+    "refs": 4,
+    "example": "okf/faces/lib/status.js:3"
+  },
+  {
+    "section": 9,
+    "rule": "| `dirty` | in the log, and the bytes differ |",
+    "refs": 4,
+    "example": "okf/faces/lib/status.js:3"
+  },
+  {
+    "section": 9,
+    "rule": "| `absent` | in the log, missing from disk |",
+    "refs": 4,
+    "example": "okf/faces/lib/status.js:3"
+  },
+  {
+    "section": 9,
+    "rule": "| `foreign` | not in the log or the manifest, and ingest cannot make a concept |",
+    "refs": 4,
+    "example": "okf/faces/lib/status.js:3"
+  },
+  {
+    "section": 10,
+    "rule": "A generation is an act of the operator, never an op: `materialize`, then `auto-okf import`, which fills a new vault from the bundle with `_id` adoption.",
+    "refs": 9,
+    "example": "okf/README.md:164"
+  },
+  {
+    "section": 10,
+    "rule": "import reads the bundle once, writes nothing to it and opens no predecessor vault.",
+    "refs": 2,
+    "example": "okf/faces/lib/import.js:1"
+  },
+  {
+    "section": 10,
+    "rule": "A generation is the only way to reclaim bytes or to redact. The old vault stays on each replica until that replica is destroyed.",
+    "refs": 3,
+    "example": "okf/SECURITY_MODEL.md:97"
+  },
+  {
+    "section": 10,
+    "rule": "Live state and identity cross (I11). Old revisions, attribution and clocks do not.",
+    "refs": 3,
+    "example": "okf/faces/README.md:208"
+  },
+  {
+    "section": 10,
+    "rule": "For an encrypted vault, materialize says that the bundle is plaintext, and writes `.okf-encrypted` at its root before the first plaintext write.",
+    "refs": 1,
+    "example": "okf/cli/README.md:468"
+  },
+  {
+    "section": 10,
+    "rule": "A `<new-dir>` that is pinned, not empty, or not a directory.",
+    "refs": 2,
+    "example": "okf/faces/README.md:296"
+  },
+  {
+    "section": 10,
+    "rule": "A `.conflict-<hex>` note.",
+    "refs": 1,
+    "example": "okf/SECURITY_MODEL.md:578"
+  },
+  {
+    "section": 10,
+    "rule": "A note at or under a name that starts with `.okf-`, casefolded.",
+    "refs": 1,
+    "example": "okf/faces/lib/fsatomic.js:243"
+  },
+  {
+    "section": 10,
+    "rule": "A note with no `_id` (`IMPORT_MISSING_ID`).",
+    "refs": 1,
+    "example": "okf/faces/test/import.test.js:3"
+  },
+  {
+    "section": 10,
+    "rule": "An entry that is not a regular file or a directory.",
+    "refs": 1,
+    "example": "okf/faces/test/import.test.js:3"
+  },
+  {
+    "section": 10,
+    "rule": "A bundle with `.okf-encrypted`, without `--encryption-key` (`IMPORT_ENCRYPTION_KEY_REQUIRED`).",
+    "refs": 1,
+    "example": "okf/cli/README.md:468"
+  },
+  {
+    "section": 10,
+    "rule": "import first creates the claim file `okf-import-claim` in `<new-dir>` with an exclusive open. A second import refuses with `IMPORT_DIR_CLAIMED` and removes nothing.",
+    "refs": 3,
+    "example": "okf/faces/README.md:296"
+  },
+  {
+    "section": 10,
+    "rule": "Import-mode ingest reads every `.md` file, dot segments included, except `index.md` and `log.md`. It ignores the manifest and `.okf-pending.json`, and treats every `_rev` as absent (`base: null`).",
+    "refs": 3,
+    "example": "okf/faces/lib/ingest.js:542"
+  },
+  {
+    "section": 10,
+    "rule": "The notes that a materialize of the new vault writes must equal the notes of the bundle, byte for byte, without the `_rev` lines. A difference fails with `IMPORT_FIDELITY`, and the error lists each one.",
+    "refs": 4,
+    "example": "okf/faces/lib/verify.js:1"
+  },
+  {
+    "section": 10,
+    "rule": "On a failure, import removes what it created. A `<new-dir>` that existed stays, empty.",
+    "refs": 2,
+    "example": "okf/cli/README.md:569"
+  },
+  {
+    "section": 10,
+    "rule": "A writer keypair MUST NOT recur across generations. The store derives the writer cores under the namespace `generation`: `'root'`, or `sha256(predecessorKey bytes)`.",
+    "refs": 9,
+    "example": "okf/store/lib/bundle.js:45"
+  },
+  {
+    "section": 10,
+    "rule": "`--predecessor` records `predecessorKey`, unsigned and never verified. Consumers MUST treat cross-generation identity as trusted-operator scope. A joiner needs the new `okf-vault.json` to derive the namespace.",
+    "refs": 6,
+    "example": "okf/store/README.md:119"
+  },
+  {
+    "section": 10,
+    "rule": "`--metadata` carries `limits`, `rate` and `schemaVersion`, never the `swarm` allowlist. The invite lists only the swarm key of the peer that ran the import, and an indexer admits each writer again.",
+    "refs": 5,
+    "example": "okf/SECURITY_MODEL.md:68"
+  },
+  {
+    "section": 10,
+    "rule": "The bundle omits a scalar `null`, writes only the first `type` value, and writes a reference or an object as a string.",
+    "refs": 3,
+    "example": "okf/faces/test/generation.test.js:278"
+  },
+  {
+    "section": 10,
+    "rule": "Two paths that fold together (NFC, then lowercase) are one path on a case-insensitive file system.",
+    "refs": 1,
+    "example": "okf/faces/lib/materialize.js:273"
+  },
+  {
+    "section": 10,
+    "rule": "materialize reads back each note and lists each difference from the view in `report.lossy`, as `{ id, path, key, before, after }`.",
+    "refs": 3,
+    "example": "okf/faces/lib/materialize.js:273"
+  },
+  {
+    "section": 10,
+    "rule": "`auto-okf materialize` warns for each entry and exits `1`. The operator fixes each value in the vault before the import.",
+    "refs": 4,
+    "example": "okf/cli/lib/run.js:689"
+  },
+  {
+    "section": 11,
+    "rule": "Each invariant has at least one test.",
+    "refs": 2,
+    "example": "okf/SECURITY_MODEL.md:595"
+  },
+  {
+    "section": 11,
+    "rule": "I1: apply is a pure function of the linearized op sequence. It reads no clock, no randomness and no peer-local state.",
+    "refs": 15,
+    "example": "okf/core/test/apply/determinism.test.js:1"
+  },
+  {
+    "section": 11,
+    "rule": "I2: peers that exchanged all ops have bit-identical views, by a hash of the full range scan.",
+    "refs": 18,
+    "example": "okf/store/lib/hash.js:1"
+  },
+  {
+    "section": 11,
+    "rule": "I3: a rebuild from scratch equals the incremental view.",
+    "refs": 14,
+    "example": "okf/store/lib/hash.js:1"
+  },
+  {
+    "section": 11,
+    "rule": "I4: the effect of no op disappears without a flag. A `wanted/` entry is demand, not loss.",
+    "refs": 19,
+    "example": "okf/core/test/apply/no-silent-loss.test.js:1"
+  },
+  {
+    "section": 11,
+    "rule": "I5: after a concurrent add and a remove that did not observe it, the tag is present.",
+    "refs": 8,
+    "example": "okf/core/test/apply/merge-tags.test.js:1"
+  },
+  {
+    "section": 11,
+    "rule": "I6: the result of a register depends only on the linearized order.",
+    "refs": 7,
+    "example": "okf/core/test/apply/merge-fields.test.js:1"
+  },
+  {
+    "section": 11,
+    "rule": "I7: siblings on one non-null base stay until `ResolveConflict`. A `wanted/` entry clears when a concept lands on its path. A `pathcollision` flag clears when the loser gets a free path.",
+    "refs": 8,
+    "example": "okf/core/test/apply/conflicts.test.js:1"
+  },
+  {
+    "section": 11,
+    "rule": "I8: `path/`, `link/`, `bl/`, `wanted/`, `wantedrank/` and `revbybase/` derive from `c/` alone at every quiescent point. The `path/` winner comes from the `ord` in `c/<id>/path`.",
+    "refs": 14,
+    "example": "okf/core/test/apply/index-coherence.test.js:1"
+  },
+  {
+    "section": 11,
+    "rule": "I9: converged peers write byte-identical bundles.",
+    "refs": 12,
+    "example": "okf/faces/lib/materialize.js:3"
+  },
+  {
+    "section": 11,
+    "rule": "I10: an op that governance rejects never changes `c/`, and the partition into applied and rejected ops is replay-stable.",
+    "refs": 24,
+    "example": "okf/core/test/apply/governance.test.js:1"
+  },
+  {
+    "section": 11,
+    "rule": "I11: a generation keeps the `_id`, `type`, fields, tags, path and head body of every live concept, byte for byte, except what the bundle cannot hold (§10).",
+    "refs": 4,
+    "example": "okf/faces/test/generation.test.js:3"
+  },
+  {
+    "section": 12,
+    "rule": "v1 has no merge policy per key, no atomic subtree move, no text CRDT for bodies and no HTTP API.",
+    "refs": 2,
+    "example": "okf/SECURITY_MODEL.md:625"
+  },
+  {
+    "section": 13,
+    "rule": "The packages are `@auto-okf/core` (ops, apply, keyspace), `@auto-okf/store` (the vault on autobee, metadata, governance, replication, backpressure), `@auto-okf/faces` (materialize, ingest, import) and `@auto-okf/cli` (the `auto-okf` command).",
+    "refs": 9,
+    "example": "okf/cli/lib/run.js:1"
+  },
+  {
+    "section": 14,
+    "rule": "I1 to I11 each pass. A generation round-trips a bundle byte for byte, without the `_rev` lines, `index.md` and `log.md`, which re-derive.",
+    "refs": 5,
+    "example": "okf/faces/lib/verify.js:28"
+  }
+]
