@@ -1,0 +1,5 @@
+#!/usr/bin/env node
+// Lint the selected documents with Vale.
+import { lint } from '../lib/lint.mjs';
+
+lint('docs');

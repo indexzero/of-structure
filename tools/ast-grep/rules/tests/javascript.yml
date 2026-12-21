@@ -1,0 +1,24 @@
+# One rule per language. A match is one test call: its name is $NAME and
+# its text is the whole call, body included. node:test, jest, mocha and
+# vitest all use these call shapes.
+id: test-javascript
+language: JavaScript
+severity: hint
+message: test
+rule:
+  any:
+    - pattern: test($NAME, $$$REST)
+    - pattern: it($NAME, $$$REST)
+    - pattern: describe($NAME, $$$REST)
+    - pattern: $T.test($NAME, $$$REST)
+---
+id: test-typescript
+language: TypeScript
+severity: hint
+message: test
+rule:
+  any:
+    - pattern: test($NAME, $$$REST)
+    - pattern: it($NAME, $$$REST)
+    - pattern: describe($NAME, $$$REST)
+    - pattern: $T.test($NAME, $$$REST)

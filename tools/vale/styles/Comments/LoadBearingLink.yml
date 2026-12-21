@@ -1,0 +1,16 @@
+# Sin 10, the Load-Bearing Link: "see #4127 for why". The reason lives in a
+# record that the reader may not have. The tokens are issue and pull request
+# numbers, tracker keys, and the dispatch, task, gate and finding ids of an
+# orckit run. Standard and license names, and an ADR, which lives in the
+# repository, are not records of that kind.
+extends: existence
+message: "'%s' points at a record the reader may not have. State the reason here, or drop the reference."
+link: https://github.com/indexzero/of-structure/blob/main/skills/elements-of-structure/references/rules.md#the-fifteen-sins
+level: warning
+nonword: true
+tokens:
+  - '(?<![\w&''"])#(?![0-9]{6}\b)\d+\b'
+  - '(?<![-\[\w])[A-Z][A-Z0-9]*-\d+\b'
+  - '(?<!-)\b(?:[TGFRQ]\d{2}|AD\d+|G\d+-P\d+)\b'
+exceptions:
+  - '(?:UTF|UCS|ISO|IEEE|RFC|AES|RSA|AGPL|LGPL|GPL|BSD|LICENSE|SELECTOR|SHA|ECMA|ES|ADR)-\d+'

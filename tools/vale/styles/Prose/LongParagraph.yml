@@ -1,0 +1,10 @@
+# Sin 15, the Confident Essay, in a document: a paragraph that the reader
+# cannot hold in one read. Simple Technical English allows six sentences of
+# 25 words in a paragraph of descriptive text.
+extends: occurrence
+message: "A paragraph of more than 150 words. Split it by topic, or make its parallel items a list."
+link: https://github.com/indexzero/of-structure/blob/main/skills/elements-of-structure/references/rules.md#the-fifteen-sins
+level: warning
+scope: paragraph
+max: 150
+token: '[^\s]*\w[^\s]*'

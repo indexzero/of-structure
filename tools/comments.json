@@ -1,0 +1,70 @@
+{
+  "include": [
+    "**/*.js",
+    "**/*.mjs",
+    "**/*.cjs",
+    "**/*.jsx",
+    "**/*.ts",
+    "**/*.mts",
+    "**/*.cts",
+    "**/*.tsx"
+  ],
+  "exclude": [
+    {
+      "glob": "**/dist/**",
+      "reason": "Build output repeats its source."
+    },
+    {
+      "glob": "**/build/**",
+      "reason": "Build output repeats its source."
+    },
+    {
+      "glob": "**/generated/**",
+      "reason": "Generated files repeat their generator."
+    },
+    {
+      "glob": "**/fixtures/**",
+      "reason": "Test input reproduces outside data."
+    },
+    {
+      "glob": "**/*.min.js",
+      "reason": "Minified files have no authored comments."
+    }
+  ],
+  "limits": {
+    "ratio": 1,
+    "physical": 1000,
+    "minLines": 20
+  },
+  "exceptions": {},
+  "vale": "vale/.vale.ini",
+  "astGrep": {
+    "comments": "ast-grep/comments.sgconfig.yml",
+    "tests": "ast-grep/tests.sgconfig.yml"
+  },
+  "cloc": "cloc/options.txt",
+  "docs": {
+    "include": [
+      "**/*.md"
+    ],
+    "exclude": [
+      {
+        "glob": "**/node_modules/**",
+        "reason": "Other packages' documents."
+      },
+      {
+        "glob": "**/out/**",
+        "reason": "Generated bundles are output, not authored documents."
+      },
+      {
+        "glob": "**/CHANGELOG.md",
+        "reason": "A changelog is history by design."
+      },
+      {
+        "glob": "**/fixtures/**",
+        "reason": "Test input reproduces outside data."
+      }
+    ],
+    "vale": "vale/docs.vale.ini"
+  }
+}
