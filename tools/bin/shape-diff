@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+// Compare the shape of each changed file between two commits: imports and
+// the names they bind, exports, named functions and their signatures, and
+// tests. A quick read of what a change did to each file's surface.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { cli, fail, finish, loadConfig, mergeBase, run } from '../lib/common.mjs';
+import { diffShape, scan } from '../lib/shape.mjs';
+
+const USAGE = `usage: shape-diff --base <rev> [--head <rev>] [--config <file>] [--json] [--summary] [--all] [path...] [-- <ast-grep option>...]
+
+Compares each file that differs between the merge base of <rev> and <head>
+(default: the working tree) and reports, per file:
+
+  imports    modules added or removed, and names bound from a module
+  exports    names added to or removed from the file's exports
+  functions  count, and each named function added, removed, or with a new
+             signature. A signature keeps the parameter names, and the keys
+             of a destructured parameter, without defaults or types.
+             "export" marks a function that the file exports.
+  tests      count, and each test name added or removed
+
+A renamed file is compared with its old self. The ast-grep config is the
+"astGrep.shape" key of comments.json; it holds the test rules too.
+
+--json     the per-file differences as JSON
+--summary  only the table of counts
+--all      also list the changed files whose shape did not change
+
+Exits 0, or 2 when it cannot run.`;
+
+const opts = cli({ base: { type: 'string' }, head: { type: 'string' }, config: { type: 'string' }, json: { type: 'boolean' }, summary: { type: 'boolean' }, all: { type: 'boolean' } }, USAGE);
+if (!opts.base) fail(`--base is required\n\n${USAGE}`);
+const config = loadConfig(opts.config);
+if (!config.astGrep.shape) fail(`${config.file}: no "astGrep.shape" config`);
+const head = opts.head && run('git', ['rev-parse', '--verify', `${opts.head}^{commit}`], { check: false }).stdout.trim();
+if (opts.head && !head) fail(`${opts.head}: not a commit`);
+const base = mergeBase(opts.base, head || 'HEAD');
+
+// The changed files, as pairs of old and new path. -M pairs a rename.
+const specs = [...config.include.map(g => `:(glob)${g}`), ...config.exclude.map(e => `:(glob,exclude)${e.glob}`)];
+const out = run('git', ['diff', '--name-status', '-M', '-z', base, ...(head ? [head] : []), '--', ...specs]).stdout.split('\0');
+const under = f => !opts.paths.length || opts.paths.some(p => p === '.' || f === p || f.startsWith(`${p}/`));
+const changes = [];
+for (let i = 0; i < out.length - 1; ) {
+  const status = out[i++];
+  const from = out[i++];
+  const to = status[0] === 'R' || status[0] === 'C' ? out[i++] : from;
+  if (!under(from) && !under(to)) continue;
+  changes.push({ status: status[0], from: status[0] === 'A' ? null : from, to: status[0] === 'D' ? null : to });
+}
+
+// Each side is a directory of files for ast-grep to read: commits are
+// written out to a scratch directory, the working tree is read in place.
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'shape-diff-'));
+process.on('exit', () => fs.rmSync(scratch, { recursive: true, force: true }));
+function side(rev, files, dir) {
+  if (!rev) return { cwd: process.cwd(), files: files.filter(f => fs.existsSync(f)) };
+  for (const f of files) {
+    const file = path.join(dir, f);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, run('git', ['show', `${rev}:${f}`]).stdout);
+  }
+  return { cwd: dir, files };
+}
+const before = side(base, changes.map(c => c.from).filter(Boolean), path.join(scratch, 'base'));
+const after = side(head, changes.map(c => c.to).filter(Boolean), path.join(scratch, 'head'));
+const shapesBefore = scan(config.astGrep.shape, before.files, { cwd: before.cwd, passthrough: opts.passthrough });
+const shapesAfter = scan(config.astGrep.shape, after.files, { cwd: after.cwd, passthrough: opts.passthrough });
+
+const files = changes.map(c => ({
+  file: c.to ?? c.from,
+  from: c.status === 'R' ? c.from : undefined,
+  status: c.status,
+  ...diffShape(c.from ? shapesBefore.get(c.from) : undefined, c.to ? shapesAfter.get(c.to) : undefined),
+}));
+const shown = files.filter(f => f.changed || opts.all);
+
+let text = '';
+if (opts.json) {
+  text = `${JSON.stringify(shown, null, 2)}\n`;
+} else {
+  const fn = f => `${f.exported ? 'export ' : ''}${f.signature}`;
+  if (!opts.summary) {
+    for (const f of shown) {
+      text += `${f.file}  ${f.status}${f.from ? ` from ${f.from}` : ''}\n`;
+      const { imports: i, exports: e, functions: fs_, tests: t } = f;
+      if (i.added.length + i.removed.length + i.changed.length) {
+        text += `  imports\n`;
+        for (const m of i.added) text += `    + ${m.module}  ${m.bindings.join(', ')}\n`;
+        for (const m of i.removed) text += `    - ${m.module}  ${m.bindings.join(', ')}\n`;
+        for (const m of i.changed) text += `    ~ ${m.module}  ${[...m.added.map(b => `+${b}`), ...m.removed.map(b => `-${b}`)].join(' ')}\n`;
+      }
+      if (e.added.length + e.removed.length) {
+        text += `  exports\n`;
+        for (const x of e.added) text += `    + ${x}\n`;
+        for (const x of e.removed) text += `    - ${x}\n`;
+      }
+      if (fs_.added.length + fs_.removed.length + fs_.changed.length) {
+        text += `  functions  ${fs_.before} → ${fs_.after}\n`;
+        for (const x of fs_.added) text += `    + ${fn(x)}\n`;
+        for (const x of fs_.removed) text += `    - ${fn(x)}\n`;
+        for (const x of fs_.changed) text += `    ~ ${fn(x.from)}\n      → ${fn(x.to)}\n`;
+      }
+      if (t.added.length + t.removed.length) {
+        text += `  tests  ${t.before} → ${t.after}\n`;
+        for (const x of t.added) text += `    + ${x}\n`;
+        for (const x of t.removed) text += `    - ${x}\n`;
+      }
+      text += '\n';
+    }
+  }
+  // The table: one row per file, then the total.
+  const pm = (a, r) => `+${a} -${r}`;
+  const rows = shown.map(f => [
+    f.file,
+    f.status,
+    pm(f.imports.added.length, f.imports.removed.length) + (f.imports.changed.length ? ` ~${f.imports.changed.length}` : ''),
+    pm(f.exports.added.length, f.exports.removed.length),
+    `${f.functions.before}→${f.functions.after} ${pm(f.functions.added.length, f.functions.removed.length)} ~${f.functions.changed.length}`,
+    `${f.tests.before}→${f.tests.after} ${pm(f.tests.added.length, f.tests.removed.length)}`,
+  ]);
+  const sum = (k, part) => shown.reduce((n, f) => n + f[k][part], 0);
+  const len = (k, part) => shown.reduce((n, f) => n + f[k][part].length, 0);
+  rows.push([
+    'TOTAL',
+    `${shown.length}`,
+    pm(len('imports', 'added'), len('imports', 'removed')) + ` ~${len('imports', 'changed')}`,
+    pm(len('exports', 'added'), len('exports', 'removed')),
+    `${sum('functions', 'before')}→${sum('functions', 'after')} ${pm(len('functions', 'added'), len('functions', 'removed'))} ~${len('functions', 'changed')}`,
+    `${sum('tests', 'before')}→${sum('tests', 'after')} ${pm(len('tests', 'added'), len('tests', 'removed'))}`,
+  ]);
+  const head_ = ['FILE', '', 'IMPORTS', 'EXPORTS', 'FUNCTIONS', 'TESTS'];
+  const widths = head_.map((h, i) => Math.max(h.length, ...rows.map(r => r[i].length)));
+  const line = r => `${r.map((c, i) => c.padEnd(widths[i])).join('  ').trimEnd()}\n`;
+  text += line(head_) + rows.map(line).join('');
+  const quiet = files.length - shown.length;
+  if (quiet) text += `\n${quiet} changed file${quiet === 1 ? '' : 's'} with no change of shape (--all lists them)\n`;
+}
+finish(text, 0);

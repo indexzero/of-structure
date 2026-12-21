@@ -22,8 +22,8 @@ export function fail(message) {
   process.exit(2);
 }
 
-export function run(cmd, args, { input, check = true, env = GIT_ENV } = {}) {
-  const r = spawnSync(cmd, args, { input, env, encoding: 'utf8', maxBuffer: 1 << 30 });
+export function run(cmd, args, { input, check = true, env = GIT_ENV, cwd } = {}) {
+  const r = spawnSync(cmd, args, { input, env, cwd, encoding: 'utf8', maxBuffer: 1 << 30 });
   if (r.error?.code === 'ENOENT') fail(`${cmd} is not installed: ${INSTALL[cmd] ?? 'install it'}`);
   if (r.error) fail(`${cmd}: ${r.error.message}`);
   if (check && r.status !== 0) fail(`${cmd} exited ${r.status}\n${r.stderr}`);
@@ -108,7 +108,7 @@ export function loadConfig(flag) {
     file,
     docs: { ...docs, include: docs.include ?? [], exclude: docs.exclude ?? [], vale: resolve(docs.vale) },
     vale: resolve(config.vale),
-    astGrep: { comments: resolve(astGrep.comments), tests: resolve(astGrep.tests) },
+    astGrep: { comments: resolve(astGrep.comments), tests: resolve(astGrep.tests), shape: resolve(astGrep.shape) },
     cloc: resolve(config.cloc),
   };
 }
