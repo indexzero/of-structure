@@ -44,7 +44,8 @@
   "vale": "vale/.vale.ini",
   "astGrep": {
     "comments": "ast-grep/comments.sgconfig.yml",
-    "tests": "ast-grep/tests.sgconfig.yml"
+    "tests": "ast-grep/tests.sgconfig.yml",
+    "shape": "ast-grep/shape.sgconfig.yml"
   },
   "cloc": "cloc/options.txt",
   "docs": {

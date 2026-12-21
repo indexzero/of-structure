@@ -21,7 +21,7 @@ const config = {
   exceptions: {},
   vale: 'vale.ini',
   docs: { include: ['**/*.md'], exclude: [], vale: 'docs.vale.ini' },
-  astGrep: { comments: path.join(TOOLS, 'ast-grep', 'comments.sgconfig.yml'), tests: path.join(TOOLS, 'ast-grep', 'tests.sgconfig.yml') },
+  astGrep: { comments: path.join(TOOLS, 'ast-grep', 'comments.sgconfig.yml'), tests: path.join(TOOLS, 'ast-grep', 'tests.sgconfig.yml'), shape: path.join(TOOLS, 'ast-grep', 'shape.sgconfig.yml') },
 };
 const DOCS_VALE = `StylesPath = ${path.join(TOOLS, 'vale', 'styles')}\nMinAlertLevel = warning\nIgnoredScopes = nothing\n[*]\nBasedOnStyles = Comments, Prose\nComments.Essay = NO\n`;
 const VALE = `StylesPath = ${path.join(TOOLS, 'vale', 'styles')}\nMinAlertLevel = suggestion\n[*]\nBasedOnStyles = Comments\n`;
@@ -264,6 +264,73 @@ test('test-inventory lists each test with its lines, and --base keeps the added 
   assert.equal(added.stdout.trim().split('\n').length, 2);
   const summary = t.tool('test-inventory', '--summary');
   assert.match(summary.stdout, /3 tests in 2 files/);
+});
+
+test('shape-diff reports imports, exports, signatures and tests per file, and follows a rename', { skip }, () => {
+  const t = repo();
+  t.write('lib/a.js', [
+    "const b4a = require('b4a');",
+    "const { x, y: why, z: { deep } } = require('./x');",
+    "function open(name, { mode = 'r', flags }) {}",
+    'function helper() {}',
+    'class Store {',
+    '  async get(key) {}',
+    '  #hidden() {}',
+    '}',
+    'module.exports = { open, Store, helper };',
+  ]);
+  const kept = ['export const k1 = 1;', 'export const k2 = 2;', 'export const k3 = 3;', 'export const k4 = 4;'];
+  t.write('lib/old.js', ["import fs from 'node:fs';", ...kept, 'export function gone(a) {}']);
+  t.write('lib/same.js', ['export const k = 1;']);
+  t.write('test/a.test.js', ["test('opens', () => {});", "test('closes', () => {});"]);
+  t.commit('base');
+  t.sh('git', ['switch', '-qc', 'topic']);
+  t.write('lib/a.js', [
+    "const { x, w } = require('./x');",
+    "import { join as j } from 'node:path';",
+    "async function open(name, { mode = 'r', flags, signal } = {}, ...rest) {}",
+    'const close = async (handle) => {};',
+    'class Store {',
+    '  async get(key, opts) {}',
+    '  #hidden(a) {}',
+    '}',
+    'module.exports = { open, close, Store };',
+  ]);
+  t.sh('git', ['mv', 'lib/old.js', 'lib/new.js']);
+  t.write('lib/new.js', ["import fs from 'node:fs';", ...kept, 'export function gone(a, b) {}']);
+  t.write('lib/same.js', ['export const k = 2;']);
+  t.write('test/a.test.js', ["test('opens', () => {});", "test('opens with a signal', () => {});"]);
+  t.commit('topic');
+
+  const r = t.tool('shape-diff', '--base', 'main', '--json');
+  assert.equal(r.status, 0, r.stderr);
+  const by = Object.fromEntries(JSON.parse(r.stdout).map(f => [f.file, f]));
+  assert.deepEqual(Object.keys(by).sort(), ['lib/a.js', 'lib/new.js', 'test/a.test.js']);
+  const a = by['lib/a.js'];
+  assert.deepEqual(a.imports.added, [{ module: 'node:path', bindings: ['join as j'] }]);
+  assert.deepEqual(a.imports.removed, [{ module: 'b4a', bindings: ['* as b4a'] }]);
+  assert.deepEqual(a.imports.changed, [{ module: './x', added: ['w'], removed: ['y as why', 'z.deep'] }]);
+  assert.deepEqual(a.exports, { added: ['close'], removed: ['helper'] });
+  const sig = f => `${f.exported ? 'export ' : ''}${f.signature}`;
+  assert.deepEqual(a.functions.added.map(sig), ['export async close(handle)']);
+  assert.deepEqual(a.functions.removed.map(sig), ['export helper()']);
+  assert.deepEqual(a.functions.changed.map(c => `${sig(c.from)} → ${sig(c.to)}`), [
+    'export open(name, { mode, flags }) → export async open(name, { mode, flags, signal }, ...rest)',
+    'export async Store.get(key) → export async Store.get(key, opts)',
+    'Store.#hidden() → Store.#hidden(a)',
+  ]);
+  assert.equal(by['lib/new.js'].from, 'lib/old.js');
+  assert.deepEqual(by['lib/new.js'].functions.changed.map(c => c.to.signature), ['gone(a, b)']);
+  assert.deepEqual(by['test/a.test.js'].tests, { before: 2, after: 2, added: ['opens with a signal'], removed: ['closes'] });
+
+  const text = t.tool('shape-diff', '--base', 'main', '--head', 'topic', 'lib');
+  assert.equal(text.status, 0, text.stderr);
+  assert.match(text.stdout, /^lib\/new\.js  R from lib\/old\.js$/m);
+  assert.match(text.stdout, /^ {4}~ \.\/x {2}\+w -y as why -z\.deep$/m);
+  assert.match(text.stdout, /^TOTAL {2}.*$/m);
+  assert.match(text.stdout, /1 changed file with no change of shape/);
+  assert.doesNotMatch(text.stdout, /a\.test\.js/);
+  assert.equal(t.tool('shape-diff').status, 2);
 });
 
 test('repeated-tests finds names that share rare words and bodies that assert the same subjects', { skip }, () => {

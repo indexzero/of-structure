@@ -1,0 +1,6 @@
+# The shape of a file: its imports, exports, named functions, classes and
+# tests. shape-diff reads the rule id, minus its language suffix, as the
+# kind of each match.
+ruleDirs:
+  - rules/shape
+  - rules/tests

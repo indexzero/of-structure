@@ -13,6 +13,7 @@ compares two commits itself.
 | `bin/comment-extract` | every comment line, as `file:line:column:text` | [ast-grep] |
 | `bin/repeated-facts` | one fact stated in several files (Rule 15) | none; see below |
 | `bin/test-inventory` | every test, as `file:line-endLine:name`, with a summary per file and per marker | [ast-grep] |
+| `bin/shape-diff` | per changed file: imports, exports, named functions and their signatures, and tests, before and after | [ast-grep] |
 | `bin/repeated-tests` | tests that cover one behavior twice | none; see below |
 | `bin/doc-inventory` | lines and words per document and per section | none: a heading scan |
 | `bin/doc-lint` | the same sins, in documents | [Vale] |
@@ -69,7 +70,7 @@ history for the merge base, for example `fetch-depth: 0` in
 |---|---|---|---|
 | `comment-count` | clean, or no `--check` | `--check` finds a file over a limit | it cannot run |
 | `comment-lint` | no findings | any finding | it cannot run |
-| `comment-extract`, `test-inventory`, `doc-extract`, `doc-inventory` | always, on success | never | it cannot run |
+| `comment-extract`, `test-inventory`, `shape-diff`, `doc-extract`, `doc-inventory` | always, on success | never | it cannot run |
 | `doc-lint` | no findings | any finding | it cannot run |
 | `doc-pointers` | every pointer resolves | a pointer lands on nothing | it cannot run |
 | `fact-ledger check` | no fact is missing | a fact is missing | it cannot run |
@@ -94,6 +95,7 @@ Configs do not merge.
 | `vale` | the Vale config, relative to `comments.json` |
 | `astGrep.comments` | the ast-grep config whose rules match comments, relative to `comments.json` |
 | `astGrep.tests` | the ast-grep config whose rules match test calls |
+| `astGrep.shape` | the ast-grep config whose rules match imports, exports, functions and classes, and test calls |
 | `cloc` | a cloc options file, one option per line, relative to `comments.json` |
 | `docs.include`, `docs.exclude` | the globs of the documents, with a reason for each exclude |
 | `docs.vale` | the Vale config for documents |
@@ -166,6 +168,32 @@ tests by the subjects they assert: the rejection reasons, error codes,
 view keys and commands in their literals, weighted by rarity. Identifiers
 are not subjects, because small tests share their scaffolding and nothing
 else. Each result is a candidate to read, not a verdict.
+
+## Shape
+
+`shape-diff` compares each changed file between the merge base of
+`--base` and `--head`, or the working tree. A change of a few hundred
+lines can move the surface of a module a long way; this lists what moved:
+
+```sh
+$TOOLS/shape-diff --base main --head topic lib test
+$TOOLS/shape-diff --base main --summary
+```
+
+For each file it reports the modules imported and the names bound from
+each, the names exported, the named functions with their signatures, and
+the test names. A signature keeps the parameter names, and the keys of a
+destructured parameter, without defaults or types: `open(name, { mode,
+flags })`. `export` marks a function that the file exports, whether by
+`export`, `module.exports` or `exports.name`, and each method of an
+exported class. A method is named after its class, `Store.get`.
+
+Two functions with one name pair as one changed signature. A function
+renamed, or moved to another file, shows as one removed and one added. An
+anonymous function, such as a callback, is not counted. `-M` pairs a
+renamed file with its old self, so the rename must keep half the file.
+`--json` gives the differences per file, and `--all` also lists the
+changed files whose shape did not change.
 
 ## Documents
 

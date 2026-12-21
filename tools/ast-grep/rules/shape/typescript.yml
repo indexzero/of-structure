@@ -1,0 +1,194 @@
+# The rules of javascript.yml, for TypeScript and Tsx.
+id: shape-import-typescript
+language: TypeScript
+severity: hint
+message: import
+rule:
+  kind: import_statement
+---
+id: shape-require-typescript
+language: TypeScript
+severity: hint
+message: require
+rule:
+  pattern: require($SRC)
+---
+id: shape-require-bind-typescript
+language: TypeScript
+severity: hint
+message: require bound to a name
+rule:
+  kind: variable_declarator
+  has:
+    field: value
+    any:
+      - pattern: require($SRC)
+      - kind: member_expression
+        has:
+          field: object
+          pattern: require($SRC)
+---
+id: shape-export-typescript
+language: TypeScript
+severity: hint
+message: export
+rule:
+  kind: export_statement
+---
+id: shape-cjs-export-typescript
+language: TypeScript
+severity: hint
+message: CommonJS export
+rule:
+  any:
+    - pattern: module.exports = $VALUE
+    - pattern: module.exports.$NAME = $VALUE
+    - pattern: exports.$NAME = $VALUE
+---
+id: shape-class-typescript
+language: TypeScript
+severity: hint
+message: class
+rule:
+  any:
+    - kind: class_declaration
+    - kind: class
+    - kind: abstract_class_declaration
+---
+id: shape-function-typescript
+language: TypeScript
+severity: hint
+message: function declaration or method
+rule:
+  any:
+    - kind: function_declaration
+    - kind: generator_function_declaration
+    - kind: method_definition
+---
+id: shape-function-assign-typescript
+language: TypeScript
+severity: hint
+message: "function bound by = to a name"
+rule:
+  any:
+    - kind: variable_declarator
+      has: { field: value, matches: function-value }
+    - kind: assignment_expression
+      has: { field: right, matches: function-value }
+utils:
+  function-value:
+    any:
+      - kind: arrow_function
+      - kind: function_expression
+      - kind: generator_function
+---
+id: shape-function-pair-typescript
+language: TypeScript
+severity: hint
+message: "function bound by : to a key"
+rule:
+  kind: pair
+  has: { field: value, matches: function-value }
+utils:
+  function-value:
+    any:
+      - kind: arrow_function
+      - kind: function_expression
+      - kind: generator_function
+---
+id: shape-import-tsx
+language: Tsx
+severity: hint
+message: import
+rule:
+  kind: import_statement
+---
+id: shape-require-tsx
+language: Tsx
+severity: hint
+message: require
+rule:
+  pattern: require($SRC)
+---
+id: shape-require-bind-tsx
+language: Tsx
+severity: hint
+message: require bound to a name
+rule:
+  kind: variable_declarator
+  has:
+    field: value
+    any:
+      - pattern: require($SRC)
+      - kind: member_expression
+        has:
+          field: object
+          pattern: require($SRC)
+---
+id: shape-export-tsx
+language: Tsx
+severity: hint
+message: export
+rule:
+  kind: export_statement
+---
+id: shape-cjs-export-tsx
+language: Tsx
+severity: hint
+message: CommonJS export
+rule:
+  any:
+    - pattern: module.exports = $VALUE
+    - pattern: module.exports.$NAME = $VALUE
+    - pattern: exports.$NAME = $VALUE
+---
+id: shape-class-tsx
+language: Tsx
+severity: hint
+message: class
+rule:
+  any:
+    - kind: class_declaration
+    - kind: class
+    - kind: abstract_class_declaration
+---
+id: shape-function-tsx
+language: Tsx
+severity: hint
+message: function declaration or method
+rule:
+  any:
+    - kind: function_declaration
+    - kind: generator_function_declaration
+    - kind: method_definition
+---
+id: shape-function-assign-tsx
+language: Tsx
+severity: hint
+message: "function bound by = to a name"
+rule:
+  any:
+    - kind: variable_declarator
+      has: { field: value, matches: function-value }
+    - kind: assignment_expression
+      has: { field: right, matches: function-value }
+utils:
+  function-value:
+    any:
+      - kind: arrow_function
+      - kind: function_expression
+      - kind: generator_function
+---
+id: shape-function-pair-tsx
+language: Tsx
+severity: hint
+message: "function bound by : to a key"
+rule:
+  kind: pair
+  has: { field: value, matches: function-value }
+utils:
+  function-value:
+    any:
+      - kind: arrow_function
+      - kind: function_expression
+      - kind: generator_function
