@@ -1,0 +1,634 @@
+{
+ "177": {
+  "retired": "History of a version, from the changelog that the plan cuts. Git holds it. The rules themselves stand in §8 (re-admission, rate limit) and §9 (log.md entries)."
+ },
+ "185": {
+  "retired": "History of a version, from the changelog that the plan cuts. Git holds it. It lists what an earlier version removed."
+ },
+ "186": {
+  "retired": "History of a version, from the changelog that the plan cuts. Git holds it. Each rule it lists stands in §4, §5, §9 and §10."
+ },
+ "189": {
+  "at": "okf/SPEC.md:39",
+  "note": "The three copied modules and their source header are stated. The clause on vault-ld ancestor designs is retired as ancestry."
+ },
+ "190": {
+  "at": "okf/SPEC.md:65",
+  "note": "Same fact, with ApplyView.apply and _applyBatch in place of the line numbers."
+ },
+ "191": {
+  "at": "okf/SPEC.md:91",
+  "note": "Same fact, with _getCorePreload, DEFAULT_MANIFEST_VERSION and AutobeeEncryption.encrypt in place of the line numbers."
+ },
+ "199": {
+  "at": "okf/SPEC.md:172",
+  "note": "§3 keeps the rule: such a node takes a position, so seqs have gaps. §1 states that apply receives only non-empty nodes. The mechanism is in DEVIATIONS.md, \"Substrate behaviour that okf relies on\"."
+ },
+ "204": {
+  "at": "okf/SPEC.md:240",
+  "note": "The flag lifecycle is a list in §4. The ways a pathcollision clears are stated once, in §7."
+ },
+ "218": {
+  "at": "okf/SPEC.md:339",
+  "note": "Mint and adopt are two list items in §6."
+ },
+ "224": {
+  "at": "okf/SPEC.md:363",
+  "note": "The mint-collision-risk rule is a paragraph and two list items."
+ },
+ "229": {
+  "at": "okf/SPEC.md:401",
+  "note": "The reserved index and log components are the list item before this one."
+ },
+ "243": {
+  "at": "okf/SPEC.md:529",
+  "note": "The claimed-clock rule is the second list item below this paragraph."
+ },
+ "246": {
+  "at": "okf/SPEC.md:536",
+  "note": "Same rule. §3 defines the seq as the position node.length - 1."
+ },
+ "266": {
+  "at": "okf/SPEC.md:639",
+  "note": "Same rule, in the list under \"Admission comes before effect\"."
+ },
+ "271": {
+  "at": "okf/SPEC.md:658",
+  "note": "Same rule. The autobee symbols are in DEVIATIONS.md."
+ },
+ "275": {
+  "at": "okf/SPEC.md:672",
+  "note": "Same fact, with append in index.js in place of the line numbers."
+ },
+ "281": {
+  "at": "okf/SPEC.md:701",
+  "note": "Same fact, with takeToken and accepted in place of the line numbers."
+ },
+ "284": {
+  "at": "okf/SPEC.md:726",
+  "note": "The shape is this item. The entry kinds are the paragraph that starts \"materialize generates the `log.md` entries\"."
+ },
+ "285": {
+  "at": "okf/SPEC.md:751",
+  "note": "Same fact. Determinism of entries is a list item below it."
+ },
+ "286": {
+  "at": "okf/SPEC.md:757",
+  "note": "Same fact."
+ },
+ "288": {
+  "at": "okf/SPEC.md:774",
+  "note": "Same rule. The exit codes 0, 3 and 1 are the list below it."
+ },
+ "289": {
+  "at": "okf/SPEC.md:786",
+  "note": "Same fact: a stale file is a notice with exit 0 or 3."
+ },
+ "290": {
+  "at": "okf/SPEC.md:790",
+  "note": "Same rule."
+ },
+ "291": {
+  "at": "okf/SPEC.md:798",
+  "note": "Same rules, as the list under this paragraph."
+ },
+ "292": {
+  "at": "okf/SPEC.md:805",
+  "note": "Same rule. The removed tags key is the next list item."
+ },
+ "293": {
+  "at": "okf/SPEC.md:815",
+  "note": "Same outcome: ingest mints a new concept for the copy, and the original keeps its path."
+ },
+ "297": {
+  "at": "okf/SPEC.md:874",
+  "note": "Same rule: a conflicted copy is exempt."
+ },
+ "298": {
+  "at": "okf/SPEC.md:881",
+  "note": "Same rule and same two reasons."
+ },
+ "318": {
+  "at": "okf/SPEC.md:1057",
+  "note": "Same rule, with claimDir. The plan cuts the two test names from §10."
+ },
+ "330": {
+  "at": "okf/SPEC.md:1122",
+  "note": "Same rule, with release from claimDir. The plan cuts the test name from §10."
+ },
+ "337": {
+  "at": "okf/SPEC.md:1190",
+  "note": "Same invariant, as a nested list."
+ },
+ "86": {
+  "retired": "Decision ids. The fact that the owner decided stays at okf/SECURITY_MODEL.md:24: okf accepts these residuals, because a vault trusts its members for the life of a generation."
+ },
+ "92": {
+  "at": "okf/SECURITY_MODEL.md:51",
+  "note": "Same fact: 'The key also stays an autobee writer' (the revoked autobee writer, below). The rule that okf never calls host.removeWriter is in SPEC §8, \"Revocation\"."
+ },
+ "104": {
+  "at": "okf/SECURITY_MODEL.md:155",
+  "note": "Same sentence without the line citation. The home of the rule is SPEC §8, 'The revocation check binds only the ops that sort after the removal'."
+ },
+ "107": {
+  "at": "okf/SPEC.md:708",
+  "note": "SPEC §8, 'Admission comes before effect': the check has a fixed place after the §3 limits, forged-clock and the revocation check. The home keeps it. The SPEC line can move while its editor works."
+ },
+ "111": {
+  "at": "okf/SECURITY_MODEL.md:242",
+  "note": "Same sentence, in point (a). The five tests are in the table at line 257."
+ },
+ "112": {
+  "at": "okf/SECURITY_MODEL.md:157",
+  "note": "'Membership is not retroactive', with db.writable 'is not membership' in the next list item. SPEC §8 also states that admission is not retroactive."
+ },
+ "113": {
+  "at": "okf/SECURITY_MODEL.md:158",
+  "note": "'apply rejects and flags each of its ops (the free identities)'. G32 is now 'the free identities'."
+ },
+ "114": {
+  "at": "okf/SECURITY_MODEL.md:149",
+  "note": "Table row 'Rate policy': only accepted indexer ops refill the token bucket. SPEC §8 is the home of the rate rule."
+ },
+ "115": {
+  "at": "okf/SECURITY_MODEL.md:161",
+  "note": "Same fact: an op that apply rejects earlier takes no token. The free identities paragraph (line 474) repeats the cost."
+ },
+ "116": {
+  "at": "okf/SPEC.md:439",
+  "note": "SPEC §7 is the home of path safety (unsafe path at 439, reserved names at 428, casefold collisions at 478, realpath at 494). The table row 'Path safety' at okf/SECURITY_MODEL.md:160 states what it stops and points at §7."
+ },
+ "121": {
+  "at": "okf/SECURITY_MODEL.md:218",
+  "note": "Same three outcomes, now a list of three items under 'ends in one of three ways'."
+ },
+ "124": {
+  "at": "okf/DEVIATIONS.md:170",
+  "note": "DEVIATIONS, the optimistic:false entry, is the home: the dropped batch reaches no apply and its approvals add no writer. okf/SECURITY_MODEL.md:242 keeps one sentence and the pointer."
+ },
+ "125": {
+  "at": "okf/SECURITY_MODEL.md:246",
+  "note": "The five test names and what each one sends are a table now, which the term match does not read."
+ },
+ "126": {
+  "at": "okf/SECURITY_MODEL.md:282",
+  "note": "Same fact in two list items: swarm() uses the same keyPair and firewall on a private DHT and on the public DHT, and the firewall admits only the allowlist."
+ },
+ "134": {
+  "at": "okf/SECURITY_MODEL.md:347",
+  "note": "The fact stays: the gate does not bind the log adversary, which appends to the core that it owns (forgeRawNode). The cross-reference to the test of the unbounded approval left; that test is cited at line 450."
+ },
+ "136": {
+  "at": "okf/SECURITY_MODEL.md:354",
+  "note": "Same conclusion: the option does not bound the residual, which is the flood of an autobee writer."
+ },
+ "137": {
+  "at": "okf/DEVIATIONS.md:215",
+  "note": "DEVIATIONS, 'No writer climbs', is the home of the witness mechanism. Point (c) at okf/SECURITY_MODEL.md:375 keeps one clause and the pointer."
+ },
+ "147": {
+  "at": "okf/SECURITY_MODEL.md:456",
+  "note": "The table row became the list of 'The free identities': one flag/rejected entry per op, no rate token, no c/ change, and how the test compares c/."
+ },
+ "148": {
+  "at": "okf/SECURITY_MODEL.md:461",
+  "note": "Same fact as a list item, with the test at line 483."
+ },
+ "151": {
+  "at": "okf/SECURITY_MODEL.md:486",
+  "note": "The tests of the revoked autobee writer are cited once each: the revocation test in 'The trust model' (line 40), the swarm tests in 'The eviction ladder' (lines 83-89), the grant test under 'The free identities' (line 483). Line 502 points at them."
+ },
+ "152": {
+  "at": "okf/SECURITY_MODEL.md:500",
+  "note": "Same sentence, and 'inert on the claimant's weight' is at line 509."
+ },
+ "155": {
+  "at": "okf/SECURITY_MODEL.md:302",
+  "note": "Same fact as item 3 of a numbered list. The line citations became HANDSHAKE_CLEAR_WAIT and _addHandshake."
+ },
+ "156": {
+  "at": "okf/store/README.md:354",
+  "note": "The homes pass cut the SECURITY_MODEL copy to a pointer. The store README, \"A bounded ban table\", states that hyperswarm bans each rejected key and keeps a record, and the paragraph after the list names swarm.peers and _handleFirewall."
+ },
+ "159": {
+  "at": "okf/SECURITY_MODEL.md:307",
+  "note": "The ban-table test is in item 4 of the numbered list. The cost of a node with missing links is in point (b), in the list item that names Writer._next."
+ },
+ "168": {
+  "at": "okf/SECURITY_MODEL.md:553",
+  "note": "Same fact. Two of the three test names are now references to the point that quotes them."
+ },
+ "91": {
+  "at": "okf/SECURITY_MODEL.md:49",
+  "note": "Same sentence. The line citation became the constant MAX_FORWARD_TIME_DRIFT."
+ },
+ "101": {
+  "at": "okf/SPEC.md:507",
+  "note": "SPEC §8 is the home of both rejections (lines 544 and 546). The table row 'The last indexer stays' at okf/SECURITY_MODEL.md:155 states what the rule stops."
+ },
+ "102": {
+  "at": "okf/SPEC.md:539",
+  "note": "SPEC §8, 'Revocation is causal and in-band, never positional', is the home. The table row 'Causal revocation' at okf/SECURITY_MODEL.md:156 states what it stops."
+ },
+ "103": {
+  "at": "okf/SPEC.md:577",
+  "note": "SPEC §8 is the home of the seqAtRemoval rule (578) and of forged-clock (587). The table row 'Causal revocation' at okf/SECURITY_MODEL.md:156 names both reasons."
+ },
+ "146": {
+  "at": "okf/SECURITY_MODEL.md:44",
+  "note": "The revocation bypass has one home now, 'The trust model' (lines 44-48). 'The chosen timestamp' at line 465 points at it, and the reorder test is at line 463."
+ },
+ "6": {
+  "retired": "The paragraph recorded a discrepancy between a SPEC draft (u32 LE) and the copied revhash.js (u64 BE). SPEC §5 now states u64 BE, so no deviation is left, and the rest was history. That revhash.js is a copy of the vault-ld module stays in SPEC §0 and §5 (okf/SPEC.md:117 and :345 at HEAD)."
+ },
+ "10": {
+  "at": "okf/SPEC.md:940",
+  "note": "SPEC §9, \"Pending files\" (line at HEAD): an ingest that core rejects in part, or that throws, leaves the file pending. DEVIATIONS now points at that rule and keeps only the limit that the SPEC does not state. The id D-048 F02 is gone."
+ },
+ "14": {
+  "at": "okf/SPEC.md:489",
+  "note": "SPEC §7 (line at HEAD): materialize never writes the view, checks lexical and realpath containment before each write, and reports a violation on the CLI only. SPEC §9 states the atomic write. okf/faces/README.md:341 holds `unsafe` in the report of materialize. No deviation is left."
+ },
+ "16": {
+  "retired": "History: what the deleted compact pipeline did (its live-state check against the predecessor), with the id D-029 F01. The list of values that a bundle cannot hold, and the report.lossy rule that replaced the check, are in SPEC §10 (okf/SPEC.md:1041 at HEAD)."
+ },
+ "32": {
+  "at": "okf/DEVIATIONS.md:219",
+  "note": "Same sentence. The three line citations became the getters Autobee.isIndexer and Writer.isIndexer, and Writer.update."
+ },
+ "38": {
+  "at": "okf/DEVIATIONS.md:275",
+  "note": "Same sentence. README.md:86 became the README section name of the constructor."
+ },
+ "39": {
+  "at": "okf/DEVIATIONS.md:289",
+  "note": "Same sentence. index.js:1607-1618 became Autobee.moveTo."
+ },
+ "47": {
+  "at": "okf/DEVIATIONS.md:430",
+  "note": "Same sentence. index.js:1531-1533 became Autobee.append."
+ },
+ "48": {
+  "at": "okf/DEVIATIONS.md:431",
+  "note": "Same sentence. The line citations became Writer._next and Autobee._onError."
+ },
+ "52": {
+  "at": "okf/DEVIATIONS.md:509",
+  "note": "Same sentence. The line citations became Autobee._bootOnline, Autobee._drainBootHints and Autobee._applyWakeupHints. The id D-047 F02 left the heading."
+ },
+ "8": {
+  "at": "okf/SPEC.md:827",
+  "note": "SPEC section 9: a copy split is a 'copy' watcher event, and the wire contract has no op that writes a copydetect flag."
+ },
+ "9": {
+  "at": "okf/SPEC.md:815",
+  "note": "SPEC section 9: every other file is a copy, ingest mints a new concept for it, and the original keeps its path."
+ },
+ "24": {
+  "at": "okf/DEVIATIONS.md:145",
+  "note": "Same sentence in the apply contract entry. The line citations became symbols."
+ },
+ "41": {
+  "at": "okf/DEVIATIONS.md:292",
+  "note": "Same sentence: apply gets only the nodes with a non-empty value, Autobee._applyBatch."
+ },
+ "510": {
+  "at": "okf/store/README.md:113",
+  "note": "The item keeps what the store does: no op changes appendOnly, nothing rewrites the file after init, a tampered document refuses to open. The wire contract with no prune op, and the tombstone, are in SPEC §8, \"Append-only\" (okf/SPEC.md:489)."
+ },
+ "512": {
+  "at": "okf/SPEC.md:1078",
+  "note": "SPEC §10, \"Fresh writer keypairs\", is the home: a writer keypair must not recur, the store derives writer cores under the generation namespace, and the mint ids stay adoptable. The README item at okf/store/README.md:120 points there."
+ },
+ "518": {
+  "at": "okf/SPEC.md:1087",
+  "note": "SPEC §10, \"Rules of import\", Metadata: --metadata carries limits, rate and schemaVersion, and never the swarm allowlist (carriedMetadata). The README keeps one sentence and the pointer at okf/store/README.md:149."
+ },
+ "522": {
+  "at": "okf/store/README.md:229",
+  "note": "Same fact in two places of one section: VAULT_BAD_SWARM_KEY before the append in the swarmKey item, and core bad-swarm-key in the paragraph at line 248, with a pointer at SPEC §8."
+ },
+ "525": {
+  "at": "okf/store/README.md:245",
+  "note": "Same fact, kept here because SPEC §8 does not state it. The line numbers became opRemoveWriter and opSetWriterPolicy."
+ },
+ "528": {
+  "at": "okf/store/README.md:242",
+  "note": "The table row keeps the phrase (namespace and token-bucket policy of a writer). The default of rateCeiling and the wait for open moved to the list under \"Writers\"."
+ },
+ "530": {
+  "at": "okf/SPEC.md:664",
+  "note": "SPEC §8, \"The grant, and admission before effect\": a rejected AddWriter grants its key too, so a writer that is not an indexer can make a key writable. The README keeps one sentence and the pointer."
+ },
+ "533": {
+  "at": "okf/SPEC.md:650",
+  "note": "SPEC §8 states the single-reason order of apply as a numbered list: the §3 limits, forged-clock and the revocation check come before the admission check."
+ },
+ "538": {
+  "at": "okf/faces/README.md:162",
+  "note": "The faces README is the home of what the watcher does: it reads the verdict of core at its own fold (_rejections) and emits rejected. The store README keeps one sentence at line 293 and a pointer. The cited test name is retired here: a README does not list tests. The faces README is cut in the same batch, so its line can move."
+ },
+ "539": {
+  "at": "okf/store/README.md:310",
+  "note": "Same fact in two paragraphs: the values of backpressure and where to set it, then the two gates, the ackTimeout bound and the no-deadlock result."
+ },
+ "555": {
+  "retired": "A list of what the tests cover. The brief says a README states where the tests are and how to run them. Each error code and rule in the list is stated in the section that owns it."
+ },
+ "463": {
+  "at": "okf/faces/README.md:78",
+  "note": "Same fact in five sentences: the watcher debounces, waits for writes to settle, appends ops, and shares the lock per path and the emission manifest with materialize, so it never turns a write of materialize into an op."
+ },
+ "470": {
+  "at": "okf/faces/README.md:149",
+  "note": "The paragraph states that apply extracts the links and that a target that does not resolve goes to wanted/, never to a flag. The table row at line 147 states that an edit of index.md or log.md gives no op. The home of both rules is SPEC §9 (okf/SPEC.md:810 and :900)."
+ },
+ "476": {
+  "at": "okf/DEVIATIONS.md:30",
+  "note": "The five test names are listed in DEVIATIONS, \"Pending files (SPEC §9)\". The README points there at line 189 and no longer lists tests."
+ },
+ "479": {
+  "at": "okf/SPEC.md:990",
+  "note": "The home states it: byte reclamation is an operator act through the bundle, never an op. SPEC §8 (okf/SPEC.md:491) states that the wire contract has no prune op. The README keeps one sentence at line 209 and points at SPEC §10."
+ },
+ "481": {
+  "at": "okf/faces/README.md:257",
+  "note": "The refusals are now a table of ten codes, one row per code, with the causes in the same words. The sentences below the table (line 273) keep: no invalid key is read as no key, resolve the collision first, and import cannot keep an _id that the note does not hold."
+ },
+ "496": {
+  "at": "okf/faces/README.md:343",
+  "note": "The API row keeps the options and the report shape. forceMirror is stated under \"Deletion is dangerous\", and onPlaintext, the .okf-encrypted mark and report.lossy under \"Generations: materialize, then import\"."
+ },
+ "497": {
+  "at": "okf/faces/README.md:344",
+  "note": "The API row keeps the four options and names the watcher methods. Line 356 states that with watch: false the caller drives ingestFile and scan. The events are the list under \"Ingest: minimal ops, not whole files\"."
+ },
+ "498": {
+  "at": "okf/faces/README.md:345",
+  "note": "The API row keeps the options and the return shape. The lines below it state that initBundle is Bundle.init and that dir is new or empty. The options, the IMPORT_* codes and err.warnings are stated under \"Generations: materialize, then import\"."
+ },
+ "341": {
+  "at": "okf/cli/README.md:55",
+  "note": "Same fact in plain words: ingest and materialize share an emission manifest, so ingest never turns a file that materialize wrote into ops. SPEC §9, \"The emission manifest\", is the home."
+ },
+ "342": {
+  "at": "okf/cli/README.md:93",
+  "note": "The table row is one line of effect. The section `init` states the printed lines (by the working example) and the refusal of a <dir> that already holds a vault, exit 1."
+ },
+ "345": {
+  "at": "okf/cli/README.md:110",
+  "note": "Two list items: the refusal (exit 2, creates nothing), then the reason."
+ },
+ "349": {
+  "at": "okf/cli/README.md:328",
+  "note": "\"Joining a vault\" states it: the store refuses every append (VAULT_NOT_WRITABLE) until autobee adds the key, the ops take effect only once an indexer admits the key, and the two printed lines name add-writer --swarm-key and watch --swarm --bootstrap. The line citations are gone: SPEC §8 names the symbols."
+ },
+ "350": {
+  "at": "okf/cli/README.md:128",
+  "note": "The section `add-writer` and `remove-writer` states the append, the read of the view, the rejection of an issuer that is not an indexer, and exit 1."
+ },
+ "351": {
+  "at": "okf/cli/README.md:361",
+  "note": "Stated once, in \"Joining a vault\": core grants the key of every add-writer op that it folds, a rejected one too, and apply then rejects each op of the peer. SPEC §8, \"The grant, and admission before effect\", is the home and names `grant`."
+ },
+ "355": {
+  "at": "okf/cli/README.md:185",
+  "note": "The table of stderr lines gives exit 3 for pending ingest and exit 1 for an unsafe path. \"Exit codes\" states exit 3 whole. N3 was a review id."
+ },
+ "356": {
+  "at": "okf/cli/README.md:181",
+  "note": "The CLI part stays: the warning line with the note, the key and the _id, then the error line, exit 1, fix it in the vault before import. The list of the values has its home in okf/SPEC.md §10, \"What the bundle cannot hold\", which states each one, and the README points there."
+ },
+ "357": {
+  "at": "okf/cli/README.md:217",
+  "note": "Two list items state the restriction, ADR-001, the globs and the three refusals with exit 1 and no op. The reason (one agent never takes another agent's pending file) is in SPEC §9, \"Ingest: preflight, pending files and scope\"."
+ },
+ "358": {
+  "at": "okf/cli/README.md:227",
+  "note": "The example line is in the code block below this paragraph, and the first list item says what it names."
+ },
+ "359": {
+  "at": "okf/SPEC.md:958",
+  "note": "SPEC §9, \"Ingest: preflight, pending files and scope\": \"The delete of a pending path deletes the recorded concept, behind the confirmation guard.\" The README points there."
+ },
+ "360": {
+  "at": "okf/cli/README.md:239",
+  "note": "Same fact. The line that ends `and the delete stays pending` is in the code block above."
+ },
+ "361": {
+  "at": "okf/cli/README.md:250",
+  "note": "The section states the watcher and --swarm. \"Private swarm\" lists the three kinds of key that the firewall admits."
+ },
+ "366": {
+  "at": "okf/cli/README.md:517",
+  "note": "The three flags are list items here. \"never the swarm allowlist\" is in \"The writers of the new vault\". The need of a key for a bundle that holds .okf-encrypted is in \"Encryption and plaintext\"."
+ },
+ "367": {
+  "at": "okf/cli/README.md:547",
+  "note": "IMPORT_CONFLICT_COPY and IMPORT_FIDELITY are rows of the two tables of codes, and each refusal exits 1."
+ },
+ "375": {
+  "at": "okf/cli/README.md:361",
+  "note": "Same fact, without the line citations: a writer that is not an indexer can make the peer writable, and apply then rejects each op of the peer. SPEC §8 is the home."
+ },
+ "397": {
+  "at": "okf/cli/README.md:577",
+  "note": "The fact is three list items of \"After a signal\": one code per case, then remove <dir> and run import again."
+ },
+ "399": {
+  "at": "okf/cli/README.md:598",
+  "note": "\"Exit codes\" holds every clause: a table of the four codes, then one list item per code. It adds that auto-okf with no command exits 2, which run.js does."
+ },
+ "402": {
+  "at": "okf/cli/README.md:138",
+  "note": "Same fact, in the section `add-writer` and `remove-writer`, with the stderr line that carries the reason."
+ },
+ "403": {
+  "at": "okf/cli/README.md:242",
+  "note": "Same fact. The example line is in the code block above, exit 1 and \"Sibling files still ingest\" are in the paragraph before it. The line citation is gone: SPEC §9 holds the rule (ADR-005)."
+ },
+ "11": {
+  "at": "okf/SPEC.md:952",
+  "note": "SPEC section 9, pending files: ingest never takes a concept that is not live at 'at'."
+ },
+ "13": {
+  "at": "okf/DEVIATIONS.md:30",
+  "note": "The five test names are a list under 'Pending files (SPEC section 9)'."
+ },
+ "17": {
+  "at": "okf/SPEC.md:1138",
+  "note": "SPEC section 10, 'What the bundle cannot hold': materialize reports each value in report.lossy."
+ },
+ "18": {
+  "at": "okf/SPEC.md:1112",
+  "note": "SPEC section 10: index.md and log.md are generated files that import never reads, so the check leaves them out. Section 14 names index.md now."
+ },
+ "50": {
+  "at": "okf/SPEC.md:610",
+  "note": "SPEC section 8, the grant: apply grants the key of every AddWriter that it folds, whether it accepts or rejects the op."
+ },
+ "272": {
+  "at": "okf/SPEC.md:610",
+  "note": "Same rule, stated once in section 8 now."
+ },
+ "118": {
+  "at": "okf/SPEC.md:774",
+  "note": "SPEC section 9, the emission manifest."
+ },
+ "322": {
+  "at": "okf/SPEC.md:1090",
+  "note": "Same sentence with carriedMetadata in place of line numbers."
+ },
+ "332": {
+  "at": "okf/SPEC.md:1138",
+  "note": "The values are a list now."
+ },
+ "494": {
+  "at": "okf/SPEC.md:1138",
+  "note": "The faces README points at SPEC section 10 for the list."
+ },
+ "475": {
+  "at": "okf/SPEC.md:953",
+  "note": "SPEC section 9, pending files."
+ },
+ "486": {
+  "at": "okf/SPEC.md:1075",
+  "note": "SPEC section 10 states the rule. The code name IMPORT_OVERSIZE is in okf/faces/README.md, the table of failures."
+ },
+ "139": {
+  "at": "okf/SECURITY_MODEL.md:380",
+  "note": "Point (d): three paths make a key an autobee writer, and okf never removes the key at the substrate (line 102)."
+ },
+ "66": {
+  "at": "okf/SPEC.md:988",
+  "note": "The glossary entry keeps the definition and its Not this line, and points at SPEC §10. §10 states the two commands, the resolve step, _id adoption, --predecessor, the fidelity check, what --metadata carries, and that a generation is the eviction point (Rules of import, lines 1088 to 1110)."
+ },
+ "83": {
+  "at": "okf/SECURITY_MODEL.md:124",
+  "note": "The home is SECURITY_MODEL, \"The adversaries\" (every defense against the log adversary is in apply) and \"The ingest boundary\" (the emission manifest and the ingest rules). The README keeps the two adversaries and the pointer."
+ },
+ "84": {
+  "retired": "A list of what the tests cover. The brief says a README states where the tests are and how to run them. The README now names the three test directories and points at SPEC §11, which maps I1 to I11 to the suite, and at harness/README.md, which states the per-writer processes and the fault proxy."
+ },
+ "413": {
+  "at": "okf/core/README.md:109",
+  "note": "Same rule, as three short sentences in a list item."
+ },
+ "416": {
+  "at": "okf/core/README.md:113",
+  "note": "Same rule, with opAddWriter and isLastLiveIndexer in place of the line numbers."
+ },
+ "499": {
+  "at": "okf/harness/README.md:6",
+  "note": "Same facts, as two list items: one process and one corestore directory per writer, and the fault proxy of the controller, never the public DHT."
+ },
+ "500": {
+  "at": "okf/harness/README.md:13",
+  "note": "Same fact. The dead path /harness is now vault-ld/harness, which exists."
+ },
+ "504": {
+  "at": "okf/harness/README.md:135",
+  "note": "Same requirement, as the last sentence of the revocation note."
+ },
+ "100": {
+  "at": "okf/SECURITY_MODEL.md:145",
+  "note": "The table row states the rejection policy-governance and that no gov/ key changes. Point (f) of the same document states that membership comes only from gov/."
+ },
+ "178": {
+  "at": "okf/SPEC.md:1177",
+  "note": "SPEC §10, \"What the bundle cannot hold\", states the rule. The fact was a changelog line of the header."
+ },
+ "184": {
+  "at": "okf/SPEC.md:654",
+  "note": "SPEC §8, \"The grant, and admission before effect\": this list item and the next one state both rejections. The fact was a changelog line of the header."
+ },
+ "193": {
+  "at": "okf/SPEC.md:113",
+  "note": "SPEC §2 states the same rule with bundle in place of face."
+ },
+ "264": {
+  "at": "okf/SPEC.md:654",
+  "note": "Same fact as two list items, this one and the next (policy-governance). The line citation is gone."
+ },
+ "267": {
+  "at": "okf/SPEC.md:665",
+  "note": "The numbered list under this line states the order: the §3 limits, forged-clock and the revocation check come before the admission check."
+ },
+ "270": {
+  "at": "okf/SPEC.md:657",
+  "note": "Same fact. The numbered order below it puts the indexer-issuer rule before the admission check."
+ },
+ "369": {
+  "at": "okf/cli/README.md:360",
+  "note": "Same sentence in the cli README, without the line citation. SPEC §8, \"The grant, and admission before effect\", is the home."
+ },
+ "392": {
+  "at": "okf/SPEC.md:1122",
+  "note": "SPEC §10, \"Rules of import\", states the fidelity check: the notes are equal byte for byte, without each _rev line."
+ },
+ "524": {
+  "at": "okf/SPEC.md:516",
+  "note": "Moved to its home, SPEC §8, \"Governance ops\": apply checks the length of a key only in an AddWriter, and the list above rejects a key that is not 32 bytes bad-writer-key. The store README keeps one sentence and the pointer."
+ },
+ "529": {
+  "at": "okf/SPEC.md:623",
+  "note": "SPEC §8 is the home: apply calls host.addWriter for every AddWriter op it folds, accepted or rejected (grant)."
+ },
+ "534": {
+  "at": "okf/SPEC.md:657",
+  "note": "SPEC §8 is the home, with the single-reason order below it. The store README points there."
+ },
+ "36": {
+  "at": "okf/SPEC.md:657",
+  "note": "SPEC §8 states the rule: a governance op of a writer with no gov/writer record is rejected policy-governance, because its writer is not an indexer. The homes pass cut the core README copy, which gave the order of the checks as the reason."
+ },
+ "108": {
+  "at": "okf/SPEC.md:657",
+  "note": "Same as #36: SPEC §8, \"The grant, and admission before effect\", states the rejection and its reason."
+ },
+ "411": {
+  "at": "okf/SPEC.md:657",
+  "note": "Same as #36. The homes pass cut this core README list item, because SPEC §8 is the home."
+ },
+ "106": {
+  "at": "okf/SPEC.md:654",
+  "note": "SPEC §8 states it: a content op of a writer with no gov/writer record that passes the earlier checks is rejected not-a-writer. The lead-in above the list item names the gov/writer record."
+ },
+ "410": {
+  "at": "okf/SPEC.md:654",
+  "note": "Same as #106. The homes pass cut this core README list item, because SPEC §8 is the home."
+ },
+ "532": {
+  "at": "okf/SPEC.md:654",
+  "note": "Same as #106."
+ },
+ "94": {
+  "at": "okf/SPEC.md:1105",
+  "note": "SPEC §10, \"Rules of import\": the list item before states what --metadata carries, and this one states that it never carries the swarm allowlist. The eviction ladder now points here."
+ },
+ "394": {
+  "at": "okf/SPEC.md:1105",
+  "note": "Same fact in SPEC §10, \"Rules of import\". The cli README now points here."
+ },
+ "490": {
+  "at": "okf/SPEC.md:1105",
+  "note": "Same fact in SPEC §10, \"Rules of import\". The faces README option list states that the new vault carries limits, rate and schemaVersion and no other field."
+ },
+ "149": {
+  "at": "okf/SECURITY_MODEL.md:470",
+  "note": "'A revoked member stays an autobee writer (SPEC §8, \"Revocation\")'. SPEC §8 states that host.removeWriter is never called."
+ },
+ "153": {
+  "at": "okf/store/README.md:346",
+  "note": "The store README, \"A firewall on an allowlist\", lists the three sources of the allowlist. Its \"Revocation\" item states that the bound swarm key of a removed writer is not in the allowlist, the creator's included. SECURITY_MODEL now points here."
+ },
+ "166": {
+  "at": "okf/SECURITY_MODEL.md:453",
+  "note": "'The free identities': an autobee writer with no gov/writer record reaches apply on every peer, and the first list item states the flag/rejected entry per op."
+ },
+ "383": {
+  "at": "okf/cli/README.md:481",
+  "note": "Item 2 states the refusal with IMPORT_ENCRYPTION_KEY_REQUIRED, also without --metadata. \"What import refuses\" states once, for every code of its table, exit 1 and 'before it writes anything'."
+ }
+}

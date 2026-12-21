@@ -1,0 +1,840 @@
+555 facts in the ledger, 829 paragraphs and list items in 24 documents
+
+MISSING: 0 fact(s) that no paragraph states
+
+SEVERAL HOMES: 173 fact(s) that more than one paragraph states
+
+  #1 requirement: Its firewall admits only the swarm keys of the invite, of live `gov/writer` records and of the peer's local list.
+    100% okf/DELIVERY.md:10
+    100% okf/SECURITY_MODEL.md:413
+    100% okf/store/README.md:307
+    82% okf/store/README.md:382
+    81% okf/cli/README.md:138
+
+  #3 rejection: Core rejects an `AddWriter` whose writer key or swarm key is not 32 bytes, and one that demotes the last live indexer.
+    100% okf/DELIVERY.md:10
+    85% okf/SPEC.md:3
+
+  #9 limit: The identity outcome (copy gets a fresh `_id`, original keeps its path) is exactly as specified.
+    100% okf/DEVIATIONS.md:42
+    86% okf/SPEC.md:784
+
+  #12 requirement: A record whose file a delete pass found gone takes back only the same bytes.
+    100% okf/DEVIATIONS.md:69
+    100% okf/SPEC.md:878
+    100% okf/faces/README.md:172
+
+  #13 requirement: Tests: "a later ingest of a pending new file reuses the concept that its first ingest created, also in a new watcher: core rejected a later op", "a...
+    100% okf/DEVIATIONS.md:69
+    100% okf/faces/README.md:172
+
+  #15 rejection: import refuses a face that holds a conflicted copy: the operator resolves the collision in the face first.
+    100% okf/DEVIATIONS.md:133
+    91% okf/SECURITY_MODEL.md:519
+
+  #17 requirement: import cannot see such a change, so the check moved to `materialize`: it parses each rendered note back, reports each such value in `report.lossy`,...
+    100% okf/DEVIATIONS.md:143
+    88% okf/SPEC.md:1041
+
+  #21 rejection: autobee's view encryption refuses a view core below version 3 (`lib/encryption.js:83-86`).
+    100% okf/DEVIATIONS.md:185
+    100% okf/SPEC.md:175
+
+  #24 rejection: A throw from apply closes autobee (`README.md:140-141`, `index.js:669-690`).
+    100% okf/DEVIATIONS.md:207
+    100% okf/SPEC.md:240
+
+  #25 rejection: Only a node that breaks the transport contract throws (SPEC §3).
+    100% okf/DEVIATIONS.md:207
+    89% okf/SPEC.md:240
+
+  #27 requirement: okf never calls `host.removeWriter` (below).
+    100% okf/DEVIATIONS.md:219
+    100% okf/SECURITY_MODEL.md:45
+    88% okf/SPEC.md:521
+    82% okf/DEVIATIONS.md:410
+    82% okf/SECURITY_MODEL.md:411
+    82% okf/SPEC.md:154
+    82% okf/core/README.md:90
+
+  #29 requirement: An append collects approvals only when the standing of its writer is above 0 (`index.js:1250-1255`).
+    100% okf/DEVIATIONS.md:253
+    81% okf/SECURITY_MODEL.md:368
+
+  #33 residual: `SECURITY_MODEL.md` lists this residual.
+    100% okf/DEVIATIONS.md:267
+    88% okf/DELIVERY.md:137
+    88% okf/SPEC.md:571
+    88% okf/SPEC.md:686
+
+  #34 rejection: Core rejects each op of a key with no `gov/writer` record.
+    100% okf/DELIVERY.md:10
+    100% okf/DEVIATIONS.md:282
+    100% okf/DEVIATIONS.md:395
+    100% okf/GLOSSARY.md:82
+    100% okf/SECURITY_MODEL.md:151
+    100% okf/SECURITY_MODEL.md:413
+    100% okf/SPEC.md:3
+    100% okf/core/README.md:90
+    89% okf/SPEC.md:610
+    85% okf/SECURITY_MODEL.md:488
+    85% okf/cli/README.md:70
+    85% okf/store/README.md:219
+    85% okf/store/README.md:307
+    85% okf/DEVIATIONS.md:447
+
+  #35 rejection: A content op that passes the earlier checks is rejected `not-a-writer` (`okf/core/lib/apply.js:426`).
+    100% okf/DEVIATIONS.md:282
+    100% okf/core/README.md:90
+    91% okf/SPEC.md:654
+
+  #36 rejection: A governance op is rejected `policy-governance`, because the indexer-issuer check comes first (`okf/core/lib/apply.js:407-412`).
+    100% okf/DEVIATIONS.md:282
+    100% okf/core/README.md:90
+    92% okf/SPEC.md:654
+    88% okf/store/README.md:219
+
+  #37 requirement: So core grants only a 32-byte key.
+    100% okf/DEVIATIONS.md:293
+    81% okf/SECURITY_MODEL.md:491
+    81% okf/SPEC.md:631
+
+  #41 requirement: Apply gets only the nodes with a non-empty value (`index.js:1444`).
+    100% okf/DEVIATIONS.md:318
+    88% okf/SPEC.md:144
+
+  #43 rejection: Every peer then rejects it `forged-clock`, and the views stay equal.
+    100% okf/DEVIATIONS.md:357
+    90% okf/SPEC.md:542
+
+  #49 rejection: So the store checks `db.writable` before every append, and refuses with `VAULT_NOT_WRITABLE`.
+    100% okf/DEVIATIONS.md:395
+    100% okf/SECURITY_MODEL.md:151
+
+  #50 rejection: Core grants the key of every `AddWriter` op that it folds, a rejected one too (AD7 above, `okf/core/lib/apply.js:375`).
+    100% okf/DEVIATIONS.md:395
+    80% okf/SPEC.md:654
+
+  #51 rejection: So a key can be writable with no `gov/writer` record, and apply then rejects each of its ops.
+    100% okf/DEVIATIONS.md:395
+    100% okf/GLOSSARY.md:82
+    100% okf/SECURITY_MODEL.md:151
+    100% okf/cli/README.md:70
+
+  #57 requirement: A writer's seqs increase, and can have gaps: a node that never reaches [apply](#apply), such as an empty block, still takes a position.
+    100% okf/GLOSSARY.md:65
+    83% okf/SPEC.md:3
+    83% okf/SPEC.md:240
+
+  #60 requirement: Not autobee's `isIndexer`, which is always false in this store (every writer stands at weight 0); `Bundle.isIndexer` reads `gov/`.
+    100% okf/GLOSSARY.md:93
+    95% okf/SECURITY_MODEL.md:378
+
+  #64 rejection: Families include `conflict`, `clobber`, `rejected`, `pathcollision`, `writeafterdelete`.
+    100% okf/GLOSSARY.md:158
+    82% okf/SPEC.md:312
+    82% okf/cli/README.md:79
+
+  #67 requirement: It never carries the swarm allowlist, so an indexer admits each writer again.
+    100% okf/GLOSSARY.md:171
+    100% okf/SECURITY_MODEL.md:71
+    100% okf/SPEC.md:1001
+    100% okf/faces/README.md:296
+    100% okf/store/README.md:119
+    85% okf/store/README.md:307
+    83% okf/cli/README.md:69
+
+  #68 requirement: `materialize` reports every value that the face cannot hold, and the operator fixes those values before `import` (SPEC §10).
+    100% okf/GLOSSARY.md:171
+    94% okf/SPEC.md:1041
+    94% okf/SPEC.md:1091
+    82% okf/DEVIATIONS.md:143
+    82% okf/faces/README.md:314
+
+  #71 requirement: The new vault has new keys and only the writers you add again.
+    100% okf/README.md:20
+    100% okf/cli/README.md:69
+    100% okf/store/README.md:119
+
+  #73 residual: | A non-indexer writer has a budget of 1024 ops, refilled by accepted indexer ops.
+    100% okf/README.md:45
+    82% okf/SPEC.md:700
+
+  #75 residual: | `append` reports durable, not accepted.
+    100% okf/README.md:46
+    100% okf/store/README.md:246
+
+  #81 rejection: A joining peer's ops take effect only after an indexer has admitted it with `add-writer`, and until autobee has added it, its store refuses every a...
+    100% okf/README.md:105
+    85% okf/cli/README.md:69
+
+  #82 requirement: No component ever treats a generated face as authoritative: human edits to the bundle re-enter as ops (§9), and a face can always be regenerated, b...
+    100% okf/README.md:153
+    100% okf/SPEC.md:194
+
+  #86 residual: The owner accepted that (decision 1, and the decision of G1 on G44).
+    100% okf/SECURITY_MODEL.md:20
+    100% okf/SECURITY_MODEL.md:462
+
+  #87 residual: A revoked key with a modified client can keep writing until the next generation.
+    100% okf/SECURITY_MODEL.md:25
+    100% okf/SPEC.md:571
+    100% okf/cli/README.md:72
+
+  #89 rejection: The store of the revoked key refuses its own appends (`VAULT_REVOKED`), so a cooperating client stops.
+    100% okf/SECURITY_MODEL.md:29
+    100% okf/SPEC.md:571
+    86% okf/SECURITY_MODEL.md:411
+
+  #90 rejection: So its op takes effect, and no `flag/rejected` entry records it.
+    100% okf/SECURITY_MODEL.md:38
+    100% okf/SPEC.md:571
+    90% okf/SECURITY_MODEL.md:409
+
+  #91 requirement: autobee bounds a timestamp two hours ahead (`lib/writers.js:15`, `:595`), and never in the past.
+    100% okf/SECURITY_MODEL.md:38
+    87% okf/SECURITY_MODEL.md:409
+
+  #92 requirement: The key also keeps its substrate standing, because okf never calls `host.removeWriter` (G34 below).
+    100% okf/SECURITY_MODEL.md:45
+    91% okf/SECURITY_MODEL.md:411
+
+  #93 requirement: okf cannot reject such an op without changing autobee.
+    100% okf/SECURITY_MODEL.md:49
+    100% okf/SPEC.md:571
+    81% okf/DELIVERY.md:137
+    81% okf/SECURITY_MODEL.md:10
+    81% okf/SECURITY_MODEL.md:435
+
+  #94 requirement: `--metadata` carries `limits`, `rate` and `schemaVersion`, and never the `swarm` allowlist (`faces/lib/import.js:44`, `:380-390`).
+    100% okf/SECURITY_MODEL.md:71
+    83% okf/SPEC.md:1001
+
+  #96 requirement: okf never removes the key at the substrate.
+    100% okf/DEVIATIONS.md:395
+    100% okf/SECURITY_MODEL.md:83
+    100% okf/SECURITY_MODEL.md:411
+    100% okf/SPEC.md:3
+    100% okf/SPEC.md:571
+    83% okf/DEVIATIONS.md:410
+
+  #99 requirement: The substrate still decides two things that apply cannot: which nodes reach apply, and in which order.
+    100% okf/SECURITY_MODEL.md:121
+    88% okf/SECURITY_MODEL.md:151
+
+  #100 rejection: An unauthorized op is rejected `policy-governance` and changes no `gov/` key, so it confers no okf membership.
+    100% okf/SECURITY_MODEL.md:132
+    86% okf/SPEC.md:631
+
+  #103 rejection: Any node past the recorded `seqAtRemoval` is rejected regardless of its claim, and an op whose self-clock entry disagrees with that position is rej...
+    100% okf/SECURITY_MODEL.md:142
+    82% okf/SPEC.md:542
+
+  #105 requirement: **Admission before effect (§8):** a writer's ops take effect only once an indexer-authored `AddWriter` has admitted it, at that op's linearized pos...
+    100% okf/SECURITY_MODEL.md:151
+    100% okf/SPEC.md:654
+
+  #109 requirement: There is no hold buffer: apply rejects such an op, and it never holds one.
+    100% okf/SECURITY_MODEL.md:151
+    100% okf/SPEC.md:3
+    80% okf/SECURITY_MODEL.md:268
+
+  #118 requirement: Reconciliation goes through an emission manifest: a `.md` file whose current bytes materialize does not recognize is never deleted or overwritten.
+    100% okf/SECURITY_MODEL.md:202
+    81% okf/SPEC.md:751
+
+  #123 requirement: A key that okf never admitted can still be in autobee's writer set, because a member can put it there (points (d) and (f)).
+    100% okf/SECURITY_MODEL.md:260
+    89% okf/SECURITY_MODEL.md:151
+
+  #127 requirement: Test: `store/test/swarm.test.js` "a peer with the vault key and the invite, and a swarm key outside the allowlist, never connects".
+    100% okf/SECURITY_MODEL.md:298
+    100% okf/SECURITY_MODEL.md:413
+
+  #128 residual: The measured cost, test "an outsider wakeup flood opens one writer core per announced key (residual)".
+    100% okf/SECURITY_MODEL.md:312
+    94% okf/SECURITY_MODEL.md:321
+    81% okf/SECURITY_MODEL.md:413
+
+  #130 residual: In "an outsider wakeup flood opens one writer core per announced key (residual)", at N = 200, the vault still appends, reopens and folds.
+    100% okf/SECURITY_MODEL.md:321
+    95% okf/SECURITY_MODEL.md:312
+
+  #140 residual: Tests "a key that a member names in a forged approval stays at weight 0" and "a key that a member approves costs one flag per op, no rate token and...
+    100% okf/SECURITY_MODEL.md:396
+    87% okf/SECURITY_MODEL.md:493
+
+  #144 residual: The named key lands in the system of the peer that folds it, with no okf op | "a member client that folds nothing delivers the weight 1e9 approval,...
+    100% okf/SECURITY_MODEL.md:408
+    84% okf/SECURITY_MODEL.md:415
+
+  #149 requirement: | G34, a revoked member keeps its substrate standing | a revoked member | okf never calls `host.removeWriter`, so the key stays an autobee writer.
+    100% okf/SECURITY_MODEL.md:411
+    81% okf/DEVIATIONS.md:410
+
+  #158 rejection: The firewall still rejects a key whose ban was lifted, at its next attempt.
+    100% okf/SECURITY_MODEL.md:413
+    91% okf/store/README.md:325
+
+  #160 requirement: The outsider: `store/test/swarm.test.js` "a peer with the vault key and the invite, and a swarm key outside the allowlist, never connects".
+    100% okf/SECURITY_MODEL.md:298
+    100% okf/SECURITY_MODEL.md:413
+
+  #161 residual: That is "a member approval at weight 1e9 kills the sender that folds it first (residual, child process)".
+    100% okf/SECURITY_MODEL.md:408
+    100% okf/SECURITY_MODEL.md:415
+
+  #162 residual: "a member client that folds nothing delivers the weight 1e9 approval, and the victim dies (residual, child process)" measures that arm.
+    100% okf/SECURITY_MODEL.md:415
+    93% okf/SECURITY_MODEL.md:408
+    84% okf/SECURITY_MODEL.md:336
+
+  #165 rejection: ** apply calls `host.addWriter(key, { weight: 0 })` for every `AddWriter` op it folds, whether it accepts or rejects the op, right after a successf...
+    100% okf/SECURITY_MODEL.md:469
+    100% okf/SPEC.md:631
+
+  #166 rejection: The cost: a granted key with no `gov/writer` record reaches apply on every peer, and every op of it is rejected with a flag.
+    100% okf/SECURITY_MODEL.md:488
+    90% okf/SECURITY_MODEL.md:413
+    81% okf/SPEC.md:3
+
+  #167 requirement: The limit: only a 32-byte key is granted, and always at weight 0, never at autobee's `isIndexer ? 2 : 1` default (`lib/apply-calls.js:33`).
+    100% okf/SECURITY_MODEL.md:491
+    100% okf/SPEC.md:631
+
+  #170 requirement: Consumers MUST treat cross-generation identity as trusted-operator scope.
+    100% okf/SECURITY_MODEL.md:514
+    100% okf/SPEC.md:1001
+
+  #172 requirement: materialize reports every value that the face cannot hold, and the operator fixes those values before import (§10).
+    100% okf/SECURITY_MODEL.md:519
+    100% okf/SPEC.md:1041
+    100% okf/SPEC.md:1091
+    100% okf/faces/README.md:314
+    92% okf/DEVIATIONS.md:143
+    92% okf/GLOSSARY.md:171
+
+  #173 rejection: import refuses a face that holds a conflicted copy, so an open path collision is resolved in the face before a generation.
+    100% okf/SECURITY_MODEL.md:519
+    92% okf/SPEC.md:804
+    85% okf/DEVIATIONS.md:133
+
+  #176 requirement: The revocation check binds only the ops that sort after the removal, so revocation stops cooperating clients only (§8).
+    100% okf/SECURITY_MODEL.md:411
+    100% okf/SPEC.md:3
+    100% okf/SPEC.md:571
+    100% okf/core/README.md:90
+
+  #178 requirement: `materialize` reports every value that the face cannot hold, and `auto-okf materialize` exits 1 on one (§9, §10, §11, §13).
+    100% okf/DEVIATIONS.md:143
+    100% okf/SPEC.md:3
+    100% okf/SPEC.md:1041
+
+  #179 requirement: A key that no indexer admitted is never clocked.
+    100% okf/SPEC.md:3
+    100% okf/SPEC.md:597
+    100% okf/core/README.md:90
+
+  #180 requirement: So its ops cannot push an honest op above `maxOpBytes` (§3, §8).
+    100% okf/SPEC.md:3
+    100% okf/SPEC.md:597
+
+  #181 requirement: A node that never reaches apply, such as an empty block, still takes a position, so the seqs of a writer's ops can have gaps (§3, §4, §6, §8).
+    100% okf/SPEC.md:3
+    100% okf/SPEC.md:240
+    94% okf/GLOSSARY.md:65
+    92% okf/DEVIATIONS.md:318
+
+  #182 rejection: 6 makes an autobee grant follow every `AddWriter` op: apply calls `host.addWriter(key, { weight: 0 })` for every `AddWriter` op it folds, accepted ...
+    100% okf/SPEC.md:3
+    100% okf/SPEC.md:631
+    92% okf/SECURITY_MODEL.md:469
+
+  #184 rejection: A content op from any other writer is rejected `not-a-writer`, and a governance op from it is rejected `policy-governance` (§8, `okf/core/lib/apply...
+    100% okf/SPEC.md:3
+    100% okf/SPEC.md:631
+
+  #191 rejection: autobee asks for its system and view cores at manifest version 3 (`index.js:213-221`), and its view encryption refuses a view core below version 3 ...
+    100% okf/DEVIATIONS.md:185
+    100% okf/SPEC.md:175
+
+  #193 requirement: A face can always be regenerated, byte-identically, from a converged view (I9).
+    100% okf/README.md:153
+    100% okf/SPEC.md:194
+
+  #235 requirement: Materialize itself never writes to the view.
+    100% okf/SPEC.md:477
+    100% okf/cli/README.md:3
+
+  #237 rejection: Governance ops (`AddWriter`, `RemoveWriter`, `SetWriterPolicy`) require an **indexer issuer**, checked in apply against `gov/writer/<issuer>` at th...
+    100% okf/SPEC.md:521
+    86% okf/SECURITY_MODEL.md:132
+
+  #239 requirement: A `RemoveWriter` that would leave zero indexers is rejected (reason `policy-governance`) — a vault can never become permanently ungovernable.
+    100% okf/SPEC.md:521
+    93% okf/SECURITY_MODEL.md:132
+
+  #241 rejection: An `AddWriter` whose key is not 32 bytes is rejected `bad-writer-key`, and one whose `swarmKey` is not 32 bytes is rejected `bad-swarm-key`.
+    100% okf/SPEC.md:521
+    80% okf/store/README.md:181
+
+  #245 rejection: The revoked writer's own store refuses further local appends.
+    100% okf/SPEC.md:542
+    83% okf/store/README.md:278
+
+  #248 requirement: ** Apply runs it only when `gov/removed/<key>` exists at the op's linearized position (`okf/core/lib/apply.js:399-403`).
+    100% okf/SPEC.md:571
+    94% okf/harness/README.md:113
+
+  #250 residual: A revoked key with a modified client can keep writing until the next generation.
+    100% okf/SECURITY_MODEL.md:25
+    100% okf/SPEC.md:571
+    100% okf/cli/README.md:72
+
+  #251 requirement: okf cannot stop that without changing autobee.
+    100% okf/SECURITY_MODEL.md:10
+    100% okf/SPEC.md:571
+
+  #254 limit: The size of a clock is bounded by the writers that indexers admitted, and no member can push an honest op above `maxOpBytes` (§3).
+    100% okf/SPEC.md:597
+    82% okf/SPEC.md:3
+
+  #255 requirement: `forged-clock` reads only the self entry, and every clock carries it, also the clock of a writer with no record.
+    100% okf/SPEC.md:608
+    81% okf/core/README.md:90
+
+  #260 requirement: ** Apply MUST call `host.addWriter(key, { weight: 0 })` for every `AddWriter` op it folds, whether it accepts or rejects the op.
+    100% okf/SECURITY_MODEL.md:469
+    100% okf/SPEC.md:631
+    84% okf/SPEC.md:3
+
+  #263 rejection: A granted key with no `gov/writer/<key>` record has each of its ops rejected, with a flag (I4).
+    100% okf/SPEC.md:631
+    87% okf/GLOSSARY.md:82
+    87% okf/SPEC.md:521
+    87% okf/SPEC.md:654
+
+  #264 rejection: A content op that passes the earlier checks is rejected `not-a-writer`, and a governance op is rejected `policy-governance` (below, `okf/core/lib/a...
+    100% okf/SPEC.md:631
+    86% okf/SPEC.md:3
+
+  #265 requirement: ** A writer's ops take effect only once an indexer-authored `AddWriter` naming its key has admitted it, at that op's linearized position.
+    100% okf/SPEC.md:654
+    94% okf/SECURITY_MODEL.md:151
+
+  #267 rejection: Each earlier check below can reject it first.
+    100% okf/SPEC.md:654
+    82% okf/SPEC.md:631
+
+  #271 rejection: The store refuses an append until `db.writable` is true, that is until autobee has added the writer (`README.md:114-116`, `index.js:196-198`).
+    100% okf/SPEC.md:654
+    85% okf/DEVIATIONS.md:395
+
+  #272 rejection: Every folded `AddWriter` grants its key, a rejected one too (the grant rule above, `okf/core/lib/apply.js:375`).
+    100% okf/SPEC.md:654
+    90% okf/DEVIATIONS.md:395
+
+  #273 rejection: So a writer that is not an indexer can make a key writable with an `AddWriter` that apply rejects `policy-governance`.
+    100% okf/SPEC.md:654
+    81% okf/store/README.md:203
+
+  #274 rejection: The appends of such a key then resolve, and apply rejects each of its ops.
+    100% okf/SPEC.md:654
+    100% okf/store/README.md:203
+
+  #280 residual: So a writer that is not an indexer has a budget of 1024 ops by default, and only accepted indexer ops refill it.
+    100% okf/SPEC.md:700
+    89% okf/README.md:45
+
+  #293 limit: The identity outcome is exactly as designed: the copy gets a fresh `_id`, the original keeps its path.
+    100% okf/SPEC.md:784
+    90% okf/DEVIATIONS.md:42
+
+  #294 rejection: The import of a face (§10) takes no conflicted copy: it refuses a face that holds one, so a collision is resolved in the face before a generation.
+    100% okf/SPEC.md:804
+    90% okf/DEVIATIONS.md:133
+    90% okf/SECURITY_MODEL.md:519
+
+  #303 rejection: Apply's `oversize-op` reject stays untouched — validate at the boundary, defend in depth.
+    100% okf/SPEC.md:871
+    90% okf/docs/decisions/ADR-005-oversize-preflight.md:33
+
+  #304 requirement: ** A file with no `_id` of its own (a note without `_id`, or a copy) gets its concept from its ingest, and its `_id` only when materialize stamps i...
+    100% okf/SPEC.md:878
+    85% okf/DEVIATIONS.md:69
+
+  #306 requirement: It never takes a concept that is not live at `at`.
+    100% okf/SPEC.md:878
+    100% okf/faces/README.md:172
+    82% okf/faces/README.md:159
+
+  #307 requirement: A record whose file a delete pass found gone, and that deleted nothing, takes back only the same bytes at its path.
+    100% okf/SPEC.md:878
+    100% okf/faces/README.md:172
+    85% okf/DEVIATIONS.md:69
+
+  #309 rejection: A named path that does not exist, or that resolves outside the bundle root, is an error — exit 1, path named, zero ops appended.
+    100% okf/SPEC.md:897
+    90% okf/docs/decisions/ADR-001-path-scoped-ingest.md:33
+
+  #310 requirement: Byte reclamation is an **operator act via the face**, never an op.
+    100% okf/SPEC.md:922
+    100% okf/faces/README.md:201
+
+  #319 rejection: Each op is checked against `maxOpBytes` as encoded, before it is appended, and an op that core rejects fails the import by name.
+    100% okf/SPEC.md:982
+    90% okf/faces/README.md:271
+
+  #320 requirement: ** A writer keypair MUST NOT recur across generations.
+    100% okf/SPEC.md:403
+    100% okf/SPEC.md:995
+    100% okf/store/README.md:109
+
+  #322 requirement: It never carries the `swarm` allowlist (`okf/faces/lib/import.js:44`, `:380-390`): a generation is the eviction point.
+    100% okf/SPEC.md:1001
+    100% okf/faces/README.md:296
+
+  #323 requirement: The new vault's invite lists only the swarm key of the peer that ran the import, and an indexer admits each writer again (`add-writer --swarm-key`).
+    100% okf/SECURITY_MODEL.md:71
+    100% okf/SPEC.md:1001
+    85% okf/cli/README.md:69
+
+  #324 requirement: The chain is the operator's claim: it is unsigned, okf never verifies it, and it is provenance metadata, not proof.
+    100% okf/SPEC.md:1001
+    85% okf/store/README.md:105
+
+  #325 requirement: Consumers MUST treat cross-generation identity as trusted-operator scope.
+    100% okf/SECURITY_MODEL.md:514
+    100% okf/SPEC.md:1001
+
+  #327 requirement: `index.md` and `log.md` are regenerated faces that import never reads, so the check leaves them out.
+    100% okf/SPEC.md:1016
+    100% okf/faces/README.md:279
+    81% okf/SPEC.md:982
+
+  #331 requirement: **`materialize` reports every value that the face cannot hold.
+    100% okf/DEVIATIONS.md:143
+    100% okf/GLOSSARY.md:171
+    100% okf/SPEC.md:3
+    100% okf/SPEC.md:1041
+    100% okf/SPEC.md:1091
+    100% okf/cli/README.md:369
+    100% okf/faces/README.md:314
+    81% okf/cli/README.md:73
+    81% okf/faces/README.md:359
+
+  #332 requirement: ** The face cannot hold some values that the view can: a scalar `null` is omitted, only the first `type` value is written, a reference or an object...
+    100% okf/SPEC.md:1041
+    100% okf/faces/README.md:314
+
+  #333 requirement: import cannot see such a change, because it reads only the face.
+    100% okf/SPEC.md:1041
+    85% okf/cli/README.md:73
+    81% okf/faces/README.md:314
+
+  #338 requirement: `materialize` reports every value that the face cannot hold, a path that a case-insensitive file system cannot hold too, and an operator fixes thos...
+    100% okf/SPEC.md:1041
+    100% okf/SPEC.md:1091
+    86% okf/faces/README.md:314
+
+  #341 requirement: The two coordinate through an emission manifest so the system never echoes its own writes back as ops.
+    100% okf/cli/README.md:53
+    83% okf/faces/README.md:65
+
+  #347 rejection: A directory that the store API joined with the vault key alone refuses the invite later with `VAULT_JOINED_WITHOUT_INVITE` (exit 1): join again in ...
+    100% okf/cli/README.md:69
+    82% okf/store/README.md:157
+
+  #354 residual: It stops cooperating clients only: a revoked key with a modified client can keep writing until the next generation.
+    100% okf/SECURITY_MODEL.md:25
+    100% okf/SPEC.md:571
+    100% okf/cli/README.md:72
+    81% okf/SECURITY_MODEL.md:411
+
+  #355 rejection: Exits 3 when everything owned was projected but human-authored file(s) are pending ingest (N3); an unsafe path is a real failure, exit 1.
+    100% okf/cli/README.md:73
+    93% okf/SPEC.md:751
+    91% okf/cli/README.md:369
+
+  #368 rejection: The store refuses every append of the peer until autobee adds that key as a writer (`okf/store/lib/bundle.js:915-923`).
+    100% okf/cli/README.md:69
+    100% okf/cli/README.md:89
+
+  #374 rejection: Core grants the key of every `add-writer` op that it folds, a rejected one too (`okf/core/lib/apply.js:375`).
+    100% okf/cli/README.md:119
+    100% okf/store/README.md:203
+    82% okf/cli/README.md:70
+
+  #378 requirement: The joiner holds no `gov/writer` record before it connects, so its firewall admits only the keys of the invite.
+    100% okf/cli/README.md:162
+    92% okf/store/README.md:382
+    90% okf/SECURITY_MODEL.md:151
+    87% okf/SECURITY_MODEL.md:413
+
+  #379 requirement: So the joiner needs a peer of the invite online, or it never learns its admission.
+    100% okf/cli/README.md:162
+    100% okf/store/README.md:382
+
+  #380 requirement: The invite binds only the creator's key to a writer key, so `add-writer` needs `--swarm-key` for each writer of the fleet too.
+    100% okf/cli/README.md:211
+    80% okf/cli/README.md:70
+
+  #381 requirement: For proof *from* the log, materialize to a scratch directory — a vault has no privileged bundle directory; the emission manifest (`.okf-manifest.js...
+    100% okf/cli/README.md:240
+    100% okf/faces/README.md:107
+    93% okf/docs/decisions/ADR-007-doc-pack.md:28
+
+  #385 requirement: A key is never carried over, so you name the key of the new generation: the same key or a new one.
+    100% okf/cli/README.md:258
+    100% okf/store/README.md:119
+    81% okf/cli/README.md:69
+
+  #387 rejection: `import` refuses, by name and before it writes anything (exit 1):
+    100% okf/cli/README.md:258
+    100% okf/cli/README.md:301
+
+  #389 rejection: A bad key or predecessor key is a usage error (exit 2).
+    100% okf/cli/README.md:325
+    83% okf/cli/README.md:68
+
+  #390 requirement: `--metadata` must be an `okf-vault.json` of this release, else exit 1, by name.
+    100% okf/cli/README.md:325
+    87% okf/cli/README.md:69
+
+  #391 rejection: An op larger than `maxOpBytes` when encoded fails with `IMPORT_OVERSIZE`, and an op that apply rejects fails with `IMPORT_REJECTED`.
+    100% okf/cli/README.md:328
+    83% okf/faces/README.md:271
+
+  #392 requirement: After the import, the notes of the new vault must equal the notes of the face, byte for byte, without `_rev` lines (`index.md` and `log.md` are not...
+    100% okf/cli/README.md:328
+    91% okf/faces/README.md:279
+    83% okf/SPEC.md:1016
+
+  #394 requirement: A generation is the eviction point, so `--metadata` never carries the swarm allowlist (`metadata.swarm.allow`) into the new vault (`okf/faces/lib/i...
+    100% okf/cli/README.md:350
+    81% okf/SPEC.md:1001
+
+  #401 rejection: Each attempt of a rejected peer also costs a member one handshake message, hyperdht's record of the attempt for 10 s, and a ban record that the sto...
+    100% okf/SECURITY_MODEL.md:413
+    100% okf/cli/README.md:390
+    84% okf/store/README.md:325
+
+  #409 requirement: A writer's ops take effect only once an indexer's `add-writer` has admitted it.
+    100% okf/core/README.md:90
+    87% okf/cli/README.md:89
+    84% okf/README.md:105
+    84% okf/store/README.md:213
+
+  #410 rejection: A content op from a key with no `gov/writer` record that passes the earlier checks is rejected `not-a-writer` (`okf/core/lib/apply.js:426`).
+    100% okf/DEVIATIONS.md:282
+    100% okf/core/README.md:90
+    84% okf/store/README.md:219
+
+  #411 rejection: A governance op from that key is rejected `policy-governance`, because the indexer-issuer check comes first (`okf/core/lib/apply.js:407-412`).
+    100% okf/DEVIATIONS.md:282
+    100% okf/core/README.md:90
+    93% okf/SPEC.md:654
+    89% okf/store/README.md:219
+
+  #412 requirement: apply calls `host.addWriter(key, { weight: 0 })` for every `add-writer` op it folds, accepted or rejected, so a reorder never undoes a substrate gr...
+    100% okf/core/README.md:90
+    83% okf/SPEC.md:631
+
+  #414 requirement: The revocation check binds only the ops that sort after the removal (`okf/core/lib/apply.js:399-403`), so revocation stops cooperating clients only...
+    100% okf/core/README.md:90
+    94% okf/SPEC.md:571
+
+  #415 rejection: An `add-writer` whose key or swarm key is not 32 bytes is rejected `bad-writer-key` or `bad-swarm-key`.
+    100% okf/core/README.md:90
+    93% okf/store/README.md:181
+    81% okf/SPEC.md:521
+
+  #416 rejection: One that would demote the last live indexer is rejected `policy-governance` (`okf/core/lib/apply.js:554-567`).
+    100% okf/SPEC.md:521
+    100% okf/core/README.md:90
+
+  #418 residual: Per-writer token buckets refill on accepted indexer ops.
+    100% okf/core/README.md:90
+    84% okf/SPEC.md:700
+
+  #420 rejection: A named path that does not exist, or that resolves outside the bundle root, is an error (exit 1, path named, no ops appended).
+    100% okf/SPEC.md:897
+    100% okf/docs/decisions/ADR-001-path-scoped-ingest.md:33
+
+  #421 rejection: [ ] Path outside the bundle root → exit 1, zero ops appended.
+    100% okf/SPEC.md:897
+    100% okf/docs/decisions/ADR-001-path-scoped-ingest.md:60
+    84% okf/docs/decisions/ADR-001-path-scoped-ingest.md:33
+    83% okf/cli/README.md:74
+
+  #431 rejection: [ ] "Not a vault" and I/O failure still exit 1.
+    100% okf/SPEC.md:751
+    100% okf/docs/decisions/ADR-004-materialize-exit-codes.md:62
+
+  #432 rejection: [ ] Clean run still exits 0.
+    100% okf/SPEC.md:751
+    100% okf/docs/decisions/ADR-004-materialize-exit-codes.md:63
+
+  #464 requirement: `materialize` reconciles the directory to the view **through an emission manifest, never by blind mirroring**.
+    100% okf/faces/README.md:95
+    84% okf/SPEC.md:751
+
+  #465 requirement: A `.md` file whose bytes differ from the manifest — or that the manifest never tracked (human-authored, not yet ingested) — is **never deleted or o...
+    100% okf/faces/README.md:95
+    90% okf/SPEC.md:751
+
+  #466 requirement: For proof *from* the log, use a scratch materialize: a vault has no privileged bundle directory; the emission manifest (`.okf-manifest.json`) lives...
+    100% okf/faces/README.md:107
+    94% okf/cli/README.md:240
+    87% okf/docs/decisions/ADR-007-doc-pack.md:28
+
+  #467 requirement: `_id`/`_rev` are stripped from the diff (identity and derived output are never fields, SPEC §5);
+    100% okf/faces/README.md:127
+    80% okf/SPEC.md:777
+
+  #469 requirement: `scan()` tries the delete of each path that the manifest or the pending record lists and the disk no longer holds, so it also finds a pending file ...
+    100% okf/faces/README.md:131
+    87% okf/SPEC.md:878
+
+  #473 requirement: A new file gets its `_id` only when `materialize` stamps it.
+    100% okf/SPEC.md:784
+    100% okf/faces/README.md:159
+    82% okf/SPEC.md:3
+
+  #474 requirement: The ingest moves the concept to the new path, so a renamed pending file never gets a second concept.
+    100% okf/faces/README.md:168
+    100% okf/faces/README.md:172
+    88% okf/DEVIATIONS.md:69
+
+  #475 requirement: When a delete pass finds the file gone and deletes nothing (no confirmation, or core rejected the delete), the record takes back only the same byte...
+    100% okf/faces/README.md:172
+    90% okf/SPEC.md:878
+
+  #476 requirement: Tests: "a later ingest of a pending new file reuses the concept that its first ingest created, also in a new watcher: core rejected a later op", "a...
+    100% okf/DEVIATIONS.md:69
+    100% okf/faces/README.md:172
+
+  #487 requirement: ** After the import, the notes of a materialize of the new vault (its byte plan, in memory) must equal the notes of the face, byte for byte, withou...
+    100% okf/faces/README.md:279
+    91% okf/SPEC.md:1016
+
+  #488 requirement: `index.md` and `log.md` are regenerated faces that import never reads, so the check leaves them out.
+    100% okf/SPEC.md:1016
+    100% okf/faces/README.md:279
+    81% okf/SPEC.md:982
+
+  #490 requirement: A generation is the eviction point, so `opts.metadata` never carries the `swarm` allowlist (`okf/faces/lib/import.js:44`, `:380-390`).
+    100% okf/faces/README.md:296
+    80% okf/SPEC.md:1001
+
+  #491 requirement: The invite of the new vault lists only the swarm key of the peer that ran the import, and an indexer admits each writer again with `writers.add(key...
+    100% okf/faces/README.md:296
+    100% okf/store/README.md:119
+
+  #494 requirement: ** The face cannot hold some values that the view can: a scalar `null` is omitted, only the first `type` value is written, a reference or an object...
+    100% okf/SPEC.md:1041
+    100% okf/faces/README.md:314
+
+  #509 requirement: The firewall admits only the keys of its allowlist (see [Replication](#replication)).
+    100% okf/store/README.md:81
+    100% okf/store/README.md:119
+    100% okf/store/README.md:189
+    82% okf/SPEC.md:521
+    82% okf/store/README.md:307
+    81% okf/store/README.md:181
+
+  #511 requirement: It is the operator's claim: unsigned, never verified, provenance and not proof.
+    100% okf/SPEC.md:1001
+    100% okf/store/README.md:105
+
+  #514 rejection: It refuses a value that is not an array, a bad key and a key listed twice, each with `VAULT_BAD_SWARM_ALLOW` and the field name.
+    100% okf/store/README.md:119
+    85% okf/store/README.md:353
+
+  #519 requirement: So the invite of the new vault lists only the swarm key of the peer that ran the import.
+    100% okf/SECURITY_MODEL.md:71
+    100% okf/SPEC.md:1001
+    100% okf/faces/README.md:296
+    100% okf/store/README.md:119
+    89% okf/cli/README.md:350
+
+  #520 requirement: Pinned metadata never changes, so such a directory refuses the invite later with `VAULT_JOINED_WITHOUT_INVITE`.
+    100% okf/cli/README.md:69
+    100% okf/store/README.md:157
+
+  #521 requirement: Never autobee's `isIndexer`, which is always false, because every writer stands at weight 0 |
+    100% okf/store/README.md:177
+    89% okf/GLOSSARY.md:93
+    89% okf/SECURITY_MODEL.md:378
+
+  #529 rejection: Core grants the key of every `add-writer` op that it folds at the substrate, a rejected one too (`okf/core/lib/apply.js:375`).
+    100% okf/cli/README.md:119
+    100% okf/store/README.md:203
+    84% okf/cli/README.md:70
+
+  #532 rejection: A content op of a key with no `gov/writer` record is rejected `not-a-writer` (`okf/core/lib/apply.js:426`).
+    100% okf/DEVIATIONS.md:282
+    100% okf/core/README.md:90
+    100% okf/store/README.md:219
+    81% okf/SPEC.md:654
+
+  #534 rejection: A governance op of such a key is rejected `policy-governance`, because the issuer is not an indexer, and that check comes first (`okf/core/lib/appl...
+    100% okf/core/README.md:90
+    100% okf/store/README.md:219
+    84% okf/DEVIATIONS.md:282
+    83% okf/SPEC.md:654
+
+  #535 requirement: `append` resolves only once the local core holds the op's node.
+    100% okf/store/README.md:233
+    86% okf/store/README.md:246
+
+  #536 residual: `append` reports durable, not accepted.
+    100% okf/README.md:46
+    100% okf/store/README.md:246
+
+  #544 rejection: ** hyperswarm bans each key that the firewall rejects, and keeps a record of it until the ban is lifted.
+    100% okf/store/README.md:325
+    89% okf/SECURITY_MODEL.md:413
+
+  #546 rejection: The firewall still rejects that key at its next attempt.
+    100% okf/SECURITY_MODEL.md:413
+    100% okf/store/README.md:325
+    81% okf/cli/README.md:390
+
+  #551 requirement: The invite binds only the creator's key to a writer key.
+    100% okf/SECURITY_MODEL.md:55
+    100% okf/SECURITY_MODEL.md:411
+    100% okf/SECURITY_MODEL.md:413
+    100% okf/SPEC.md:521
+    100% okf/cli/README.md:70
+    100% okf/cli/README.md:72
+    100% okf/cli/README.md:138
+    100% okf/cli/README.md:211
+    100% okf/store/README.md:119
+    100% okf/store/README.md:340
+    100% okf/store/README.md:374
+
+  #552 requirement: A joiner folds no `gov/writer` record before it connects, so its firewall admits only the keys of the invite.
+    100% okf/cli/README.md:162
+    100% okf/store/README.md:382
+    82% okf/SECURITY_MODEL.md:151
+
+  #553 requirement: That is why the creator always lists its own swarm key.
+    100% okf/SECURITY_MODEL.md:413
+    100% okf/store/README.md:119
+    100% okf/store/README.md:382
+    82% okf/SECURITY_MODEL.md:55
+    82% okf/SECURITY_MODEL.md:411
+    82% okf/cli/README.md:69
+    82% okf/cli/README.md:138
+    82% okf/cli/README.md:171
+    82% okf/cli/README.md:211
+    82% okf/store/README.md:307
+    82% okf/store/README.md:374
+    82% okf/store/README.md:403
+
+  #554 requirement: So a late joiner needs a peer of the invite online, such as the creator, or it never learns its admission.
+    100% okf/cli/README.md:162
+    100% okf/store/README.md:382
+
+Each result is a candidate. Read the paragraphs before you restore or cut text.

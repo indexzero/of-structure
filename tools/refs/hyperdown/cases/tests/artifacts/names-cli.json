@@ -1,0 +1,356 @@
+[
+  {
+    "old": "help and usage errors carry the documented exit codes",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "help exits 0; no command, an unknown command, a missing argument, a bad key and a resolve without --keep exit 2",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "init creates a pinned vault and refuses to re-init",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "keys prints the swarm key before the directory holds a vault; init prints the same swarm key with the vault key, the writer key and the generation; a second init exits 1",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Merged into the keys and init test. Cut: the access of okf-vault.json. Proved by okf/store/test/metadata.test.js: \"vault metadata is deterministic and identical across peers\""
+  },
+  {
+    "old": "commands on unpinned storage fail with guidance, not junk vaults",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "a command on a directory that holds no vault exits 1 and names init and join",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "ingest a hand-authored file mints a concept; materialize round-trips it with _id/_rev",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "ingest prints one line for each file with its ops, then a summary line that counts the files already up to date (ADR-003)",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Merged into the ingest output test. Cut: the _id, _rev and body of the emitted file, and the materialize line (kept in the taxonomy test). Proved by okf/faces/test/materialize.test.js: \"frontmatter emission order is _id, _rev, type, then sorted keys (§6)\" and okf/faces/test/ingest.test.js: \"a hand-written note with one trailing newline parses and ingests without that newline in its body\""
+  },
+  {
+    "old": "refuses a vault-ld vault by marker, naming the right tool (ADR-006)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "every command that takes a vault directory refuses a vault-ld vault by its marker, exits 1 and names autovault-ld (ADR-006)",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "materialize exit taxonomy: 0 clean, 3 pending-only, 1 failure (ADR-004)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "materialize exits 0 on a clean run, 3 when only files that wait for an ingest remain, and 1 on a failure (ADR-004)",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Cut: the read of foreign.md after exit 3. Proved by okf/faces/test/preservation.test.js: \"materialize never deletes or overwrites a hand-authored .md, and reports it as pending-ingest\""
+  },
+  {
+    "old": "ingest reports hash-match skips as already up to date (ADR-003)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "ingest prints one line for each file with its ops, then a summary line that counts the files already up to date (ADR-003)",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "ingest preflights maxOpBytes: oversize file named, siblings unaffected (ADR-005)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "ingest exits 1 on an oversize file, and its line prints the encoded size of the op and the limit, never the size of the body",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Merged into the oversize test. Cut: the sibling ingest and the view keys of big and small. Proved by okf/faces/test/ingest.test.js: \"the oversize preflight refuses an oversize body by name, appends no op for it, and still ingests its sibling (ADR-005)\""
+  },
+  {
+    "old": "path-scoped ingest folds only the named file (ADR-001)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "ingest with paths ingests the named files only; a path outside the bundle, a missing path or a path that is no .md file exits 1 by name before any op (ADR-001)",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Merged into the path test. Cut: the view keys of mine and theirs, and the exit 3 of the next materialize. Proved by okf/faces/test/preservation.test.js: \"materialize never deletes or overwrites a hand-authored .md, and reports it as pending-ingest\"; the stdout assertions that stay show that the CLI ingests the named file only"
+  },
+  {
+    "old": "path-scoped ingest refuses bad paths by name, appending zero ops (ADR-001)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "ingest with paths ingests the named files only; a path outside the bundle, a missing path or a path that is no .md file exits 1 by name before any op (ADR-001)",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "status: a file another process ingested reports in-log, not pending-ingest (ADR-002)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "status prints one \"state<TAB>path\" row for each file and the count on stderr; --json prints rows of exactly { path, state }, sorted by path, the same bytes on each run (ADR-002)",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Merged into the status test. Cut: nothing of the CLI; the in-log state itself is proved by okf/faces/test/status.test.js: \"in-log: each file that holds the bytes that materialize writes is in-log, index.md and log.md included\""
+  },
+  {
+    "old": "status reports a foreign mid-write file and never ingests it (ADR-002)",
+    "from": "okf/cli/test/commands.test.js",
+    "deleted": "Every assertion is about the foreign state and about status being read-only, which okf/faces/test/status.test.js: \"pending-ingest and foreign: a file that the manifest does not list is pending-ingest when its frontmatter passes the `type` gate of ingest, and foreign when it does not\" and the readOnlyStatus helper of okf/faces/test/status.test.js prove; the row shape stays in \"status prints one \"state<TAB>path\" row for each file and the count on stderr; --json prints rows of exactly { path, state }, sorted by path, the same bytes on each run (ADR-002)\"."
+  },
+  {
+    "old": "status --json is stable across runs and covers dirty and absent (ADR-002)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "status prints one \"state<TAB>path\" row for each file and the count on stderr; --json prints rows of exactly { path, state }, sorted by path, the same bytes on each run (ADR-002)",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Cut: the dirty and absent rows. Proved by okf/faces/test/status.test.js: \"dirty: a file of the manifest whose bytes differ from the plan is dirty, after an edit on disk or a change in the vault\" and okf/faces/test/status.test.js: \"absent: a file of the plan that the directory does not hold is absent\""
+  },
+  {
+    "old": "wanted lists an unresolved link, ranked",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "wanted prints one \"count<TAB>path<TAB><- referrers\" row for each unresolved link and the count on stderr, and --json prints the rows",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "join + add-writer + remove-writer round trip (§8 governance plumbing)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "join prints the keys of the peer, and the same writer key on a reopen; add-writer needs a bound swarm key and prints the record; remove-writer prints the removal; add-writer from a peer that is not writable exits 1 (§8)",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Cut: the writer key differs from the vault key, and the access of the pinned file. Proved by okf/store/test/writers.test.js: \"writers.add and writers.remove round trip: the removal records the position that the store observed, every peer flags the later op revoked, and the next append of the removed writer fails VAULT_REVOKED\""
+  },
+  {
+    "old": "keys prints the writer key and the swarm key, and the swarm key before the directory holds a vault (T25)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "keys prints the swarm key before the directory holds a vault; init prints the same swarm key with the vault key, the writer key and the generation; a second init exits 1",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Cut: the invite lists the swarm key of the creator. Proved by okf/store/test/swarm.test.js: \"a new vault lists its creator's swarm key in metadata.swarm.allow, and the invite carries it\""
+  },
+  {
+    "old": "init --swarm-allow pins every value and the creator key in the invite, one key per value, and refuses a bad or repeated key before the store exists (T25, D-060 F10)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "--swarm-allow of init pins each key in the invite, and of join writes the local list and leaves the invite; a bad or repeated key exits 2 before either command writes",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "add-writer --swarm-key puts the swarm key on gov/writer, and a bad key is a usage error (T25)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "join prints the keys of the peer, and the same writer key on a reopen; add-writer needs a bound swarm key and prints the record; remove-writer prints the removal; add-writer from a peer that is not writable exits 1 (§8)",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Merged into the writers test. Cut: the swarmKey of the gov/writer record, read through the store, and the view hash after the bad key (a usage error before the vault opens). Proved by okf/store/test/writers.test.js: \"addWriter carries the swarm key onto gov/writer, and refuses a bad one before it appends\""
+  },
+  {
+    "old": "join refuses fresh storage without the invite, by name and before it creates anything; it reads the invite by name; a directory that the store API joined without the invite refuses it later, by name (D-060 F11)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "join exits 2 on fresh storage without the invite, and 1 on an invite that it cannot read, by name, before it creates anything; a reopen needs no invite; a directory that joined without the invite refuses it later by name",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "add-writer refuses, by name and before it appends, a writer that no record binds to a swarm key; a promotion keeps the bound key, and the invite binds the creator (D-060 F01)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "join prints the keys of the peer, and the same writer key on a reopen; add-writer needs a bound swarm key and prints the record; remove-writer prints the removal; add-writer from a peer that is not writable exits 1 (§8)",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "watch --swarm refuses by name without --bootstrap or --public-dht, before it opens the vault (T25)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "watch exits 2 by name on a --swarm without a DHT choice, a DHT flag without --swarm and a bad --bootstrap, before it opens the vault; bootstrap exits 2 on a missing or bad --port and a --host that is not IPv4",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "bootstrap refuses a missing or bad port and a host that is not IPv4 (T25)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "watch exits 2 by name on a --swarm without a DHT choice, a DHT flag without --swarm and a bad --bootstrap, before it opens the vault; bootstrap exits 2 on a missing or bad --port and a --host that is not IPv4",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "bootstrap runs a private DHT node, and watch --swarm --bootstrap replicates to an admitted peer through it (T25)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "bootstrap prints its address and exits 0 on SIGINT; watch --swarm --bootstrap joins the private swarm through it, so an admitted peer folds the ops of the vault, and prints the size of the local list of join",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "join --swarm-allow keeps a local list of swarm keys apart from the invite, and refuses a bad or repeated key (G3-P9 F03)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "--swarm-allow of init pins each key in the invite, and of join writes the local list and leaves the invite; a bad or repeated key exits 2 before either command writes",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Cut: the second check that the invite of the peer does not list the local key; the deepEqual of the two invites that stays says the same."
+  },
+  {
+    "old": "watch --swarm admits the local list of join: a late joiner whose creator is offline connects to the admitting indexer and becomes writable (G3-P9 F03)",
+    "from": "okf/cli/test/commands.test.js",
+    "deleted": "The connection of a late joiner through the local list is a claim about the store swarm, proved by okf/store/test/swarm.test.js: \"a late joiner whose creator is offline connects to the admitting indexer through a local allow, and becomes writable\"; the \"local allow:  1 key(s)\" line of watch stays in \"bootstrap prints its address and exits 0 on SIGINT; watch --swarm --bootstrap joins the private swarm through it, so an admitted peer folds the ops of the vault, and prints the size of the local list of join\"."
+  },
+  {
+    "old": "flags lists a seeded conflict; resolve clears it",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "flags prints one \"key<TAB>value\" row for each flag of the family and the count on stderr, and --json prints the rows; resolve prints the new head and the count of conflict flags still open",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Cut: the materialize and import of a generation after the resolve. Proved by okf/faces/test/generation.test.js: \"I11: materialize, then import, round-trips a non-trivial bundle with identity and byte fidelity\" and okf/store/test/metadata.test.js: \"generation chain: predecessorKey alone pins a deterministic writer namespace (§10)\""
+  },
+  {
+    "old": "T17: materialize warns when it writes an encrypted vault as plaintext, and keeps its exit code; import of that face warns about nothing; an unencrypted vault gets no warning",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "materialize of an encrypted vault prints the plaintext warning once, before the first plaintext write, so a failure partway or a crash finds it printed; an unencrypted vault gets no warning",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Merged into the plaintext warning test; the import half moved to \"import exits 1 with \"auto-okf import: <CODE>: ...\" on a refusal of the library, and with the path on a --metadata file that it cannot use; it creates nothing; the face of an encrypted vault imports with a key, with no plaintext warning\". Cut: the read of the secret in the bundle. Proved by okf/faces/test/materialize.test.js: \"materialize announces the plaintext directory before the first write, and a failure partway carries the warning\""
+  },
+  {
+    "old": "T24: auto-okf materialize exits 1 and names each value that the face cannot hold; an encrypted vault prints no value, no path and no key (D-060 F23)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "materialize exits 1 and prints one warning line for each value that the face cannot hold; for an encrypted vault the line holds the _id only, and no value, path or key",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Cut: the access of notes/ref.md. Proved by okf/faces/test/generation.test.js: \"materialize reports every value that the face cannot hold, by _id and key; fixed in the vault, the generation round-trips\""
+  },
+  {
+    "old": "F03: the in-process materialize announces the plaintext directory before the first write, and a failure partway carries the warning",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "materialize announces the plaintext directory before the first write, and a failure partway carries the warning",
+    "to": "okf/faces/test/materialize.test.js",
+    "note": "The test called the library and no command. Its setup now makes the encrypted vault with Bundle.init, not with auto-okf init."
+  },
+  {
+    "old": "F03: auto-okf materialize prints the plaintext warning before the first plaintext write, so a failure partway or a crash finds it printed",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "materialize of an encrypted vault prints the plaintext warning once, before the first plaintext write, so a failure partway or a crash finds it printed; an unencrypted vault gets no warning",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "undelete restores a tombstoned concept",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "undelete exits 0 on a tombstoned concept and prints its id",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "watch ingests a human edit in the foreground and exits on SIGINT",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "watch prints each ingest and each op that core rejects, keeps running, ingests a file saved while it runs, and exits 0 on SIGINT",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Merged with the rejection test of watch. The live ingest is now a new file, not a field edit; the library proof of a live edit is okf/faces/test/watcher.test.js: \"a watcher that watches the directory ingests a saved edit by itself, with no call to scan() or ingestFile()\""
+  },
+  {
+    "old": "ingest names each op that core rejects, with the file and the reason, and exits 1; the file stays pending (D-055 Q1)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "ingest exits 1 and names each op that core rejects, with the file and the reason; without --confirm-deletes it skips a delete by name, and with it a rejected delete is named too",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Cut: the pending notice of the next materialize and the read of the file. Proved by okf/faces/test/ingest.test.js: \"a body that core rejects on an established concept is not recorded as ingested: it stays pending, materialize keeps it, and ingest names the rejection\""
+  },
+  {
+    "old": "watch prints each op that core rejects, by name, and keeps running (D-055 Q1)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "watch prints each ingest and each op that core rejects, keeps running, ingests a file saved while it runs, and exits 0 on SIGINT",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "ingest --confirm-deletes names a delete that core rejects and exits 1; the next ingest retries the delete (G3-P8 F02)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "ingest exits 1 and names each op that core rejects, with the file and the reason; without --confirm-deletes it skips a delete by name, and with it a rejected delete is named too",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Cut: the retry after the policy is lifted, and the view reads. Proved by okf/faces/test/ingest.test.js: \"a confirmed delete that core rejects emits rejected, keeps the manifest entry and the pending record, and a later scan retries it\""
+  },
+  {
+    "old": "T24: auto-okf import makes a vault from a face, prints the counts and the check, and writes nothing to the face",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "import prints the keys, the generation, the predecessor, the counts, the fidelity line and the invite line, and nothing on stderr; --metadata, --predecessor and --encryption-key reach the new okf-vault.json",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Cut: the tree hash of the face, the entries of the base, the head text and the new key. Proved by okf/faces/test/generation.test.js: \"I11: materialize, then import, round-trips a non-trivial bundle with identity and byte fidelity\""
+  },
+  {
+    "old": "T24: auto-okf import carries --metadata and records --predecessor in the new okf-vault.json",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "import prints the keys, the generation, the predecessor, the counts, the fidelity line and the invite line, and nothing on stderr; --metadata, --predecessor and --encryption-key reach the new okf-vault.json",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Split: the success lines went to the import output test, the --metadata errors to \"import exits 1 with \"auto-okf import: <CODE>: ...\" on a refusal of the library, and with the path on a --metadata file that it cannot use; it creates nothing; the face of an encrypted vault imports with a key, with no plaintext warning\". Cut: the 100 KB body, IMPORT_OVERSIZE, rate and schemaVersion, the generation hash of the file. Proved by okf/faces/test/import.test.js: \"the new vault carries limits, rate and schemaVersion, so a 100 KB body and a deep path survive\", okf/faces/test/import.test.js: \"import checks each op against maxOpBytes as encoded, before it appends\" and okf/store/test/metadata.test.js: \"generation chain: predecessorKey alone pins a deterministic writer namespace (§10)\""
+  },
+  {
+    "old": "T24: auto-okf import --encryption-key makes a vault whose files hold no plaintext of the face; an unencrypted control holds it; no plaintext warning",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "import prints the keys, the generation, the predecessor, the counts, the fidelity line and the invite line, and nothing on stderr; --metadata, --predecessor and --encryption-key reach the new okf-vault.json",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Merged: one assertion that --encryption-key gives encrypted: true stays. Cut: the plaintext scan of the files and of the cores, and the control. Proved by okf/faces/test/import.test.js: \"an import with a key makes a vault whose files hold no plaintext of the face, neither a body nor a path; an unencrypted control holds both\""
+  },
+  {
+    "old": "T24: auto-okf import refuses by name before it writes: a pinned or non-empty <dir>, a vault-ld <dir>, an open collision, a missing face",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "import exits 1 with \"auto-okf import: <CODE>: ...\" on a refusal of the library, and with the path on a --metadata file that it cannot use; it creates nothing; the face of an encrypted vault imports with a key, with no plaintext warning",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Cut: the non-empty <dir>, the open collision and the tree hashes; the vault-ld <dir> moved to \"every command that takes a vault directory refuses a vault-ld vault by its marker, exits 1 and names autovault-ld (ADR-006)\". Proved by okf/faces/test/import.test.js: \"import refuses a pinned, non-empty or non-directory <dir> by name and writes nothing; a trailing slash names the same <dir>\" and okf/faces/test/import.test.js: \"import refuses a face that holds a .conflict- copy, a reserved .okf- note or a symlink, by name, before it writes\""
+  },
+  {
+    "old": "T24: auto-okf import usage errors exit 2 and write nothing (bad or empty key, bad predecessor, a missing argument)",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "import exits 2 and creates nothing on a bad or empty --encryption-key, a bad --predecessor and a missing <dir>",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "old": "T24: auto-okf import prints every difference and every warning, and exits 1 on IMPORT_FIDELITY",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "import exits 1 on IMPORT_FIDELITY and prints each warning, the counts and each difference on stderr",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Cut: the entries of the base after the failure. Proved by okf/faces/test/import.test.js: \"a truncated note fails the import by name with IMPORT_FIDELITY, and import removes the new directory\""
+  },
+  {
+    "old": "F02 (T24): the in-process import refuses a key that is not 32 bytes by name, false, empty and zero included, before it writes; and a factory that drops the key",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "import refuses a key that is not 32 bytes by name, false, empty and zero included, before it writes; and a factory that drops the key",
+    "to": "okf/faces/test/import.test.js",
+    "note": "The test called importFace and no command. Body kept."
+  },
+  {
+    "old": "T24, decision 8: import refuses to make an unencrypted generation of an encrypted vault, by name, before it writes",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "import exits 1 with \"auto-okf import: <CODE>: ...\" on a refusal of the library, and with the path on a --metadata file that it cannot use; it creates nothing; the face of an encrypted vault imports with a key, with no plaintext warning",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Merged: the exit code and the line stay. Cut: the importFace call and the plaintext scan. Proved by okf/faces/test/import.test.js: \"import refuses to make an unencrypted generation of an encrypted vault, by name, before it writes: the metadata of the predecessor says encrypted, or the face holds .okf-encrypted; with a key the new vault is encrypted\" and okf/faces/test/import.test.js: \"an import with a key makes a vault whose files hold no plaintext of the face, neither a body nor a path; an unencrypted control holds both\""
+  },
+  {
+    "old": "F02 (D-060): materialize marks the face of an encrypted vault, and import of that face without a key refuses by name before it writes, without --metadata too",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "import exits 1 with \"auto-okf import: <CODE>: ...\" on a refusal of the library, and with the path on a --metadata file that it cannot use; it creates nothing; the face of an encrypted vault imports with a key, with no plaintext warning",
+    "to": "okf/cli/test/commands.test.js",
+    "cut": "Merged: the exit code and the line stay. Cut: the mark in the face, the importFace call, the tree hash and the unencrypted control. Proved by okf/faces/test/materialize.test.js: \"materialize marks the bundle of an encrypted vault with .okf-encrypted before it writes a note, and does not write the mark again; the bundle of an unencrypted vault gets no mark\" and okf/faces/test/import.test.js: \"import refuses to make an unencrypted generation of an encrypted vault, by name, before it writes: the metadata of the predecessor says encrypted, or the face holds .okf-encrypted; with a key the new vault is encrypted\""
+  },
+  {
+    "old": "F03 (D-060): auto-okf materialize exits 1 and names a path whose spelling folds together with another one, before an import",
+    "from": "okf/cli/test/commands.test.js",
+    "deleted": "The path fold is a lossy value like any other, proved by okf/faces/test/generation.test.js: \"materialize reports each path whose spelling folds together with another one as lossy (key path), on every file system; fixed in the vault, the generation keeps every path\"; the warning line and exit 1 stay in \"materialize exits 1 and prints one warning line for each value that the face cannot hold; for an encrypted vault the line holds the _id only, and no value, path or key\"."
+  },
+  {
+    "old": "F06 (D-060): auto-okf import refuses a note whose frontmatter holds no _id, by name, before it writes",
+    "from": "okf/cli/test/commands.test.js",
+    "deleted": "The refusal is proved by okf/faces/test/import.test.js: \"import refuses a note whose frontmatter holds no _id, by name, before it writes; a note that does not import fails the import with its warning; a successful import returns no warnings\"; exit 1 and the \"auto-okf import: <CODE>:\" line stay in \"import exits 1 with \"auto-okf import: <CODE>: ...\" on a refusal of the library, and with the path on a --metadata file that it cannot use; it creates nothing; the face of an encrypted vault imports with a key, with no plaintext warning\"."
+  },
+  {
+    "old": "F09 (D-060): the oversize line of ingest prints the encoded op size and the limit, so a body below the limit is never the error",
+    "from": "okf/cli/test/commands.test.js",
+    "new": "ingest exits 1 on an oversize file, and its line prints the encoded size of the op and the limit, never the size of the body",
+    "to": "okf/cli/test/commands.test.js"
+  },
+  {
+    "added": "materialize marks the bundle of an encrypted vault with .okf-encrypted before it writes a note, and does not write the mark again; the bundle of an unencrypted vault gets no mark",
+    "to": "okf/faces/test/materialize.test.js",
+    "why": "No library test read the .okf-encrypted mark; only CLI tests did."
+  },
+  {
+    "added": "atomicWrite stops with MODIFIED when the file does not hold the hash that the caller observed, and leaves the file as it is and no temp file",
+    "to": "okf/faces/test/materialize.test.js",
+    "why": "The precondition of atomicWrite had no direct test (fsatomic.js 157-165)."
+  },
+  {
+    "added": "statOrNull gives null for a path that does not exist, and rejects with every other error of the file system",
+    "to": "okf/faces/test/materialize.test.js",
+    "why": "The rethrow of statOrNull had no test (fsatomic.js 263-264); the baseline counted it through a coverage artifact."
+  },
+  {
+    "added": "readView ignores a key of a kind that it does not know under a concept",
+    "to": "okf/faces/test/materialize.test.js",
+    "why": "The default branch of readView had no test (view.js 72)."
+  },
+  {
+    "added": "the plan never puts two concepts in one file: a concept at the path of a conflicted copy does not replace the copy",
+    "to": "okf/faces/test/materialize.test.js",
+    "why": "The guard of planBundle had no test (materialize.js 204-207); only a view that apply cannot produce reaches it."
+  },
+  {
+    "added": "import refuses a <dir> that is a dangling symlink, by name, and rejects with the error of the file system when it cannot read <dir>; it writes nothing",
+    "to": "okf/faces/test/import.test.js",
+    "why": "refuseUsedDir had no test of a dangling symlink or of a read error that is not ENOENT (import.js 227, 231-232)."
+  },
+  {
+    "added": "import refuses to make an unencrypted generation of an encrypted vault, by name, before it writes: the metadata of the predecessor says encrypted, or the face holds .okf-encrypted; with a key the new vault is encrypted",
+    "to": "okf/faces/test/import.test.js",
+    "why": "IMPORT_ENCRYPTION_KEY_REQUIRED, by metadata and by mark, was proved through the CLI only (import.js 98-99, 103-104, 403, 411-417)."
+  },
+  {
+    "added": "any entry at .okf-encrypted marks the face: import without a key refuses a directory or a dangling symlink at that name",
+    "to": "okf/faces/test/import.test.js",
+    "why": "import reads the mark with lstat so that it fails closed, and no test said so."
+  },
+  {
+    "added": "an import with a key makes a vault whose files hold no plaintext of the face, neither a body nor a path; an unencrypted control holds both",
+    "to": "okf/faces/test/import.test.js",
+    "why": "The at-rest check of an encrypted import ran through the CLI only."
+  },
+  {
+    "added": "a watcher that watches the directory ingests a saved edit by itself, with no call to scan() or ingestFile()",
+    "to": "okf/faces/test/watcher.test.js",
+    "why": "Every faces test passed watch: false, so only the CLI ran the fs.watch callback (ingest.js 89-98)."
+  }
+]

@@ -29,6 +29,10 @@
     {
       "glob": "**/*.min.js",
       "reason": "Minified files have no authored comments."
+    },
+    {
+      "glob": "**/refs/**",
+      "reason": "Reference cases hold scripts from other repositories, as they were."
     }
   ],
   "limits": {
@@ -63,6 +67,10 @@
       {
         "glob": "**/fixtures/**",
         "reason": "Test input reproduces outside data."
+      },
+      {
+        "glob": "**/refs/**",
+        "reason": "Reference cases quote the faults that they record."
       }
     ],
     "vale": "vale/docs.vale.ini"

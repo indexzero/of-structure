@@ -1,0 +1,446 @@
+[
+  {
+    "old": "T15: the ordinary ingest preflight checks a body against the vault's own maxOpBytes (G26)",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "the oversize preflight checks the encoded op against the vault's own maxOpBytes, not the default limit",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "T15: parseNote inverts renderNote for every body, trailing newlines included (G25)",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "parseNote inverts renderNote for every body, trailing newlines included",
+    "to": "okf/faces/test/materialize.test.js"
+  },
+  {
+    "old": "T15: a hand-written note with one trailing newline parses and ingests as before",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "a hand-written note with one trailing newline parses and ingests without that newline in its body",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "T15: a hand-written body that ends in a newline keeps it through ingest and materialize (G25)",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "a hand-written body that ends in a newline keeps it through ingest and materialize",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "F05: a symlink in the face that leads out of it fails materialize by name before any change, and the files outside stay",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "a symlink in the face that leads out of it fails materialize by name before any change, and the files outside stay",
+    "to": "okf/faces/test/materialize.test.js"
+  },
+  {
+    "old": "I11 (T24): materialize, then import, round-trips a non-trivial bundle with identity and byte fidelity",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "I11: materialize, then import, round-trips a non-trivial bundle with identity and byte fidelity",
+    "to": "okf/faces/test/generation.test.js"
+  },
+  {
+    "old": "I11 (T24): a second generation round-trips, and keeps even _rev",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "I11: a second generation round-trips, and keeps even _rev",
+    "to": "okf/faces/test/generation.test.js"
+  },
+  {
+    "old": "T14 (T24): concepts at dot-segment paths survive the import, and the ordinary ingest still ignores them (G24)",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "concepts at dot-segment paths survive the import, and the ordinary ingest still ignores them",
+    "to": "okf/faces/test/generation.test.js"
+  },
+  {
+    "old": "T24: import refuses a face that holds a .conflict- copy, a reserved .okf- note or a symlink, by name, before it writes",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "import refuses a face that holds a .conflict- copy, a reserved .okf- note or a symlink, by name, before it writes",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "T16 (T24): a collision resolved in the face imports, and each _id keeps its note (G28)",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "a collision resolved in the face imports, and each _id keeps its note",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "T15 (T24): a body of \"text\\\\n\\\\n\" round-trips byte for byte (G25)",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "a body of \"text\\\\n\\\\n\" round-trips byte for byte",
+    "to": "okf/faces/test/generation.test.js"
+  },
+  {
+    "old": "T15 (T24): the new vault carries limits, rate and schemaVersion, so a 100 KB body and a deep path survive (G26, D-047 F16)",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "the new vault carries limits, rate and schemaVersion, so a 100 KB body and a deep path survive",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "D-048 F02 (T24): import checks each op against maxOpBytes as encoded, before it appends",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "import checks each op against maxOpBytes as encoded, before it appends",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "D-048 F02 (T24): an op that core rejects fails the import by name, and import removes the new directory",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "an op that core rejects fails the import by name, and import removes the new directory",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "T13 (T24): a truncated note fails the import by name with IMPORT_FIDELITY, and import removes the new directory",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "a truncated note fails the import by name with IMPORT_FIDELITY, and import removes the new directory",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "T18 (T24): import refuses a pinned, non-empty or non-directory <dir> by name and writes nothing; a trailing slash names the same <dir> (G16, G19)",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "import refuses a pinned, non-empty or non-directory <dir> by name and writes nothing; a trailing slash names the same <dir>",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "G3-P8 F01 (T24): a second import into the same <dir> refuses by name before its initBundle and deletes nothing; the vault, pin and files of the first import stay, for an absent and an existing empty <dir>",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "a second import into the same <dir> refuses by name before its initBundle and deletes nothing; the vault, pin and files of the first import stay, for an absent and an existing empty <dir>",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "T24: the face holds each head only, so a body conflict open in the predecessor crosses as its head",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "the face holds each head only, so a body conflict open in the predecessor crosses as its head",
+    "to": "okf/faces/test/generation.test.js"
+  },
+  {
+    "old": "T24: compareNotes reports every difference by path, without _rev lines",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "compareNotes reports every difference by path, without _rev lines",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "T24: materialize reports every value that the face cannot hold, by _id and key; fixed in the vault, the generation round-trips",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "materialize reports every value that the face cannot hold, by _id and key; fixed in the vault, the generation round-trips",
+    "to": "okf/faces/test/generation.test.js"
+  },
+  {
+    "old": "F03 (D-060): materialize reports each path whose spelling folds together with another one as lossy (key path), on every file system; fixed in the vault, the generation keeps every path",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "materialize reports each path whose spelling folds together with another one as lossy (key path), on every file system; fixed in the vault, the generation keeps every path",
+    "to": "okf/faces/test/generation.test.js"
+  },
+  {
+    "old": "F21 (D-060): import mode reads no .okf-pending.json of the face: a stale record attaches no note, and a record that does not parse is not read",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "import mode reads no .okf-pending.json of the face: a stale record attaches no note, and a record that does not parse is not read",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "F05 (D-060): a successful import leaves no claim file, at the top of <dir> or in <dir>/db/, where the store moves it at init",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "a successful import leaves no claim file, at the top of <dir> or in <dir>/db/, where the store moves it at init",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "F06 (D-060): import refuses a note whose frontmatter holds no _id, by name, before it writes; a note that does not import fails the import with its warning; a successful import returns no warnings",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "import refuses a note whose frontmatter holds no _id, by name, before it writes; a note that does not import fails the import with its warning; a successful import returns no warnings",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "F07 (D-060): materialize reports a field value that holds a lone UTF-16 surrogate: the note gets U+FFFD in its place",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "materialize reports a field value that holds a lone UTF-16 surrogate: the note gets U+FFFD in its place",
+    "to": "okf/faces/test/generation.test.js"
+  },
+  {
+    "old": "F08 (D-060): import refuses a note under a directory with a reserved .okf- name, in any case, by name, before it writes",
+    "from": "okf/faces/test/generation.test.js",
+    "new": "import refuses a note under a directory with a reserved .okf- name, in any case, by name, before it writes",
+    "to": "okf/faces/test/import.test.js"
+  },
+  {
+    "old": "P7 (#28): a double-suffixed human file ingests to the fully-stripped base path",
+    "from": "okf/faces/test/ingest-conflict-suffix.test.js",
+    "new": "a file with two .conflict- suffixes ingests at the base path with every suffix stripped, not at a reserved path that apply rejects",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "P1: a squatted mint id does not capture an ingested file’s fields",
+    "from": "okf/faces/test/ingest-squat-mint.test.js",
+    "new": "a squatted mint id captures no field of an ingested file: ingest reads the minted _id from the view, not from the op tag",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "ingest of a single field edit emits exactly one op (minimality)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "ingest of a single field edit emits exactly one op (minimality)",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "ingest of a body edit emits exactly one SetBody citing the file _rev",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "ingest of a body edit emits exactly one SetBody that cites the _rev of the file",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "full roundtrip: materialize -> edit -> ingest -> materialize is stable",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "materialize, edit, ingest, materialize is stable: the second scan emits no op and the second materialize writes no file",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "rename + concurrent edit merge survives the roundtrip",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "a rename merged with a concurrent body edit materializes at the new path with the edit, and its scan emits no op",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "deleting a file emits DeleteConcept only when the guard confirms",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "a deleted file emits DeleteConcept only when confirmDelete confirms",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "adopting an unknown _id creates the concept (generation-cycle contract)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "ingest of a file with an unknown _id adopts it: the concept is created under that _id",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "oversize body preflight: named refusal, zero ops, siblings unaffected (ADR-005)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "the oversize preflight refuses an oversize body by name, appends no op for it, and still ingests its sibling (ADR-005)",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "the oversize preflight encodes the set-body op: a body just below maxOpBytes whose op is over it appends nothing and stays pending (D-048 F02)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "the oversize preflight encodes the set-body op: a body just below maxOpBytes whose op is over it appends nothing and stays pending",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "the oversize preflight counts the UTF-8 bytes of an _id, as the codec does: an _id of 32 code units and 96 bytes is not the shorter id (G3-P8 F03)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "the oversize preflight counts the UTF-8 bytes of an _id, as the codec does: an _id of 32 code units and 96 bytes is not the shorter id",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "a body that core rejects on an established concept is not recorded as ingested: it stays pending, materialize keeps it, and ingest names the rejection (D-048 F02)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "a body that core rejects on an established concept is not recorded as ingested: it stays pending, materialize keeps it, and ingest names the rejection",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "a confirmed delete that core rejects emits rejected, keeps the manifest entry and the pending record, and a later scan retries it (G3-P8 F02)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "a confirmed delete that core rejects emits rejected, keeps the manifest entry and the pending record, and a later scan retries it",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "a later ingest of a pending new file reuses the concept that its first ingest created, also in a new watcher: core rejected a later op (D-055 Q2)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "a later ingest of a pending new file reuses the concept that its first ingest created, also in a new watcher: core rejected a later op",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "a later ingest of a new file whose ingest failed after its create reuses that concept (D-055 Q2)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "a later ingest of a new file whose ingest failed after its create reuses that concept",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "scan() deletes a pending file that is gone, though the manifest never listed it: a new watcher, with confirmDelete (D-061 R02)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "scan() deletes a pending file that is gone, though the manifest never listed it: a new watcher, with confirmDelete",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "a renamed pending file keeps its concept: scan() moves the concept with it and attaches no second one (D-060 F04)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "a renamed pending file keeps its concept: scan() moves the concept with it and attaches no second one",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "a stale pending record attaches no file: its concept moved with a note that carries its _id, or another writer moved it (D-060 F04)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "a stale pending record attaches no file: its concept moved with a note that carries its _id, or another writer moved it",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "a pending record whose file a scan found gone attaches only the same bytes back, never a new note (D-060 F04)",
+    "from": "okf/faces/test/ingest.test.js",
+    "new": "a pending record whose file a scan found gone attaches only the same bytes back, never a new note",
+    "to": "okf/faces/test/ingest.test.js"
+  },
+  {
+    "old": "materialize is byte-deterministic across two runs of the same view (I9)",
+    "from": "okf/faces/test/materialize.test.js",
+    "new": "I9: materialize is byte-deterministic across two runs of the same view",
+    "to": "okf/faces/test/materialize.test.js"
+  },
+  {
+    "old": "materialize is byte-identical on a replicated peer (I9 convergence)",
+    "from": "okf/faces/test/materialize.test.js",
+    "new": "I9: materialize is byte-identical on a replicated peer",
+    "to": "okf/faces/test/materialize.test.js"
+  },
+  {
+    "old": "materialize is byte-identical on a from-scratch rebuilt view (I3/I9)",
+    "from": "okf/faces/test/materialize.test.js",
+    "new": "I3, I9: materialize is byte-identical on a view rebuilt from the log",
+    "to": "okf/faces/test/materialize.test.js"
+  },
+  {
+    "old": "emitted bundle passes the independent OKF v0.1 conformance check",
+    "from": "okf/faces/test/materialize.test.js",
+    "new": "the bundle that materialize writes passes the independent OKF v0.1 conformance check",
+    "to": "okf/faces/test/materialize.test.js"
+  },
+  {
+    "old": "frontmatter emission order is _id, _rev, type, then sorted keys (§6)",
+    "from": "okf/faces/test/materialize.test.js",
+    "new": "frontmatter emission order is _id, _rev, type, then sorted keys (§6)",
+    "to": "okf/faces/test/materialize.test.js"
+  },
+  {
+    "old": "root index.md carries okf_version and lists concepts then subdirs (OKF §6)",
+    "from": "okf/faces/test/materialize.test.js",
+    "new": "root index.md carries okf_version and lists concepts then subdirs (OKF §6)",
+    "to": "okf/faces/test/materialize.test.js"
+  },
+  {
+    "old": "log.md is # Update Log with ISO date headings newest-first (OKF §7)",
+    "from": "okf/faces/test/materialize.test.js",
+    "new": "log.md is # Update Log with ISO date headings newest-first (OKF §7)",
+    "to": "okf/faces/test/materialize.test.js"
+  },
+  {
+    "old": "wanted() ranks unwritten concepts by referrer count (§4/§9)",
+    "from": "okf/faces/test/materialize.test.js",
+    "new": "wanted() ranks unwritten concepts by referrer count (§4/§9)",
+    "to": "okf/faces/test/materialize.test.js"
+  },
+  {
+    "old": "N3: a hand-authored .md is never deleted or overwritten by materialize",
+    "from": "okf/faces/test/preservation.test.js",
+    "new": "materialize never deletes or overwrites a hand-authored .md, and reports it as pending-ingest",
+    "to": "okf/faces/test/preservation.test.js"
+  },
+  {
+    "old": "N3: a failed ingest (type-less file) never lets materialize delete the human file",
+    "from": "okf/faces/test/preservation.test.js",
+    "new": "a failed ingest (type-less file) never lets materialize delete the human file",
+    "to": "okf/faces/test/preservation.test.js"
+  },
+  {
+    "old": "N3: a renamed concept\\'s old path is pruned from the manifest (no stale later delete)",
+    "from": "okf/faces/test/preservation.test.js",
+    "new": "materialize prunes the old path of a renamed concept from the manifest, so the same bytes back at that path are not deleted",
+    "to": "okf/faces/test/preservation.test.js"
+  },
+  {
+    "old": "N3: a human EDIT to a materialized concept file is preserved, not clobbered",
+    "from": "okf/faces/test/preservation.test.js",
+    "new": "materialize keeps a human edit of a materialized concept file, and does not overwrite it",
+    "to": "okf/faces/test/preservation.test.js"
+  },
+  {
+    "old": "materialize removes only its own prior outputs (renamed concept old path)",
+    "from": "okf/faces/test/preservation.test.js",
+    "new": "materialize removes its own output at the old path of a renamed concept, and prunes the empty directory",
+    "to": "okf/faces/test/preservation.test.js"
+  },
+  {
+    "old": "forceMirror overwrites and deletes unconditionally (operator escape hatch)",
+    "from": "okf/faces/test/preservation.test.js",
+    "new": "forceMirror overwrites a human edit of a manifest file, and leaves a file that no manifest lists",
+    "to": "okf/faces/test/preservation.test.js"
+  },
+  {
+    "old": "conflict-copy round-trip: a pathcollision loser materializes and re-ingests stably",
+    "from": "okf/faces/test/preservation.test.js",
+    "new": "a pathcollision loser materializes as a conflicted copy, and its ingest emits no op",
+    "to": "okf/faces/test/preservation.test.js"
+  },
+  {
+    "old": "#30(1): delete-before-move ordering resurrects the moved concept (no data loss)",
+    "from": "okf/faces/test/watcher.test.js",
+    "new": "a delete of the old path that lands before the ingest of the moved file loses no concept: the ingest undeletes it at the new path",
+    "to": "okf/faces/test/watcher.test.js"
+  },
+  {
+    "old": "#30(2): live event ordering — deferred delete never tombstones a moved concept",
+    "from": "okf/faces/test/watcher.test.js",
+    "new": "the watcher defers the delete of a vanished path, so a move that it sees old path first never tombstones the concept",
+    "to": "okf/faces/test/watcher.test.js"
+  },
+  {
+    "old": "#30(3): a directory event triggers a rescan that lands the move",
+    "from": "okf/faces/test/watcher.test.js",
+    "new": "a directory event makes the watcher rescan, and the rescan ingests the moved file",
+    "to": "okf/faces/test/watcher.test.js"
+  },
+  {
+    "old": "#30(4): restoring a deleted file on disk undeletes the concept",
+    "from": "okf/faces/test/watcher.test.js",
+    "new": "the ingest of a file restored on disk undeletes its concept",
+    "to": "okf/faces/test/watcher.test.js"
+  },
+  {
+    "added": "in-log: each file that holds the bytes that materialize writes is in-log, index.md and log.md included",
+    "to": "okf/faces/test/status.test.js",
+    "why": "status.js had no direct test in this package; this one pins a state of its vocabulary or a case that its comments name."
+  },
+  {
+    "added": "in-log does not need the emission manifest: the bytes of the plan decide",
+    "to": "okf/faces/test/status.test.js",
+    "why": "status.js had no direct test in this package; this one pins a state of its vocabulary or a case that its comments name."
+  },
+  {
+    "added": "the rows are in byte order of path, not in UTF-16 order",
+    "to": "okf/faces/test/status.test.js",
+    "why": "status.js had no direct test in this package; this one pins a state of its vocabulary or a case that its comments name."
+  },
+  {
+    "added": "absent: a file of the plan that the directory does not hold is absent",
+    "to": "okf/faces/test/status.test.js",
+    "why": "status.js had no direct test in this package; this one pins a state of its vocabulary or a case that its comments name."
+  },
+  {
+    "added": "absent: a directory that does not exist gives every file of the plan as absent, and status does not create it",
+    "to": "okf/faces/test/status.test.js",
+    "why": "status.js had no direct test in this package; this one pins a state of its vocabulary or a case that its comments name."
+  },
+  {
+    "added": "dirty: a file of the manifest whose bytes differ from the plan is dirty, after an edit on disk or a change in the vault",
+    "to": "okf/faces/test/status.test.js",
+    "why": "status.js had no direct test in this package; this one pins a state of its vocabulary or a case that its comments name."
+  },
+  {
+    "added": "dirty: a file of the manifest that the plan no longer holds is dirty while it is on disk, and gets no row once it is gone",
+    "to": "okf/faces/test/status.test.js",
+    "why": "status.js had no direct test in this package; this one pins a state of its vocabulary or a case that its comments name."
+  },
+  {
+    "added": "dirty: an index.md or log.md that the manifest does not list is dirty, never pending-ingest or foreign",
+    "to": "okf/faces/test/status.test.js",
+    "why": "status.js had no direct test in this package; this one pins a state of its vocabulary or a case that its comments name."
+  },
+  {
+    "added": "pending-ingest and foreign: a file that the manifest does not list is pending-ingest when its frontmatter passes the `type` gate of ingest, and foreign when it does not",
+    "to": "okf/faces/test/status.test.js",
+    "why": "status.js had no direct test in this package; this one pins a state of its vocabulary or a case that its comments name."
+  },
+  {
+    "added": "pending-ingest: a hand-written file at a path of the plan, in a directory with no manifest, is judged by its own frontmatter",
+    "to": "okf/faces/test/status.test.js",
+    "why": "status.js had no direct test in this package; this one pins a state of its vocabulary or a case that its comments name."
+  },
+  {
+    "added": "a file under a dot name, or one that is not .md, gets no row",
+    "to": "okf/faces/test/status.test.js",
+    "why": "status.js had no direct test in this package; this one pins a state of its vocabulary or a case that its comments name."
+  },
+  {
+    "added": "status rejects with the error of the file system when it cannot read the directory or a file of the plan",
+    "to": "okf/faces/test/status.test.js",
+    "why": "status.js had no direct test in this package; this one pins a state of its vocabulary or a case that its comments name."
+  }
+]

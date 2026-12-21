@@ -1,0 +1,1976 @@
+[
+ {
+  "file": "okf/GLOSSARY.md",
+  "section": 3,
+  "sub": null,
+  "ctx": "sition of an op's node in its [writer](#writer)'s core, `node.length - 1`. Unforgeable and the same on every peer. A writer's seqs increase, and can have gaps (SPEC §3). One half of a [tag](#tag-opid). *Not this:** not the glob"
+ },
+ {
+  "file": "okf/GLOSSARY.md",
+  "section": 10,
+  "sub": null,
+  "ctx": "erialize` writes the live view to a [bundle](#bundle). `auto-okf import` then creates a new vault from that bundle in a new directory, with `_id` adoption. See SPEC §10 for the rules of import. *Not this:** not an op. No op in t"
+ },
+ {
+  "file": "okf/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "cation bypass | | Writers order concurrent writes by their own clocks. | Keep clocks in sync. A slow clock loses every race. Two hours ahead stalls the peer. | SPEC §8 | | A non-indexer writer has a budget of 1024 ops, refilled"
+ },
+ {
+  "file": "okf/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "he peer. | SPEC §8 | | A non-indexer writer has a budget of 1024 ops, refilled by accepted indexer ops. | Raise the ceiling, or admit the agents as indexers. | SPEC §8 | | `append` reports durable, not accepted. Ingest reports "
+ },
+ {
+  "file": "okf/README.md",
+  "section": 10,
+  "sub": null,
+  "ctx": "ADME | | Within a generation the log only grows, and nothing written can be removed. | To redact, import into a new generation and destroy every old replica. | SPEC §10 | | One op, so one body, is at most 64 KiB. A path is at mo"
+ },
+ {
+  "file": "okf/README.md",
+  "section": 3,
+  "sub": null,
+  "ctx": " replica. | SPEC §10 | | One op, so one body, is at most 64 KiB. A path is at most 1,024 bytes and 64 segments. | Split large documents into linked concepts. | SPEC §3 | | Tags are an OR-set. Other fields are last-writer-wins, "
+ },
+ {
+  "file": "okf/README.md",
+  "section": 5,
+  "sub": null,
+  "ctx": "th persist until `resolve`. | Run a resolve step before `materialize`. `import` refuses an open path collision, and carries only the head of a body conflict. | SPEC §5 | | Correctness relies on undocumented behaviour of autobee"
+ },
+ {
+  "file": "okf/README.md",
+  "section": 2,
+  "sub": null,
+  "ctx": "s the edit into the smallest set of ops. The op log is the source of truth. The bundle and the view are projections of that log, and neither is authoritative ([SPEC §2](./SPEC.md)). auto-okf has no RDF, and it has its own store"
+ },
+ {
+  "file": "okf/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": " peer take effect only after an indexer admits it with `add-writer`. Until autobee adds the peer, its store refuses every append with `VAULT_NOT_WRITABLE`. See SPEC §8 and [`@auto-okf/store`](./store/README.md). # The flagship examp"
+ },
+ {
+  "file": "okf/README.md",
+  "section": 9,
+  "sub": null,
+  "ctx": "md) wants to be written?) rejections…) ``` No component treats a bundle as authoritative. An edit of a file in the bundle enters the log as ops (SPEC §9). From a converged view, `materialize` writes the same byte"
+ },
+ {
+  "file": "okf/README.md",
+  "section": 10,
+  "sub": null,
+  "ctx": "C §9). From a converged view, `materialize` writes the same bytes again (I9). A [generation](./GLOSSARY.md#generation--import) is an operator act, never an op (SPEC §10). # Packages | Package | What it is | | --- | --- | | [`@au"
+ },
+ {
+  "file": "okf/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "odec, the deterministic `apply`, the view keyspace, the canonical forms | | [`@auto-okf/store`](./store) | the vault lifecycle on autobee: appends, governance (SPEC §8), the pinned metadata, swarm replication | | [`@auto-okf/fa"
+ },
+ {
+  "file": "okf/README.md",
+  "section": 11,
+  "sub": null,
+  "ctx": "e tests of each package are in `okf/<package>/test/`. The harness scenarios are in `okf/harness/scenarios/`, and the example tests are in `okf/examples/test/`. SPEC §11 maps each invariant, I1 to I11, to the suite. See [harness/"
+ },
+ {
+  "file": "okf/SECURITY_MODEL.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "operating clients only. A revoked key with a modified client can keep writing until the next generation. Quorum-signed revocation epochs are the planned fix.** SPEC §8 states the revocation rule. This is what the rule costs, an"
+ },
+ {
+  "file": "okf/SECURITY_MODEL.md",
+  "section": 8,
+  "sub": "Governance ops",
+  "ctx": "ys its open connections and calls `leavePeer`. A folded `RemoveWriter` does the same on each peer that folds it, for the bound swarm key of the removed writer (SPEC §8, \"Governance ops\"). A writer that an indexer admitted with no swarm key has n"
+ },
+ {
+  "file": "okf/SECURITY_MODEL.md",
+  "section": 10,
+  "sub": "Rules of import",
+  "ctx": "nto a new directory. The new vault has a new vault key and new writer keys. Its only member is the peer that ran the import, and it carries no swarm allowlist (SPEC §10, \"Rules of import\"). An indexer admits each writer again, and leaves the evict"
+ },
+ {
+  "file": "okf/SECURITY_MODEL.md",
+  "section": 9,
+  "sub": null,
+  "ctx": "(GLOSSARY.md#invariant-i1i11)). Every rejected, superseded or conflicting effect leaves a `flag/` record. # Trust boundaries and caveats ## The ingest boundary SPEC §9 states the rules of materialize and of ingest. These rules "
+ },
+ {
+  "file": "okf/SECURITY_MODEL.md",
+  "section": 8,
+  "sub": null,
+  "ctx": " weights. *The chosen timestamp.** A writer stamps its own node. autobee bounds the future by two hours (`MAX_FORWARD_TIME_DRIFT`) and does not bound the past. SPEC §8 states the order. - The attacker reorders concurrent writes"
+ },
+ {
+  "file": "okf/SECURITY_MODEL.md",
+  "section": 8,
+  "sub": "Revocation",
+  "ctx": "t a member approves costs one flag per op, no rate token and no c/ change (residual)\". *The revoked autobee writer.** A revoked member stays an autobee writer (SPEC §8, \"Revocation\"). - Its ops that sort after the `RemoveWriter` reach apply."
+ },
+ {
+  "file": "okf/SECURITY_MODEL.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "included: a vault trusts its members for the life of a generation. *(f) An autobee grant follows every `AddWriter` op, and membership comes only from `gov/`.** SPEC §8 states the rule, its place in apply and its limits. - Witho"
+ },
+ {
+  "file": "okf/SECURITY_MODEL.md",
+  "section": 10,
+  "sub": "What the bundle cannot hold",
+  "ctx": "urvive it. [I11](GLOSSARY.md#invariant-i1i11) states what does survive: the `_id`, type, fields, tags, path and head body of every live concept, byte for byte. SPEC §10, \"What the bundle cannot hold\", states what the operator fixes before import. import refus"
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 13,
+  "sub": null,
+  "ctx": "# @auto-okf/cli The `auto-okf` command line (SPEC §13). It runs [`@auto-okf/store`](../store) and [`@auto-okf/fac"
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 9,
+  "sub": "The emission manifest",
+  "ctx": " or through the `@auto-okf/store` API. `ingest` and `materialize` share an emission manifest, so `ingest` never turns a file that `materialize` wrote into ops (SPEC §9, \"The emission manifest\"). # Install ```sh pnpm add @auto-okf/cli # or run the re"
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "s `writer added:` when the record holds a swarm key. apply rejects a governance op whose issuer is not an indexer (`flag/rejected`, reason `policy-governance`, SPEC §8). The command then exits 1, with the reason on stderr: ``` "
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 8,
+  "sub": "Revocation",
+  "ctx": "nnection of that writer. - The promotion of a bound writer needs no flag, because the record keeps its key. `remove-writer` stops cooperating clients only. See SPEC §8, \"Revocation\", and [SECURITY_MODEL.md](../SECURITY_MODEL.md), \"The evicti"
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 10,
+  "sub": "What the bundle cannot hold",
+  "ctx": "es before exit 3. After the `the face cannot hold` lines, `materialize` prints one `error:` line with their count. Fix each value in the vault before `import`. SPEC §10, \"What the bundle cannot hold\", lists those values. For an encrypted vault, that warning n"
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 9,
+  "sub": "The emission manifest",
+  "ctx": "e of the concept with _id <id>; the path, the key and the values are not printed: the vault is encrypted ``` `--force-mirror` restores unconditional mirroring (SPEC §9, \"The emission manifest\"). ## `ingest` `ingest` prints one line for each file that g"
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 9,
+  "sub": "Ingest: preflight, pending files and scope",
+  "ctx": " must not exceed `maxOpBytes` (65,536 bytes by default). `ingest` refuses the file before it appends anything. Split the document into smaller linked concepts. SPEC §9, \"Ingest: preflight, pending files and scope\", states what a pending file keeps, and how `--confirm-delet"
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 9,
+  "sub": "Per-file state vocabulary (ADR-002)",
+  "ctx": "` is read-only (ADR-002): it appends no op, writes no file and touches no manifest. The states are `in-log`, `pending-ingest`, `dirty`, `absent` and `foreign`. SPEC §9, \"Per-file state vocabulary (ADR-002)\", gives the meaning of each one. The `{ path, state }` rows "
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 5,
+  "sub": null,
+  "ctx": "ntly (I4), so read this queue. ## `resolve` and `undelete` `resolve` pins the head of `<id>` to `--keep`, and clears the `flag/conflict` entries that it cites (SPEC §5). `--keep <revHash>` is required: without it, `resolve` exi"
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": " repeat `--supersede`. `--text <string>` gives a replacement body. `undelete` restores a tombstoned concept, and apply writes the `flag/undelete` audit record (SPEC §8). On success, each command prints one of these lines: ``` r"
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 8,
+  "sub": "The grant, and admission before effect",
+  "ctx": "dd-writer` op that it folds, a rejected one too. So a writer that is not an indexer can make the peer writable, and apply then rejects each op of the peer. See SPEC §8, \"The grant, and admission before effect\". # Private swarm `watch --swarm` replicates over a private "
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 10,
+  "sub": null,
+  "ctx": "ncryption and plaintext A vault made with `--encryption-key` is encrypted at rest. Two rules make sure that its contents never become plaintext without a word. SPEC §10 states both. 1. `materialize` is the plaintext export. For "
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 10,
+  "sub": null,
+  "ctx": "-of-band after the import succeeds. `import` writes no plaintext, so it prints no warning. # Generations: materialize, then import A generation reclaims bytes (SPEC §10). It is two commands, and the old vault is never touched: `"
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 10,
+  "sub": "Rules of import",
+  "ctx": " as one without `type`. So a successful `import` prints no warning. On each failure, `import` removes what it created. A `<dir>` that existed stays, empty. See SPEC §10, \"Rules of import\", for the claim file, the fidelity check and the cleanup. ##"
+ },
+ {
+  "file": "okf/cli/README.md",
+  "section": 10,
+  "sub": "Rules of import",
+  "ctx": "ver written. With `--encryption-key`, the partial vault is encrypted too. ## The writers of the new vault The new vault admits only the peer that ran `import` (SPEC §10, \"Rules of import\"). 1. Admit each writer of the new vault with `add-writer <d"
+ },
+ {
+  "file": "okf/cli/bin/auto-okf.js",
+  "section": 13,
+  "sub": null,
+  "ctx": "#!/usr/bin/env node auto-okf: the CLI over @auto-okf/{core,store,faces}. See SPEC §13. import { run } from '../lib/run.js' run(process.argv.slice"
+ },
+ {
+  "file": "okf/cli/lib/run.js",
+  "section": 13,
+  "sub": null,
+  "ctx": "// The auto-okf CLI (SPEC §13) over @auto-okf/store and @auto-okf/faces. The CLI never wr"
+ },
+ {
+  "file": "okf/cli/lib/run.js",
+  "section": 13,
+  "sub": null,
+  "ctx": "port { materialize, createIngestWatcher, wanted, importFace, status } from '@auto-okf/faces' const TITLE = 'auto-okf — multi-writer OKF bundles on autobee (okf SPEC §13)' const FOOTER = 'exit codes: 0 ok, 1 error, 2 usage, 3 pen"
+ },
+ {
+  "file": "okf/cli/lib/run.js",
+  "section": 10,
+  "sub": null,
+  "ctx": " (const rel of report.stale || []) { process.stderr.write(`notice: stale (no longer produced, left in place): ${rel}\\n`) } A value that the bundle cannot hold (SPEC §10). A generation loses it, so the operator fixes it in the va"
+ },
+ {
+  "file": "okf/cli/lib/run.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "f (report.lossy.length > 0) { process.stderr.write( `error: ${report.lossy.length} value(s) that the face cannot hold; fix each one in the vault before import (SPEC §10)\\n` ) } ADR-004: an unsafe path means part of the owned pro"
+ },
+ {
+  "file": "okf/cli/lib/run.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "in the vault before import (SPEC §10)\\n` ) } ADR-004: an unsafe path means part of the owned projection was not written, so exit 1. A lossy value also exits 1 (SPEC §10). Pending-ingest files are a healthy multi-writer state: ev"
+ },
+ {
+  "file": "okf/cli/lib/run.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "rocess.stderr.write(`${rows.length} flag(s)${family ? ` in flag/${family}/` : ''}\\n`) } return 0 }) } /** `import <face-dir> <dir>`: a new vault from a bundle (SPEC §10). What importFace refuses, claims and removes on failure: s"
+ },
+ {
+  "file": "okf/cli/test/commands.test.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "\\}\\\\], the face holds \\\\[\"target\"\\\\]$`, 'm')) assert.match(r.stderr, /^error: 1 value\\(s\\) that the face cannot hold; fix each one in the vault before import \\(SPEC §10\\)$/m) assert.ok(!r.stderr.includes('notes/ok'), r.stderr) T"
+ },
+ {
+  "file": "okf/cli/test/commands.test.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "path: 'ghost', count: 1, referrers: [row[1]] }]) }) /** Seed a body conflict with one writer: a SetBody that cites an unknown base is flagged against the head (SPEC §5). Returns { id, keep, supersede }. / async function seedCon"
+ },
+ {
+  "file": "okf/core/README.md",
+  "section": 3,
+  "sub": null,
+  "ctx": "(JSON.parse(meta.value)) // { created: '…0', type: 'guide' } console.log(view.dump('wanted/')) // { 'wanted/guides%2Farchitecture/…': true } ``` ## The 12 ops (SPEC §3) `create-concept`, `set-field`, `add-tag`, `rem-tag`, `set-"
+ },
+ {
+  "file": "okf/core/README.md",
+  "section": 5,
+  "sub": null,
+  "ctx": "eOp` never throws. Bytes that it cannot decode give `{ ok: false, reason }`, and apply records the op under `flag/rejected/<writer>/<seq>`. ## Merge semantics (SPEC §5, frozen) - `tags` is an OR-set with SU-set semantics. A concu"
+ },
+ {
+  "file": "okf/core/README.md",
+  "section": 6,
+  "sub": null,
+  "ctx": "nflict` until `resolve-conflict`. A fabricated base can never displace real ancestry. - apply mints `_id` from the tag of the creating op, with the fallback of SPEC §6 for a squat. `_rev` is derived output. apply rejects a `set"
+ },
+ {
+  "file": "okf/core/README.md",
+  "section": 7,
+  "sub": null,
+  "ctx": "e tag of the creating op, with the fallback of SPEC §6 for a squat. `_rev` is derived output. apply rejects a `set-field` on `tags`, `_id` or `_rev`. ## Paths (SPEC §7) `set-path` is an LWW register on the concept, so a rename "
+ },
+ {
+  "file": "okf/core/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "llision clears when the loser is renamed or the winner leaves the path. The terminals `index` and `log`, and `*.conflict-<hex8+>`, are reserved. ## Governance (SPEC §8) SPEC §8 is the home of these rules. The symbols are in `ok"
+ },
+ {
+  "file": "okf/core/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "lears when the loser is renamed or the winner leaves the path. The terminals `index` and `log`, and `*.conflict-<hex8+>`, are reserved. ## Governance (SPEC §8) SPEC §8 is the home of these rules. The symbols are in `okf/core/li"
+ },
+ {
+  "file": "okf/core/README.md",
+  "section": 0,
+  "sub": null,
+  "ctx": "urface in-memory view for tests | `keyspace.js`, `canonical.js` and `revhash.js` are copies from `@autovault-ld/core`. Each has a header that names its source (SPEC §0). This package does not depend on `@autovault-ld/*`. "
+ },
+ {
+  "file": "okf/core/index.js",
+  "section": 13,
+  "sub": null,
+  "ctx": "// @auto-okf/core (SPEC §13): the 12-op wire contract, apply, the view keyspace, canoni"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "// apply folds the linearized op stream into the view (SPEC §5 to §9). `apply(nodes, view, host)` receives nodes shaped { key, v"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "// apply folds the linearized op stream into the view (SPEC §5 to §9). `apply(nodes, view, host)` receives nodes shaped { key, v"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 3,
+  "sub": null,
+  "ctx": " normalizeOpStrings, normalizeClock, makeTag, parseTag, GOVERNANCE_OPS } from './ops.js' import { extractLinks, dirOf } from './links.js' The default limits of SPEC §3. ingest imports them for its oversize preflight. Do not cop"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "pBytes: 65536, maxPathBytes: 1024, maxPathDepth: 64 }) const DEFAULTS = { limits: DEFAULT_LIMITS, The rate ceiling of a writer that no SetWriterPolicy has set (SPEC §8). okf/store/lib/metadata.js pins the same value in the vaul"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "ng of a writer that no SetWriterPolicy has set (SPEC §8). okf/store/lib/metadata.js pins the same value in the vault metadata. rate: { defaultCeiling: 1024 } } SPEC §5: tags change only through AddTag and RemTag. _id and _rev a"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "nd _rev are never fields. The check is exact, after NFC. const RESERVED_FIELD_KEYS = new Set(['tags', '_id', '_rev']) const ADOPTED_ID_RE = /^[0-9a-f]{2,128}$/ SPEC §7 reserves the conflicted-copy suffix on every length: any te"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "eturn Buffer.from(key.buffer, key.byteOffset, key.byteLength) return Buffer.from(String(key), 'hex') } /** The 0-based position of a node in its writer's core (SPEC §3). A node without a positive integer length breaks the trans"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "E(BigInt(n)) return b } function byteCompare(a, b) { return Buffer.compare(Buffer.from(a, 'utf8'), Buffer.from(b, 'utf8')) } /** The informational timestamp of SPEC §3. Never rejected. Garbage becomes 0. */ function atOf(op) { "
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "ge becomes 0. */ function atOf(op) { const v = op.at return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0 } /** Path normalization (SPEC §7): NFC, and one trailing `.md` stripped without regard to ca"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "too. / export function normalizePath(p) { const s = nfc(String(p)) return s.replace(/\\.md$/i, '') } /** The casefold form for reservation and collision checks (SPEC §7): NFC, then toLowerCase. toLowerCase is locale-independent "
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "hen toLowerCase. toLowerCase is locale-independent per ECMA-262. / export function casefoldPath(p) { return nfc(String(p)).toLowerCase() } /** Path validation (SPEC §7). Returns null for a valid path, else the rejection reason:"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "sefoldPath(terminal) if (cf === 'index' || cf === 'log') return 'reserved-path' if (CONFLICT_SUFFIX_RE.test(terminal)) return 'reserved-path' return null } /** SPEC §8 namespace policy: path-segment prefix matching after NFC. A"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "of prefixes) { const p = nfc(String(p0)) if (s === p || s.startsWith(p + '/')) return true } return false } /** Vector clock strict precedence, for revocation (SPEC §8). c precedes r when every entry of c is at most the entry o"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "k, no randomness, no map iteration order, no read of peer-local replication state. config: { genesisKey, // Buffer|hex: the creator's key, the first indexer (SPEC §8) limits: { maxOpBytes, maxPathBytes, maxPathDepth }, /"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "cation state. config: { genesisKey, // Buffer|hex: the creator's key, the first indexer (SPEC §8) limits: { maxOpBytes, maxPathBytes, maxPathDepth }, // SPEC §3 rate: { defaultCeiling } //"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "ey, the first indexer (SPEC §8) limits: { maxOpBytes, maxPathBytes, maxPathDepth }, // SPEC §3 rate: { defaultCeiling } // SPEC §8 } / export function createApply(config = {}) { const cfg = "
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 3,
+  "sub": null,
+  "ctx": " new Tx(view) const a = new Applier(cfg, tx, host) try { await a.ensureGenesis() await a.applyNode(node) await tx.flush() } catch (err) { apply must not throw (SPEC §3). One crafted op must never halt the fold on every peer. Th"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 4,
+  "sub": null,
+  "ctx": "tx2.flush() } } } } class Applier { constructor(cfg, tx, host) { this.cfg = cfg this.tx = tx this.host = host this.events = [] // the log/ events of this node (SPEC §4, §9) this.at = 0 } val(key) { return this.tx.val(key) } put(key"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "tx2.flush() } } } } class Applier { constructor(cfg, tx, host) { this.cfg = cfg this.tx = tx this.host = host this.events = [] // the log/ events of this node (SPEC §4, §9) this.at = 0 } val(key) { return this.tx.val(key) } put(key"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 4,
+  "sub": null,
+  "ctx": "e) ? node.value : Buffer.from(node.value || []) The global apply ordinal, one per node, so every path ord and log/ key is unique and monotone in linearization (SPEC §4). this.pos = ((await this.val(K.ordGlobal())) ?? 0) + 1 thi"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "ue and monotone in linearization (SPEC §4). this.pos = ((await this.val(K.ordGlobal())) ?? 0) + 1 this.put(K.ordGlobal(), this.pos) seq is the node's position (SPEC §3). seen/<W> becomes seq + 1 for EVERY node, accepted or reje"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "position (SPEC §3). seen/<W> becomes seq + 1 for EVERY node, accepted or rejected. const seq = positionOf(node) this.put(K.seen(W), seq + 1) Fixed check order (SPEC §3). The first failed check records the only reason. if (raw.l"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "decodable const op = normalizeOpStrings(dec.op) const type = dec.type this.at = atOf(op) Every AddWriter grants its key at the substrate, accepted or rejected (SPEC §8). The grant comes before every check that can reject the op"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "every peer. Membership still comes only from gov/. if (type === 'add-writer') await this.grant(op.key) Post-decode limits, fixed order: path bytes, then depth (SPEC §3). if (typeof op.path === 'string') { if (Buffer.byteLength("
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "'/').length > this.cfg.limits.maxPathDepth) { return this.reject(W, seq, 'depth-exceeded') } } The self entry of the clock must equal seq, the node's position (SPEC §8). No rule here needs an entry for any other writer. const c"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "nst clock = normalizeClock(op.clock) if (!clock || (clock[W] ?? -1) !== seq) return this.reject(W, seq, 'forged-clock') Revocation is causal, never positional (SPEC §8). The strict precedence test compares every entry. So two v"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "d') } const writerRec = await this.val(K.govWriter(W)) if (GOVERNANCE_OPS.has(type)) { Governance needs an indexer issuer at the linearized position of the op (SPEC §8). The grant above does not depend on it. apply never calls "
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "t(W, seq, res.reason) await this.accepted(W) return this.writeLog(this.pos) } The ops of a writer take effect only after the AddWriter of an indexer admits it (SPEC §8). A content op from a key with no gov/writer record takes n"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "f (res && res.rejected) return this.reject(W, seq, res.reason) await this.accepted(W) return this.writeLog(this.pos) } /** The substrate grant of an AddWriter (SPEC §8). The weight is an explicit 0, because the autobee default "
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "Writer(keyBuf(key), { weight: 0 }) } async reject(W, seq, reason) { A rejection lands in flag/rejected/<writerKey>/<seq>. It never throws and never changes c/ (SPEC §3, I10). this.put(K.flagRejected(W, seq), { reason }) } /** Las"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "ag/rejected/<writerKey>/<seq>. It never throws and never changes c/ (SPEC §3, I10). this.put(K.flagRejected(W, seq), { reason }) } /** Last-resort containment (SPEC §3): an op whose handler threw becomes a deterministic rejecti"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "(W), seq + 1) this.put(K.flagRejected(W, seq), { reason: 'apply-error' }) } async accepted(W) { Every bucket gains one token per accepted op of a live indexer (SPEC §8). The count is global. takeToken folds it into each bucket."
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "For(writerRec) const indexerOps = (await this.val(K.rateIndexerOps())) ?? 0 A bucket starts full: at admission in opAddWriter, and for genesis at its first op (SPEC §8). const rec = (await this.val(K.rate(W))) ?? { tokens: cap,"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "gov/removed record, and no other writer is a live indexer. apply rejects a governance op that takes its indexer role, so a vault can never become ungovernable (SPEC §8). / async isLastLiveIndexer(target, rec) { if (!rec || rec."
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "y(key)[2] if (k === target || value.indexer !== true) continue if ((await this.val(K.govRemoved(k))) === undefined) return false } return true } /** Admission (SPEC §8). A writer key that is not 32 bytes rejects the op 'bad-wri"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "ait this.isLastLiveIndexer(target, existing))) { apply rejects an AddWriter that demotes the last live indexer, as it rejects the RemoveWriter that removes it (SPEC §8). return { rejected: true, reason: 'policy-governance' } } "
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "ed) rec.swarmKey = swarmKey this.put(K.govWriter(target), rec) Re-admission clears a prior revocation record, so the new ops of the writer pass the clock rule (SPEC §8). if ((await this.val(K.govRemoved(target))) !== undefined)"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": ") { this.delKey(K.govRemoved(target)) } Do not grant here. applyNode made the substrate grant before any check that can reject this op. The bucket starts full (SPEC §8). const indexerOps = (await this.val(K.rateIndexerOps())) ?"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "rOps }) return null } async opRemoveWriter(op) { const target = keyHex(op.key) if (await this.isLastLiveIndexer(target, await this.val(K.govWriter(target)))) { SPEC §8: no RemoveWriter can leave zero indexers. return { rejected"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": ", reason: 'policy-governance' } } const clock = normalizeClock(op.clock) ?? {} seqAtRemoval is the last position of the removed writer that the remover folded (SPEC §8). An absent entry gives -1, so every op of the target is af"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "eqAtRemoval: clock[target] ?? -1 }) Do not call host.removeWriter. Every node must keep linearizing on every peer, so that the clock rule runs on each of them (SPEC §8). return null } async opSetWriterPolicy(op) { const target "
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "ase 'resolve-conflict': return this.opResolveConflict(op, W, seq, writerRec) default: return { rejected: true, reason: 'unknown-msgid' } } } /** Policy anchor (SPEC §6): apply checks a mutation against the CURRENT path of the c"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "thRec.path : '')) { return { rejected: true, reason: 'policy-namespace' } } return { meta, pathRec } } /** A write on a tombstoned concept flags, never blocks (SPEC §8, I4). */ writeAfterDelete(meta, id, tag) { if (meta.deleted !"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "nc opCreateConcept(op, W, seq, writerRec) { const tag = makeTag(W, seq) Fixed check order inside the op: empty type, path validity, namespace policy, id rules. SPEC §3 pins only the limits. This pins the rest. const type = op.t"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "ath validity, namespace policy, id rules. SPEC §3 pins only the limits. This pins the rest. const type = op.type if (typeof type !== 'string' || type === '') { SPEC §5: no accepted op makes `type` empty. return { rejected: true"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "th) if (bad) return { rejected: true, reason: bad } A creation has no current path yet. Its claimed path becomes current at this position, so policy checks it (SPEC §6). if (!namespaceMatches(writerRec.namespacePrefixes, path))"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "SPEC §6). if (!namespaceMatches(writerRec.namespacePrefixes, path)) { return { rejected: true, reason: 'policy-namespace' } } let id if (op.id == null) { Mint (SPEC §6): the tag of the creating op, or the squat-proof fallback. "
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "e(u64le(k)) const cand = h.digest('hex') if ((await this.val(K.cMeta(cand))) === undefined) { id = cand break } } Creation by a genuine writer always succeeds (SPEC §6). The squat flag is a permanent audit record. this.put(K.fl"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "enuine writer always succeeds (SPEC §6). The squat flag is a permanent audit record. this.put(K.flag('squat', squatted, tag), { minted: id }) } } else { Adopt (SPEC §6). id = op.id if (!ADOPTED_ID_RE.test(id)) return { rejected"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 6,
+  "sub": null,
+  "ctx": " id = op.id if (!ADOPTED_ID_RE.test(id)) return { rejected: true, reason: 'bad-id' } if ((await this.val(K.cMeta(id))) !== undefined) { Creation never updates (SPEC §6). return { rejected: true, reason: 'duplicate-id' } } const"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 6,
+  "sub": null,
+  "ctx": " await this.enterClaim(id, path) this.events.push({ kind: 'create', id, path }) return null } /** A mint id is `writerKey || seq`, both public, so predictable (SPEC §6). apply rejects an adopted id that equals a 64-hex writer k"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "st tag = makeTag(W, seq) const key = op.key if (RESERVED_FIELD_KEYS.has(key)) { return { rejected: true, reason: 'reserved-key' } } SetField.value is any JSON (SPEC §5). canonicalArray throws on a typed literal with a bad lexic"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "ped literal with a bad lexical, such as { value: 'abc', datatype: 'xsd:integer' }. apply contains that as a rejection, so a crafted value can never halt apply (SPEC §3). let values try { values = canonicalArray(op.value) } catc"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "p.value) } catch { return { rejected: true, reason: 'bad-value' } } if (key === 'type' && (values.length === 0 || (values.length === 1 && values[0] === ''))) { SPEC §5: no accepted op makes `type` empty. return { rejected: true"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "Field(op.id, key)) if (rec && rec.writer !== W && !arraysEq(rec.values, values)) { A cross-writer supersession with a different value is audited, never silent (SPEC §5, I4). this.put(K.flag('clobber', op.id, key, tag), { supersed"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": " §5, I4). this.put(K.flag('clobber', op.id, key, tag), { superseded: { writer: rec.writer, tag: rec.tag, values: rec.values }, by: tag }) } LWW array register (SPEC §5). An empty array is the empty state: materialize omits the "
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "rec.removed = rec.removed || {} for (const t of op.tags || []) { if (Object.prototype.hasOwnProperty.call(rec.els, t) && rec.els[t] === value) { OR-set remove (SPEC §5): remove exactly the cited observed tags. delete rec.els[t]"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "ec.removed[value] = set } else if ((rec.removed[value] || []).includes(t)) { A cite of a tag that is already removed is a no-op. Concurrent removes never flag (SPEC §5). } else { A cite of a tag that was never observed has no e"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "at is already removed is a no-op. Concurrent removes never flag (SPEC §5). } else { A cite of a tag that was never observed has no effect. apply flags it once (SPEC §5). this.put(K.flag('staletag', op.id, value, t), { by: tag }"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "e below. return { rejected: true, reason: 'bad-base' } } this.writeAfterDelete(r.meta, op.id, tag) const head = await this.val(K.cBody(op.id)) Base discipline (SPEC §5): a null base with a head present cites the head. The only "
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "ev(op.id, rh), { base, text, writer: W, at: this.at }) if (base !== null) this.put(K.revByBase(op.id, base, rh), true) } if (!baseKnown) { Fabricated ancestry (SPEC §5): the revision is stored and flagged against the head posit"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "s it. this.put(K.flag('conflict', op.id, head === undefined ? '-' : head, rh), { base }) return null } if (base !== null) { Siblings on the same non-null base (SPEC §5): both stay, one flag per pair. revbybase/ finds them in O("
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "his.val(K.cRev(op.id, s))) === undefined) { return { rejected: true, reason: 'bad-resolve' } } cited.add(s) } Valid only while at least one cited flag is open (SPEC §5). apply rejects a replayed or racing resolve. The first val"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "e, reason: 'bad-resolve' } this.writeAfterDelete(r.meta, op.id, tag) let newHead = keep if (op.text != null) { apply synthesizes one revision with base = keep (SPEC §5). const text = nfc(op.text) const rh = revHash(keep, text) "
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "r.pathRec if (cur && cur.path !== path) { let curWriter = null try { curWriter = parseTag(cur.tag).writer } catch {} if (curWriter !== W) { Concurrent renames (SPEC §7): the linearization winner holds, and the loser is recorded"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "&& cur.path !== path) { this.events.push({ kind: 'rename', id: op.id, from: cur.path, to: path }) } A SetPath resolves the relative links of the concept again (SPEC §9). await this.recomputeOutbound(op.id) } return null } async"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "rn null // already tombstoned: idempotent meta.deleted = tag this.put(K.cMeta(op.id), meta) The concept leaves path/ and materialize. Its bytes and _id remain (SPEC §8). if (r.pathRec) await this.dropClaim(op.id, r.pathRec.path"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "cept(op, W, seq, writerRec) { const r = await this.requireConcept(op, writerRec) if (r.rejected) return r const tag = makeTag(W, seq) A permanent audit record (SPEC §8). this.put(K.flag('undelete', op.id, tag), {}) const meta ="
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "op.id), meta) if (r.pathRec) { The restored claim re-enters at THIS position, with a fresh ord. A concept that left by deletion cannot evict an interim holder (SPEC §7, first wins). this.put(K.cPath(op.id), { path: r.pathRec.path"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "K.pcl(casefoldPath(path), id), { path, ord: this.pos }) await this.recomputeGroup(casefoldPath(path), [path]) } /** Collision recompute for one casefold group (SPEC §7). For every exact path, the live claim with the lowest ord "
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 9,
+  "sub": null,
+  "ctx": ") { this.events.push({ kind: 'pathcollision', id: c.id, path: c.path, against: gw.id }) } } } } } /** Maintain path/<p> and the late-binding link resolution of SPEC §9. Edges into a vacated path demote from bl/ to wanted/. Edge"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 9,
+  "sub": null,
+  "ctx": " holder = await this.val(K.path(t)) if (holder !== undefined) { this.put(K.bl(holder, id), true) } else { An unresolved target goes to wanted/, never to flag/ (SPEC §9, I4). Demand is not loss. await this.addWanted(t, id) } } } a"
+ },
+ {
+  "file": "okf/core/lib/apply.js",
+  "section": 4,
+  "sub": null,
+  "ctx": "await this.wantedCount(p) this.delKey(K.wanted(p, from)) this.updateRank(p, before, before - 1) } /** wantedrank/ is rewritten when the referrer count changes (SPEC §4). */ updateRank(p, oldCount, newCount) { if (oldCount > 0) "
+ },
+ {
+  "file": "okf/core/lib/canonical.js",
+  "section": 0,
+  "sub": null,
+  "ctx": "// Copied from vault-ld/core/lib/canonical.js at 046d37f. It diverges freely (SPEC §0, copy-don't-depend). okf uses nfc(), stableStringify(), byteF"
+ },
+ {
+  "file": "okf/core/lib/canonical.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "It diverges freely (SPEC §0, copy-don't-depend). okf uses nfc(), stableStringify(), byteForm(), valuesEqual(), sortValues(), canonicalArray() and valueDepth() (SPEC §3, §5). // Every function here is pure: no wall clock, no randomn"
+ },
+ {
+  "file": "okf/core/lib/canonical.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "It diverges freely (SPEC §0, copy-don't-depend). okf uses nfc(), stableStringify(), byteForm(), valuesEqual(), sortValues(), canonicalArray() and valueDepth() (SPEC §3, §5). // Every function here is pure: no wall clock, no randomn"
+ },
+ {
+  "file": "okf/core/lib/canonical.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "a, b) => { const x = Buffer.from(byteForm(a), 'utf8') const y = Buffer.from(byteForm(b), 'utf8') return Buffer.compare(x, y) }) } /** Canonical register array (SPEC §5): sorted by byte form, deduplicated. */ export function can"
+ },
+ {
+  "file": "okf/core/lib/keyspace.js",
+  "section": 0,
+  "sub": null,
+  "ctx": "// Copied from vault-ld/core/lib/keyspace.js at 046d37f. It diverges freely (SPEC §0, copy-don't-depend). // Escaping is mandatory. Every user-con"
+ },
+ {
+  "file": "okf/core/lib/keyspace.js",
+  "section": 3,
+  "sub": null,
+  "ctx": " '/' escaped, so a path named '../escape' or a field key named 'a/b' can never collide with, or escape into, another key family. Callers must pass NFC strings (SPEC §3). No function here normalizes. /** Escape one user-controll"
+ },
+ {
+  "file": "okf/core/lib/links.js",
+  "section": 9,
+  "sub": "Extraction, normative",
+  "ctx": "// Markdown link extraction and target resolution (SPEC §9, \"Extraction, normative\"). apply runs it on every head change, so link/, bl/ and wan"
+ },
+ {
+  "file": "okf/core/lib/links.js",
+  "section": 9,
+  "sub": null,
+  "ctx": " and `.` segments of `target` against `baseDir` ('' is the bundle root). Returns the bundle-relative path, or null when the resolution escapes the bundle root (SPEC §9: ignored). / export function resolveTarget(target, baseDir)"
+ },
+ {
+  "file": "okf/core/lib/links.js",
+  "section": 9,
+  "sub": null,
+  "ctx": ".length === 0) return null // escapes the bundle root stack.pop() continue } stack.push(seg) } return stack.join('/') } /** Normalize one raw link destination (SPEC §9). Returns the bundle-relative path that keys `link/`, or nu"
+ },
+ {
+  "file": "okf/core/lib/memview.js",
+  "section": 1,
+  "sub": null,
+  "ctx": "// In-memory view with the hyperbee2 surface that apply uses (SPEC §1): `get(key)` returns { key, value } or null, `write()` retu"
+ },
+ {
+  "file": "okf/core/lib/ops.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "// Op encode and decode over the generated hyperdispatch codec (SPEC §3). // The generated spec/hyperdispatch exports `encode(name,"
+ },
+ {
+  "file": "okf/core/lib/ops.js",
+  "section": 3,
+  "sub": null,
+  "ctx": ". import { encode as hdEncode, decode as hdDecode } from '../spec/hyperdispatch/index.js' import { nfc } from './canonical.js' const NS = '@okf/' The 12 ops of SPEC §3, in wire-id order. Append only. export const OP_TYPES = [ 'cr"
+ },
+ {
+  "file": "okf/core/lib/ops.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "const GOVERNANCE_OPS = new Set(['add-writer', 'remove-writer', 'set-writer-policy']) The optional wire fields of each struct. `clock` and `at` are on every op (SPEC §3). const OPTIONALS = { 'create-concept': ['id', 'clock', 'at"
+ },
+ {
+  "file": "okf/core/lib/ops.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "ext', 'clock', 'at'], 'add-writer': ['clock', 'at', 'swarmKey'], 'remove-writer': ['clock', 'at'], 'set-writer-policy': ['clock', 'at'] } /** The tag (opId) of SPEC §3 and §6: `writerKeyHex || seqHex`, where seqHex is minimal lowercas"
+ },
+ {
+  "file": "okf/core/lib/ops.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "ext', 'clock', 'at'], 'add-writer': ['clock', 'at', 'swarmKey'], 'remove-writer': ['clock', 'at'], 'set-writer-policy': ['clock', 'at'] } /** The tag (opId) of SPEC §3 and §6: `writerKeyHex || seqHex`, where seqHex is minimal lowercas"
+ },
+ {
+  "file": "okf/core/lib/ops.js",
+  "section": 3,
+  "sub": null,
+  "ctx": " for (const opt of OPTIONALS[type]) { if (msg[opt] === undefined) msg[opt] = null } return hdEncode(NS + type, msg) } /** Decode a raw op buffer. Never throws (SPEC §3). Returns { ok: true, type, op }, or { ok: false, reason } "
+ },
+ {
+  "file": "okf/core/lib/ops.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "iterHex, seq], ...] or [{ writerKey, seq }, ...], into { writerHex: seq }. Returns null for a missing or malformed clock. apply rejects that as 'forged-clock' (SPEC §8). / export function normalizeClock(clock) { if (!Array.isAr"
+ },
+ {
+  "file": "okf/core/lib/ops.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "turn null if (!Number.isInteger(seq) || seq < 0) return null out[w] = Math.max(out[w] ?? 0, seq) } return out } /** NFC the user string fields of a decoded op (SPEC §3). */ export function normalizeOpStrings(op) { const out = {"
+ },
+ {
+  "file": "okf/core/lib/revhash.js",
+  "section": 0,
+  "sub": null,
+  "ctx": "// Copied from vault-ld/core/lib/revhash.js at 046d37f. It diverges freely (SPEC §0, copy-don't-depend). The revHash of SPEC §5: // revHash = S"
+ },
+ {
+  "file": "okf/core/lib/revhash.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "// Copied from vault-ld/core/lib/revhash.js at 046d37f. It diverges freely (SPEC §0, copy-don't-depend). The revHash of SPEC §5: // revHash = SHA-256( len(base) || base || len(text) || "
+ },
+ {
+  "file": "okf/core/schema/build.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "// Schema and dispatch builder for the op wire contract (SPEC §3). toDisk() writes okf/core/spec/. // WIRE CONTRACT (SPEC §3"
+ },
+ {
+  "file": "okf/core/schema/build.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "// Schema and dispatch builder for the op wire contract (SPEC §3). toDisk() writes okf/core/spec/. // WIRE CONTRACT (SPEC §3): this file is APPEND-ONLY for the life of a vault. Never r"
+ },
+ {
+  "file": "okf/core/schema/build.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "nst DISPATCH_DIR = path.join(dir, '..', 'spec', 'hyperdispatch') const schema = Hyperschema.from(SCHEMA_DIR) const okf = schema.namespace('okf') Common fields (SPEC §3). `clock` is the vector clock of the writer, JSON [[writerK"
+ },
+ {
+  "file": "okf/core/test/apply/conflicts.test.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "// I7 (SPEC §5, §7, §11): the lifecycle of conflicts, wanted/ entries and pathcolli"
+ },
+ {
+  "file": "okf/core/test/apply/conflicts.test.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "// I7 (SPEC §5, §7, §11): the lifecycle of conflicts, wanted/ entries and pathcolli"
+ },
+ {
+  "file": "okf/core/test/apply/conflicts.test.js",
+  "section": 11,
+  "sub": null,
+  "ctx": "// I7 (SPEC §5, §7, §11): the lifecycle of conflicts, wanted/ entries and pathcolli"
+ },
+ {
+  "file": "okf/core/test/apply/determinism.test.js",
+  "section": 11,
+  "sub": null,
+  "ctx": "// I1, I2, I3 (SPEC §11): apply is a pure function of the linearized op sequence. I"
+ },
+ {
+  "file": "okf/core/test/apply/determinism.test.js",
+  "section": 11,
+  "sub": null,
+  "ctx": ", 'utf8') for (const forbidden of [ /Date\\.now/, /Math\\.random/, /hrtime/, /performance\\.now/, /process\\.env/, /signedLength/, // peer-local replication state (SPEC §11 I1) /\\bheads\\(/ ]) { assert.ok(!forbidden.test(src), `${f} "
+ },
+ {
+  "file": "okf/core/test/apply/governance.test.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "// I10 (SPEC §8, §11): an op that governance rejects never changes c/, and the a"
+ },
+ {
+  "file": "okf/core/test/apply/governance.test.js",
+  "section": 11,
+  "sub": null,
+  "ctx": "// I10 (SPEC §8, §11): an op that governance rejects never changes c/, and the a"
+ },
+ {
+  "file": "okf/core/test/apply/governance.test.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "[`${env.hex('B')}/000000000000`]: 'policy-governance' }) assert.equal((await view.get('gov/writer/' + env.hex('E'))), null, 'E never admitted') The grant rule, SPEC §8: a grant for every AddWriter, accepted or rejected. Members"
+ },
+ {
+  "file": "okf/core/test/apply/governance.test.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "et('gov/writer/' + env.hex(e)), null, `${e} never admitted`) } One grant per AddWriter with a 32-byte key, in linearized order, whatever the outcome of the op (SPEC §8). assert.deepEqual( host.calls.filter(([m]) => m === 'addWr"
+ },
+ {
+  "file": "okf/core/test/apply/governance.test.js",
+  "section": 8,
+  "sub": null,
+  "ctx": " }) for (const e of ['E1', 'E2']) { assert.equal(await view.get('gov/writer/' + env.hex(e)), null, `${e} never admitted`) } The grant comes before every check (SPEC §8). assert.deepEqual( host.calls.filter(([m]) => m === 'addWr"
+ },
+ {
+  "file": "okf/core/test/apply/governance.test.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "-writer', { key: writerKey('C') }) // seqAtRemoval = 0 The clock claims a view before the removal, but the position of the node is seq 1. The position decides (SPEC §8). env.op('C', 'add-tag', { id, value: 'forged' }, { clock: "
+ },
+ {
+  "file": "okf/core/test/apply/governance.test.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "ete-concept', { id }) env.op('D', 'resolve-conflict', { id, keep: 'ab'.repeat(32), supersede: [] }) a governance op from D meets the indexer-issuer rule first (SPEC §8) env.op('D', 'add-writer', { key: writerKey('E'), indexer: "
+ },
+ {
+  "file": "okf/core/test/apply/governance.test.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "k/', 'bl/', 'wanted/', 'revbybase/', 'log/']) { assert.deepEqual(view.dump(prefix), before.dump(prefix), `no ${prefix} key changed`) } seen/ counts every node (SPEC §3). A rejected non-writer takes no rate token. assert.equal(v"
+ },
+ {
+  "file": "okf/core/test/apply/identity.test.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "// Identity (SPEC §6): apply mints an `_id` from the tag of the creating op, or "
+ },
+ {
+  "file": "okf/core/test/apply/index-coherence.test.js",
+  "section": 11,
+  "sub": null,
+  "ctx": "// I8 (SPEC §11): path/, link/, bl/, wanted/, wantedrank/ and revbybase/ de"
+ },
+ {
+  "file": "okf/core/test/apply/merge-fields.test.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "// I6 (SPEC §5, §11): for every LWW register, the later linearized op wins, whi"
+ },
+ {
+  "file": "okf/core/test/apply/merge-fields.test.js",
+  "section": 11,
+  "sub": null,
+  "ctx": "// I6 (SPEC §5, §11): for every LWW register, the later linearized op wins, whi"
+ },
+ {
+  "file": "okf/core/test/apply/merge-tags.test.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "// I5 (SPEC §5, §11): the OR-set law for tags. import { test } from 'node:test'"
+ },
+ {
+  "file": "okf/core/test/apply/merge-tags.test.js",
+  "section": 11,
+  "sub": null,
+  "ctx": "// I5 (SPEC §5, §11): the OR-set law for tags. import { test } from 'node:test'"
+ },
+ {
+  "file": "okf/core/test/apply/no-silent-loss.test.js",
+  "section": 11,
+  "sub": null,
+  "ctx": "// I4 (SPEC §11): no op's effect disappears without a flag. wanted/ is dema"
+ },
+ {
+  "file": "okf/core/test/apply/no-silent-loss.test.js",
+  "section": 8,
+  "sub": null,
+  "ctx": ", { id, key: 'x', value: [1] }) const view = await env.run() assert.equal(keysUnder(view, `flag/writeafterdelete/${id}/`).length, 1) the write lands and flags (SPEC §8) assert.deepEqual(view.dump(`c/${id}/f/x`)[`c/${id}/f/x`].v"
+ },
+ {
+  "file": "okf/core/test/apply/paths.test.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "// Paths (SPEC §3, §4, §7): the paths that apply rejects, the casefold collision rule"
+ },
+ {
+  "file": "okf/core/test/apply/paths.test.js",
+  "section": 4,
+  "sub": null,
+  "ctx": "// Paths (SPEC §3, §4, §7): the paths that apply rejects, the casefold collision rule"
+ },
+ {
+  "file": "okf/core/test/apply/paths.test.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "// Paths (SPEC §3, §4, §7): the paths that apply rejects, the casefold collision rule"
+ },
+ {
+  "file": "okf/core/test/apply/position.test.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "// The seq of an op is the position of its node in the core of its writer (SPEC §3). An empty block takes a position and never reaches apply, "
+ },
+ {
+  "file": "okf/core/test/canonical.test.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "// A poison op must be contained per op under flag/rejected, and never halt the fold of every peer (SPEC §3: apply must not throw). A typed literal { value, datatype }"
+ },
+ {
+  "file": "okf/core/test/codec.test.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "// The op wire contract (SPEC §3). import { test } from 'node:test' import assert from 'node"
+ },
+ {
+  "file": "okf/core/test/helpers.js",
+  "section": 8,
+  "sub": null,
+  "ctx": " clock } else { clock = (opts.clock ? [...opts.clock] : this.observedAll()).filter(([k]) => k !== W) clock.push([W, seq]) // the self entry must equal the seq (SPEC §8) } this.seqs.set(W, seq + 1) const at = payload.at ?? this."
+ },
+ {
+  "file": "okf/core/test/links.test.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "// Link extraction and target resolution (SPEC §9). apply derives link/, bl/ and wanted/ from these functions"
+ },
+ {
+  "file": "okf/docs/decisions/ADR-001-path-scoped-ingest.md",
+  "section": 9,
+  "sub": null,
+  "ctx": "e per-file ingest the default / refuse multi-file sweeps Rejected. Breaks the documented single-human workflow (edit many files, ingest once). # Consequences - SPEC §9: the ingest scan-set definition gains \"restricted to the ar"
+ },
+ {
+  "file": "okf/docs/decisions/ADR-002-status-command.md",
+  "section": 9,
+  "sub": null,
+  "ctx": "t (Hyrum's law applies to the `--json` schema especially — it will be the most machine-depended-on surface in the CLI; review it with API-design care, once). - SPEC §9 names the state vocabulary (it exists implicitly in the ing"
+ },
+ {
+  "file": "okf/docs/decisions/ADR-003-ingest-report-split.md",
+  "section": 9,
+  "sub": null,
+  "ctx": "-002) `status` answers the question when you think to ask it; the ingest report is what you are already looking at when the confusion strikes. # Consequences - SPEC §9 ingest-reporting sentence updated. - The one-line report be"
+ },
+ {
+  "file": "okf/docs/decisions/ADR-004-materialize-exit-codes.md",
+  "section": 9,
+  "sub": null,
+  "ctx": "xit 1, document harder The Auditor agent had read the docs and still flinched. An exit code is the API here; prose can't fix a conflated code. # Consequences - SPEC §9 (N3 behavior) + §13 updated; CHANGELOG line for the 1 → 3 n"
+ },
+ {
+  "file": "okf/docs/decisions/ADR-005-oversize-preflight.md",
+  "section": 9,
+  "sub": null,
+  "ctx": "erated document can exceed the limit at runtime; the preflight names the file at the moment of failure instead of deferring to the flag queue. # Consequences - SPEC §9 ingest rules gain the preflight check. - Ingest gains one s"
+ },
+ {
+  "file": "okf/examples/slop-archive/README.md",
+  "section": 10,
+  "sub": null,
+  "ctx": "claim/gc/destroy: **zero**. An agent cannot even *express* \"erase this from history.\" Byte reclamation does exist — but only as an **operator-run generation** (SPEC §10): `materialize` the live bundle into a face, then `auto-okf"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 10,
+  "sub": null,
+  "ctx": "ve. - `status` reports the state of each file against the log. It is read-only (ADR-002). - `importFace` fills a new vault from a bundle. That is a generation (SPEC §10). The log is the source of truth. `materialize` can write a"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 2,
+  "sub": null,
+  "ctx": " generation (SPEC §10). The log is the source of truth. `materialize` can write a bundle again, byte for byte, and each edit by a person enters the log as ops (SPEC §2, §9). # Install ```sh npm install @auto-okf/faces ``` # Usage T"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 9,
+  "sub": null,
+  "ctx": " generation (SPEC §10). The log is the source of truth. `materialize` can write a bundle again, byte for byte, and each edit by a person enters the log as ops (SPEC §2, §9). # Install ```sh npm install @auto-okf/faces ``` # Usage T"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 6,
+  "sub": null,
+  "ctx": "mport { readFile, writeFile } from 'node:fs/promises' const bundle = await Bundle.init('./storage') Mint two concepts. The returned tag is the _id of each one (SPEC §6). const { tag: sales } = await bundle.createConcept('datase"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 9,
+  "sub": "materialize",
+  "ctx": "on manifest. So the watcher never turns a write of `materialize` into an op. ## What materialize emits (OKF v0.1) `materialize(vault, dir)` writes these files. SPEC §9, \"materialize\", holds the rules for the content of each one. - One file pe"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 7,
+  "sub": null,
+  "ctx": " - One file per live concept, at `<path>.md`. A tombstoned concept gets no file. - One conflicted copy per path-collision loser, at `<path>.conflict-<hex>.md` (SPEC §7). - One `index.md` per directory. - One `log.md` at the roo"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 9,
+  "sub": "The emission manifest",
+  "ctx": "## Deletion is dangerous The emission manifest is `.okf-manifest.json` in `dir`. It holds the path and the hash of each file that `materialize` last wrote. See SPEC §9, \"The emission manifest\". `materialize` never deletes or overwrites a `.md` file who"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 9,
+  "sub": "Per-file state vocabulary (ADR-002)",
+  "ctx": "`status(vault, dir)` is the quick answer. It returns one `{ path, state }` row per file. `state` is `in-log`, `pending-ingest`, `dirty`, `absent` or `foreign` (SPEC §9, \"Per-file state vocabulary (ADR-002)\"). `status` appends no op, writes no file and does not touch"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 9,
+  "sub": null,
+  "ctx": "nimal ops, not whole files The watcher compares each frontmatter key with the view, and the body with the head revision. It never makes an op for a whole file. SPEC §9 holds the rules. This table shows the ops that an edit give"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 9,
+  "sub": null,
+  "ctx": "ody with the head revision. It never makes an op for a whole file. SPEC §9 holds the rules. This table shows the ops that an edit gives: | Edit on disk | Ops | SPEC §9 | | --- | --- | --- | | a changed key | `SetField`, `AddTag"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 10,
+  "sub": null,
+  "ctx": "path | `SetPath` | \"Ingest: the `_id` of a file\" | | no `_id` | a mint | \"Ingest: the `_id` of a file\" | | an `_id` that the vault does not know | an adoption (SPEC §10) | \"Ingest: the `_id` of a file\" | | a deleted file | `Dele"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 5,
+  "sub": null,
+  "ctx": "ns\" | | an edit of `index.md` or `log.md` | none | \"Ingest: from edits to ops\" | `_id` and `_rev` are never fields, so the watcher leaves them out of the diff (SPEC §5). The watcher extracts no links: apply does. A target that "
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 9,
+  "sub": "Links",
+  "ctx": "he watcher leaves them out of the diff (SPEC §5). The watcher extracts no links: apply does. A target that does not resolve goes to `wanted/`, never to a flag (SPEC §9, \"Links\", I4). The confirmation guard of a delete is on by default. "
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 9,
+  "sub": "Ingest: preflight, pending files and scope",
+  "ctx": "jects emits `rejected`. Ingest then keeps the manifest entry and the pending record of the file. `scan()` ingests each file, and then runs the delete pass. See SPEC §9, \"Ingest: preflight, pending files and scope\". After it appends the ops of a file, the watcher reads core"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": " a file, the watcher reads core's verdict on each one at its own fold (`_rejections` in `okf/faces/lib/ingest.js`). A later reorder can still change a verdict (SPEC §8). The watcher emits these events: - `ops` `{ path, ops }`: "
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 9,
+  "sub": "Ingest: preflight, pending files and scope",
+  "ctx": "st, in any watcher, takes the recorded concept only on evidence that the file is the same. So a pending file that a person renames never gets a second concept. SPEC §9, \"Ingest: preflight, pending files and scope\", holds the rules of the record. The record has one limit. A"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 9,
+  "sub": null,
+  "ctx": "lds the rules of the record. The record has one limit. A rename and an edit in one step, while no watcher runs, mints again. See DEVIATIONS.md, \"Pending files (SPEC §9)\", which also names the tests. The note codec keeps body by"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 10,
+  "sub": null,
+  "ctx": "ive vault. `importFace` then fills a new vault from that bundle, and adopts each `_id`. A generation is an act of the operator through the bundle, never an op. SPEC §10 holds the rules: live state and identity cross, and history"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 10,
+  "sub": "Rules of import",
+  "ctx": "as 64 hex characters or 32 bytes. The new vault records it. An indexer must admit each writer to the new vault again with `writers.add(key, { swarmKey })`. See SPEC §10, \"Rules of import\", which also states why the new vault has new writer keypair"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 10,
+  "sub": "Rules of import",
+  "ctx": "its `initBundle`, and removes nothing. Once the store opens, the files of the new vault hold `dir`: a second import refuses it with `IMPORT_DIR_NOT_EMPTY`. See SPEC §10, \"Rules of import\", for the claim file. A signal stops `importFace` before its"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 10,
+  "sub": "Rules of import",
+  "ctx": "PORT_FIDELITY`, with every difference in the message and in `err.differences`. Each one is `{ path, kind }`, and `kind` is `missing`, `extra` or `differs`. See SPEC §10, \"Rules of import\", for the fidelity check and for import-mode ingest (`Ingest"
+ },
+ {
+  "file": "okf/faces/README.md",
+  "section": 10,
+  "sub": "What the bundle cannot hold",
+  "ctx": " cannot see such a change. `report.ok` does not read `report.lossy`, so the caller must. Fix each value in the vault, and materialize again, before the import. SPEC §10, \"What the bundle cannot hold\", lists the values. # API | Export | Options | Returns | | -"
+ },
+ {
+  "file": "okf/faces/index.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "// @auto-okf/faces: the generated faces of auto-okf. See SPEC §9 and §13. Nothing here imports autobee. The caller passes a @auto-ok"
+ },
+ {
+  "file": "okf/faces/index.js",
+  "section": 13,
+  "sub": null,
+  "ctx": "// @auto-okf/faces: the generated faces of auto-okf. See SPEC §9 and §13. Nothing here imports autobee. The caller passes a @auto-ok"
+ },
+ {
+  "file": "okf/faces/lib/fsatomic.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "// File-system plumbing that materialize and the ingest watcher share: atomic writes, containment in the root, per-path locks and the emission manifest. See SPEC §9. import { createHash } from 'node:crypto' import { mkdir, o"
+ },
+ {
+  "file": "okf/faces/lib/fsatomic.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "f `rel` starts with `.okf-`, the names of the state files of the faces. import takes dot-segment concept paths, but refuses a note at or under such a name. See SPEC §10. / export function hasReservedSegment(rel) { return String("
+ },
+ {
+  "file": "okf/faces/lib/import.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "// import (SPEC §10): a new vault in a new directory, filled from a face on dis"
+ },
+ {
+  "file": "okf/faces/lib/import.js",
+  "section": 7,
+  "sub": null,
+  "ctx": " './ingest.js' import { ENCRYPTED_FILE, hasReservedSegment, isReservedFile } from './fsatomic.js' import { compareNotes } from './verify.js' A conflicted copy (SPEC §7). const CONFLICT_COPY_RE = /\\.conflict-[0-9a-f]{8,}\\.md$/ T"
+ },
+ {
+  "file": "okf/faces/lib/import.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "tmatter holds no _id. A generation keeps each concept's _id, and import cannot keep \" + 'one that the note does not hold: give the note its _id (lowercase hex, SPEC §6), or remove it' ) } return { root, notes } } /** Refuse a `"
+ },
+ {
+  "file": "okf/faces/lib/import.js",
+  "section": 14,
+  "sub": null,
+  "ctx": "ion fidelityError(faceRoot, differences) { const err = importError( 'IMPORT_FIDELITY', `the new vault does not match the face ${faceRoot} (_rev lines excluded, SPEC §14; index.md and log.md ` + `are regenerated faces, not compar"
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "// Ingest: edits of a bundle re-enter the vault as the smallest set of ops (SPEC §9). Identity is the `_id`, not the path. // apply, not the wa"
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "] : this.scan())) .catch((err) => this.emit('error', err)) }, this.debounceMs) } /** Write-settle: read only after size and mtime stay stable for one interval (SPEC §9). */ async _settleAndIngest(rel) { this._inflight++ try { l"
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "h of a moved file then ingests first, and its SetPath vacates the old `path/<p>` claim, so the drained delete finds no holder. scan() keeps the same order. See SPEC §9. / _deferDelete(rel) { this._pendingDeletes.add(rel) this._"
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "-> { values, scalar } for (const [rawKey, rawVal] of Object.entries(fm)) { const key = nfc(rawKey) if (RESERVED_FRONTMATTER.has(key)) continue // never fields (SPEC §5) authored.set(key, yamlToValues(rawVal)) } const keys = new"
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 9,
+  "sub": null,
+  "ctx": " original = await statOrNull(join(this.root, viewPath + '.md')) if (original !== null) { A distinct file holds the view path of the id, so this file is a copy (SPEC §9). It gets a new concept, or the one that a pending ingest o"
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 6,
+  "sub": null,
+  "ctx": ".emit('copy', { path: rel, of: rawId }) return this._ownedConcept(rel, authoredPath, fm, emitted, appended, file) } } } return rawId } An unknown id: adopt it (SPEC §6). return this._create(authoredPath, fm, rawId, emitted, app"
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "th, type, id: conceptId } }) if (appended) appended[appended.length - 1].created = conceptId return conceptId } /** Resolve the id of a new mint from the view (SPEC §6). Without a squat the tag is the id: one read. After a squa"
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "'' ? null : t } _chooseBase(fmRev, head) { if (typeof fmRev === 'string' && HEX64.test(nfc(fmRev))) return nfc(fmRev) No `_rev`: cite the head when one exists (SPEC §6). return head !== undefined ? head : null } ---------- per-"
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "mRev) No `_rev`: cite the head when one exists (SPEC §6). return head !== undefined ? head : null } ---------- per-field diff engines ---------- /** LWW field (SPEC §5): one SetField, or SetField [] to clear a removed key. */ _"
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 5,
+  "sub": null,
+  "ctx": " value = authoredEntry.scalar ? authoredEntry.values[0] : authoredEntry.values return [{ type: 'set-field', payload: { id, key, value } }] } /** OR-set `tags` (SPEC §5): AddTag for each new member, RemTag for each dropped one. "
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "{ const rev = await this.vault.val(K.cRev(id, st.head)) st.headText = rev && typeof rev.text === 'string' ? rev.text : '' } return st } ---------- import mode (SPEC §10, `auto-okf import`) ---------- /** Import one note of a face "
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "xt === 'string' ? rev.text : '' } return st } ---------- import mode (SPEC §10, `auto-okf import`) ---------- /** Import one note of a face into a fresh vault (SPEC §10, importFace). `raw` holds the bytes that importFace read, so "
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "ncept(p.id) case 'undelete-concept': return this.vault.undeleteConcept(p.id) default: throw new Error('unknown ingest op: ' + op.type) } } ---------- deletion (SPEC §9, behind the confirmation guard) ---------- async _maybeDelete"
+ },
+ {
+  "file": "okf/faces/lib/ingest.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "this.root) if (hash === null) delete manifest.files[rel] else manifest.files[rel] = hash await saveManifest(this.root, manifest) }) } ---------- pending files (SPEC §9) ---------- // A file with no _id of its own (a note withou"
+ },
+ {
+  "file": "okf/faces/lib/materialize.js",
+  "section": 9,
+  "sub": null,
+  "ctx": " projects the view to a bundle: one file per live concept, index.md per directory, log.md at the root. Every byte is a function of the converged view (I9). See SPEC §9. // A `.md` file whose bytes differ from its emission manif"
+ },
+ {
+  "file": "okf/faces/lib/materialize.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "ec.values : [] if (values.length === 0) return null return values.length === 1 ? values[0] : values } /** The frontmatter pairs of one concept, in the order of SPEC §6. */ function frontmatterPairs(concept) { const pairs = [['_"
+ },
+ {
+  "file": "okf/faces/lib/materialize.js",
+  "section": 7,
+  "sub": null,
+  "ctx": " pathcollision loser materializes at `<path>.conflict-<first 8 hex of SHA-256(_id)>`. Two losers of one path whose 8 hex collide both take the full 64 hex. See SPEC §7. / function conflictHash(id) { return createHash('sha256')."
+ },
+ {
+  "file": "okf/faces/lib/materialize.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "ec) : rec && Array.isArray(rec.values) ? rec.values : [] let after = parsed.has(key) ? yamlToValues(parsed.get(key)).values : [] ingest keeps only string tags (SPEC §5). if (key === 'tags') after = after.filter((v) => typeof v "
+ },
+ {
+  "file": "okf/faces/lib/materialize.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "get(c.path).get(h8) || 0) > 1 ? full : h8 matPath = `${c.path}.conflict-${suffix}` } const rel = matPath + '.md' if (takenRel.has(rel)) { Unreachable under the SPEC §7 reservations. The guard keeps two concepts out of one file."
+ },
+ {
+  "file": "okf/faces/lib/materialize.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "h`) that folds together with another one. A generation loses such a value. `ok` does not read `lossy`. The caller decides (`auto-okf materialize` exits 1). See SPEC §10. * `warnings` is [] for an unencrypted vault, else [{ kind:"
+ },
+ {
+  "file": "okf/faces/lib/status.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "e state per `.md` file of a bundle: in-log, pending-ingest, dirty, absent or foreign. Read-only: it appends no op and writes no file. The states are defined in SPEC §9 and in okf/docs/decisions/ADR-002-status-command.md. import { re"
+ },
+ {
+  "file": "okf/faces/lib/verify.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "// The byte compare behind the fidelity check of importFace. See SPEC §10 and §14. /** Compare the notes of a bundle with the notes of the ne"
+ },
+ {
+  "file": "okf/faces/lib/verify.js",
+  "section": 14,
+  "sub": null,
+  "ctx": "// The byte compare behind the fidelity check of importFace. See SPEC §10 and §14. /** Compare the notes of a bundle with the notes of the ne"
+ },
+ {
+  "file": "okf/faces/lib/verify.js",
+  "section": 14,
+  "sub": null,
+  "ctx": " 'differs' }) } return differences } /** The bytes of a note as latin1, without the `_rev:` lines of its frontmatter block. `_rev` re-derives in the new vault (SPEC §14). A `_rev:` line in a body stays. The block is found the wa"
+ },
+ {
+  "file": "okf/faces/lib/view.js",
+  "section": 4,
+  "sub": null,
+  "ctx": "// Read the view (SPEC §4) into the model that the faces project to disk. The same vi"
+ },
+ {
+  "file": "okf/faces/lib/view.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "vText.get(id) if (!m) { m = new Map() revText.set(id, m) } m.set(segs[3], value && typeof value.text === 'string' ? value.text : '') break } default: break } } SPEC §5: `type` is the first element of the register. meta.type is "
+ },
+ {
+  "file": "okf/faces/lib/wanted.js",
+  "section": 4,
+  "sub": null,
+  "ctx": "ted/<path>/<from-id>` for every link that does not resolve, and `wantedrank/<inv-count>/<path>` so that an ascending scan gives the most-wanted path first. See SPEC §4. The index is demand, not loss (I4). import { keyspace as K"
+ },
+ {
+  "file": "okf/faces/lib/yaml.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "// YAML for the faces. See SPEC §6 and §9. // Emission is hand-written. A general YAML dumper owns it"
+ },
+ {
+  "file": "okf/faces/lib/yaml.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "// YAML for the faces. See SPEC §6 and §9. // Emission is hand-written. A general YAML dumper owns it"
+ },
+ {
+  "file": "okf/faces/lib/yaml.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "xport function emitYamlKey(k) { return KEY_PLAIN.test(k) ? k : quoteDouble(k) } /** The frontmatter block from [key, value] pairs. The caller orders the pairs (SPEC §6) and decides on a length-1 array collapse. Arrays are flow "
+ },
+ {
+  "file": "okf/faces/lib/yaml.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "emitFrontmatter(pairs) { let out = '' for (const [k, v] of pairs) { out += emitYamlKey(k) + ': ' + emitYamlValue(v) + '\\n' } return out } /** One concept note (SPEC §9): `---\\n<frontmatter>---\\n`, then `\\n<body>\\n` when the bod"
+ },
+ {
+  "file": "okf/faces/lib/yaml.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "y.slice(1) if (body.endsWith('\\n')) body = body.slice(0, -1) return { fm, body, warnings } } /** One parsed YAML value as the op value that core canonicalizes (SPEC §3, §5): a string as NFC, a Date as an xsd:dateTime string, the re"
+ },
+ {
+  "file": "okf/faces/lib/yaml.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "y.slice(1) if (body.endsWith('\\n')) body = body.slice(0, -1) return { fm, body, warnings } } /** One parsed YAML value as the op value that core canonicalizes (SPEC §3, §5): a string as NFC, a Date as an xsd:dateTime string, the re"
+ },
+ {
+  "file": "okf/faces/test/generation.test.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "tion (materialize, then import into a fresh vault) keeps the _id, type, fields, tags, path and head body of every live concept. It sheds history by design. See SPEC §10 and §11. import { test } from 'node:test' import assert from 'node:"
+ },
+ {
+  "file": "okf/faces/test/generation.test.js",
+  "section": 11,
+  "sub": null,
+  "ctx": "tion (materialize, then import into a fresh vault) keeps the _id, type, fields, tags, path and head body of every live concept. It sheds history by design. See SPEC §10 and §11. import { test } from 'node:test' import assert from 'node:"
+ },
+ {
+  "file": "okf/faces/test/generation.test.js",
+  "section": 14,
+  "sub": null,
+  "ctx": "ortFace, createIngestWatcher, readView, readLog, tmpDir, readBundle, bundleDiff, listFiles, treeHash, writeTree, liveConcepts, generation } from './helpers.js' SPEC §14 judges fidelity without the _rev lines and log.md. Both re-"
+ },
+ {
+  "file": "okf/faces/test/generation.test.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "res), 'a successful import has no warning') assert.equal(res.dir, join(base, 'vault')) assert.equal(await treeHash(face), faceBytes, 'import changed the face') SPEC §10: the chain is predecessorKey alone, and the key pair is fre"
+ },
+ {
+  "file": "okf/faces/test/generation.test.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "ual((await liveConcepts(res.vault)).get(r1.tag).headText, 'dot dir body') await old.close() await res.vault.close() The ordinary ingest ignores every dot path (SPEC §9). const plainDir = await tmpDir('imp-dot-plain') await writ"
+ },
+ {
+  "file": "okf/faces/test/generation.test.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "lt.close() }) test('the face holds each head only, so a body conflict open in the predecessor crosses as its head', async () => { The face holds the head only (SPEC §9). A losing sibling stays behind in the predecessor unless t"
+ },
+ {
+  "file": "okf/faces/test/generation.test.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "d a null, a second type value, a reference or an object. materialize reads each note back and reports each value that differs from the view (report.lossy). See SPEC §10. const old = await Bundle.init(await tmpDir('lossy-vault'))"
+ },
+ {
+  "file": "okf/faces/test/import.test.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "efuses before it writes, the claim file, what it removes after a failure, the fidelity check and the metadata of the new vault. See okf/faces/lib/import.js and SPEC §10. import { test } from 'node:test' import { createHash } fro"
+ },
+ {
+  "file": "okf/faces/test/import.test.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "copy, a reserved .okf- note or a symlink, by name, before it writes', async () => { Y claims shared/note after X, so materialize writes Y as a conflicted copy (SPEC §7). const old = await Bundle.init(await tmpDir('imp-refuse-va"
+ },
+ {
+  "file": "okf/faces/test/ingest.test.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "e strip leaves a reserved path, apply rejects the CreateConcept `reserved-path`, and the file stays pending for good. materialize never writes a double suffix (SPEC §7), so such a file is always human-authored. test('a file wit"
+ },
+ {
+  "file": "okf/faces/test/ingest.test.js",
+  "section": 6,
+  "sub": null,
+  "ctx": "e genuine concept, and the tag id points at the squatter. If ingest takes the op tag as the concept id, the fields of the minted file land on the squatter. See SPEC §6. test('a squatted mint id captures no field of an ingested "
+ },
+ {
+  "file": "okf/faces/test/ingest.test.js",
+  "section": 6,
+  "sub": null,
+  "ctx": " counts code units, this 32-character _id of 96 bytes looks shorter, and the preflight refuses a body that is below maxOpBytes. Core adopts only lowercase hex (SPEC §6), so the file stays pending. const limit = 400 const unicod"
+ },
+ {
+  "file": "okf/faces/test/preservation.test.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "// materialize must never delete or overwrite a file whose bytes differ from its emission manifest. See SPEC §9. import { test } from 'node:test' import assert from 'node:"
+ },
+ {
+  "file": "okf/faces/test/status.test.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "// status(vault, dir) gives one state per `.md` file of a bundle: in-log, pending-ingest, dirty, absent or foreign. It reads only. See SPEC §9 and okf/docs/decisions/ADR-002-status-command.md. import { test "
+ },
+ {
+  "file": "okf/harness/README.md",
+  "section": 11,
+  "sub": null,
+  "ctx": " a different order. The keys are the same, so the hashes are directly comparable. - `lib/coherence.js` is an independent implementation of the I8 derivation of SPEC §11. It derives `path/`, `link/`, `bl/`, `wanted/`, `wantedrank"
+ },
+ {
+  "file": "okf/harness/README.md",
+  "section": 9,
+  "sub": null,
+  "ctx": "ntation of the I8 derivation of SPEC §11. It derives `path/`, `link/`, `bl/`, `wanted/`, `wantedrank/` and `revbybase/` from `c/`, with its own link extractor (SPEC §9). It imports nothing from `@auto-okf/*`, so it examines the"
+ },
+ {
+  "file": "okf/harness/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "js` hold the seeded PRNG, the three fault profiles, and the cluster setup. The setup makes a genesis indexer and admits each writer with an in-log `AddWriter` (SPEC §8). # Notes - Late join to a populated vault: the new joiner "
+ },
+ {
+  "file": "okf/harness/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "moval. One that linearizes before the removal lands, because no `gov/removed` record exists yet. No `seqAtRemoval` bound applies to it. The revocation check of SPEC §8 runs only at a position where `gov/removed/<key>` exists (`"
+ },
+ {
+  "file": "okf/harness/lib/coherence.js",
+  "section": 4,
+  "sub": null,
+  "ctx": "ile must import nothing from @auto-okf/*, the code under test. It reimplements the keyspace escaping, the wantedrank inverse count and the link extraction. See SPEC §4, §9 and §11. Keyspace escaping. See SPEC §4. function esc(component) { "
+ },
+ {
+  "file": "okf/harness/lib/coherence.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "ile must import nothing from @auto-okf/*, the code under test. It reimplements the keyspace escaping, the wantedrank inverse count and the link extraction. See SPEC §4, §9 and §11. Keyspace escaping. See SPEC §4. function esc(component) { "
+ },
+ {
+  "file": "okf/harness/lib/coherence.js",
+  "section": 11,
+  "sub": null,
+  "ctx": "ile must import nothing from @auto-okf/*, the code under test. It reimplements the keyspace escaping, the wantedrank inverse count and the link extraction. See SPEC §4, §9 and §11. Keyspace escaping. See SPEC §4. function esc(component) { "
+ },
+ {
+  "file": "okf/harness/lib/coherence.js",
+  "section": 4,
+  "sub": null,
+  "ctx": "e code under test. It reimplements the keyspace escaping, the wantedrank inverse count and the link extraction. See SPEC §4, §9 and §11. Keyspace escaping. See SPEC §4. function esc(component) { return String(component).replace"
+ },
+ {
+  "file": "okf/harness/lib/coherence.js",
+  "section": 4,
+  "sub": null,
+  "ctx": "A-Fa-f]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))) } function parseKey(key) { return key.split('/').map(unesc) } wantedrank/<inv-count>/<path>. See SPEC §4. const WANTED_MAX = 10n ** 16n - 1n function invCount(count"
+ },
+ {
+  "file": "okf/harness/lib/coherence.js",
+  "section": 9,
+  "sub": null,
+  "ctx": "16n - 1n function invCount(count) { return String(WANTED_MAX - BigInt(count)).padStart(16, '0') } Markdown link extraction, a restricted CommonMark subset. See SPEC §9. const SCHEME_RE = /^[A-Za-z][A-Za-z0-9+.-]*:/ function nfc"
+ },
+ {
+  "file": "okf/harness/lib/writer.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "n. The new vault becomes this writer's vault. Returns its key so that a second peer can join it. The controller must tear down the replication links first. See SPEC §10. / async generation({ faceDir, vaultDir }) { for (const { s"
+ },
+ {
+  "file": "okf/harness/scenarios/generation.test.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "neration under the harness, then a fresh peer joins the new vault. `_rev` and log.md re-derive, so the test compares `_id`, type, path, tags and head text. See SPEC §10. import { test } from 'node:test' import assert from 'node:"
+ },
+ {
+  "file": "okf/harness/scenarios/generation.test.js",
+  "section": 10,
+  "sub": null,
+  "ctx": " `${id}: head body text preserved`) assert.deepEqual(got.tags, want.tags, `${id}: tags preserved`) } The invite of the new vault must carry predecessorKey. See SPEC §10. const meta = { predecessorKey: gen.predecessorKey } const "
+ },
+ {
+  "file": "okf/harness/scenarios/merge-across-peers.test.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "') h.update(await readFile(abs)) h.update('\\0') } } } await walk(root, '') return h.digest('hex') } I6 and I4 under a partition, with a permutation replay. See SPEC §5. test('concurrent SetFields of one key converge to one line"
+ },
+ {
+  "file": "okf/harness/scenarios/merge-across-peers.test.js",
+  "section": 5,
+  "sub": null,
+  "ctx": " writers, 's01'), hash, 'winner is pure linearization') } finally { await ctl.stop() } }) I5 under a partition, and a staletag flag for a fabricated token. See SPEC §5 for the OR-set rule. test('a concurrent add wins over a rem"
+ },
+ {
+  "file": "okf/harness/scenarios/merge-across-peers.test.js",
+  "section": 4,
+  "sub": null,
+  "ctx": "length, 1, `${w.name}: one staletag audit`) } await assertAllCoherent(writers) } finally { await ctl.stop() } }) wanted/ demand under a partition (I7, I8). See SPEC §4. test('a link and a late create clear wanted/ deterministic"
+ },
+ {
+  "file": "okf/harness/scenarios/merge-across-peers.test.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "layHash(ctl, writers, 's03'), hash, 'demand resolution is order-independent') } finally { await ctl.stop() } }) A body conflict under a partition (I4, I7). See SPEC §5. test('two revisions on the same base both survive under on"
+ },
+ {
+  "file": "okf/harness/scenarios/merge-across-peers.test.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "iters) } finally { await ctl.stop() } }) A rename and a concurrent edit under a partition. The path is an LWW register on a stable `_id`, so the two merge. See SPEC §7. test('a rename and a concurrent edit merge: the edit follo"
+ },
+ {
+  "file": "okf/harness/scenarios/merge-across-peers.test.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "${id}/path`].path, 'notes/new') } await assertAllCoherent(writers) } finally { await ctl.stop() } }) Two renames of one concept under a partition (I6, I4). See SPEC §7. test('concurrent renames of one concept: the linearization"
+ },
+ {
+  "file": "okf/harness/scenarios/merge-across-peers.test.js",
+  "section": 7,
+  "sub": null,
+  "ctx": "s06'), hash, 'rename winner is pure linearization') } finally { await ctl.stop() } }) A path collision under a partition, then I9 over the conflicted copy. See SPEC §7. test('two concepts on one path give a deterministic confli"
+ },
+ {
+  "file": "okf/harness/scenarios/revocation.test.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "er removes C while C has unreplicated ops behind a partition. Those ops are concurrent with the removal, so which ones land depends on the linearization alone (SPEC §8). The test asserts convergence and one applied/rejected par"
+ },
+ {
+  "file": "okf/harness/soak/soak.js",
+  "section": 8,
+  "sub": null,
+  "ctx": " = t0 + MINUTES * 60000 const opCounts = writers.map(() => 0) let running = true let fatal = null Unbounded revision retention is a design choice (append-only, SPEC §8). Unbounded memory under a bounded-per-op load is a bug. So"
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 6,
+  "sub": null,
+  "ctx": "e' const tick = () => new Promise((resolve) => setTimeout(resolve, 50)) const a = await Bundle.init('./storage-a') mint a concept. The returned tag is its _id (SPEC §6) const { tag: id } = await a.createConcept('guides/getting-"
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 1,
+  "sub": null,
+  "ctx": "ore runs no check on what the directory already holds. # What the store pins `okf/store/package.json` pins autobee, corestore and hyperswarm at exact versions. SPEC §1 states the pins, and [DEVIATIONS.md](../DEVIATIONS.md), \"Th"
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "-release-opens). - `genesisKey`: the vault key. A creator passes autobee no key, so the vault key is the creator's writer key. That key is the genesis indexer (SPEC §8). - `appendOnly`: always `true`. No op can change it, nothi"
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 8,
+  "sub": "Append-only",
+  "ctx": "genesis indexer (SPEC §8). - `appendOnly`: always `true`. No op can change it, nothing rewrites the file after `init`, and a tampered document refuses to open (SPEC §8, \"Append-only\"). - `predecessorKey`: the vault key of the predecessor whos"
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 10,
+  "sub": null,
+  "ctx": "cessor whose bundle this vault imported (`auto-okf import --predecessor`), or `null` for a root vault. It is the operator's claim, unsigned and never verified (SPEC §10). - `generation`: the corestore namespace of this generatio"
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 10,
+  "sub": null,
+  "ctx": "claim, unsigned and never verified (SPEC §10). - `generation`: the corestore namespace of this generation, which the store derives from `predecessorKey` alone (SPEC §10). A joiner passes the same `predecessorKey` in its invite m"
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 10,
+  "sub": "Rules of import",
+  "ctx": "key there, and refuses another one (`VAULT_BAD_SWARM_GENESIS`). A peer that joins with the vault key alone pins `null`. - A generation never carries the group (SPEC §10, \"Rules of import\"). # API ```js const bundle = await Bundle.init(dir, opts) "
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "ns `[[writerKeyHex, position], ...]`, sorted by key. It holds the last folded position of self and of each writer with a `gov/writer` record, and no other key (SPEC §8). With `seq`, the self entry is `seq`. - `snapshotHash()` i"
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 8,
+  "sub": "Governance ops",
+  "ctx": "sh()` is byte-compatible with core's `MemView.hash()`. ## Writers The three `writers` calls append governance ops. Apply accepts each one only from an indexer (SPEC §8, \"Governance ops\"). - `key` is the writer key, 32 bytes or 64 hex characters."
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "lt. Core rejects an `add-writer` with `indexer: false` that demotes the last live indexer `policy-governance`, as it rejects a `remove-writer` that removes it (SPEC §8). - `writers.remove(key)` is a causal revocation, in-band a"
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 8,
+  "sub": "Governance ops",
+  "ctx": "ults to the pinned `metadata.rate.defaultCeiling`, so a `writers.setPolicy` call before open waits for open. A modified client can skip the store's key checks. SPEC §8, \"Governance ops\", states what apply does with a key that is not 32 bytes. ##"
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 8,
+  "sub": "The grant, and admission before effect",
+  "ctx": "itable. The appends of such a joiner then resolve, and apply rejects each of its ops. Only an `add-writer` that apply accepts from an indexer admits a key. See SPEC §8, \"The grant, and admission before effect\", and [SECURITY_MODEL.md](../SECURITY_MODEL.md), \"What the s"
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 8,
+  "sub": null,
+  "ctx": "m the view: a rejected op has `flag/rejected/<writerKey>/<seq>` (`auto-okf flags <dir> rejected`). Read it in your write loop, because a reorder can change it (SPEC §8). The ingest watcher reads that verdict once, at its own fo"
+ },
+ {
+  "file": "okf/store/README.md",
+  "section": 8,
+  "sub": "Revocation",
+  "ctx": "ops cooperating clients only. The cut of a swarm key (see [Replication](#replication)) stops future delivery only, and a new generation evicts a key fully. See SPEC §8, \"Revocation\", and [SECURITY_MODEL.md](../SECURITY_MODEL.md), \"The trust "
+ },
+ {
+  "file": "okf/store/index.js",
+  "section": 13,
+  "sub": null,
+  "ctx": "// @auto-okf/store (SPEC §13): the vault lifecycle on autobee, metadata pinning, governa"
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "autobee through the ViewAdapter and emits the governance ops. It pins the vault metadata, replicates over hyperswarm and offers opt-in append backpressure. See SPEC §8, §10, §13. Nodes pass to core's apply unwrapped. An autobee node has "
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "autobee through the ViewAdapter and emits the governance ops. It pins the vault metadata, replicates over hyperswarm and offers opt-in append backpressure. See SPEC §8, §10, §13. Nodes pass to core's apply unwrapped. An autobee node has "
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 13,
+  "sub": null,
+  "ctx": "autobee through the ViewAdapter and emits the governance ops. It pins the vault metadata, replicates over hyperswarm and offers opt-in append backpressure. See SPEC §8, §10, §13. Nodes pass to core's apply unwrapped. An autobee node has "
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "em and view cores, derive under this prefix plus metadata.generation. So a writer key pair never recurs across generations in a reused corestore directory. See SPEC §10. const GENERATION_NS = 'okf/generation/' swarm() announces "
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 10,
+  "sub": null,
+  "ctx": " Autobee exists, so replayed nodes fold under the pinned metadata. if (stored) this._setApply(stored) The generation is a function of predecessorKey alone. See SPEC §10. const predKey = stored ? stored.predecessorKey : (override"
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 8,
+  "sub": null,
+  "ctx": " of the creator. The creator lists its own swarm key in metadata.swarm.allow, so a joiner can dial one peer before any fold, and binds it as swarm.genesis. See SPEC §8. const creator = b4a.equals(this.db.key, this.db.local.key)"
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "mKey() { return this._swarmKeyPair ? this._swarmKeyPair.publicKey : null } get writable() { return !!this.db && this.db.writable } /** okf authority from gov/ (SPEC §8), never autobee's isIndexer. */ get isIndexer() { return th"
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "shotHash() { await this.update() return viewHash(this.db.view) } /** Alias for snapshotHash(). */ hash() { return this.snapshotHash() } ---------- op emission (SPEC §3, §8) ---------- /** Encode and append one op. Fills `clock` (cl"
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "shotHash() { await this.update() return viewHash(this.db.view) } /** Alias for snapshotHash(). */ hash() { return this.snapshotHash() } ---------- op emission (SPEC §3, §8) ---------- /** Encode and append one op. Fills `clock` (cl"
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "ode (_durable()). `seq` is the node's position in the local core, and `tag` is the opId that apply derives. Appends run one at a time. The forged-clock rule of SPEC §8 pins the self entry of each clock to the real position of i"
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "seen/<W> minus one. The clock carries self and each writer with a gov/writer record, and no other key. A revoked writer stays in it, because the window test of SPEC §8 compares every entry. The self entry is `seq`, the real pos"
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "ply accepts it } throw vaultError('VAULT_REVOKED', `local writer ${self} has been removed (§8)`) } Governance ops. apply accepts them only from an indexer. See SPEC §8. /** `key`: the writer key, 32 bytes or 64 hex characters. "
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "ue, ...rest }, { backpressure }) } /** Cites every tag that maps to `value` in the view of this writer. RemTag removes observed tags, never by value alone. See SPEC §5. / async remTag(id, value, opts = {}) { if (this._closing) "
+ },
+ {
+  "file": "okf/store/lib/bundle.js",
+  "section": 8,
+  "sub": null,
+  "ctx": " autobee's host to the one call that core's apply makes: addWriter(key, { weight: 0 }). removeWriter is not exposed: revocation is the clock rule of apply. See SPEC §8. / class HostAdapter { constructor(host) { this.host = host"
+ },
+ {
+  "file": "okf/store/lib/hash.js",
+  "section": 11,
+  "sub": null,
+  "ctx": "// The view hash of SPEC §11 at store level: I2 convergence and I3 rebuild equality. imp"
+ },
+ {
+  "file": "okf/store/lib/metadata.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "// okf-vault.json: the constants of a vault. See SPEC §8, §10 and §13. // Every peer must fold under the same createApply configu"
+ },
+ {
+  "file": "okf/store/lib/metadata.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "// okf-vault.json: the constants of a vault. See SPEC §8, §10 and §13. // Every peer must fold under the same createApply configu"
+ },
+ {
+  "file": "okf/store/lib/metadata.js",
+  "section": 13,
+  "sub": null,
+  "ctx": "// okf-vault.json: the constants of a vault. See SPEC §8, §10 and §13. // Every peer must fold under the same createApply configu"
+ },
+ {
+  "file": "okf/store/lib/metadata.js",
+  "section": 10,
+  "sub": null,
+  "ctx": "cessorKey alone, so every peer derives the same namespace from the invite, and a re-init in a reused corestore directory still gets fresh writer key pairs. See SPEC §10. / export function generationId(predecessorKey) { if (prede"
+ },
+ {
+  "file": "okf/store/lib/metadata.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "ex') } /** Build a complete metadata document that passes validateMetadata. `genesisKey` (hex string or 32-byte Buffer) is required. It is the genesis indexer (SPEC §8) and also the vault key: a creator passes autobee no key, s"
+ },
+ {
+  "file": "okf/store/lib/metadata.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "ow new TypeError('metadata.genesisKey must be a 64-char lowercase-hex key') } if (meta.appendOnly !== true) { No op and no edited file can flip appendOnly. See SPEC §8. throw new Error('metadata.appendOnly must be exactly true "
+ },
+ {
+  "file": "okf/store/lib/metadata.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "olean') } return meta } /** allow is the static allowlist of the firewall. genesis is the swarm key of the creator, or null. The invite binds it to genesisKey (SPEC §8), so a folded RemoveWriter of genesisKey cuts it. The gov/ "
+ },
+ {
+  "file": "okf/store/test/convergence.test.js",
+  "section": 5,
+  "sub": null,
+  "ctx": "Equal(title.values, ['Welcome']) assert.equal(await v.val(K.wanted('guides/architecture', id)), true, 'wanted/ demand row') } a remove cites the observed tags (SPEC §5) await b.remTag(id, 'p2p') assert.ok(await converged([a, b]"
+ },
+ {
+  "file": "okf/store/test/metadata.test.js",
+  "section": 10,
+  "sub": null,
+  "ctx": " a.close() await b.close() }) assert.equal(a.metadata.appendOnly, true) assert.equal(b.metadata.appendOnly, true) The generation chain is predecessorKey alone (SPEC §10). The metadata holds no record of the state of the predeces"
+ },
+ {
+  "file": "okf/store/test/metadata.test.js",
+  "section": 10,
+  "sub": null,
+  "ctx": ", /metadata\\.predecessorKey must be a 64-char lowercase-hex key/ ) A new generation derives its writer cores under its own namespace, so the vault key differs (SPEC §10). const dir = await tmpDir('meta-generation') const genesis"
+ },
+ {
+  "file": "okf/store/test/metadata.test.js",
+  "section": 10,
+  "sub": null,
+  "ctx": " fresh writer key pair (§10)', async (t) => { An operator re-inits in a reused directory. The per-generation namespace must still give a fresh writer key pair (SPEC §10). const dir = await tmpDir('meta-reuse') const v1 = await B"
+ },
+ {
+  "file": "okf/store/test/ordinal.test.js",
+  "section": 3,
+  "sub": null,
+  "ctx": "// The seq of an op is its position in the core of its writer (SPEC §3). An empty block takes a position and never reaches apply ("
+ },
+ {
+  "file": "okf/store/test/restart.test.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "ual(Object.keys(await a2.view.dump('')), beforeKeys, 'same key set') The self entry of the clock must equal the position, or apply rejects the op forged-clock (SPEC §8). const r = await a2.setField(id, 'title', ['Back again']) "
+ },
+ {
+  "file": "okf/store/test/substrate-attacks.test.js",
+  "section": 8,
+  "sub": null,
+  "ctx": " so the growth is unmetered. // Its governance ops also grant. apply calls host.addWriter for every AddWriter op it folds, before any check that can reject it (SPEC §8). So a granted non-member can make more autobee writers at "
+ },
+ {
+  "file": "okf/store/test/swarm.test.js",
+  "section": 8,
+  "sub": null,
+  "ctx": "// swarm() announces the vault on sha256('auto-okf/2' ‖ db.discoveryKey), never on the bare discovery key, and the firewall admits only allowlisted swarm keys (SPEC §8). Every test runs on a local hyperdht testnet, reached thro"
+ },
+ {
+  "file": "okf/store/test/writers.test.js",
+  "section": 8,
+  "sub": null,
+  "ctx": ": 0, pending: 0 } assert.deepEqual(grants, { 'a:b': zero, 'a:c': zero, 'b:b': zero, 'b:c': zero, 'c:b': zero, 'c:c': zero }) }) ---------- the governance race (SPEC §8) ---------- // b revokes a while a and b are partitioned. 1"
+ }
+]
