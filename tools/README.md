@@ -14,6 +14,7 @@ compares two commits itself.
 | `bin/repeated-facts` | one fact stated in several files (Rule 15) | none; see below |
 | `bin/test-inventory` | every test, as `file:line-endLine:name`, with a summary per file and per marker | [ast-grep] |
 | `bin/shape-diff` | per changed file: imports, exports, named functions and their signatures, and tests, before and after | [ast-grep] |
+| `bin/skst` | the diff stat of each PR in a `gh stack`, and the net of the stack | [gh-stack] |
 | `bin/repeated-tests` | tests that cover one behavior twice | none; see below |
 | `bin/doc-inventory` | lines and words per document and per section | none: a heading scan |
 | `bin/doc-lint` | the same sins, in documents | [Vale] |
@@ -278,6 +279,7 @@ skips itself when one of the four tools is missing.
 [Vale]: https://vale.sh
 [ast-grep]: https://ast-grep.github.io
 [reviewdog]: https://github.com/reviewdog/reviewdog
+[gh-stack]: https://github.com/github/gh-stack
 [vale-llm-slop]: https://github.com/Syntaf/vale-llm-slop
 [jscpd]: https://github.com/kucherenko/jscpd
 [IgnaceMaes/comment-ratio]: https://github.com/IgnaceMaes/comment-ratio
